@@ -1,6 +1,7 @@
 {
   "name": "Summit Pass",
   "border": "M",
+  "backdrop": "mountain",
   "layout": [
     "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
     "M;;;;;;:::::::::::Z:::::::::::::;;;;;;;M",

@@ -6,7 +6,7 @@ content, art and names here are all placeholders meant to be replaced with your 
 
 <p>
   <img src="docs/screenshots/ashbrook.png" width="200" alt="Ashbrook, the starting town">
-  <img src="docs/screenshots/battle.png" width="200" alt="A wild battle">
+  <img src="docs/screenshots/battle.png" width="200" alt="A wild battle on Summit Pass">
   <img src="docs/screenshots/bag.png" width="200" alt="The bag's pockets in battle">
   <img src="docs/screenshots/summit_pass.png" width="200" alt="Summit Pass">
 </p>

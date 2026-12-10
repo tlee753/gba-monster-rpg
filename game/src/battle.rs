@@ -16,12 +16,13 @@ use engine::{
     data::{AbilityEffect, Category, ItemEffect, MoveData, SpeciesData, SpeciesId, Status},
     mon::{MAX_LEVEL, Mon, Name, exp_for_level},
     text,
-    world::Bag,
+    world::{Backdrop, Bag},
 };
 
 use crate::{
     gfx::{
-        self, BATTLE_BG, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu, Pick, Rect, TextLayer,
+        self, BATTLE_BG, BATTLE_BG_MOUNTAIN, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu,
+        Pick, Rect, TextLayer,
     },
     menus,
 };
@@ -520,22 +521,27 @@ pub struct BattleResult {
     pub seen: Vec<engine::data::SpeciesId>,
 }
 
-/// Runs a battle to the end. Items used come out of `bag`.
+/// Runs a battle to the end, in front of `backdrop`. Items used come out of `bag`.
 pub fn run(
     ctx: &mut Ctx,
     kind: BattleKind,
+    backdrop: Backdrop,
     intro: Option<String>,
     party: Vec<Mon>,
     foes: Vec<Mon>,
     bag: &mut Bag,
 ) -> BattleResult {
     ctx.clear_screen();
+    let scenery = match backdrop {
+        Backdrop::Grass => &BATTLE_BG,
+        Backdrop::Mountain => &BATTLE_BG_MOUNTAIN,
+    };
     let mut bg = RegularBackground::new(
         Priority::P3,
         RegularBackgroundSize::Background32x32,
-        BATTLE_BG.tiles.format(),
+        scenery.tiles.format(),
     );
-    bg.fill_with(&BATTLE_BG);
+    bg.fill_with(scenery);
     let mut view = View {
         bg,
         sides: [None, None],

@@ -1003,10 +1003,20 @@ fn gen_maps(
             }
         };
 
+        // The scenery behind battles here: "grass" (the default) or "mountain".
+        let backdrop = match m.get("backdrop").and_then(Value::as_str).unwrap_or("grass") {
+            "grass" => "Backdrop::Grass",
+            "mountain" => "Backdrop::Mountain",
+            other => {
+                return Err(format!(
+                    "{what}: unknown backdrop \"{other}\" (grass, mountain)"
+                ));
+            }
+        };
         maps.push((
             id.clone(),
             format!(
-                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}] }}",
+                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop} }}",
                 rust_str(get_str(m, "name", &what)?),
                 tiles.iter().map(|t| t.parse::<u8>().unwrap()).collect::<Vec<_>>(),
                 collision.join(", "),

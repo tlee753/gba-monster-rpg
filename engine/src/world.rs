@@ -113,6 +113,14 @@ pub struct EncounterSlot {
     pub weight: u16,
 }
 
+/// The scenery behind battles on a map.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Backdrop {
+    #[default]
+    Grass,
+    Mountain,
+}
+
 #[derive(Debug)]
 pub struct MapData {
     pub name: &'static str,
@@ -129,6 +137,7 @@ pub struct MapData {
     /// Chance per step in grass, out of 256.
     pub encounter_rate: u8,
     pub encounters: &'static [EncounterSlot],
+    pub backdrop: Backdrop,
 }
 
 impl MapData {

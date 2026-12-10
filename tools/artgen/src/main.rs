@@ -6,6 +6,7 @@
 //!   assets/tileset.png              16x16 metatiles stacked vertically, in tileset.json order
 //!   assets/ui.png                   8x8 UI tiles (text box frame, cursor, HP bar pieces)
 //!   assets/battle_bg.png            240x160 battle backdrop
+//!   assets/battle_bg_mountain.png   240x160 battle backdrop for mountain maps
 //!   assets/characters/<name>.gif    16x16, 8 frames: down, down-step, up, up-step, left, left-step, right, right-step
 //!   assets/monsters/<name>_front.png and <name>_back.png   64x64
 //!   assets/portrait.png             64x64, the player on the player card
@@ -209,7 +210,6 @@ const WALL: C = rgb(240, 224, 192);
 const WALL_DARK: C = rgb(200, 176, 144);
 const ROOF: C = rgb(200, 80, 72);
 const ROOF_DARK: C = rgb(152, 56, 56);
-const DOOR: C = rgb(136, 88, 56);
 const WINDOW: C = rgb(120, 176, 224);
 const SAND: C = rgb(232, 216, 160);
 const ROCK: C = rgb(160, 160, 168);
@@ -223,38 +223,87 @@ const CLIFF: C = rgb(148, 120, 96);
 const CLIFF_DARK: C = rgb(104, 84, 68);
 const CLIFF_LIGHT: C = rgb(188, 160, 128);
 
-fn gravel_base(c: &mut Canvas, oy: i32, seed: u32) {
-    c.rect(0, oy, 16, 16, GRAVEL);
-    for y in 0..16 {
-        for x in 0..16 {
-            match hash(x, y, seed) % 19 {
-                0 | 1 => c.set(x, oy + y, GRAVEL_DARK),
-                2 => c.set(x, oy + y, shade(GRAVEL, 24)),
-                _ => {}
-            }
-        }
+const GRASS_LIGHT: C = rgb(152, 216, 112);
+const LEAF_EDGE: C = rgb(32, 84, 52);
+const PATH_LIGHT: C = rgb(236, 216, 168);
+const WATER_DEEP: C = rgb(56, 112, 192);
+const WALL_LIGHT: C = rgb(252, 244, 220);
+const WINDOW_LIGHT: C = rgb(200, 232, 248);
+const STONE: C = rgb(168, 160, 152);
+const ROCK_LIGHT: C = rgb(204, 204, 212);
+const GRAVEL_LIGHT: C = rgb(224, 212, 188);
+/// One set of wood colours for trunks, doors, window frames, fences and signs.
+const WOOD_DARK: C = rgb(88, 56, 36);
+const WOOD_MID: C = rgb(152, 108, 72);
+const WOOD_LIGHT: C = rgb(192, 148, 104);
+
+/// A tuft of three grass blades with its base at `(x, y)`: the middle blade `h` tall, the
+/// outer ones shorter and leaning out, lit on top.
+fn tuft(c: &mut Canvas, x: i32, y: i32, h: i32, dark: C, light: C) {
+    for k in 0..h {
+        c.set(x, y - k, if k == h - 1 { light } else { dark });
+    }
+    for k in 0..h - 1 {
+        c.set(x - 1 - k / 2, y - k, if k == h - 2 { light } else { dark });
+        c.set(x + 1 + k / 2, y - k, if k == h - 2 { light } else { dark });
     }
 }
 
 fn grass_base(c: &mut Canvas, oy: i32, seed: u32) {
+    c.rect(0, oy, 16, 16, GRASS);
+    // Speckles of darker and lighter grass, then a few small tufts.
     for y in 0..16 {
         for x in 0..16 {
-            let n = hash(x, y, seed) % 23;
-            c.set(x, oy + y, if n == 0 { GRASS_DARK } else { GRASS });
+            match hash(x, y, seed) % 29 {
+                0 | 1 => c.set(x, oy + y, GRASS_DARK),
+                2 => c.set(x, oy + y, GRASS_LIGHT),
+                _ => {}
+            }
         }
+    }
+    for (x, y) in [(3, 5), (11, 3), (7, 11), (13, 13)] {
+        tuft(c, x, oy + y, 3, GRASS_DARK, GRASS_LIGHT);
     }
 }
 
-/// Roof tiles in rows of shingles, offset every other row.
-fn roof(c: &mut Canvas, oy: i32, colour: C, dark: C) {
-    c.rect(0, oy, 16, 16, colour);
-    for y in (3..16).step_by(4) {
-        c.rect(0, oy + y, 16, 1, dark);
-        let off = if (y / 4) % 2 == 0 { 0 } else { 4 };
-        for x in (off..16).step_by(8) {
-            c.rect(x, oy + y - 3, 1, 3, dark);
+fn gravel_base(c: &mut Canvas, oy: i32, seed: u32) {
+    c.rect(0, oy, 16, 16, GRAVEL);
+    for y in 0..16 {
+        for x in 0..16 {
+            match hash(x, y, seed) % 23 {
+                0 => c.set(x, oy + y, GRAVEL_DARK),
+                1 => c.set(x, oy + y, GRAVEL_LIGHT),
+                _ => {}
+            }
         }
     }
+    // Small stones: lit on top, shadowed underneath.
+    for (x, y) in [(2, 3), (9, 1), (13, 7), (5, 9), (10, 13), (1, 14)] {
+        c.rect(x, oy + y, 2, 1, GRAVEL_LIGHT);
+        c.rect(x, oy + y + 1, 2, 1, GRAVEL_DARK);
+    }
+}
+
+/// Roof tiles as rows of rounded shingles like fish scales, each row offset by half a
+/// shingle, lit along the top of each and with a dark rounded lower edge. A dark ridge runs
+/// along the top.
+fn roof(c: &mut Canvas, oy: i32, colour: C, dark: C) {
+    let light = shade(colour, 36);
+    c.rect(0, oy, 16, 16, colour);
+    // One shingle, 4 wide and 4 tall: L lit, D its rounded edge, '.' the plain colour.
+    const SCALE: [&str; 4] = [".LL.", "....", "D..D", ".DD."];
+    for y in 0..16 {
+        for x in 0..16 {
+            let off = if (y / 4) % 2 == 0 { 0 } else { 2 };
+            let ch = SCALE[(y % 4) as usize].as_bytes()[((x + off) % 4) as usize];
+            match ch {
+                b'L' => c.set(x, oy + y, light),
+                b'D' => c.set(x, oy + y, dark),
+                _ => {}
+            }
+        }
+    }
+    c.rect(0, oy, 16, 1, dark);
 }
 
 /// Craggy rock for cliffs and mountains: two overlapping rows of jagged peaks, the lower in
@@ -334,159 +383,250 @@ fn crag(c: &mut Canvas, oy: i32) {
     }
 }
 
+/// A rounded boulder with a lit top-left, a shadowed bottom-right, a crack, and its shadow on
+/// the ground.
+fn stone(c: &mut Canvas, oy: i32, ground_shadow: C, dark: C, mid: C, light: C) {
+    c.ellipse(8.5, oy as f32 + 13.0, 7.0, 2.5, ground_shadow);
+    c.ellipse(8.0, oy as f32 + 9.0, 7.0, 6.0, dark);
+    c.ellipse(7.3, oy as f32 + 8.2, 6.0, 5.0, mid);
+    c.ellipse(5.8, oy as f32 + 6.5, 3.2, 2.2, light);
+    c.set(4, oy + 5, WHITE);
+    // A crack down the face.
+    for (x, y) in [(9, 6), (9, 7), (10, 8), (10, 9), (11, 10)] {
+        c.set(x, oy + y, dark);
+    }
+}
+
+/// A wooden sign: two posts and a board with a frame and lines of writing.
+fn sign(c: &mut Canvas, oy: i32, ground_shadow: C) {
+    let (wood, wood_dark, wood_light) = (WOOD_MID, WOOD_DARK, WOOD_LIGHT);
+    c.ellipse(8.0, oy as f32 + 14.5, 6.0, 1.5, ground_shadow);
+    for x in [4, 11] {
+        c.rect(x, oy + 9, 1, 6, wood_dark);
+    }
+    c.rect(1, oy + 2, 14, 9, wood_dark);
+    c.rect(2, oy + 3, 12, 7, wood);
+    c.rect(2, oy + 3, 12, 1, wood_light);
+    for (x, y, w) in [(4, 5, 8), (4, 7, 6)] {
+        c.rect(x, oy + y, w, 1, TRUNK);
+    }
+}
+
 fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
     let seed = name_seed(name);
     match name {
         "grass_ground" => grass_base(c, oy, seed),
         "tall_grass" => {
-            c.rect(0, oy, 16, 16, GRASS_DARK);
-            for (bx, by) in [(0, 2), (8, 2), (4, 9), (12, 9), (-4, 9)] {
-                for i in 0..5 {
-                    let x = bx + i + 1;
-                    let top = by + [3, 0, 2, 0, 3][i as usize];
-                    for y in top..by + 6 {
-                        c.set(x, oy + y, if i % 2 == 1 { DEEP_GREEN } else { GRASS });
-                    }
+            // Two rows of tall blades, the back row darker, over a deep base.
+            c.rect(0, oy, 16, 16, DEEP_GREEN);
+            for (row, base, dark) in [(0, 8, GRASS_DARK), (1, 15, GRASS)] {
+                for k in 0..4 {
+                    let x = k * 4 + if row == 0 { 1 } else { 3 };
+                    tuft(c, x % 16, oy + base, 7, dark, GRASS_LIGHT);
+                    // The far side of each tuft in shadow.
+                    c.set((x + 1) % 16, oy + base, DEEP_GREEN);
                 }
             }
+            c.rect(0, oy + 15, 16, 1, LEAF_EDGE);
         }
         "path" => {
             c.rect(0, oy, 16, 16, PATH);
             for y in 0..16 {
                 for x in 0..16 {
-                    if hash(x, y, seed).is_multiple_of(17) {
-                        c.set(x, oy + y, PATH_DARK);
+                    match hash(x, y, seed) % 19 {
+                        0 => c.set(x, oy + y, PATH_DARK),
+                        1 => c.set(x, oy + y, PATH_LIGHT),
+                        _ => {}
                     }
                 }
+            }
+            // Pebbles.
+            for (x, y) in [(3, 2), (11, 6), (6, 12), (13, 13)] {
+                c.rect(x, oy + y, 2, 1, PATH_LIGHT);
+                c.rect(x, oy + y + 1, 2, 1, PATH_DARK);
             }
         }
         "flowers" => {
             grass_base(c, oy, seed);
-            for (fx, fy, col) in [(3, 3, RED), (11, 5, YELLOW), (6, 11, YELLOW), (13, 12, RED)] {
+            for (fx, fy, col) in [(4, 3, RED), (12, 5, YELLOW), (7, 11, WHITE), (13, 13, RED)] {
+                // Leaves, then four petals around a centre.
+                c.set(fx - 1, oy + fy + 2, GRASS_DARK);
+                c.set(fx + 1, oy + fy + 2, GRASS_DARK);
+                c.set(fx, oy + fy + 2, DEEP_GREEN);
                 c.set(fx, oy + fy - 1, col);
                 c.set(fx - 1, oy + fy, col);
                 c.set(fx + 1, oy + fy, col);
-                c.set(fx, oy + fy + 1, col);
-                c.set(fx, oy + fy, WHITE);
+                c.set(fx, oy + fy + 1, shade(col, -40));
+                c.set(fx, oy + fy, if col == YELLOW { WHITE } else { YELLOW });
             }
         }
         "tree" => {
             grass_base(c, oy, seed);
-            c.rect(6, oy + 11, 4, 5, TRUNK);
-            c.ellipse(8.0, oy as f32 + 7.0, 7.5, 6.5, DEEP_GREEN);
-            c.ellipse(7.0, oy as f32 + 6.0, 6.0, 5.0, GRASS_DARK);
-            c.ellipse(5.5, oy as f32 + 4.5, 2.5, 2.0, GRASS);
+            // Shadow on the grass, a trunk with bark, then a canopy of leafy clumps lit from
+            // the top-left.
+            c.ellipse(8.5, oy as f32 + 14.0, 6.5, 2.0, GRASS_DARK);
+            c.rect(6, oy + 10, 4, 6, TRUNK);
+            c.rect(6, oy + 10, 1, 6, WOOD_MID);
+            c.rect(9, oy + 10, 1, 6, WOOD_DARK);
+            c.set(7, oy + 13, WOOD_DARK);
+            c.ellipse(8.0, oy as f32 + 6.5, 7.8, 6.8, LEAF_EDGE);
+            c.ellipse(8.0, oy as f32 + 6.5, 7.0, 6.0, DEEP_GREEN);
+            for (x, y, r) in [(5.0, 6.0, 3.6), (10.5, 5.0, 3.4), (8.0, 9.0, 3.5), (7.5, 3.5, 3.0)]
+            {
+                c.ellipse(x, oy as f32 + y, r, r * 0.85, GRASS_DARK);
+                c.ellipse(x - 0.8, oy as f32 + y - 0.8, r * 0.6, r * 0.5, GRASS);
+            }
+            for (x, y) in [(4, 4), (6, 2), (9, 3), (3, 6)] {
+                c.set(x, oy + y, GRASS_LIGHT);
+            }
         }
         "water" => {
             c.rect(0, oy, 16, 16, WATER);
-            for (wx, wy) in [(2, 3), (9, 7), (3, 12)] {
-                for i in 0..4 {
-                    c.set(
-                        wx + i,
-                        oy + wy + if i == 0 || i == 3 { 1 } else { 0 },
-                        WATER_LIGHT,
-                    );
+            // Gentle swells that repeat every 16 pixels, with light crests and a sparkle.
+            for y in 0..16 {
+                for x in 0..16 {
+                    let t = (x as f32 / 16.0 * std::f32::consts::TAU).sin();
+                    let band = (y as f32 + t * 1.5).rem_euclid(8.0);
+                    if band < 1.0 {
+                        c.set(x, oy + y, WATER_DEEP);
+                    } else if (6.5..7.5).contains(&band) && hash(x / 3, y, seed) % 3 != 0 {
+                        c.set(x, oy + y, WATER_LIGHT);
+                    }
                 }
             }
+            c.set(4, oy + 4, WHITE);
+            c.set(12, oy + 12, WHITE);
         }
         "wall" => {
+            // Wooden siding, a window with a frame, shine and sill, and a stone footing.
             c.rect(0, oy, 16, 16, WALL);
-            c.rect(0, oy + 15, 16, 1, WALL_DARK);
-            c.rect(4, oy + 4, 8, 7, WALL_DARK);
-            c.rect(5, oy + 5, 6, 5, WINDOW);
-            c.rect(7, oy + 5, 1, 5, WALL);
-            c.rect(5, oy + 7, 6, 1, WALL);
+            for y in [0, 4, 8, 12] {
+                c.rect(0, oy + y, 16, 1, WALL_LIGHT);
+                c.rect(0, oy + y + 3, 16, 1, WALL_DARK);
+            }
+            c.rect(0, oy + 14, 16, 2, STONE);
+            c.rect(0, oy + 14, 16, 1, ROCK_LIGHT);
+            c.rect(3, oy + 3, 10, 9, TRUNK);
+            c.rect(4, oy + 4, 8, 7, WINDOW);
+            c.rect(4, oy + 4, 8, 1, WATER_DEEP);
+            c.rect(7, oy + 4, 2, 7, TRUNK);
+            c.rect(4, oy + 7, 8, 1, TRUNK);
+            c.set(5, oy + 5, WINDOW_LIGHT);
+            c.set(10, oy + 8, WINDOW_LIGHT);
+            c.set(11, oy + 5, WINDOW_LIGHT);
+            c.rect(2, oy + 12, 12, 1, WOOD_MID);
         }
         "roof" => roof(c, oy, ROOF, ROOF_DARK),
         // The shop's roof is blue.
         "shop_roof" => roof(c, oy, rgb(72, 128, 216), rgb(40, 80, 160)),
-        "pc" => {
-            // A PC terminal: a grey cabinet with a glowing screen and a keyboard ledge.
-            grass_base(c, oy, seed);
-            let (case, case_dark) = (rgb(200, 204, 216), rgb(128, 132, 152));
-            c.rect(2, oy + 1, 12, 14, case_dark);
-            c.rect(3, oy + 2, 10, 11, case);
-            c.rect(4, oy + 3, 8, 6, rgb(32, 40, 64));
-            c.rect(5, oy + 4, 6, 4, rgb(96, 208, 232));
-            c.rect(5, oy + 4, 6, 1, rgb(184, 240, 248));
-            c.rect(6, oy + 6, 3, 1, rgb(32, 40, 64));
-            c.rect(3, oy + 10, 10, 2, case_dark);
-            c.set(4, oy + 13, rgb(88, 208, 104));
-            c.set(6, oy + 13, RED);
-        }
         "door" => {
             c.rect(0, oy, 16, 16, WALL);
-            c.rect(3, oy + 2, 10, 14, DOOR);
-            c.rect(4, oy + 3, 8, 13, shade(DOOR, 24));
-            c.set(10, oy + 9, YELLOW);
+            for y in [0, 4, 8, 12] {
+                c.rect(0, oy + y, 16, 1, WALL_LIGHT);
+                c.rect(0, oy + y + 3, 16, 1, WALL_DARK);
+            }
+            // Frame, door with two panels and a knob, and a stone step.
+            c.rect(2, oy + 1, 12, 14, WOOD_DARK);
+            c.rect(3, oy + 2, 10, 13, WOOD_MID);
+            c.rect(3, oy + 2, 10, 1, WOOD_LIGHT);
+            for y in [4, 9] {
+                c.rect(5, oy + y, 6, 4, TRUNK);
+                c.rect(5, oy + y, 6, 1, WOOD_DARK);
+            }
+            c.set(11, oy + 9, YELLOW);
+            c.rect(1, oy + 15, 14, 1, STONE);
         }
         "fence" => {
             grass_base(c, oy, seed);
-            c.rect(0, oy + 5, 16, 2, TRUNK);
-            c.rect(0, oy + 10, 16, 2, TRUNK);
+            let (wood, light, dark) = (WOOD_MID, WOOD_LIGHT, TRUNK);
+            c.rect(0, oy + 13, 16, 1, GRASS_DARK);
+            for y in [5, 10] {
+                c.rect(0, oy + y, 16, 2, wood);
+                c.rect(0, oy + y, 16, 1, light);
+                c.rect(0, oy + y + 2, 16, 1, GRASS_DARK);
+            }
             for x in [2, 12] {
-                c.rect(x, oy + 2, 3, 13, shade(TRUNK, 30));
+                c.rect(x, oy + 2, 3, 12, wood);
+                c.rect(x, oy + 2, 1, 12, light);
+                c.rect(x + 2, oy + 2, 1, 12, dark);
+                c.set(x + 1, oy + 1, wood);
             }
         }
         "sand" => {
             c.rect(0, oy, 16, 16, SAND);
+            // Wind ripples, repeating every 16 pixels, and grains.
             for y in 0..16 {
                 for x in 0..16 {
-                    if hash(x, y, seed).is_multiple_of(13) {
+                    let t = (x as f32 / 16.0 * std::f32::consts::TAU).sin();
+                    let band = (y as f32 + t * 2.0).rem_euclid(5.0);
+                    if band < 1.0 {
+                        c.set(x, oy + y, PATH);
+                    } else if hash(x, y, seed) % 17 == 0 {
                         c.set(x, oy + y, PATH_DARK);
                     }
                 }
             }
         }
-        "sign" | "gravel_sign" => {
-            // A wooden board on a post, on grass or gravel.
-            if name == "sign" {
-                grass_base(c, oy, seed);
-            } else {
-                gravel_base(c, oy, seed);
-            }
-            let wood_dark = shade(TRUNK, -24);
-            c.rect(7, oy + 10, 2, 5, wood_dark);
-            c.rect(2, oy + 3, 12, 8, wood_dark);
-            c.rect(3, oy + 4, 10, 6, shade(TRUNK, 40));
-            for y in [6, 8] {
-                c.rect(5, oy + y, 6, 1, TRUNK);
-            }
+        "sign" => {
+            grass_base(c, oy, seed);
+            sign(c, oy, GRASS_DARK);
+        }
+        "gravel_sign" => {
+            gravel_base(c, oy, seed);
+            sign(c, oy, GRAVEL_DARK);
         }
         "rock" => {
             grass_base(c, oy, seed);
-            c.ellipse(8.0, oy as f32 + 9.0, 7.0, 6.0, ROCK_DARK);
-            c.ellipse(7.0, oy as f32 + 8.0, 5.5, 4.5, ROCK);
-            c.set(5, oy + 6, WHITE);
+            stone(c, oy, GRASS_DARK, ROCK_DARK, ROCK, ROCK_LIGHT);
         }
         "gravel" => gravel_base(c, oy, seed),
         "rocky_grass" => {
             // Tufts of tall, dry grass on gravel.
             gravel_base(c, oy, seed);
-            let (blade, dark) = (rgb(136, 168, 80), rgb(88, 120, 56));
-            for (bx, by) in [(0, 1), (8, 1), (4, 8), (12, 8), (-4, 8)] {
-                for i in 0..5 {
-                    let x = bx + i + 1;
-                    let top = by + [3, 0, 2, 0, 3][i as usize];
-                    for y in top..by + 7 {
-                        c.set(x, oy + y, if i % 2 == 1 { dark } else { blade });
-                    }
+            let (blade, dark, tip) = (rgb(136, 168, 80), rgb(88, 120, 56), rgb(184, 200, 112));
+            for (row, base) in [(0, 8), (1, 15)] {
+                for k in 0..4 {
+                    let x = k * 4 + if row == 0 { 1 } else { 3 };
+                    tuft(c, x % 16, oy + base, 6, if row == 0 { dark } else { blade }, tip);
                 }
             }
         }
         "cliff" => crag(c, oy),
         "open_door" => {
-            // A doorway standing open into a dark hall, with a mat in front.
+            // A doorway standing open onto a dim hall, with light on the floor and a mat.
             c.rect(0, oy, 16, 16, WALL);
-            c.rect(3, oy + 2, 10, 14, DOOR);
-            c.rect(4, oy + 3, 8, 13, rgb(40, 36, 48));
-            c.rect(4, oy + 13, 8, 3, rgb(176, 64, 56));
+            for y in [0, 4, 8, 12] {
+                c.rect(0, oy + y, 16, 1, WALL_LIGHT);
+                c.rect(0, oy + y + 3, 16, 1, WALL_DARK);
+            }
+            c.rect(2, oy + 1, 12, 15, WOOD_DARK);
+            c.rect(3, oy + 2, 10, 14, rgb(40, 36, 48));
+            c.rect(3, oy + 2, 10, 4, BLACK);
+            c.rect(3, oy + 13, 10, 3, ROOF_DARK);
+            c.rect(3, oy + 14, 10, 1, ROOF);
         }
         "boulder" => {
             gravel_base(c, oy, seed);
-            c.ellipse(8.0, oy as f32 + 9.0, 7.5, 6.5, CLIFF_DARK);
-            c.ellipse(7.0, oy as f32 + 8.0, 6.0, 5.0, CLIFF);
-            c.ellipse(5.5, oy as f32 + 6.0, 2.5, 1.5, CLIFF_LIGHT);
+            stone(c, oy, GRAVEL_DARK, CLIFF_DARK, CLIFF, CLIFF_LIGHT);
+        }
+        "pc" => {
+            // A PC terminal: a grey cabinet with a glowing screen and a keyboard ledge.
+            grass_base(c, oy, seed);
+            let (case, case_dark) = (ROCK_LIGHT, ROCK_DARK);
+            c.ellipse(8.5, oy as f32 + 14.5, 7.0, 1.5, GRASS_DARK);
+            c.rect(2, oy + 1, 12, 14, case_dark);
+            c.rect(3, oy + 2, 10, 11, case);
+            c.rect(3, oy + 2, 10, 1, WHITE);
+            c.rect(4, oy + 3, 8, 6, BLACK);
+            c.rect(5, oy + 4, 6, 4, WINDOW);
+            c.rect(5, oy + 4, 6, 1, WINDOW_LIGHT);
+            c.rect(6, oy + 6, 3, 1, BLACK);
+            c.rect(3, oy + 10, 10, 2, case_dark);
+            for x in [4, 6, 8, 10] {
+                c.set(x, oy + 10, case);
+            }
+            c.set(4, oy + 13, GRASS_LIGHT);
+            c.set(6, oy + 13, RED);
         }
         _ => {
             // Unknown tile: a checker so it's obvious in game.
@@ -972,69 +1112,245 @@ fn battle_bg(root: &Path) {
     c.save(&root.join("assets/battle_bg.png"));
 }
 
+/// The battle backdrop for mountain maps: snowy peaks against the sky, a ridge of crags,
+/// and rocky ledges to stand on over gravel.
+fn battle_bg_mountain(root: &Path) {
+    let mut c = Canvas::new(240, 160);
+    let sky = [
+        rgb(168, 216, 248),
+        rgb(184, 224, 248),
+        rgb(200, 232, 248),
+        rgb(216, 240, 248),
+    ];
+    for y in 0..72 {
+        c.rect(0, y, 240, 1, sky[(y / 18) as usize]);
+    }
+    // Far peaks, lit on their left faces, with snow on top.
+    let (far, far_shadow) = (rgb(152, 168, 200), rgb(120, 136, 176));
+    let peaks = [(20.0, 18.0), (70.0, 6.0), (118.0, 22.0), (168.0, 4.0), (222.0, 16.0)];
+    for x in 0..240 {
+        let xf = x as f32;
+        // The highest of the peaks' slopes at this column.
+        let (top, apex) = peaks
+            .iter()
+            .map(|&(px, py)| (py + (xf - px).abs() * 0.9, px))
+            .fold((f32::MAX, 0.0), |a, b| if b.0 < a.0 { b } else { a });
+        for y in top as i32..72 {
+            let col = if (y as f32) < top + 6.0 && top < 30.0 {
+                if xf < apex { WHITE } else { ROCK_LIGHT }
+            } else if xf < apex {
+                far
+            } else {
+                far_shadow
+            };
+            c.set(x, y, col);
+        }
+    }
+    // A nearer ridge of jagged crags along the horizon: two sawtooth waves, lit where the
+    // ridge rises to the right, with a few cracks.
+    let tri = |x: i32, p: f32, amp: f32| ((x as f32 / p).fract() - 0.5).abs() * 2.0 * amp;
+    let ridge = |x: i32| 46.0 + tri(x, 37.0, 12.0) + tri(x, 9.0, 2.5);
+    for x in 0..240 {
+        let h = ridge(x);
+        // Lit on the big peaks' left faces; the small teeth only roughen the top.
+        let rising = tri(x + 1, 37.0, 12.0) < tri(x, 37.0, 12.0);
+        for y in h as i32..80 {
+            let col = if y == h as i32 {
+                CLIFF_LIGHT
+            } else if hash(x, y, 13) % 37 == 0 || hash(x + 1, y + 1, 13) % 37 == 0 {
+                CLIFF_DARK
+            } else if rising {
+                CLIFF
+            } else {
+                shade(CLIFF, -22)
+            };
+            c.set(x, y, col);
+        }
+    }
+    // Gravel ground.
+    c.rect(0, 72, 240, 88, GRAVEL);
+    for y in 72..160 {
+        for x in 0..240 {
+            match hash(x / 2, y / 2, 9) % 23 {
+                0 => c.set(x, y, GRAVEL_DARK),
+                1 => c.set(x, y, GRAVEL_LIGHT),
+                _ => {}
+            }
+        }
+    }
+    // Rocky ledges for the foe (upper right) and the player (lower left).
+    for (cx, cy, rx, ry) in [(176.0, 58.0, 44.0, 10.0), (56.0, 108.0, 52.0, 12.0)] {
+        c.ellipse(cx, cy + 3.0, rx, ry, CLIFF_DARK);
+        c.ellipse(cx, cy, rx, ry, CLIFF);
+        c.ellipse(cx - 2.0, cy - 2.0, rx - 4.0, ry - 4.0, CLIFF_LIGHT);
+        for k in 0..6 {
+            let x = cx - rx * 0.7 + k as f32 * rx * 0.28;
+            c.set(x as i32, (cy + ry * 0.4) as i32, CLIFF_DARK);
+            c.set(x as i32 + 1, (cy + ry * 0.4) as i32, CLIFF_DARK);
+        }
+    }
+    c.save(&root.join("assets/battle_bg_mountain.png"));
+}
+
 // ---------------------------------------------------------------- characters
 
+/// How a character is drawn: a hair style and an outfit, in their own colours. Every
+/// character shares one face (eight pixels wide, a little smaller than Robin's spiky head),
+/// then the hair, the outfit and the legs are laid over it.
 struct Look {
-    hair: C,
-    skin: C,
-    shirt: C,
-    pants: C,
-    hat: bool,
+    hair: Hair,
+    outfit: Outfit,
+    /// Skirt instead of trousers.
+    skirt: bool,
+    /// Colours by role: H/h/d hair (main, light, dark), s/k skin, J/j top, w undershirt,
+    /// b trim, c/C hat or headband, m/M backpack, g glasses, P trousers, S shoes.
+    palette: Vec<(char, C)>,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Hair {
+    Short,
+    /// Swept to one side, long over the left eye.
+    Swept,
+    /// Hair to the shoulders, with a bun on top.
+    Bun,
+    Cap,
+    /// A bandana, and a beard.
+    Bandana,
+    /// Cropped, with a headband and a short beard.
+    Buzz,
+    /// Bald on top, grey at the sides, with glasses and a moustache.
+    Elder,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum Outfit {
+    Shirt,
+    Cardigan,
+    /// An open hoodie jacket over a shirt, with the hood down at the back.
+    Hoodie,
+    /// A nurse's dress with a cross.
+    Dress,
+    Apron,
+    /// Shoulder straps in front, a big pack behind.
+    Pack,
+    /// Sleeveless, with a belt.
+    Vest,
 }
 
 fn look(name: &str) -> Look {
     let skin = rgb(248, 208, 168);
-    match name {
-        // The player is drawn by `player_frame` instead.
-        "nurse" => Look {
-            hair: rgb(240, 144, 184),
-            skin,
-            shirt: WHITE,
-            pants: rgb(240, 144, 184),
-            hat: false,
-        },
-        "rival" => Look {
-            hair: rgb(72, 96, 176),
-            skin,
-            shirt: rgb(96, 168, 96),
-            pants: rgb(64, 64, 72),
-            hat: false,
-        },
-        "villager" => Look {
-            hair: rgb(176, 176, 184),
-            skin,
-            shirt: rgb(168, 104, 64),
-            pants: rgb(88, 72, 56),
-            hat: false,
-        },
-        "camper" => Look {
-            hair: rgb(120, 80, 40),
-            skin,
-            shirt: rgb(200, 184, 96),
-            pants: rgb(104, 120, 64),
-            hat: true,
-        },
-        "hiker" => Look {
-            hair: rgb(72, 56, 40),
-            skin: rgb(224, 176, 128),
-            shirt: rgb(232, 128, 48),
-            pants: rgb(88, 88, 120),
-            hat: false,
-        },
-        "leader" => Look {
-            hair: rgb(144, 144, 152),
-            skin: rgb(224, 176, 128),
-            shirt: rgb(120, 96, 72),
-            pants: rgb(64, 56, 48),
-            hat: false,
-        },
-        "clerk" => Look {
-            hair: rgb(96, 64, 40),
-            skin,
-            shirt: rgb(64, 112, 208),
-            pants: rgb(48, 56, 88),
-            hat: true,
-        },
+    let tan = rgb(224, 176, 128);
+    // Hair main, light and dark from one colour.
+    let hair = |c: C| [('H', c), ('h', shade(c, 48)), ('d', shade(c, -48))];
+    let mut palette: Vec<(char, C)> = Vec::new();
+    let mut add = |list: &[(char, C)]| palette.extend_from_slice(list);
+    let (hair_style, outfit, skirt) = match name {
+        // Wren: blue hair swept over one eye, a black leather hoodie jacket over a white
+        // shirt, blue jeans.
+        "rival" => {
+            add(&hair(rgb(72, 104, 200)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(64, 64, 76)),
+                ('j', rgb(36, 36, 46)),
+                ('b', rgb(140, 140, 156)),
+                ('w', WHITE),
+                ('P', rgb(72, 112, 192)),
+                ('S', rgb(232, 232, 240)),
+            ]);
+            (Hair::Swept, Outfit::Hoodie, false)
+        }
+        // Nurse Pell: pink hair in a bun, a white dress with a pink cross.
+        "nurse" => {
+            add(&hair(rgb(240, 144, 184)));
+            add(&[
+                ('s', skin),
+                ('J', WHITE),
+                ('j', rgb(200, 204, 224)),
+                ('b', rgb(232, 80, 120)),
+                ('S', rgb(232, 80, 120)),
+            ]);
+            (Hair::Bun, Outfit::Dress, true)
+        }
+        // Oda: an old man in a cardigan, with glasses.
+        "villager" => {
+            add(&hair(rgb(184, 184, 192)));
+            add(&[
+                ('s', skin),
+                ('g', rgb(72, 72, 88)),
+                ('J', rgb(176, 112, 64)),
+                ('j', rgb(128, 76, 44)),
+                ('w', rgb(236, 228, 204)),
+                ('b', rgb(96, 64, 40)),
+                ('P', rgb(96, 80, 64)),
+                ('S', rgb(64, 48, 40)),
+            ]);
+            (Hair::Elder, Outfit::Cardigan, false)
+        }
+        // A camper in a green cap and a khaki shirt.
+        "camper" => {
+            add(&hair(rgb(128, 84, 44)));
+            add(&[
+                ('s', skin),
+                ('c', rgb(72, 144, 72)),
+                ('C', rgb(40, 100, 48)),
+                ('J', rgb(208, 192, 104)),
+                ('j', rgb(160, 144, 64)),
+                ('w', rgb(236, 228, 184)),
+                ('P', rgb(104, 120, 64)),
+                ('S', rgb(104, 68, 40)),
+            ]);
+            (Hair::Cap, Outfit::Shirt, false)
+        }
+        // A hiker: red bandana, beard, orange shirt and a big green pack.
+        "hiker" => {
+            add(&hair(rgb(88, 64, 40)));
+            add(&[
+                ('s', tan),
+                ('c', rgb(208, 64, 48)),
+                ('C', rgb(152, 40, 32)),
+                ('J', rgb(232, 128, 48)),
+                ('j', rgb(184, 92, 32)),
+                ('b', rgb(96, 76, 56)),
+                ('m', rgb(104, 136, 80)),
+                ('M', rgb(68, 96, 56)),
+                ('P', rgb(88, 88, 120)),
+                ('S', rgb(80, 60, 48)),
+            ]);
+            (Hair::Bandana, Outfit::Pack, false)
+        }
+        // Garrick, the rock-solid gym leader: grey crop, red headband, a leather vest.
+        "leader" => {
+            add(&hair(rgb(152, 152, 160)));
+            add(&[
+                ('s', tan),
+                ('c', rgb(200, 64, 56)),
+                ('C', rgb(144, 40, 36)),
+                ('J', rgb(128, 100, 72)),
+                ('j', rgb(92, 70, 52)),
+                ('w', rgb(236, 228, 204)),
+                ('b', rgb(56, 48, 44)),
+                ('P', rgb(72, 64, 56)),
+                ('S', rgb(44, 40, 40)),
+            ]);
+            (Hair::Buzz, Outfit::Vest, false)
+        }
+        // The shop clerk: a blue cap and a blue apron over a white shirt.
+        "clerk" => {
+            add(&hair(rgb(104, 72, 44)));
+            add(&[
+                ('s', skin),
+                ('c', rgb(64, 120, 216)),
+                ('C', rgb(40, 80, 168)),
+                ('J', rgb(240, 240, 248)),
+                ('j', rgb(196, 200, 220)),
+                ('b', rgb(64, 120, 216)),
+                ('P', rgb(52, 60, 92)),
+                ('S', rgb(44, 44, 60)),
+            ]);
+            (Hair::Cap, Outfit::Apron, false)
+        }
         other => {
             let s = name_seed(other);
             let pick = |k: u32| {
@@ -1044,14 +1360,27 @@ fn look(name: &str) -> Look {
                     (s >> (k + 16)) as u8 | 64,
                 )
             };
-            Look {
-                hair: pick(0),
-                skin,
-                shirt: pick(3),
-                pants: shade(pick(5), -60),
-                hat: s.is_multiple_of(2),
-            }
+            add(&hair(pick(0)));
+            add(&[
+                ('s', skin),
+                ('J', pick(3)),
+                ('j', shade(pick(3), -40)),
+                ('w', WHITE),
+                ('P', shade(pick(5), -60)),
+                ('S', shade(pick(7), -90)),
+            ]);
+            (Hair::Short, Outfit::Shirt, false)
         }
+    };
+    let skin = palette.iter().find(|(k, _)| *k == 's').map_or(skin, |p| p.1);
+    palette.push(('k', shade(skin, -40)));
+    palette.push(('e', BLACK));
+    palette.push(('W', WHITE));
+    Look {
+        hair: hair_style,
+        outfit,
+        skirt,
+        palette,
     }
 }
 
@@ -1062,61 +1391,421 @@ enum Dir {
     Side,
 }
 
+/// The face every character shares, rows 0 to 8: facing down, away (no eyes), or left.
+fn face(dir: Dir) -> [&'static str; 9] {
+    match dir {
+        Dir::Down | Dir::Up => [
+            "................",
+            "................",
+            "................",
+            ".....ssssss.....",
+            "....ssssssss....",
+            "....ssssssss....",
+            "....ssssssss....",
+            if dir == Dir::Down {
+                "....sesssses...."
+            } else {
+                "....ssssssss...."
+            },
+            ".....kssssk.....",
+        ],
+        Dir::Side => [
+            "................",
+            "................",
+            "................",
+            ".....ssssss.....",
+            "....sssssss.....",
+            "...ssssssss.....",
+            "...ssssssss.....",
+            "..ssessssss.....",
+            "...ssssk........",
+        ],
+    }
+}
+
+/// A hair style over the face, rows 0 to 8 ('.' shows the face through).
+fn hair(style: Hair, dir: Dir) -> [&'static str; 9] {
+    const E: &str = "................";
+    match (style, dir) {
+        (Hair::Short, Dir::Down) => [
+            E,
+            E,
+            "......HHHH......",
+            "....HHhhHHHH....",
+            "...HHhHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...HHH.HH.HHH...",
+            "...H........H...",
+            E,
+        ],
+        (Hair::Short, Dir::Up) => [
+            E,
+            E,
+            "......HHHH......",
+            "....HHhhHHHH....",
+            "...HHhHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...dHHHHHHHHd...",
+            E,
+        ],
+        (Hair::Short, Dir::Side) => [
+            E,
+            E,
+            ".....HHHHH......",
+            "....HHhhHHHH....",
+            "...HHhHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "....H..HHHHHH...",
+            "........HHHHd...",
+            ".........Hd.....",
+        ],
+        (Hair::Swept, Dir::Down) => [
+            E,
+            E,
+            ".....HHHHHH.....",
+            "....HhhHHHHHd...",
+            "...HHHhHHHHHHd..",
+            "...HHHHHHHHHHd..",
+            "...HHHHHH...Hd..",
+            "...H........d...",
+            E,
+        ],
+        (Hair::Swept, Dir::Up) => [
+            E,
+            E,
+            ".....HHHHHH.....",
+            "....HhhHHHHHd...",
+            "...HHHhHHHHHHd..",
+            "...HHHHHHHHHHd..",
+            "...HHHHHHHHHHd..",
+            "...dHHHHHHHHdd..",
+            E,
+        ],
+        (Hair::Swept, Dir::Side) => [
+            E,
+            E,
+            ".....HHHHHH.....",
+            "...HHhhHHHHHd...",
+            "..HHHHhHHHHHHd..",
+            "...HHHHHHHHHHd..",
+            "....H..HHHHHHd..",
+            "........HHHHd...",
+            ".........Hd.....",
+        ],
+        (Hair::Bun, Dir::Down) => [
+            E,
+            "......hHHH......",
+            "......HHHd......",
+            "....HHhHHHHH....",
+            "...HHhHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...HH.HHHH.HH...",
+            "...H........H...",
+            "...d........d...",
+        ],
+        (Hair::Bun, Dir::Up) => [
+            E,
+            "......hHHH......",
+            "......HHHd......",
+            "....HHhHHHHH....",
+            "...HHhHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...dHHHHHHHHd...",
+        ],
+        (Hair::Bun, Dir::Side) => [
+            E,
+            "..........hHH...",
+            ".....HHHH.HHd...",
+            "....HHhHHHHH....",
+            "...HHhHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "....H..HHHHHH...",
+            "........HHHHH...",
+            "........HHHd....",
+        ],
+        (Hair::Cap, Dir::Down) => [
+            E,
+            E,
+            ".....cccccc.....",
+            "....ccccWccc....",
+            "....cccccccc....",
+            "...CCCCCCCCCC...",
+            "...H........H...",
+            "...H........H...",
+            E,
+        ],
+        (Hair::Cap, Dir::Up) => [
+            E,
+            E,
+            ".....cccccc.....",
+            "....cccccccc....",
+            "....cccccccc....",
+            "...HCCCCCCCCH...",
+            "...HHHHHHHHHH...",
+            "...dHHHHHHHHd...",
+            E,
+        ],
+        (Hair::Cap, Dir::Side) => [
+            E,
+            E,
+            ".....cccccc.....",
+            "....ccccccccc...",
+            "....ccccccccc...",
+            ".CCCCCcccccc....",
+            ".......HHHHHH...",
+            "........HHHHd...",
+            ".........Hd.....",
+        ],
+        (Hair::Bandana, Dir::Down) => [
+            E,
+            E,
+            ".....cccccc.....",
+            "....cccccccc....",
+            "....ccCccccc....",
+            "...HccccccccH...",
+            "...H........H...",
+            "...H........H...",
+            "....HhHHHHHH....",
+        ],
+        (Hair::Bandana, Dir::Up) => [
+            E,
+            E,
+            ".....cccccc.....",
+            "....cccccccc....",
+            "....cccccccc....",
+            "...HccccCcccH...",
+            "...HHHHCCHHHH...",
+            "...dHHHHHHHHd...",
+            E,
+        ],
+        (Hair::Bandana, Dir::Side) => [
+            E,
+            E,
+            ".....cccccc.....",
+            "....cccccccc....",
+            "....cccccccCC...",
+            "...Hcccccccc.CC.",
+            "....H..HHHHHH...",
+            "........HHHHd...",
+            "...HhHHHd.......",
+        ],
+        (Hair::Buzz, Dir::Down) => [
+            E,
+            E,
+            E,
+            ".....HHHHHH.....",
+            "....HHhHHHHH....",
+            "...cccccccccc...",
+            "...H........H...",
+            "...d........d...",
+            "....dHHHHHHd....",
+        ],
+        (Hair::Buzz, Dir::Up) => [
+            E,
+            E,
+            E,
+            ".....HHHHHH.....",
+            "....HHhHHHHH....",
+            "...cccccccccc...",
+            "...HHHHHHHHHH...",
+            "...dHHHHHHHHd...",
+            E,
+        ],
+        (Hair::Buzz, Dir::Side) => [
+            E,
+            E,
+            E,
+            ".....HHHHHH.....",
+            "....HHhHHHHH....",
+            "...ccccccccccC..",
+            "....H..HHHHH.C..",
+            "........HHHd....",
+            "...dHHHHd.......",
+        ],
+        (Hair::Elder, Dir::Down) => [
+            E,
+            E,
+            E,
+            E,
+            "...HH......HH...",
+            "...HH......HH...",
+            "...H........H...",
+            "....geg..geg....",
+            "......HHHH......",
+        ],
+        (Hair::Elder, Dir::Up) => [
+            E,
+            E,
+            E,
+            E,
+            "...HH......HH...",
+            "...HHHHHHHHHH...",
+            "...HHHHHHHHHH...",
+            "...dHHHHHHHHd...",
+            E,
+        ],
+        (Hair::Elder, Dir::Side) => [
+            E,
+            E,
+            E,
+            E,
+            "........HHHH....",
+            "........HHHHH...",
+            "........HHHHH...",
+            "...geg..HHHd....",
+            "..HH............",
+        ],
+    }
+}
+
+/// The body, rows 9 to 12.
+fn outfit(o: Outfit, dir: Dir) -> [&'static str; 4] {
+    match (o, dir) {
+        (Outfit::Shirt, Dir::Down) => [
+            "....jJJwwJJj....",
+            "...JJJJJJJJJJ...",
+            "...sJJJJJJJJs...",
+            "....jJJJJJJj....",
+        ],
+        (Outfit::Shirt | Outfit::Cardigan | Outfit::Dress, Dir::Up) => [
+            "....jJJJJJJj....",
+            "...JJJJJJJJJJ...",
+            "...sJJJJJJJJs...",
+            "....jJJJJJJj....",
+        ],
+        (Outfit::Shirt | Outfit::Dress, Dir::Side) => [
+            ".....jJJJJj.....",
+            ".....JJJJJJ.....",
+            ".....sJJJJj.....",
+            ".....jJJJJj.....",
+        ],
+        (Outfit::Cardigan, Dir::Down) => [
+            "....jJwwwwJj....",
+            "...JJJJwwJJJJ...",
+            "...sJJJwwJJJs...",
+            "....jJJbbJJj....",
+        ],
+        (Outfit::Cardigan, Dir::Side) => [
+            ".....jJJJJj.....",
+            ".....wJJJJJ.....",
+            ".....sJJJJj.....",
+            ".....bJJJJj.....",
+        ],
+        (Outfit::Hoodie, Dir::Down) => [
+            "...jJJwwwwJJj...",
+            "..jJJbwwwwbJJj..",
+            "..sJJJwwwwJJJs..",
+            "...jJJJJJJJJj...",
+        ],
+        (Outfit::Hoodie, Dir::Up) => [
+            "...jjJJJJJJjj...",
+            "..jJJjjjjjjJJj..",
+            "..sJJJJJJJJJJs..",
+            "...jJJJJJJJJj...",
+        ],
+        (Outfit::Hoodie, Dir::Side) => [
+            ".....jJJJJjj....",
+            "....jJwJJJJj....",
+            "....sJJbJJJ.....",
+            ".....jJJJJj.....",
+        ],
+        (Outfit::Dress, Dir::Down) => [
+            "....jJJJJJJj....",
+            "...JJJJbbJJJJ...",
+            "...sJJbbbbJJs...",
+            "....jJJbbJJj....",
+        ],
+        (Outfit::Apron, Dir::Down) => [
+            "....jJbbbbJj....",
+            "...JJbbbbbbJJ...",
+            "...sJbbbbbbJs...",
+            "....jbbbbbbj....",
+        ],
+        (Outfit::Apron, Dir::Up) => [
+            "....jJJJJJJj....",
+            "...JJJJbbJJJJ...",
+            "...sbbbbbbbbs...",
+            "....jJJJJJJj....",
+        ],
+        (Outfit::Apron, Dir::Side) => [
+            ".....jJJJJj.....",
+            ".....bbJJJJ.....",
+            ".....sbbJJj.....",
+            ".....bbJJJj.....",
+        ],
+        (Outfit::Pack, Dir::Down) => [
+            "....jbJJJJbj....",
+            "...JJbJJJJbJJ...",
+            "...sJbJJJJbJs...",
+            "....jJJJJJJj....",
+        ],
+        (Outfit::Pack, Dir::Up) => [
+            "...MmmmmmmmmM...",
+            "...MmmMMMMmmM...",
+            "...smmmmmmmms...",
+            "....MmmmmmmM....",
+        ],
+        (Outfit::Pack, Dir::Side) => [
+            ".....jJJJmmm....",
+            ".....JJJJmmmM...",
+            ".....sJJJmmmM...",
+            ".....jJJjMMM....",
+        ],
+        (Outfit::Vest, Dir::Down) => [
+            "....jJJwwJJj....",
+            "...sJJwwwwJJs...",
+            "...sJJwwwwJJs...",
+            "....bbbbbbbb....",
+        ],
+        (Outfit::Vest, Dir::Up) => [
+            "....jJJJJJJj....",
+            "...sJJJJJJJJs...",
+            "...sJJJJJJJJs...",
+            "....bbbbbbbb....",
+        ],
+        (Outfit::Vest, Dir::Side) => [
+            ".....jJJJJj.....",
+            ".....sJJJJj.....",
+            ".....sJJJJj.....",
+            ".....bbbbbb.....",
+        ],
+    }
+}
+
+/// The legs, rows 13 and 14, standing or mid-step.
+fn legs(skirt: bool, dir: Dir, step: bool) -> [&'static str; 2] {
+    match (skirt, dir == Dir::Side, step) {
+        (false, true, false) => [".....PPPP.......", "....SSSSS......."],
+        (false, true, true) => ["....PP..PP......", "...SS...SS......"],
+        (false, false, false) => ["....PPP..PPP....", "....SSS..SSS...."],
+        (false, false, true) => ["....SSS..PPP....", ".........SSS...."],
+        (true, true, false) => [".....JJJJJ......", ".....SS.SS......"],
+        (true, true, true) => [".....JJJJJ......", "....SS...SS....."],
+        (true, false, false) => ["...JJJJJJJJJJ...", ".....SS..SS....."],
+        (true, false, true) => ["...JJJJJJJJJJ...", ".....SS...SS...."],
+    }
+}
+
 /// One 16x16 frame facing down, up, or left (right is the mirror).
 fn character_frame(l: &Look, dir: Dir, step: bool) -> Canvas {
     let mut c = Canvas::new(16, 16);
-    // Legs.
-    let (ll, rl) = if step { (1, 0) } else { (0, 0) };
-    if dir == Dir::Side {
-        c.rect(6, 12, 2, 3 - ll, l.pants);
-        c.rect(8, 12, 2, 3 - if step { 0 } else { 1 }, shade(l.pants, -20));
-    } else {
-        c.rect(5, 12, 2, 3 - ll, l.pants);
-        c.rect(9, 12, 2, 3 - rl, l.pants);
-        if step {
-            c.rect(9, 12, 2, 2, l.pants);
+    let mut paint = |rows: &[&str], top: usize| {
+        for (y, row) in rows.iter().enumerate() {
+            assert_eq!(row.len(), 16, "character row {}: {row:?}", top + y);
+            for (x, ch) in row.chars().enumerate() {
+                if let Some(&(_, col)) = l.palette.iter().find(|(k, _)| *k == ch) {
+                    c.set(x as i32, (top + y) as i32, col);
+                }
+            }
         }
-    }
-    // Body and arms.
-    let (bx, bw) = if dir == Dir::Side { (5, 6) } else { (4, 8) };
-    c.rect(bx, 8, bw, 5, l.shirt);
-    c.rect(bx, 12, bw, 1, shade(l.shirt, -40));
-    if dir == Dir::Side {
-        c.rect(7, 9, 2, 3, shade(l.shirt, -30));
-        c.set(7, if step { 11 } else { 12 }, l.skin);
-    } else {
-        c.rect(3, 9, 1, 3, l.shirt);
-        c.rect(12, 9, 1, 3, l.shirt);
-        c.set(3, 12, l.skin);
-        c.set(12, 12, l.skin);
-    }
-    // Head.
-    c.ellipse(8.0, 5.0, 4.6, 4.2, l.skin);
-    match dir {
-        Dir::Down => {
-            c.rect(4, 1, 8, 3, l.hair);
-            c.set(4, 4, l.hair);
-            c.set(11, 4, l.hair);
-            c.set(6, 6, BLACK);
-            c.set(9, 6, BLACK);
-        }
-        Dir::Up => {
-            c.ellipse(8.0, 4.6, 4.6, 4.0, l.hair);
-        }
-        Dir::Side => {
-            c.rect(5, 1, 7, 3, l.hair);
-            c.rect(9, 3, 3, 4, l.hair);
-            c.set(5, 6, BLACK);
-        }
-    }
-    if l.hat {
-        c.rect(4, 1, 8, 2, shade(l.hair, -30));
-        match dir {
-            Dir::Down => c.rect(4, 3, 8, 1, shade(l.hair, -50)),
-            Dir::Side => c.rect(2, 3, 4, 1, shade(l.hair, -50)),
-            Dir::Up => {}
-        }
-    }
+    };
+    paint(&face(dir), 0);
+    paint(&hair(l.hair, dir), 0);
+    paint(&outfit(l.outfit, dir), 9);
+    paint(&legs(l.skirt, dir, step), 13);
     c.outline();
     c
 }
@@ -1885,10 +2574,10 @@ fn portrait(root: &Path) {
 }
 
 /// The background art shares one 256-colour palette, of which the game keeps the top three
-/// banks for text (see game/src/gfx.rs), so the three images may use 208 colours between them.
+/// banks for text (see game/src/gfx.rs), so the images may use 208 colours between them.
 fn check_background_colours(root: &Path) {
     let mut all = std::collections::HashSet::new();
-    for name in ["tileset", "ui", "battle_bg"] {
+    for name in ["tileset", "ui", "battle_bg", "battle_bg_mountain"] {
         let img = image::open(root.join(format!("assets/{name}.png")))
             .unwrap()
             .to_rgba8();
@@ -1915,6 +2604,7 @@ fn main() {
     tileset(&root);
     ui(&root);
     battle_bg(&root);
+    battle_bg_mountain(&root);
     check_background_colours(&root);
     characters(&root);
     monsters(&root);

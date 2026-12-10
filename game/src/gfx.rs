@@ -23,8 +23,11 @@ include_background_gfx!(mod bg,
     tileset => 256 deduplicate "../assets/tileset.png",
     ui => 256 deduplicate "../assets/ui.png",
     battle_bg => 256 deduplicate "../assets/battle_bg.png",
+    battle_bg_mountain => 256 deduplicate "../assets/battle_bg_mountain.png",
 );
-pub use bg::{battle_bg as BATTLE_BG, tileset as TILESET, ui as UI};
+pub use bg::{
+    battle_bg as BATTLE_BG, battle_bg_mountain as BATTLE_BG_MOUNTAIN, tileset as TILESET, ui as UI,
+};
 
 include!(concat!(env!("OUT_DIR"), "/sprites.rs"));
 

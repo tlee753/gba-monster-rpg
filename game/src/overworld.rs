@@ -300,6 +300,7 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
             let result = battle::run(
                 ctx,
                 BattleKind::Trainer,
+                world.map.backdrop,
                 Some(format!("{name} wants to battle!")),
                 party,
                 foes,
@@ -489,7 +490,15 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
             if let Some((species, level)) = world.map.roll_encounter(state.x, state.y, &mut rng) {
                 let wild = alloc::vec![new_mon(species, level)];
                 let party = core::mem::take(&mut state.party);
-                let result = battle::run(ctx, BattleKind::Wild, None, party, wild, &mut state.bag);
+                let result = battle::run(
+                    ctx,
+                    BattleKind::Wild,
+                    world.map.backdrop,
+                    None,
+                    party,
+                    wild,
+                    &mut state.bag,
+                );
                 after_battle(ctx, &mut world, &mut state, result);
                 continue;
             }

@@ -93,7 +93,12 @@ cd game && cargo clippy && cargo fmt
   option, whose text is reprinted with `SELECTED_PALETTE`. `PILL` in artgen must match the
   bank-14 colour 2 in `gfx.rs`.
 - **Dark mode UI colours** are the `BOX`/`BAR_BG` constants in `tools/artgen`. artgen asserts
-  that tileset, ui and battle_bg share fewer than 208 colours (it prints the count).
+  that tileset, ui and both battle backdrops share fewer than 208 colours (it prints the
+  count; it's around 183). Tiles reuse shared constants (one `WOOD_*` set for trunks, doors,
+  fences and signs) rather than `shade()` variants, which each add a colour.
+- **Battle backdrops.** A map's `"backdrop"` (`grass`, the default, or `mountain`) becomes
+  `MapData::backdrop`, and `battle::run` draws `BATTLE_BG` or `BATTLE_BG_MOUNTAIN`. Summit
+  Pass is the mountain one.
 - **ui.png** is 10 tiles wide. Its tile indices are the `ui_tile` constants in `gfx.rs` and
   must match artgen. Tiles 10–36 are the player card's badge bar (three tiles per badge colour,
   then three grey), 37–38 spare, 50–58 an old thin exp bar, now unused. 60–68 the exp bar set into a box's bottom edge, 70–123 the two-tile-tall HP bar (no frame; text goes inside; also on the summary), 124–129 spare. From tile 130 each type has ten tiles: its badge (six) then its battle icon (2×2, a 12 px rounded square with an 8×8 symbol from `type_glyph` in artgen), coloured from `colors` in
@@ -135,8 +140,11 @@ cd game && cargo clippy && cargo fmt
   name grid do.
 - **OBJ priority quirk.** A sprite earlier in OAM wins over a later one whatever its priority,
   which lets map sprites show through boxes. The summary screen doesn't draw the map.
-- **Sprites.** Characters are 16×16 GIFs with 8 frames (the player, Robin, is hand-placed
-  pixel grids in artgen's `player_frame`; `portrait.png` is that sprite at 4×); monsters are 64×64 PNGs, included
+- **Sprites.** Characters are 16×16 GIFs with 8 frames. Robin is hand-placed pixel grids in
+  artgen's `player_frame` (`portrait.png` is that sprite at 4×). Everyone else is layered from
+  grids in artgen: a shared `face`, then a `Hair` style, an `Outfit` and `legs`, coloured by
+  role letters from `look()` (a new character name gets short hair and a shirt in colours
+  from its name); monsters are 64×64 PNGs, included
   one species per `include_aseprite!` (one include for all of them ran out of the 16 sprite
   palettes). agb names each
   sprite tag after the uppercased file stem.
