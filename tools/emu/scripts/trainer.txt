@@ -1,0 +1,48 @@
+# New game, walk up to Rival Wren, battle.
+wait 30
+press A
+wait 60
+# No nickname for the starter.
+press B
+wait 40
+press START
+wait 20
+shot 10_menu
+press B
+wait 10
+hold UP 56
+wait 20
+shot 11_up
+press RIGHT 1
+wait 20
+press RIGHT 1
+wait 20
+shot 12_at_wren
+press A
+wait 60
+press A
+wait 60
+press A
+wait 60
+shot 13_battle_intro
+press A
+wait 60
+press A
+wait 60
+press A
+wait 60
+shot 14_menu
+press A
+wait 20
+shot 15_moves
+press A
+wait 60
+shot 16_turn
+press A
+wait 60
+shot 17_turn
+press A
+wait 60
+press A
+wait 60
+shot 18_turn

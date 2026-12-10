@@ -1,0 +1,9 @@
+{
+  "Potion":      { "description": "Restores 20 HP.", "effect": { "kind": "heal_hp", "amount": 20 } },
+  "Super Potion":{ "description": "Restores 60 HP.", "effect": { "kind": "heal_hp", "amount": 60 } },
+  "Remedy":      { "description": "Cures any status.", "effect": { "kind": "cure_status" } },
+  "Capture Orb": { "description": "Throw to catch a wild monster.", "effect": { "kind": "capture", "bonus": 10 } },
+  "Great Orb":   { "description": "A better orb for catching.", "effect": { "kind": "capture", "bonus": 15 } },
+  "Dev Orb":     { "description": "Dev item: always catches.", "effect": { "kind": "capture", "bonus": 255 } },
+  "Dev Candy":   { "description": "Dev item: raises a level.", "effect": { "kind": "level_up" } }
+}

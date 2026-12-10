@@ -1,0 +1,18 @@
+{
+  "types": ["Normal", "Fire", "Water", "Grass", "Electric", "Ground", "Flying", "Rock"],
+  "comment": "colors are the type badges in menus; tools/artgen draws them into assets/ui.png.",
+  "colors": {
+    "Normal": "#9a9a84", "Fire": "#e0663a", "Water": "#4a82dc", "Grass": "#4fa646",
+    "Electric": "#c8a01e", "Ground": "#b88a48", "Flying": "#7c84d8", "Rock": "#857560"
+  },
+  "chart": {
+    "Normal":   { "Rock": 0.5 },
+    "Fire":     { "Fire": 0.5, "Water": 0.5, "Grass": 2, "Rock": 0.5 },
+    "Water":    { "Fire": 2, "Water": 0.5, "Grass": 0.5, "Ground": 2, "Rock": 2 },
+    "Grass":    { "Fire": 0.5, "Water": 2, "Grass": 0.5, "Ground": 2, "Flying": 0.5, "Rock": 2 },
+    "Electric": { "Water": 2, "Grass": 0.5, "Electric": 0.5, "Ground": 0, "Flying": 2 },
+    "Ground":   { "Fire": 2, "Grass": 0.5, "Electric": 2, "Flying": 0, "Rock": 2 },
+    "Flying":   { "Grass": 2, "Electric": 0.5, "Rock": 0.5 },
+    "Rock":     { "Fire": 2, "Ground": 0.5, "Flying": 2 }
+  }
+}

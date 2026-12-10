@@ -1,0 +1,44 @@
+{
+  "name": "Ashbrook",
+  "border": "T",
+  "layout": [
+    "TTTTTTTTT==TTTTTTTTT",
+    "T........==........T",
+    "T.^^^^^..==..^^^^^.T",
+    "T.#####..==..#####.T",
+    "T.##D##..==..##D##.T",
+    "T..S=....==....=...T",
+    "T...============...T",
+    "T.ff....S==.....ff.T",
+    "T.ff.....==.....ff.T",
+    "T........==........T",
+    "T..FFFF..==..~~~~..T",
+    "T..FffF..==..~~~~..T",
+    "T..FFFF..==........T",
+    "T........==........T",
+    "TTTTTTTTTTTTTTTTTTTT"
+  ],
+  "npcs": [
+    { "character": "nurse", "x": 14, "y": 5, "facing": "down", "kind": "healer",
+      "lines": ["Nurse Pell: You look worn out!", "Let me patch up your team..."] },
+    { "character": "rival", "x": 11, "y": 2, "facing": "left", "kind": "trainer",
+      "name": "Rival Wren", "team": [{ "species": "Puddlit", "level": 5 }],
+      "lines": ["Wren: Heading out to Mossy Trail?", "Not before you beat me!"],
+      "defeated_lines": ["Wren: Fine, fine. The trail's all yours.", "Nurse Pell can heal your team."] },
+    { "character": "villager", "x": 6, "y": 9, "facing": "right", "kind": "give_item",
+      "item": "Capture Orb", "count": 5,
+      "lines": ["Oda: Off to catch monsters? Take these!", "Throw an orb at a weakened wild monster."],
+      "after_lines": ["Oda: Weaken them first, and they're easier to catch."] },
+    { "character": "camper", "x": 12, "y": 8, "facing": "down", "kind": "give_item",
+      "item": "Dev Candy", "count": 100, "repeat": true,
+      "lines": ["Tester Juno: Dev build perks!", "Here, have a pile of candy."] }
+  ],
+  "signs": [
+    { "x": 8, "y": 7, "lines": ["ASHBROOK", "Where every journey starts."] },
+    { "x": 3, "y": 5, "lines": ["Your home.", "Everyone's out, and the door is locked."] }
+  ],
+  "warps": [
+    { "x": 9, "y": 0, "to": "mossy_trail", "to_x": 9, "to_y": 16 },
+    { "x": 10, "y": 0, "to": "mossy_trail", "to_x": 10, "to_y": 16 }
+  ]
+}

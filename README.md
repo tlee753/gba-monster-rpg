@@ -1,0 +1,155 @@
+# gba-monster-rpg
+
+A starting point for a monster-collecting RPG on the Game Boy Advance, written in Rust with
+[agb](https://agbrs.dev). It is an original engine, not a port of any existing game: the rules,
+content, art and names here are all placeholders meant to be replaced with your own.
+
+What works out of the box:
+
+- **Overworld:** tile maps bigger than the screen, walking with animation, NPCs who turn to face
+  you, signs, warps between maps, and wild encounters in tall grass.
+- **NPCs:** talkers, a healer, trainers who battle once, and NPCs who give items once. Story
+  flags remember what has happened.
+- **Battles:** one-on-one against wild monsters or trainers with up to 6 monsters each. They
+  cover:
+  - type matchups, same-type bonus, critical hits, accuracy and priority
+  - stat stages, burn/paralysis/poison/sleep, flinching
+  - multi-hit, drain, recoil, healing and "stronger when low" moves
+  - abilities, a simple AI, switching, items, running away and catching
+  - experience, level-ups and learning moves (with a "forget which move?" prompt)
+- **Menus:** team (pick a leader), bag (use healing items), save.
+- **Saving:** battery save (SRAM) with a versioned, checksummed format, and Continue on the
+  title screen.
+- **Tests and tools:** host-side tests for the rules and the content, a headless emulator runner
+  for scripted playthroughs with screenshots, and a generator for the placeholder art.
+
+## Layout
+
+| Path            | What it is                                                                 |
+|-----------------|----------------------------------------------------------------------------|
+| `engine/`       | The rules: monsters, battles, maps, save format. `no_std`, no graphics, tested on your computer. |
+| `content/`      | Your game's data as JSON in `content/data/`. `build.rs` checks it and compiles it into static tables. |
+| `game/`         | The GBA program: drawing, input and screens. It talks to the engine and draws its events. |
+| `assets/`       | Art: map tiles, UI, battle backdrop, character and monster sprites, and the font. |
+| `tools/artgen/` | Draws the placeholder art in `assets/`.                                     |
+| `tools/emu/`    | Runs the ROM headless in mGBA from an input script and saves screenshots.   |
+
+The engine never draws anything. A battle is driven by `Battle::request()`, which tells you what
+input it needs (an action, a switch, a move to forget, or "it's over"). `Battle::act()` and its
+siblings take that input, and `Battle::take_events()` returns what happened, in order, for the
+game to animate and describe. `engine::text` turns events into English messages. That split
+means you can rewrite the whole UI without touching the rules, and test the rules without a GBA.
+
+## Building
+
+See **[BUILDING.md](BUILDING.md)** for the full guide. In short, with Rust installed via rustup:
+```sh
+cargo install agb-gbafix --version 0.25.0 --locked
+```
+
+```sh
+cd game && cargo build --release
+agb-gbafix target/thumbv4t-none-eabi/release/game -o ../monster-rpg.gba
+```
+
+## Playing
+
+| Button      | Overworld                     | Menus and battle       |
+|-------------|-------------------------------|------------------------|
+| D-pad       | walk / turn                   | move the cursor        |
+| A           | talk, read signs              | choose, next message   |
+| B           |                               | back, next message     |
+| Start       | open the menu (Team, Bag, Save) |                      |
+
+## Making it your own
+
+Everything game-specific is JSON in `content/data/`. A mistake there (a misspelled move, a warp
+onto a wall, a learnset out of order) fails the build with a message naming the file and entry.
+
+- `types.json`: type names and the type chart (multipliers 0, 0.5, 1 or 2; anything not
+  listed is 1).
+- `species.json`, `moves.json`, `abilities.json`, `items.json`: the data. The order in each
+  file sets each entry's id, so append to the end once you have saves you care about.
+  - Move effect kinds: `status`, `stat`, `flinch`, `drain`, `recoil`, `heal`, `multi_hit`,
+    `high_crit`, `power_when_low`.
+  - Ability effect kinds: `pinch_boost`, `contact_status`, `end_of_turn_heal`,
+    `type_immunity`, `status_immunity`.
+  - Item effect kinds: `heal_hp`, `cure_status`, `capture`.
+- `maps/*.json`: each map is an ASCII layout using the characters in `tileset.json`, plus NPCs,
+  signs, warps and an encounter table. The file name is the map's id in warps.
+- `tileset.json`: the 16×16 map tiles, in the same order as in `assets/tileset.png`, with the
+  character each one uses in layouts and its collision (`walk`, `block`, `grass`).
+- `characters.json`: overworld sprite names. The first one is the player.
+- `game.json`: the starting map, position, team and bag, and where you wake up after losing.
+
+New behaviour (a new move effect, say) goes in three places:
+
+1. a variant in `engine/src/data.rs`
+2. its rule in `engine/src/battle/moves.rs`
+3. its JSON spelling in `content/build.rs`
+
+Add a test next to the others in `engine/src/battle/tests.rs`.
+
+### Art
+
+`cargo run --release -p artgen -- .` (from the repo root) regenerates the placeholder art from the
+content, so a new species or character gets a generic sprite automatically. To use real art,
+replace the files with your own of the same size and name:
+
+| File                                   | Format                                              |
+|----------------------------------------|-----------------------------------------------------|
+| `assets/tileset.png`                   | 16 px wide, one 16×16 tile per row in `tileset.json` order |
+| `assets/ui.png`                        | 8×8 UI tiles; indices are listed in `game/src/gfx.rs` (`ui_tile`) |
+| `assets/battle_bg.png`                 | 240×160                                             |
+| `assets/characters/<name>.gif`         | 16×16, 8 frames: down, down-step, up, up-step, left, left-step, right, right-step |
+| `assets/monsters/<name>_front.png`, `<name>_back.png` | 64×64, transparent background        |
+
+Limits:
+
+- The three background images share one 256-colour palette; keep them under 224 colours in
+  total, because the top two palette banks are kept for text (normal and selected).
+- Each sprite can use at most 15 colours plus transparency.
+- `<name>` is the species or character name in lower case, with spaces turned into
+  underscores.
+
+### Checking the game without playing it
+
+```sh
+cargo run --release -p emu -- monster-rpg.gba tools/emu/scripts/trainer.txt screenshots/
+```
+
+Scripts are lines of:
+
+- `wait N`
+- `press KEY [N]`
+- `hold KEY N`
+- `restart`: power-cycles the console, keeping the save
+- `shot NAME`
+
+The scripts in `tools/emu/scripts/` cover a tour of the town, a trainer battle, catching, and
+saving then continuing. Anything the game prints with `agb::println!` appears in the output, and
+so does a panic.
+
+## Not included yet
+
+These are the natural next steps. None of them needs engine changes beyond what is described.
+
+- Storage for monsters past the sixth (a caught one is released when the team is full).
+- Evolution.
+- Trainers who spot you from a distance, and scripted cutscenes.
+- Double battles, held items, weather and multi-turn moves.
+- Sound and music (agb has a mixer; see its examples).
+- Bag scrolling: the bag shows up to 6 kinds of item.
+- Shops and money.
+
+## Credits and licences
+
+- [agb](https://github.com/agbrs/agb): MPL-2.0. `tools/emu` uses agb's mGBA bindings
+  (MPL-2.0); mGBA itself is MPL-2.0.
+- The font is [Ark Pixel](https://github.com/TakWolf/ark-pixel-font), under the SIL Open Font
+  License (`assets/font/OFL.txt`).
+- Everything else here was written for this template.
+
+## Troubleshooting
+
+See [BUILDING.md](BUILDING.md#troubleshooting).

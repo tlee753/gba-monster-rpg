@@ -1,0 +1,4 @@
+target/
+*.gba
+/screenshots/
+*.sav

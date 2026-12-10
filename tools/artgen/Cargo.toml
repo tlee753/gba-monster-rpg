@@ -1,0 +1,10 @@
+[package]
+name = "artgen"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Draws the template's placeholder art into assets/. Replace the output with your own art."
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }
+serde_json = { version = "1", features = ["preserve_order"] }

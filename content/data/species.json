@@ -1,0 +1,32 @@
+{
+  "Cindrake": {
+    "types": ["Fire"], "ability": "Kindling", "catch_rate": 45, "exp_yield": 62, "growth": "medium",
+    "base": { "hp": 45, "atk": 60, "def": 45, "spa": 70, "spd": 50, "spe": 70 },
+    "learnset": [[1, "Bash"], [1, "Glare"], [4, "Ember Lash"], [9, "Quick Jab"], [12, "Last Stand"], [16, "Flare Burst"]]
+  },
+  "Puddlit": {
+    "types": ["Water"], "ability": "Torrent Heart", "catch_rate": 45, "exp_yield": 62, "growth": "medium",
+    "base": { "hp": 50, "atk": 55, "def": 60, "spa": 60, "spd": 55, "spe": 50 },
+    "learnset": [[1, "Bash"], [1, "Glare"], [4, "Bubble Shot"], [9, "Rest Up"], [12, "Last Stand"], [16, "Tide Crash"]]
+  },
+  "Mossback": {
+    "types": ["Grass", "Ground"], "ability": "Rootbound", "catch_rate": 120, "exp_yield": 64, "growth": "slow",
+    "base": { "hp": 70, "atk": 60, "def": 75, "spa": 45, "spd": 60, "spe": 25 },
+    "learnset": [[1, "Bash"], [3, "Sap Leech"], [6, "Mud Shell"], [10, "Thorn Volley"], [13, "Spore Cloud"], [17, "Quake Stomp"]]
+  },
+  "Voltwing": {
+    "types": ["Electric", "Flying"], "ability": "Static", "catch_rate": 120, "exp_yield": 60, "growth": "fast",
+    "base": { "hp": 40, "atk": 55, "def": 40, "spa": 65, "spd": 45, "spe": 85 },
+    "learnset": [[1, "Quick Jab"], [3, "Gust Snap"], [7, "Spark Dive"], [11, "Battle Cry"], [15, "Storm Lance"], [18, "Sky Dive"]]
+  },
+  "Pebblit": {
+    "types": ["Rock"], "ability": "Thick Shell", "catch_rate": 190, "exp_yield": 50, "growth": "medium",
+    "base": { "hp": 50, "atk": 70, "def": 80, "spa": 25, "spd": 35, "spe": 20 },
+    "learnset": [[1, "Bash"], [3, "Battle Cry"], [6, "Pebble Toss"], [12, "Quake Stomp"]]
+  },
+  "Hootlet": {
+    "types": ["Normal", "Flying"], "ability": "Hover", "catch_rate": 255, "exp_yield": 45, "growth": "fast",
+    "base": { "hp": 40, "atk": 45, "def": 35, "spa": 35, "spd": 35, "spe": 60 },
+    "learnset": [[1, "Bash"], [2, "Glare"], [5, "Gust Snap"], [10, "Quick Jab"], [16, "Sky Dive"]]
+  }
+}

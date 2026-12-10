@@ -1,0 +1,8 @@
+[package]
+name = "engine"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Game-agnostic monster RPG rules: data model, monsters, battles, overworld logic. no_std."
+
+[dependencies]

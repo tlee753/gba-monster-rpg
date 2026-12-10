@@ -1,0 +1,33 @@
+# Title -> new game -> walk to Oda -> talk -> start menu.
+wait 60
+shot 01_title
+press A
+wait 60
+# No nickname for the starter.
+press B
+wait 60
+shot 02_town
+hold LEFT 16
+wait 20
+shot 03_walked
+press A
+wait 60
+shot 04_oda_talk
+press A
+wait 60
+press A
+wait 60
+shot 05_received
+press A
+wait 30
+press START
+wait 20
+shot 06_start_menu
+press A
+wait 40
+shot 07_party
+press B
+wait 20
+press B
+wait 20
+shot 08_closed

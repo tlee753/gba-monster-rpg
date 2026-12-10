@@ -1,0 +1,18 @@
+{
+  "comment": "Metatiles (16x16) in the order they appear in assets/tileset.png. 'char' is the map layout character.",
+  "tiles": [
+    { "char": ".", "name": "grass_ground", "collision": "walk" },
+    { "char": ",", "name": "tall_grass",   "collision": "grass" },
+    { "char": "=", "name": "path",         "collision": "walk" },
+    { "char": "f", "name": "flowers",      "collision": "walk" },
+    { "char": "T", "name": "tree",         "collision": "block" },
+    { "char": "~", "name": "water",        "collision": "block" },
+    { "char": "#", "name": "wall",         "collision": "block" },
+    { "char": "^", "name": "roof",         "collision": "block" },
+    { "char": "D", "name": "door",         "collision": "block" },
+    { "char": "F", "name": "fence",        "collision": "block" },
+    { "char": "s", "name": "sand",         "collision": "walk" },
+    { "char": "R", "name": "rock",         "collision": "block" },
+    { "char": "S", "name": "sign",         "collision": "block" }
+  ]
+}

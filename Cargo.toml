@@ -1,0 +1,6 @@
+# Host-side crates. The GBA game itself (game/) is built separately: it targets the GBA and has
+# its own .cargo/config.toml.
+[workspace]
+resolver = "3"
+members = ["engine", "content", "tools/artgen", "tools/emu"]
+exclude = ["game"]

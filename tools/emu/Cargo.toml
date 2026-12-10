@@ -1,0 +1,12 @@
+[package]
+name = "emu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Headless mGBA runner: plays the ROM with a scripted input file and saves screenshots."
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+# agb's mGBA bindings (MPL-2.0). Not on crates.io, so taken from agb's repo at the release the
+# game uses.
+mgba = { git = "https://github.com/agbrs/agb", tag = "v0.25.0" }

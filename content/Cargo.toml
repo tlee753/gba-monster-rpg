@@ -1,0 +1,13 @@
+[package]
+name = "content"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "This game's data: JSON in data/, compiled into static tables for the engine by build.rs."
+build = "build.rs"
+
+[dependencies]
+engine = { path = "../engine" }
+
+[build-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

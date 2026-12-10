@@ -1,0 +1,9 @@
+{
+  "No Ability": { "description": "Does nothing.", "effect": { "kind": "none" } },
+  "Kindling": { "description": "Powers up Fire moves at half HP or less.", "effect": { "kind": "pinch_boost", "type": "Fire" } },
+  "Torrent Heart": { "description": "Powers up Water moves at half HP or less.", "effect": { "kind": "pinch_boost", "type": "Water" } },
+  "Rootbound": { "description": "Restores a little HP each turn.", "effect": { "kind": "end_of_turn_heal", "sixteenths": 1 } },
+  "Static": { "description": "Contact may paralyze the attacker.", "effect": { "kind": "contact_status", "status": "paralysis", "chance": 30 } },
+  "Hover": { "description": "Ground moves have no effect.", "effect": { "kind": "type_immunity", "type": "Ground" } },
+  "Thick Shell": { "description": "Can't be burned.", "effect": { "kind": "status_immunity", "status": "burn" } }
+}

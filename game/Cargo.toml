@@ -1,0 +1,27 @@
+[package]
+name = "game"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+build = "build.rs"
+
+[dependencies]
+agb = "0.25.0"
+engine = { path = "../engine" }
+content = { path = "../content" }
+
+[build-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.dev]
+opt-level = 3
+debug = true
+
+[profile.dev.build-override]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+debug = true

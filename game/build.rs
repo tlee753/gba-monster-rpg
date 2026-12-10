@@ -1,0 +1,90 @@
+//! Generates the sprite includes from content/data, so adding a species or a character only
+//! needs its JSON entry and its art files (see tools/artgen for the expected names and sizes).
+
+use std::{fmt::Write as _, fs, path::Path};
+
+fn names(path: &Path, key: Option<&str>) -> Vec<String> {
+    println!("cargo:rerun-if-changed={}", path.display());
+    let text = fs::read_to_string(path).unwrap();
+    let json: serde_json::Value = serde_json::from_str(&text).unwrap();
+    match key {
+        Some(k) => json[k]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|v| v.as_str().unwrap().to_owned())
+            .collect(),
+        None => json.as_object().unwrap().keys().cloned().collect(),
+    }
+}
+
+fn file_name(name: &str) -> String {
+    name.to_lowercase().replace(' ', "_")
+}
+
+fn main() {
+    let root = Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("..");
+    let characters = names(
+        &root.join("content/data/characters.json"),
+        Some("characters"),
+    );
+    let species = names(&root.join("content/data/species.json"), None);
+    println!("cargo:rerun-if-changed={}", root.join("assets").display());
+
+    let mut out = String::new();
+    let char_files: Vec<String> = characters
+        .iter()
+        .map(|c| format!("\"../assets/characters/{}.gif\"", file_name(c)))
+        .collect();
+    writeln!(
+        out,
+        "agb::include_aseprite!(mod character_sprites, {});",
+        char_files.join(", ")
+    )
+    .unwrap();
+    writeln!(
+        out,
+        "pub static CHARACTERS: [&agb::display::object::Tag; {}] = [{}];",
+        characters.len(),
+        characters
+            .iter()
+            .map(|c| format!("&character_sprites::{}", file_name(c).to_uppercase()))
+            .collect::<Vec<_>>()
+            .join(", ")
+    )
+    .unwrap();
+
+    let mut mon_files = Vec::new();
+    for s in &species {
+        for side in ["front", "back"] {
+            mon_files.push(format!(
+                "\"../assets/monsters/{}_{side}.png\"",
+                file_name(s)
+            ));
+        }
+    }
+    writeln!(
+        out,
+        "agb::include_aseprite!(mod monster_sprites, {});",
+        mon_files.join(", ")
+    )
+    .unwrap();
+    for side in ["FRONT", "BACK"] {
+        writeln!(
+            out,
+            "pub static MONSTER_{side}: [&agb::display::object::Tag; {}] = [{}];",
+            species.len(),
+            species
+                .iter()
+                .map(|s| format!("&monster_sprites::{}_{side}", file_name(s).to_uppercase()))
+                .collect::<Vec<_>>()
+                .join(", ")
+        )
+        .unwrap();
+    }
+    fs::write(
+        Path::new(&std::env::var("OUT_DIR").unwrap()).join("sprites.rs"),
+        out,
+    )
+    .unwrap();
+}
