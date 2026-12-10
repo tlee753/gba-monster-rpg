@@ -1,0 +1,260 @@
+{
+  "name": "Summit Pass",
+  "border": "M",
+  "layout": [
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "M;;;;;;:::::::::::Z:::::::::::::;;;;;;;M",
+    "M;;;;;:::::::::::::::::::::::::::;;;;;;M",
+    "M;;;;::::~~~~~::::::B::::::~~~~:::;;;;;M",
+    "M;;;:::~~~~~~~~::::::::::~~~~~~~:::;;;;M",
+    "MM;::::~~~~~~~::::;;;;:::::~~~~:::::;;MM",
+    "MMM:::::~~~~:::::;;;;;;::::::::::B:::MMM",
+    "MMMM::::::::::::;;;;;;;;:::::::::::MMMMM",
+    "MMMMMMMMMMMMMMM:::MMMMMMMMMMMMMMMMMMMMMM",
+    "M;;;;;:::::B::::::::::::::MMM;;;;;;;;;;M",
+    "M;;;;;::::::::::::;;;;:::::MM;;;;;;;;;;M",
+    "M;;;;::::MMMMM::::;;;;;:::::::;;;;;;;;;M",
+    "M::::::::MMMMM:::;;;;;;;::::::::::;;;;;M",
+    "M:::B:::::::::::::;;;;;;::::B:::::::::;M",
+    "M::::::;;;;;:::::::::::::::::::::MMMMMMM",
+    "MMM:::;;;;;;;::::Z::::::::::::::::::::MM",
+    "MMM::::;;;;;:::::::::::MMMMMM:::::;;;;;M",
+    "M;;;:::::::::::::::::::MMMMMM::::;;;;;;M",
+    "M;;;;::::::B:::::::::::::::::::::;;;;;;M",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM:::MMMMMMM",
+    "M::::::::::;;;;;;::::::::::::::::::::::M",
+    "M:::;;;;:::;;;;;;::::B:::::;;;;;;::::::M",
+    "M:::;;;;:::;;;;;;:::::::::;;;;;;;;:::::M",
+    "M:::;;;;::::::::::MMMMM:::;;;;;;;;:::B:M",
+    "M::::::::::::::::MMMMMMM::::;;;;:::::::M",
+    "MMMM:::::B::::::::MMMMM::::::::::::::::M",
+    "M;;;;:::::::::::::::::::::::::MMMMM::::M",
+    "M;;;;;;:::::;;;;;;;:::::::::::MMMMM::::M",
+    "M;;;;;;:::::;;;;;;;:::::B::::::::::::::M",
+    "M;;;;:::::::;;;;;;;:::::::::::::::;;;;;M",
+    "M:::::::::::::::::::::::::::::::::;;;;;M",
+    "MMMMMMM:::MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "M;;;;;:::::::::::::::::::::::::::::;;;;M",
+    "M;;;;;::::::;;;;;:::::::::;;;;;;:::;;;;M",
+    "M;;;::::B:::;;;;;::::::::::;;;;;;::::::M",
+    "M::::::::::::;;;:::::::::::::;;;;::B:::M",
+    "M:::;;;;;:::::::::::Z::::::::::::::::::M",
+    "M::;;;;;;;:::::::::::::::::::::::;;;;;;M",
+    "M::::::::::::::::::::::::::::::::;;;;;;M",
+    "MMMMMMMMMMMMMMMMMMM::MMMMMMMMMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "hiker",
+      "x": 24,
+      "y": 21,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Hiker Una",
+      "team": [
+        {
+          "species": "Shiverling",
+          "level": 12
+        },
+        {
+          "species": "Wyrmlet",
+          "level": 13
+        }
+      ],
+      "lines": [
+        "Una: The air's thin up here, but the monsters are tough!"
+      ],
+      "defeated_lines": [
+        "Una: Keep climbing. There's always a higher peak."
+      ]
+    },
+    {
+      "character": "camper",
+      "x": 6,
+      "y": 35,
+      "facing": "right",
+      "kind": "trainer",
+      "name": "Camper Lio",
+      "team": [
+        {
+          "species": "Fluffae",
+          "level": 11
+        },
+        {
+          "species": "Snatchet",
+          "level": 11
+        }
+      ],
+      "lines": [
+        "Lio: I came up here to catch something rare!"
+      ],
+      "defeated_lines": [
+        "Lio: Wispurr only come out in the grass up top..."
+      ]
+    },
+    {
+      "character": "hiker",
+      "x": 12,
+      "y": 13,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Climber Ryn",
+      "team": [
+        {
+          "species": "Rivetail",
+          "level": 14
+        },
+        {
+          "species": "Brawnut",
+          "level": 14
+        },
+        {
+          "species": "Glimmeye",
+          "level": 15
+        }
+      ],
+      "lines": [
+        "Ryn: Made it past the middle cliffs? Let's see how strong you are!"
+      ],
+      "defeated_lines": [
+        "Ryn: The summit's just past the next ridge."
+      ]
+    },
+    {
+      "character": "camper",
+      "x": 20,
+      "y": 5,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Ace Tova",
+      "team": [
+        {
+          "species": "Wispurr",
+          "level": 16
+        },
+        {
+          "species": "Wyrmlet",
+          "level": 16
+        },
+        {
+          "species": "Bouldrum",
+          "level": 18
+        }
+      ],
+      "lines": [
+        "Tova: Nobody reaches the summit without beating me!"
+      ],
+      "defeated_lines": [
+        "Tova: Fine, the view's all yours. Look for the rare ones in the high grass."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 20,
+      "y": 36,
+      "lines": [
+        "SUMMIT PASS",
+        "Mind your step. Wild monsters roam the rocky grass."
+      ]
+    },
+    {
+      "x": 17,
+      "y": 15,
+      "lines": [
+        "UPPER TERRACE",
+        "The summit is through the gap in the cliffs to the north."
+      ]
+    },
+    {
+      "x": 18,
+      "y": 1,
+      "lines": [
+        "SUMMIT",
+        "The peak trail ends here for now.",
+        "Add your own maps in content/data/maps!"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 19,
+      "y": 39,
+      "to": "pinecrest",
+      "to_x": 8,
+      "to_y": 1
+    },
+    {
+      "x": 20,
+      "y": 39,
+      "to": "pinecrest",
+      "to_x": 9,
+      "to_y": 1
+    }
+  ],
+  "encounters": {
+    "rate": 32,
+    "table": [
+      {
+        "species": "Thimbug",
+        "min_level": 8,
+        "max_level": 11,
+        "weight": 20
+      },
+      {
+        "species": "Brawnut",
+        "min_level": 9,
+        "max_level": 12,
+        "weight": 14
+      },
+      {
+        "species": "Mirebloat",
+        "min_level": 9,
+        "max_level": 12,
+        "weight": 14
+      },
+      {
+        "species": "Snatchet",
+        "min_level": 9,
+        "max_level": 12,
+        "weight": 12
+      },
+      {
+        "species": "Fluffae",
+        "min_level": 9,
+        "max_level": 12,
+        "weight": 10
+      },
+      {
+        "species": "Rivetail",
+        "min_level": 10,
+        "max_level": 13,
+        "weight": 9
+      },
+      {
+        "species": "Shiverling",
+        "min_level": 10,
+        "max_level": 13,
+        "weight": 9
+      },
+      {
+        "species": "Wispurr",
+        "min_level": 11,
+        "max_level": 14,
+        "weight": 5
+      },
+      {
+        "species": "Glimmeye",
+        "min_level": 11,
+        "max_level": 14,
+        "weight": 5
+      },
+      {
+        "species": "Wyrmlet",
+        "min_level": 12,
+        "max_level": 14,
+        "weight": 2
+      }
+    ]
+  }
+}

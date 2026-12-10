@@ -8,6 +8,7 @@
 //!   assets/battle_bg.png            240x160 battle backdrop
 //!   assets/characters/<name>.gif    16x16, 8 frames: down, down-step, up, up-step, left, left-step, right, right-step
 //!   assets/monsters/<name>_front.png and <name>_back.png   64x64
+//!   assets/portrait.png             64x64, the player on the player card
 //!
 //! Species and characters are read from content/data, so new ones get generic placeholder art.
 //! Everything here is meant to be replaced by real art with the same sizes and file names.
@@ -216,6 +217,25 @@ const ROCK_DARK: C = rgb(112, 112, 128);
 const RED: C = rgb(232, 88, 88);
 const YELLOW: C = rgb(248, 216, 72);
 
+const GRAVEL: C = rgb(200, 184, 160);
+const GRAVEL_DARK: C = rgb(160, 144, 124);
+const CLIFF: C = rgb(148, 120, 96);
+const CLIFF_DARK: C = rgb(104, 84, 68);
+const CLIFF_LIGHT: C = rgb(188, 160, 128);
+
+fn gravel_base(c: &mut Canvas, oy: i32, seed: u32) {
+    c.rect(0, oy, 16, 16, GRAVEL);
+    for y in 0..16 {
+        for x in 0..16 {
+            match hash(x, y, seed) % 19 {
+                0 | 1 => c.set(x, oy + y, GRAVEL_DARK),
+                2 => c.set(x, oy + y, shade(GRAVEL, 24)),
+                _ => {}
+            }
+        }
+    }
+}
+
 fn grass_base(c: &mut Canvas, oy: i32, seed: u32) {
     for y in 0..16 {
         for x in 0..16 {
@@ -322,9 +342,13 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
                 }
             }
         }
-        "sign" => {
-            // A wooden board on a post, on grass.
-            grass_base(c, oy, seed);
+        "sign" | "gravel_sign" => {
+            // A wooden board on a post, on grass or gravel.
+            if name == "sign" {
+                grass_base(c, oy, seed);
+            } else {
+                gravel_base(c, oy, seed);
+            }
             let wood_dark = shade(TRUNK, -24);
             c.rect(7, oy + 10, 2, 5, wood_dark);
             c.rect(2, oy + 3, 12, 8, wood_dark);
@@ -338,6 +362,46 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             c.ellipse(8.0, oy as f32 + 9.0, 7.0, 6.0, ROCK_DARK);
             c.ellipse(7.0, oy as f32 + 8.0, 5.5, 4.5, ROCK);
             c.set(5, oy + 6, WHITE);
+        }
+        "gravel" => gravel_base(c, oy, seed),
+        "rocky_grass" => {
+            // Tufts of tall, dry grass on gravel.
+            gravel_base(c, oy, seed);
+            let (blade, dark) = (rgb(136, 168, 80), rgb(88, 120, 56));
+            for (bx, by) in [(0, 1), (8, 1), (4, 8), (12, 8), (-4, 8)] {
+                for i in 0..5 {
+                    let x = bx + i + 1;
+                    let top = by + [3, 0, 2, 0, 3][i as usize];
+                    for y in top..by + 7 {
+                        c.set(x, oy + y, if i % 2 == 1 { dark } else { blade });
+                    }
+                }
+            }
+        }
+        "cliff" => {
+            // A rock face of stacked ledges, lit from the top-left.
+            c.rect(0, oy, 16, 16, CLIFF);
+            for (y, off) in [(0, 0), (5, 5), (10, 2)] {
+                c.rect(0, oy + y, 16, 1, CLIFF_LIGHT);
+                c.rect(0, oy + y + 4, 16, 1, CLIFF_DARK);
+                for x in [off, off + 8] {
+                    c.rect(x % 16, oy + y + 1, 1, 3, CLIFF_DARK);
+                }
+            }
+            c.rect(0, oy + 15, 16, 1, CLIFF_DARK);
+        }
+        "open_door" => {
+            // A doorway standing open into a dark hall, with a mat in front.
+            c.rect(0, oy, 16, 16, WALL);
+            c.rect(3, oy + 2, 10, 14, DOOR);
+            c.rect(4, oy + 3, 8, 13, rgb(40, 36, 48));
+            c.rect(4, oy + 13, 8, 3, rgb(176, 64, 56));
+        }
+        "boulder" => {
+            gravel_base(c, oy, seed);
+            c.ellipse(8.0, oy as f32 + 9.0, 7.5, 6.5, CLIFF_DARK);
+            c.ellipse(7.0, oy as f32 + 8.0, 6.0, 5.0, CLIFF);
+            c.ellipse(5.5, oy as f32 + 6.0, 2.5, 1.5, CLIFF_LIGHT);
         }
         _ => {
             // Unknown tile: a checker so it's obvious in game.
@@ -384,6 +448,109 @@ const HP_GREEN: C = rgb(88, 208, 104);
 const HP_YELLOW: C = rgb(240, 200, 56);
 const HP_RED: C = rgb(232, 72, 64);
 const EXP_BLUE: C = rgb(72, 160, 240);
+/// The summary's base-stat bars, from low (red) to high (bright green). Keep the count in step
+/// with `STAT_TIERS` in the game's `ui_tile` module.
+const STAT_TIERS: [C; 6] = [
+    rgb(224, 72, 64),
+    rgb(236, 128, 56),
+    rgb(232, 192, 56),
+    rgb(176, 208, 64),
+    rgb(96, 200, 80),
+    rgb(48, 232, 112),
+];
+
+/// Type names from content/data/types.json, in type order.
+fn type_names(root: &Path) -> Vec<String> {
+    let json = read_json(&root.join("content/data/types.json"));
+    json["types"]
+        .as_array()
+        .expect("types.json: types")
+        .iter()
+        .map(|t| t.as_str().expect("type name").to_owned())
+        .collect()
+}
+
+/// The 8x8 symbol on a type's battle icon ('#' is drawn). Unknown types get a plain dot.
+fn type_glyph(name: &str) -> [&'static str; 8] {
+    match name {
+        "Normal" => [
+            "........", "..####..", ".######.", ".######.", ".######.", ".######.", "..####..",
+            "........",
+        ],
+        "Fire" => [
+            "..#.....", "..##..#.", ".###.##.", ".######.", "########", "########", ".######.",
+            "..####..",
+        ],
+        "Water" => [
+            "...##...", "...##...", "..####..", ".######.", ".######.", "########", ".######.",
+            "..####..",
+        ],
+        "Grass" => [
+            ".....###", "...#####", "..######", ".######.", ".#####..", ".####...", ".#......",
+            "#.......",
+        ],
+        "Electric" => [
+            "....###.", "...###..", "..###...", ".######.", "...###..", "..###...", ".##.....",
+            ".#......",
+        ],
+        "Ground" => [
+            "........", "########", "#.#.#.#.", "########", "........", "########", ".#.#.#.#",
+            "########",
+        ],
+        "Flying" => [
+            "#.......", "##......", "###.....", "####....", "#######.", "########", ".#######",
+            "...####.",
+        ],
+        "Rock" => [
+            "..###...", ".#####..", "##.#####", "###.####", "#####.##", "########", ".######.",
+            "........",
+        ],
+        "Fighting" => [
+            ".######.", "########", "#.#.#.##", "########", "########", ".######.", "..####..",
+            "..####..",
+        ],
+        "Poison" => [
+            ".######.", "########", "#..##..#", "#..##..#", "########", ".##..##.", "..####..",
+            "..#..#..",
+        ],
+        "Bug" => [
+            "#......#", ".#....#.", "..####..", ".######.", "###..###", "########", "###..###",
+            ".######.",
+        ],
+        "Ghost" => [
+            "..####..", ".######.", "##.##.##", "##.##.##", "########", "########", "########",
+            "#.##.##.",
+        ],
+        "Steel" => [
+            "..####..", ".######.", "###..###", "##....##", "##....##", "###..###", ".######.",
+            "..####..",
+        ],
+        "Psychic" => [
+            "........", "..####..", ".##..##.", "##.##.##", "##.##.##", ".##..##.", "..####..",
+            "........",
+        ],
+        "Ice" => [
+            "#..#..#.", ".#.#.#..", "..###...", "#######.", "..###...", ".#.#.#..", "#..#..#.",
+            "........",
+        ],
+        "Dragon" => [
+            "#.......", "##....#.", ".##..##.", ".######.", "..#####.", "..####..", "...###..",
+            "....#...",
+        ],
+        "Dark" => [
+            "..####..", ".###....", "###.....", "###.....", "###.....", "###.....", ".###....",
+            "..####..",
+        ],
+        "Fairy" => [
+            "...#....", "...#....", "..###...", "#######.", "..###...", "...#....", "...#....",
+            "........",
+        ],
+        _ => [
+            "........", "........", "...##...", "..####..", "..####..", "...##...", "........",
+            "........",
+        ],
+    }
+}
 
 /// Badge colours from content/data/types.json, in type order.
 fn type_colours(root: &Path) -> Vec<C> {
@@ -407,7 +574,10 @@ fn type_colours(root: &Path) -> Vec<C> {
 /// Tile indices in ui.png (10 tiles wide; rows grow with the number of types). Keep in step with the game's `ui` module.
 fn ui(root: &Path) {
     let types = type_colours(root).len() as i32;
-    let rows = (60 + 6 * types + 9) / 10;
+    let stat_bars = 130 + 10 * types;
+    // After the stat bars: the summary's exp bar, like the HP bar but blue.
+    let big_exp = stat_bars + 18 * STAT_TIERS.len() as i32;
+    let rows = (big_exp + 18 + 9) / 10;
     let mut c = Canvas::new(80, rows as u32 * 8);
     let tile = |c: &mut Canvas, i: i32, f: &dyn Fn(i32, i32) -> C| {
         let (tx, ty) = ((i % 10) * 8, (i / 10) * 8);
@@ -518,7 +688,122 @@ fn ui(root: &Path) {
             _ => BOX,
         });
     }
-    // 60 + 6 * type: a type badge in that type's colour, two tiles tall like the pill:
+    // 60..=68: the experience bar set into a box's bottom edge, filled 0..=8 px: a box-coloured
+    // row, three rows of bar, box colour, then the edge's transparent margin.
+    for fill in 0..=8 {
+        tile(&mut c, 60 + fill, &|x, y| match y {
+            1..=3 if x < fill => {
+                if y == 1 {
+                    shade(EXP_BLUE, 40)
+                } else {
+                    EXP_BLUE
+                }
+            }
+            1..=3 => BAR_BG,
+            0 | 4 | 5 => BOX,
+            _ => CLEAR,
+        });
+    }
+    // 70..=123: the battle HP bar, two tiles tall with no frame or track: for green, yellow
+    // and red, the top row filled 0..=8 px then the bottom row filled 0..=8 px. The bar is
+    // 12 px tall (y 3..=14 across the pair), tall enough for text inside it. The summary's
+    // stat bars, after the type tiles, are drawn the same way in the STAT_TIERS colours.
+    let hp_bars = [HP_GREEN, HP_YELLOW, HP_RED]
+        .into_iter()
+        .enumerate()
+        .map(|(k, col)| (70 + k as i32 * 18, col));
+    for (first, col) in hp_bars.chain([(big_exp, EXP_BLUE)]) {
+        for half in 0..2 {
+            for fill in 0..=8 {
+                tile(&mut c, first + half * 9 + fill, &|x, y| {
+                    let py = y + half * 8;
+                    if x >= fill || !(3..=14).contains(&py) {
+                        BOX
+                    } else if py == 3 {
+                        shade(col, 40)
+                    } else if py == 14 {
+                        shade(col, -40)
+                    } else {
+                        col
+                    }
+                });
+            }
+        }
+    }
+    // The summary's stat bars, after the type tiles: a 4 px band filled 0..=8 px in that tier's
+    // colour over a grey track, in the top half of the tile (9 tiles) then the bottom half
+    // (9 tiles), so rows 12 px apart can line up with them.
+    for (k, col) in STAT_TIERS.into_iter().enumerate() {
+        for half in 0..2 {
+            for fill in 0..=8 {
+                tile(
+                    &mut c,
+                    stat_bars + k as i32 * 18 + half * 9 + fill,
+                    &|x, y| {
+                        let band = y - half * 4;
+                        if !(0..4).contains(&band) {
+                            BOX
+                        } else if x >= fill {
+                            BAR_BG
+                        } else if band == 0 {
+                            shade(col, 40)
+                        } else if band == 3 {
+                            shade(col, -40)
+                        } else {
+                            col
+                        }
+                    },
+                );
+            }
+        }
+    }
+    // From 130, ten tiles per type: its badge (six tiles, below), then its battle icon: a
+    // 12 px rounded square with a symbol, two tiles wide and two tall (top-left, top-right,
+    // bottom-left, bottom-right). The top row keeps a box's 2 px top margin so the icon can sit
+    // in a box's top edge.
+    let names = type_names(root);
+    for (t, colour) in type_colours(root).into_iter().enumerate() {
+        let glyph = type_glyph(&names[t]);
+        let icon = |x: i32, y: i32| -> C {
+            if y < 2 {
+                return CLEAR;
+            }
+            let (x0, x1, y0, y1) = (0, 11, 4, 15);
+            if x < x0 || x > x1 || y < y0 || y > y1 {
+                return BOX;
+            }
+            let dx = (x - x0).min(x1 - x);
+            let dy = (y - y0).min(y1 - y);
+            if dx + dy < 2 {
+                return BOX;
+            }
+            // The 8x8 symbol sits at (2, 6), with a one-pixel shadow down and right.
+            let on = |gx: i32, gy: i32| {
+                (0..8).contains(&gx)
+                    && (0..8).contains(&gy)
+                    && glyph[gy as usize].as_bytes()[gx as usize] == b'#'
+            };
+            let (gx, gy) = (x - 2, y - 6);
+            if on(gx, gy) {
+                WHITE
+            } else if on(gx - 1, gy - 1) {
+                shade(colour, -60)
+            } else if y == y0 {
+                shade(colour, 40)
+            } else if y == y1 {
+                shade(colour, -40)
+            } else {
+                colour
+            }
+        };
+        let base = 130 + 10 * t as i32;
+        for (i, (tx, ty)) in [(0, 0), (1, 0), (0, 1), (1, 1)].into_iter().enumerate() {
+            tile(&mut c, base + 6 + i as i32, &|x, y| {
+                icon(x + tx * 8, y + ty * 8)
+            });
+        }
+    }
+    // 130 + 10 * type: a type badge in that type's colour, two tiles tall like the pill:
     // top-left, top, top-right, bottom-left, bottom, bottom-right.
     for (t, colour) in type_colours(root).into_iter().enumerate() {
         let badge = |x: i32, y: i32, left: bool, right: bool, top: bool| -> C {
@@ -541,7 +826,7 @@ fn ui(root: &Path) {
                 colour
             }
         };
-        let base = 60 + 6 * t as i32;
+        let base = 130 + 10 * t as i32;
         tile(&mut c, base, &|x, y| badge(x, y, true, false, true));
         tile(&mut c, base + 1, &|x, y| badge(x, y, false, false, true));
         tile(&mut c, base + 2, &|x, y| badge(x, y, false, true, true));
@@ -641,6 +926,13 @@ fn look(name: &str) -> Look {
             skin: rgb(224, 176, 128),
             shirt: rgb(232, 128, 48),
             pants: rgb(88, 88, 120),
+            hat: false,
+        },
+        "leader" => Look {
+            hair: rgb(144, 144, 152),
+            skin: rgb(224, 176, 128),
+            shirt: rgb(120, 96, 72),
+            pants: rgb(64, 56, 48),
             hat: false,
         },
         other => {
@@ -832,7 +1124,6 @@ fn monster(name: &str, face: bool) -> Canvas {
             for (x, y) in [(26.0, 34.0), (40.0, 32.0), (34.0, 44.0), (46.0, 42.0)] {
                 c.ellipse(x, y, 4.0, 3.0, DEEP_GREEN);
             }
-            c.rect(14, 51, 40, 2, rgb(120, 96, 56));
             if face {
                 eye(&mut c, 9.0, 36.0, 2.5);
                 c.rect(5, 42, 5, 1, shade(skin, -80));
@@ -913,6 +1204,449 @@ fn monster(name: &str, face: bool) -> Canvas {
             c.ball(27.0, 56.0, 3.0, 2.0, rgb(232, 152, 48));
             c.ball(37.0, 56.0, 3.0, 2.0, rgb(232, 152, 48));
         }
+        "Brawnut" => {
+            // A stocky acorn with a cap, stubby legs and big boxing-glove fists.
+            let shell = rgb(176, 112, 64);
+            let cap = rgb(120, 80, 48);
+            let glove = rgb(216, 64, 56);
+            c.ball(24.0, 56.0, 5.0, 4.0, shade(shell, -30));
+            c.ball(40.0, 56.0, 5.0, 4.0, shade(shell, -30));
+            c.ball(32.0, 40.0, 15.0, 16.0, shell);
+            c.ellipse(32.0, 22.0, 17.0, 8.0, cap);
+            for x in [20, 26, 32, 38, 44] {
+                c.rect(x, 18, 2, 1, shade(cap, -30));
+                c.rect(x - 2, 22, 2, 1, shade(cap, -30));
+            }
+            c.rect(31, 10, 3, 6, shade(cap, -30));
+            c.ball(12.0, 40.0, 7.0, 7.0, glove);
+            c.ball(52.0, 42.0, 7.0, 7.0, glove);
+            c.rect(9, 46, 7, 2, WHITE);
+            c.rect(49, 48, 7, 2, WHITE);
+            if face {
+                eye(&mut c, 26.0, 36.0, 3.0);
+                eye(&mut c, 38.0, 36.0, 3.0);
+                c.rect(22, 31, 7, 1, BLACK);
+                c.rect(35, 31, 7, 1, BLACK);
+                c.rect(29, 45, 7, 1, shade(shell, -90));
+            }
+        }
+        "Mirebloat" => {
+            // A round, puffed-up purple toad with warty spots and a pale throat.
+            let skin = rgb(144, 88, 168);
+            c.ball(16.0, 56.0, 7.0, 4.0, shade(skin, -30));
+            c.ball(48.0, 56.0, 7.0, 4.0, shade(skin, -30));
+            c.ball(32.0, 40.0, 22.0, 17.0, skin);
+            c.ellipse(32.0, 48.0, 14.0, 7.0, rgb(216, 192, 120));
+            for (x, y) in [
+                (18.0, 34.0),
+                (44.0, 30.0),
+                (48.0, 42.0),
+                (14.0, 44.0),
+                (32.0, 27.0),
+            ] {
+                c.ellipse(x, y, 2.5, 2.0, rgb(184, 224, 72));
+            }
+            c.ball(22.0, 25.0, 6.0, 6.0, skin);
+            c.ball(42.0, 25.0, 6.0, 6.0, skin);
+            if face {
+                eye(&mut c, 22.0, 24.0, 3.5);
+                eye(&mut c, 42.0, 24.0, 3.5);
+                c.rect(20, 38, 24, 1, shade(skin, -80));
+            }
+        }
+        "Thimbug" => {
+            // A little beetle whose shell is a dimpled thimble.
+            let shell = rgb(176, 184, 64);
+            let body = rgb(72, 64, 56);
+            for x in [20, 30, 40] {
+                c.rect(x, 50, 2, 8, body);
+                c.rect(x - 2, 57, 3, 1, body);
+            }
+            c.ball(14.0, 44.0, 8.0, 7.0, body);
+            c.poly(
+                &[(20.0, 54.0), (24.0, 22.0), (48.0, 22.0), (54.0, 54.0)],
+                shell,
+            );
+            c.ellipse(36.0, 22.0, 12.0, 4.0, shade(shell, 30));
+            c.rect(20, 50, 34, 4, shade(shell, -40));
+            for y in [28, 34, 40, 46] {
+                for x in (26 + (y % 4)..50).step_by(5) {
+                    c.set(x, y, shade(shell, -50));
+                    c.set(x + 1, y, shade(shell, -50));
+                }
+            }
+            c.poly(&[(10.0, 38.0), (4.0, 26.0), (12.0, 36.0)], body);
+            c.poly(&[(14.0, 37.0), (12.0, 24.0), (16.0, 36.0)], body);
+            if face {
+                eye(&mut c, 10.0, 43.0, 2.5);
+            }
+        }
+        "Wispurr" => {
+            // A floating ghost cat whose body trails off into a wisp.
+            let body = rgb(176, 168, 232);
+            c.poly(
+                &[
+                    (20.0, 38.0),
+                    (44.0, 38.0),
+                    (50.0, 52.0),
+                    (58.0, 60.0),
+                    (42.0, 56.0),
+                    (30.0, 54.0),
+                ],
+                shade(body, -30),
+            );
+            c.ball(32.0, 40.0, 13.0, 12.0, body);
+            c.poly(&[(18.0, 22.0), (16.0, 6.0), (28.0, 16.0)], body);
+            c.poly(&[(46.0, 22.0), (48.0, 6.0), (36.0, 16.0)], body);
+            c.ball(32.0, 26.0, 15.0, 12.0, body);
+            c.poly(
+                &[(19.0, 18.0), (18.0, 10.0), (24.0, 16.0)],
+                rgb(232, 168, 216),
+            );
+            c.poly(
+                &[(45.0, 18.0), (46.0, 10.0), (40.0, 16.0)],
+                rgb(232, 168, 216),
+            );
+            if face {
+                c.ellipse(26.0, 26.0, 3.0, 4.0, rgb(96, 232, 216));
+                c.ellipse(38.0, 26.0, 3.0, 4.0, rgb(96, 232, 216));
+                c.rect(26, 24, 1, 5, BLACK);
+                c.rect(38, 24, 1, 5, BLACK);
+                c.rect(30, 32, 5, 1, shade(body, -90));
+                for (y, dx) in [(31, 1), (34, 0)] {
+                    c.rect(12 + dx, y, 7, 1, shade(body, -60));
+                    c.rect(46 - dx, y, 7, 1, shade(body, -60));
+                }
+            }
+        }
+        "Rivetail" => {
+            // A curled steel armadillo with banded plates and rivets.
+            let steel = rgb(152, 164, 184);
+            c.ball(18.0, 54.0, 4.0, 4.0, shade(steel, -40));
+            c.ball(44.0, 54.0, 4.0, 4.0, shade(steel, -40));
+            c.poly(
+                &[(50.0, 44.0), (62.0, 52.0), (60.0, 55.0), (48.0, 50.0)],
+                shade(steel, -30),
+            );
+            c.ball(34.0, 40.0, 19.0, 15.0, steel);
+            for x in [26, 34, 42] {
+                c.rect(x, 27, 2, 26, shade(steel, -40));
+                for y in [32, 40, 48] {
+                    c.set(x - 2, y, WHITE);
+                }
+            }
+            c.ball(14.0, 44.0, 8.0, 7.0, rgb(200, 176, 144));
+            c.poly(
+                &[(14.0, 37.0), (16.0, 30.0), (18.0, 38.0)],
+                rgb(200, 176, 144),
+            );
+            if face {
+                eye(&mut c, 11.0, 43.0, 2.5);
+                c.set(7, 47, BLACK);
+            }
+        }
+        "Glimmeye" => {
+            // A floating crystal orb with one big eye and dangling ribbons.
+            let orb = rgb(232, 120, 168);
+            for (x, len) in [(22, 14), (30, 18), (38, 16), (44, 12)] {
+                for y in 0..len {
+                    let wobble = if (y / 3) % 2 == 0 { 0 } else { 1 };
+                    c.rect(x + wobble, 44 + y, 2, 1, rgb(176, 136, 232));
+                }
+            }
+            c.ball(32.0, 30.0, 18.0, 18.0, orb);
+            c.ellipse(32.0, 30.0, 13.0, 13.0, shade(orb, 20));
+            c.poly(
+                &[(32.0, 4.0), (28.0, 12.0), (36.0, 12.0)],
+                rgb(248, 232, 120),
+            );
+            if face {
+                c.ellipse(32.0, 31.0, 9.0, 8.0, WHITE);
+                c.ellipse(33.0, 31.0, 5.0, 5.0, rgb(96, 64, 168));
+                c.ellipse(33.0, 31.0, 2.5, 2.5, BLACK);
+                c.set(31, 28, WHITE);
+            } else {
+                c.ellipse(32.0, 30.0, 6.0, 6.0, shade(orb, -30));
+            }
+        }
+        "Shiverling" => {
+            // A round snow seal pup with flippers and a frosty tuft.
+            let fur = rgb(224, 240, 248);
+            let shadow = rgb(160, 200, 224);
+            c.poly(
+                &[(44.0, 46.0), (60.0, 42.0), (58.0, 54.0), (44.0, 54.0)],
+                shadow,
+            );
+            c.ball(32.0, 44.0, 20.0, 13.0, fur);
+            c.ball(16.0, 34.0, 12.0, 11.0, fur);
+            c.ellipse(20.0, 56.0, 6.0, 2.5, shadow);
+            c.ellipse(38.0, 56.0, 6.0, 2.5, shadow);
+            for (x, y) in [(14.0, 24.0), (18.0, 22.0), (22.0, 25.0)] {
+                c.ellipse(x, y, 3.0, 3.0, rgb(120, 200, 232));
+            }
+            if face {
+                eye(&mut c, 11.0, 33.0, 3.0);
+                eye(&mut c, 20.0, 33.0, 3.0);
+                c.ellipse(15.0, 39.0, 2.0, 1.5, BLACK);
+                c.ellipse(9.0, 38.0, 2.0, 1.2, rgb(240, 176, 192));
+                c.ellipse(22.0, 38.0, 2.0, 1.2, rgb(240, 176, 192));
+            }
+        }
+        "Wyrmlet" => {
+            // A young dragon: horns, little wings, a spiked tail and a cream belly.
+            let scale = rgb(96, 104, 216);
+            let belly = rgb(240, 224, 160);
+            c.poly(
+                &[(40.0, 46.0), (60.0, 38.0), (62.0, 42.0), (44.0, 54.0)],
+                scale,
+            );
+            c.poly(
+                &[(56.0, 36.0), (62.0, 32.0), (60.0, 40.0)],
+                rgb(232, 120, 72),
+            );
+            c.poly(
+                &[(32.0, 38.0), (50.0, 14.0), (56.0, 26.0), (40.0, 42.0)],
+                rgb(144, 96, 200),
+            );
+            c.ball(22.0, 56.0, 4.0, 4.0, shade(scale, -30));
+            c.ball(38.0, 56.0, 4.0, 4.0, shade(scale, -30));
+            c.ball(30.0, 44.0, 13.0, 13.0, scale);
+            c.ellipse(28.0, 47.0, 7.0, 9.0, belly);
+            c.ball(24.0, 24.0, 11.0, 10.0, scale);
+            c.poly(&[(20.0, 16.0), (16.0, 4.0), (24.0, 14.0)], belly);
+            c.poly(&[(30.0, 15.0), (32.0, 3.0), (34.0, 16.0)], belly);
+            c.ball(14.0, 28.0, 6.0, 5.0, scale);
+            if face {
+                eye(&mut c, 20.0, 22.0, 3.0);
+                c.set(10, 27, BLACK);
+                c.rect(10, 31, 8, 1, shade(scale, -80));
+            }
+        }
+        "Snatchet" => {
+            // A sly masked ferret with a ringed, bushy tail.
+            let fur = rgb(104, 88, 80);
+            let pale = rgb(208, 192, 176);
+            c.poly(
+                &[(40.0, 46.0), (52.0, 26.0), (62.0, 30.0), (50.0, 52.0)],
+                fur,
+            );
+            for (x0, y0) in [(48.0, 32.0), (52.0, 40.0)] {
+                c.poly(
+                    &[
+                        (x0, y0),
+                        (x0 + 10.0, y0 - 2.0),
+                        (x0 + 8.0, y0 + 3.0),
+                        (x0 - 2.0, y0 + 5.0),
+                    ],
+                    shade(fur, -40),
+                );
+            }
+            c.ball(20.0, 56.0, 4.0, 3.0, shade(fur, -30));
+            c.ball(42.0, 56.0, 4.0, 3.0, shade(fur, -30));
+            c.ball(30.0, 46.0, 15.0, 10.0, fur);
+            c.ball(16.0, 32.0, 11.0, 9.0, fur);
+            c.poly(&[(10.0, 26.0), (8.0, 16.0), (16.0, 24.0)], fur);
+            c.poly(&[(22.0, 25.0), (24.0, 15.0), (26.0, 25.0)], fur);
+            c.ellipse(12.0, 37.0, 6.0, 4.0, pale);
+            if face {
+                c.rect(5, 29, 20, 5, rgb(40, 32, 40));
+                c.ellipse(10.0, 31.0, 2.5, 2.5, rgb(248, 200, 72));
+                c.ellipse(19.0, 31.0, 2.5, 2.5, rgb(248, 200, 72));
+                c.set(10, 31, BLACK);
+                c.set(19, 31, BLACK);
+                c.set(7, 38, BLACK);
+            }
+        }
+        "Fluffae" => {
+            // A floating cotton puff with tiny butterfly wings and a star tip.
+            let puff = rgb(248, 224, 240);
+            c.poly(
+                &[(30.0, 30.0), (6.0, 12.0), (10.0, 34.0)],
+                rgb(200, 232, 248),
+            );
+            c.poly(
+                &[(34.0, 30.0), (58.0, 12.0), (54.0, 34.0)],
+                rgb(200, 232, 248),
+            );
+            for (x, y, r) in [
+                (20.0, 38.0, 9.0),
+                (44.0, 38.0, 9.0),
+                (32.0, 28.0, 10.0),
+                (24.0, 46.0, 8.0),
+                (40.0, 46.0, 8.0),
+            ] {
+                c.ball(x, y, r, r, puff);
+            }
+            c.ball(32.0, 40.0, 12.0, 11.0, puff);
+            c.rect(31, 10, 2, 9, rgb(152, 200, 120));
+            c.poly(
+                &[
+                    (32.0, 3.0),
+                    (34.0, 8.0),
+                    (38.0, 8.0),
+                    (34.0, 11.0),
+                    (32.0, 15.0),
+                    (30.0, 11.0),
+                    (26.0, 8.0),
+                    (30.0, 8.0),
+                ],
+                YELLOW,
+            );
+            if face {
+                c.rect(25, 38, 4, 1, BLACK);
+                c.rect(35, 38, 4, 1, BLACK);
+                c.ellipse(22.0, 43.0, 2.5, 1.5, rgb(240, 152, 184));
+                c.ellipse(42.0, 43.0, 2.5, 1.5, rgb(240, 152, 184));
+                c.rect(31, 44, 2, 1, shade(puff, -120));
+            }
+        }
+        "Infernewt" => {
+            // Cindrake grown up: a long-bodied newt with a flame crest and a burning tail tip.
+            let body = rgb(168, 56, 48);
+            let belly = rgb(240, 176, 120);
+            let flame = rgb(248, 152, 48);
+            c.poly(
+                &[(46.0, 34.0), (62.0, 22.0), (60.0, 30.0), (50.0, 44.0)],
+                shade(body, -20),
+            );
+            c.ellipse(60.0, 20.0, 4.0, 6.0, flame);
+            c.ellipse(60.0, 21.0, 2.0, 3.5, YELLOW);
+            c.ball(16.0, 54.0, 5.0, 6.0, shade(body, -30));
+            c.ball(44.0, 54.0, 5.0, 6.0, shade(body, -30));
+            c.ball(32.0, 40.0, 20.0, 13.0, body);
+            c.ellipse(30.0, 48.0, 15.0, 4.5, belly);
+            c.ball(24.0, 56.0, 5.0, 6.0, body);
+            c.ball(50.0, 56.0, 5.0, 5.0, body);
+            c.ball(12.0, 30.0, 12.0, 10.0, body);
+            // The crest: a row of flames from the head down the back.
+            for (x, y, h) in [
+                (10.0, 20.0, 9.0),
+                (18.0, 21.0, 8.0),
+                (27.0, 27.0, 8.0),
+                (36.0, 27.0, 7.0),
+                (45.0, 30.0, 5.0),
+            ] {
+                c.poly(&[(x - 4.0, y + 3.0), (x, y - h), (x + 4.0, y + 3.0)], flame);
+                c.poly(
+                    &[(x - 2.0, y + 3.0), (x, y - h * 0.5), (x + 2.0, y + 3.0)],
+                    YELLOW,
+                );
+            }
+            if face {
+                eye(&mut c, 8.0, 28.0, 3.0);
+                c.rect(1, 36, 9, 1, shade(body, -80));
+            }
+        }
+        "Tidalisk" => {
+            // Puddlit grown up: a coiled water serpent with a fin crest and a droplet tail.
+            let body = rgb(64, 128, 216);
+            let belly = rgb(184, 224, 248);
+            let fin = rgb(152, 208, 248);
+            c.ball(36.0, 50.0, 22.0, 10.0, shade(body, -10));
+            c.ellipse(36.0, 54.0, 16.0, 3.0, belly);
+            c.poly(&[(54.0, 44.0), (62.0, 30.0), (58.0, 48.0)], fin);
+            c.ball(26.0, 34.0, 10.0, 14.0, body);
+            c.ellipse(22.0, 38.0, 4.0, 9.0, belly);
+            c.ball(20.0, 18.0, 12.0, 10.0, body);
+            c.poly(
+                &[
+                    (22.0, 8.0),
+                    (36.0, 2.0),
+                    (32.0, 12.0),
+                    (40.0, 14.0),
+                    (28.0, 20.0),
+                ],
+                fin,
+            );
+            c.poly(&[(34.0, 26.0), (42.0, 24.0), (36.0, 36.0)], fin);
+            if face {
+                eye(&mut c, 14.0, 17.0, 3.5);
+                eye(&mut c, 24.0, 17.0, 3.0);
+                c.rect(10, 24, 7, 1, shade(body, -80));
+            }
+        }
+        "Bouldrum" => {
+            // Pebblit grown up: a hulking boulder with rocky fists and crystal growths.
+            let rock = rgb(136, 128, 120);
+            let crystal = rgb(200, 168, 96);
+            c.ball(20.0, 58.0, 7.0, 5.0, shade(rock, -30));
+            c.ball(44.0, 58.0, 7.0, 5.0, shade(rock, -30));
+            c.ball(32.0, 36.0, 22.0, 21.0, rock);
+            c.ball(8.0, 44.0, 8.0, 9.0, shade(rock, 10));
+            c.ball(56.0, 44.0, 8.0, 9.0, shade(rock, 10));
+            for (x, y, h) in [(22.0, 18.0, 10.0), (32.0, 15.0, 13.0), (42.0, 18.0, 9.0)] {
+                c.poly(
+                    &[(x - 4.0, y + 2.0), (x, y - h), (x + 4.0, y + 2.0)],
+                    crystal,
+                );
+                c.poly(
+                    &[(x, y + 2.0), (x, y - h), (x + 4.0, y + 2.0)],
+                    shade(crystal, -40),
+                );
+            }
+            c.poly(
+                &[(44.0, 34.0), (50.0, 44.0), (48.0, 45.0), (42.0, 35.0)],
+                shade(rock, -50),
+            );
+            c.poly(
+                &[(18.0, 46.0), (26.0, 52.0), (25.0, 53.0), (17.0, 47.0)],
+                shade(rock, -50),
+            );
+            if face {
+                eye(&mut c, 25.0, 34.0, 3.0);
+                eye(&mut c, 37.0, 34.0, 3.0);
+                c.rect(20, 28, 8, 2, BLACK);
+                c.rect(34, 28, 8, 2, BLACK);
+                c.rect(27, 42, 8, 1, BLACK);
+            }
+        }
+        "Hootstorm" => {
+            // Hootlet grown up: a tall owl with wings half spread and a swept crest.
+            let body = rgb(136, 96, 64);
+            let wing = shade(body, -30);
+            let face_c = rgb(240, 216, 176);
+            c.poly(&[(20.0, 12.0), (14.0, 0.0), (28.0, 10.0)], wing);
+            c.poly(&[(44.0, 12.0), (50.0, 0.0), (36.0, 10.0)], wing);
+            c.poly(
+                &[
+                    (18.0, 26.0),
+                    (0.0, 34.0),
+                    (6.0, 40.0),
+                    (2.0, 48.0),
+                    (18.0, 50.0),
+                ],
+                wing,
+            );
+            c.poly(
+                &[
+                    (46.0, 26.0),
+                    (64.0, 34.0),
+                    (58.0, 40.0),
+                    (62.0, 48.0),
+                    (46.0, 50.0),
+                ],
+                wing,
+            );
+            c.ball(32.0, 34.0, 18.0, 22.0, body);
+            c.ellipse(32.0, 44.0, 10.0, 9.0, face_c);
+            for y in [40, 44, 48] {
+                c.rect(28, y, 2, 1, shade(body, -10));
+                c.rect(34, y + 1, 2, 1, shade(body, -10));
+            }
+            if face {
+                c.ellipse(32.0, 24.0, 14.0, 10.0, face_c);
+                eye(&mut c, 26.0, 23.0, 4.0);
+                eye(&mut c, 38.0, 23.0, 4.0);
+                c.rect(20, 17, 9, 1, BLACK);
+                c.rect(35, 17, 9, 1, BLACK);
+                c.poly(
+                    &[(30.0, 28.0), (34.0, 28.0), (32.0, 33.0)],
+                    rgb(232, 152, 48),
+                );
+            }
+            c.ball(26.0, 58.0, 3.0, 2.0, rgb(232, 152, 48));
+            c.ball(38.0, 58.0, 3.0, 2.0, rgb(232, 152, 48));
+        }
         other => {
             // Generic blob in colours picked from the name.
             let s = name_seed(other);
@@ -943,6 +1677,52 @@ fn monsters(root: &Path) {
     }
 }
 
+/// The player's head and shoulders for the player card, in the overworld sprite's colours.
+fn portrait(root: &Path) {
+    let l = look("player");
+    let mut c = Canvas::new(64, 64);
+    let skin_dark = shade(l.skin, -40);
+    // Shoulders and shirt, with a collar.
+    c.ball(32.0, 66.0, 26.0, 16.0, l.shirt);
+    c.poly(&[(24.0, 50.0), (40.0, 50.0), (32.0, 58.0)], WHITE);
+    c.rect(29, 46, 6, 6, skin_dark);
+    // Hair at the back, then the face, ears and fringe.
+    c.ball(32.0, 30.0, 17.0, 16.0, l.hair);
+    c.ball(32.0, 32.0, 13.0, 14.0, l.skin);
+    c.ellipse(18.5, 33.0, 2.5, 3.5, skin_dark);
+    c.ellipse(45.5, 33.0, 2.5, 3.5, skin_dark);
+    c.poly(
+        &[
+            (19.0, 24.0),
+            (45.0, 24.0),
+            (44.0, 28.0),
+            (36.0, 26.0),
+            (30.0, 29.0),
+            (24.0, 26.0),
+            (20.0, 30.0),
+        ],
+        l.hair,
+    );
+    // A cap: crown, then a peak sticking out to the left.
+    c.ball(32.0, 19.0, 16.0, 9.0, l.shirt);
+    c.rect(15, 19, 34, 5, l.shirt);
+    c.rect(10, 23, 26, 3, shade(l.shirt, -40));
+    c.rect(29, 13, 6, 4, WHITE);
+    // Eyes, brows and a smile.
+    for x in [26, 38] {
+        c.rect(x - 1, 32, 3, 4, BLACK);
+        c.set(x, 32, WHITE);
+        c.rect(x - 2, 29, 5, 1, shade(l.hair, -60));
+    }
+    c.rect(29, 41, 6, 1, shade(l.skin, -90));
+    c.set(28, 40, shade(l.skin, -90));
+    c.set(35, 40, shade(l.skin, -90));
+    c.ellipse(22.0, 38.0, 2.0, 1.0, shade(rgb(248, 160, 160), 0));
+    c.ellipse(42.0, 38.0, 2.0, 1.0, shade(rgb(248, 160, 160), 0));
+    c.outline();
+    c.save(&root.join("assets/portrait.png"));
+}
+
 fn read_json(path: &Path) -> serde_json::Value {
     let text = fs::read_to_string(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     serde_json::from_str(&text).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
@@ -962,4 +1742,5 @@ fn main() {
     battle_bg(&root);
     characters(&root);
     monsters(&root);
+    portrait(&root);
 }

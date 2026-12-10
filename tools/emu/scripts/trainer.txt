@@ -2,6 +2,9 @@
 wait 30
 press A
 wait 60
+# Keep the default player name.
+press START
+wait 60
 # No nickname for the starter.
 press B
 wait 40
@@ -25,11 +28,12 @@ wait 60
 press A
 wait 60
 shot 13_battle_intro
-press A
+# B advances messages and does nothing on the action menu.
+press B
 wait 60
-press A
+press B
 wait 60
-press A
+press B
 wait 60
 shot 14_menu
 press A

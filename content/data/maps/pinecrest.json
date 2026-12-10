@@ -1,0 +1,108 @@
+{
+  "name": "Pinecrest",
+  "border": "T",
+  "layout": [
+    "TTTTTTTT==TTTTTTTTTT",
+    "T.......==.........T",
+    "T.^^^^^.==.^^^^^^^.T",
+    "T.#####.==.#######.T",
+    "T.##D##.==.###O###.T",
+    "T.......==....=....T",
+    "T.ff....========...T",
+    "T.ff....==.....S...T",
+    "T.......==.........T",
+    "TRR.....==......~~~T",
+    "TRRR....==......~~~T",
+    "T.......==.........T",
+    "T..S....==...ff....T",
+    "T.......==...ff....T",
+    "T.......==.........T",
+    "TTTTTTTT==TTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 4,
+      "y": 5,
+      "facing": "down",
+      "kind": "healer"
+    },
+    {
+      "character": "villager",
+      "x": 11,
+      "y": 11,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Garrick's monsters are hard as stone.",
+        "Water and Grass moves wear rock down."
+      ]
+    },
+    {
+      "character": "hiker",
+      "x": 11,
+      "y": 1,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Summit Pass is just north of here.",
+        "Monsters you won't see anywhere else live up there."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 15,
+      "y": 7,
+      "lines": [
+        "PINECREST GYM",
+        "Leader: Garrick, the rock-solid."
+      ]
+    },
+    {
+      "x": 3,
+      "y": 12,
+      "lines": [
+        "PINECREST",
+        "The town at the foot of the peaks."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 15,
+      "to": "mossy_trail",
+      "to_x": 8,
+      "to_y": 1
+    },
+    {
+      "x": 9,
+      "y": 15,
+      "to": "mossy_trail",
+      "to_x": 9,
+      "to_y": 1
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "to": "summit_pass",
+      "to_x": 19,
+      "to_y": 38
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "to": "summit_pass",
+      "to_x": 20,
+      "to_y": 38
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "to": "pinecrest_gym",
+      "to_x": 5,
+      "to_y": 10
+    }
+  ]
+}

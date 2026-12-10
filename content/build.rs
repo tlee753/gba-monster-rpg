@@ -142,6 +142,8 @@ struct Names {
     items: Vec<String>,
     maps: Vec<String>,
     characters: Vec<String>,
+    /// Gym badge names from game.json, in order (exactly 8).
+    badges: Vec<String>,
 }
 
 fn run() -> Res<()> {
@@ -185,9 +187,31 @@ fn run() -> Res<()> {
     map_files.sort();
 
     let characters_json = read(&dir.join("characters.json"))?;
+    let game_json = read(&dir.join("game.json"))?;
+    let badges: Vec<String> = get(obj(&game_json, "game.json")?, "badges", "game.json")?
+        .as_array()
+        .ok_or("game.json: \"badges\" must be a list of 8 names")?
+        .iter()
+        .map(|b| {
+            b.as_str()
+                .map(str::to_owned)
+                .ok_or("game.json: badge names must be strings".to_owned())
+        })
+        .collect::<Res<_>>()?;
+    if badges.len() != 8 {
+        return Err(format!(
+            "game.json: \"badges\" needs exactly 8 names (the player card has 8 slots), not {}",
+            badges.len()
+        ));
+    }
+    let species_names = ordered_keys(&dir.join("species.json"))?;
+    if species_names.len() > 256 {
+        return Err("species.json: at most 256 species (the dex stores a bit per species)".into());
+    }
     let names = Names {
+        badges,
         types,
-        species: ordered_keys(&dir.join("species.json"))?,
+        species: species_names,
         moves: ordered_keys(&dir.join("moves.json"))?,
         abilities: ordered_keys(&dir.join("abilities.json"))?,
         items: ordered_keys(&dir.join("items.json"))?,
@@ -526,8 +550,24 @@ fn gen_species(out: &mut String, names: &Names, json: &Value) -> Res<()> {
         if learnset.is_empty() || !learnset[0].starts_with("(1,") {
             return Err(format!("{what}: learnset needs at least one level-1 move"));
         }
+        // "evolves": {"level": 16, "into": "Species"}
+        let evolves = match s.get("evolves") {
+            None => "None".to_owned(),
+            Some(e) => {
+                let e = obj(e, &what)?;
+                let level = get_u64(e, "level", &what)?;
+                if !(2..=100).contains(&level) {
+                    return Err(format!("{what}: evolution level must be 2..=100"));
+                }
+                let into = lookup(&names.species, get_str(e, "into", &what)?, "species", &what)?;
+                if into == index {
+                    return Err(format!("{what}: a species can't evolve into itself"));
+                }
+                format!("Some(Evolution {{ level: {level}, into: {into} }})")
+            }
+        };
         entries.push(format!(
-            "    SpeciesData {{ name: {}, types: &[{}], base: BaseStats {{ hp: {}, atk: {}, def: {}, spa: {}, spd: {}, spe: {} }}, ability: {}, catch_rate: {}, exp_yield: {}, growth: {growth}, learnset: &[{}], sprite: {index} }},",
+            "    SpeciesData {{ name: {}, types: &[{}], base: BaseStats {{ hp: {}, atk: {}, def: {}, spa: {}, spd: {}, spe: {} }}, ability: {}, catch_rate: {}, exp_yield: {}, growth: {growth}, learnset: &[{}], sprite: {index}, evolves: {evolves} }},",
             rust_str(name),
             types.join(", "),
             stat("hp")?, stat("atk")?, stat("def")?, stat("spa")?, stat("spd")?, stat("spe")?,
@@ -722,7 +762,8 @@ fn gen_maps(out: &mut String, names: &Names, tileset: &[Tile], files: &[PathBuf]
                 "character",
                 &what,
             )?;
-            let lines = str_list(get(n, "lines", &what)?, &what)?;
+            // Optional: a healer needs none, since healing always says the same thing.
+            let lines = str_list(n.get("lines").unwrap_or(&Value::Array(vec![])), &what)?;
             let kind = match get_str(n, "kind", &what)? {
                 "talk" => "NpcKind::Talk".to_owned(),
                 "healer" => "NpcKind::Healer".to_owned(),
@@ -750,8 +791,13 @@ fn gen_maps(out: &mut String, names: &Names, tileset: &[Tile], files: &[PathBuf]
                     let name = get_str(n, "name", &what)?;
                     flag_comments.push(format!("{flag}: beat {name} ({id})"));
                     flag += 1;
+                    // A gym leader gives one of game.json's badges.
+                    let badge = match n.get("badge").and_then(Value::as_str) {
+                        Some(b) => format!("Some({})", lookup(&names.badges, b, "badge", &what)?),
+                        None => "None".to_owned(),
+                    };
                     format!(
-                        "NpcKind::Trainer {{ name: {}, team: &[{}], defeated_lines: {}, flag: {} }}",
+                        "NpcKind::Trainer {{ name: {}, team: &[{}], defeated_lines: {}, flag: {}, badge: {badge} }}",
                         rust_str(name),
                         team.join(", "),
                         str_list(
@@ -762,25 +808,56 @@ fn gen_maps(out: &mut String, names: &Names, tileset: &[Tile], files: &[PathBuf]
                     )
                 }
                 "give_item" => {
-                    let item = lookup(&names.items, get_str(n, "item", &what)?, "item", &what)?;
+                    // Either "item" (and "count", default 1) or "items": [[name, count], ...].
+                    let mut gifts: Vec<(String, u64)> = Vec::new();
+                    if let Some(list) = n.get("items") {
+                        for g in list
+                            .as_array()
+                            .ok_or(format!("{what}: items must be a list of [item, count]"))?
+                        {
+                            let pair = g
+                                .as_array()
+                                .filter(|p| p.len() == 2)
+                                .ok_or(format!("{what}: each of items must be [item, count]"))?;
+                            let name = pair[0]
+                                .as_str()
+                                .ok_or(format!("{what}: item names must be strings"))?;
+                            let count = pair[1]
+                                .as_u64()
+                                .ok_or(format!("{what}: item counts must be numbers"))?;
+                            gifts.push((name.to_owned(), count));
+                        }
+                    } else {
+                        gifts.push((
+                            get_str(n, "item", &what)?.to_owned(),
+                            opt_u64(n, "count", 1, &what)?,
+                        ));
+                    }
+                    if gifts.is_empty() {
+                        return Err(format!("{what}: items must not be empty"));
+                    }
+                    let mut items_code = Vec::new();
+                    for (name, count) in &gifts {
+                        if *count == 0 || *count > 255 {
+                            return Err(format!("{what}: count must be 1 to 255"));
+                        }
+                        let item = lookup(&names.items, name, "item", &what)?;
+                        items_code.push(format!("({item}, {count})"));
+                    }
+                    let gift_names: Vec<&str> = gifts.iter().map(|(n, _)| n.as_str()).collect();
                     // "repeat": true gives every time and uses no story flag.
                     let repeat = n.get("repeat").and_then(Value::as_bool).unwrap_or(false);
                     let flag_code = if repeat {
                         "None".to_owned()
                     } else {
-                        flag_comments.push(format!(
-                            "{flag}: received {} ({id})",
-                            get_str(n, "item", &what)?
-                        ));
+                        flag_comments
+                            .push(format!("{flag}: received {} ({id})", gift_names.join(", ")));
                         flag += 1;
                         format!("Some({})", flag - 1)
                     };
-                    let count = opt_u64(n, "count", 1, &what)?;
-                    if count == 0 || count > 255 {
-                        return Err(format!("{what}: count must be 1 to 255"));
-                    }
                     format!(
-                        "NpcKind::GiveItem {{ item: {item}, count: {count}, after_lines: {}, flag: {flag_code} }}",
+                        "NpcKind::GiveItem {{ items: &[{}], after_lines: {}, flag: {flag_code} }}",
+                        items_code.join(", "),
                         str_list(n.get("after_lines").unwrap_or(&Value::Array(vec![])), &what)?,
                     )
                 }
@@ -814,7 +891,7 @@ fn gen_maps(out: &mut String, names: &Names, tileset: &[Tile], files: &[PathBuf]
             let under = layout[y as usize].chars().nth(x as usize);
             if !tileset
                 .iter()
-                .any(|t| t.name == "sign" && Some(t.ch) == under)
+                .any(|t| t.name.ends_with("sign") && Some(t.ch) == under)
             {
                 return Err(format!(
                     "{what}: put a sign tile in the layout at ({x}, {y}) (see tileset.json)"
@@ -1008,6 +1085,12 @@ fn gen_start(out: &mut String, names: &Names, json: &Value) -> Res<()> {
         bag.join(", "),
         get_u64(g, "heal_x", what)?,
         get_u64(g, "heal_y", what)?,
+    )
+    .unwrap();
+    writeln!(
+        out,
+        "/// Gym badge names, in the order the player card shows them.\npub static BADGES: [&str; 8] = [{}];",
+        names.badges.iter().map(|b| rust_str(b)).collect::<Vec<_>>().join(", ")
     )
     .unwrap();
     Ok(())

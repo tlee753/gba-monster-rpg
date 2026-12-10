@@ -1,32 +1,859 @@
 {
   "Cindrake": {
-    "types": ["Fire"], "ability": "Kindling", "catch_rate": 45, "exp_yield": 62, "growth": "medium",
-    "base": { "hp": 45, "atk": 60, "def": 45, "spa": 70, "spd": 50, "spe": 70 },
-    "learnset": [[1, "Bash"], [1, "Glare"], [4, "Ember Lash"], [9, "Quick Jab"], [12, "Last Stand"], [16, "Flare Burst"]]
+    "types": [
+      "Fire"
+    ],
+    "ability": "Kindling",
+    "catch_rate": 45,
+    "exp_yield": 62,
+    "growth": "medium",
+    "base": {
+      "hp": 45,
+      "atk": 60,
+      "def": 45,
+      "spa": 70,
+      "spd": 50,
+      "spe": 70
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glare"
+      ],
+      [
+        4,
+        "Ember Lash"
+      ],
+      [
+        9,
+        "Quick Jab"
+      ],
+      [
+        12,
+        "Last Stand"
+      ],
+      [
+        16,
+        "Flare Burst"
+      ]
+    ],
+    "evolves": {
+      "level": 16,
+      "into": "Infernewt"
+    }
+  },
+  "Infernewt": {
+    "types": [
+      "Fire"
+    ],
+    "ability": "Kindling",
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "growth": "medium",
+    "base": {
+      "hp": 65,
+      "atk": 80,
+      "def": 62,
+      "spa": 95,
+      "spd": 70,
+      "spe": 92
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glare"
+      ],
+      [
+        4,
+        "Ember Lash"
+      ],
+      [
+        9,
+        "Quick Jab"
+      ],
+      [
+        12,
+        "Last Stand"
+      ],
+      [
+        16,
+        "Flare Burst"
+      ],
+      [
+        22,
+        "Drake Claw"
+      ],
+      [
+        28,
+        "Brawl Rush"
+      ]
+    ]
   },
   "Puddlit": {
-    "types": ["Water"], "ability": "Torrent Heart", "catch_rate": 45, "exp_yield": 62, "growth": "medium",
-    "base": { "hp": 50, "atk": 55, "def": 60, "spa": 60, "spd": 55, "spe": 50 },
-    "learnset": [[1, "Bash"], [1, "Glare"], [4, "Bubble Shot"], [9, "Rest Up"], [12, "Last Stand"], [16, "Tide Crash"]]
+    "types": [
+      "Water"
+    ],
+    "ability": "Torrent Heart",
+    "catch_rate": 45,
+    "exp_yield": 62,
+    "growth": "medium",
+    "base": {
+      "hp": 50,
+      "atk": 55,
+      "def": 60,
+      "spa": 60,
+      "spd": 55,
+      "spe": 50
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glare"
+      ],
+      [
+        4,
+        "Bubble Shot"
+      ],
+      [
+        9,
+        "Rest Up"
+      ],
+      [
+        12,
+        "Last Stand"
+      ],
+      [
+        16,
+        "Tide Crash"
+      ]
+    ],
+    "evolves": {
+      "level": 16,
+      "into": "Tidalisk"
+    }
+  },
+  "Tidalisk": {
+    "types": [
+      "Water"
+    ],
+    "ability": "Torrent Heart",
+    "catch_rate": 45,
+    "exp_yield": 142,
+    "growth": "medium",
+    "base": {
+      "hp": 75,
+      "atk": 72,
+      "def": 82,
+      "spa": 85,
+      "spd": 78,
+      "spe": 68
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glare"
+      ],
+      [
+        4,
+        "Bubble Shot"
+      ],
+      [
+        9,
+        "Rest Up"
+      ],
+      [
+        12,
+        "Last Stand"
+      ],
+      [
+        16,
+        "Tide Crash"
+      ],
+      [
+        22,
+        "Hail Spear"
+      ],
+      [
+        28,
+        "Mind Pulse"
+      ]
+    ]
   },
   "Mossback": {
-    "types": ["Grass", "Ground"], "ability": "Rootbound", "catch_rate": 120, "exp_yield": 64, "growth": "slow",
-    "base": { "hp": 70, "atk": 60, "def": 75, "spa": 45, "spd": 60, "spe": 25 },
-    "learnset": [[1, "Bash"], [3, "Sap Leech"], [6, "Mud Shell"], [10, "Thorn Volley"], [13, "Spore Cloud"], [17, "Quake Stomp"]]
+    "types": [
+      "Grass",
+      "Ground"
+    ],
+    "ability": "Rootbound",
+    "catch_rate": 120,
+    "exp_yield": 64,
+    "growth": "slow",
+    "base": {
+      "hp": 70,
+      "atk": 60,
+      "def": 75,
+      "spa": 45,
+      "spd": 60,
+      "spe": 25
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        3,
+        "Sap Leech"
+      ],
+      [
+        6,
+        "Mud Shell"
+      ],
+      [
+        10,
+        "Thorn Volley"
+      ],
+      [
+        13,
+        "Spore Cloud"
+      ],
+      [
+        17,
+        "Quake Stomp"
+      ]
+    ]
   },
   "Voltwing": {
-    "types": ["Electric", "Flying"], "ability": "Static", "catch_rate": 120, "exp_yield": 60, "growth": "fast",
-    "base": { "hp": 40, "atk": 55, "def": 40, "spa": 65, "spd": 45, "spe": 85 },
-    "learnset": [[1, "Quick Jab"], [3, "Gust Snap"], [7, "Spark Dive"], [11, "Battle Cry"], [15, "Storm Lance"], [18, "Sky Dive"]]
+    "types": [
+      "Electric",
+      "Flying"
+    ],
+    "ability": "Static",
+    "catch_rate": 120,
+    "exp_yield": 60,
+    "growth": "fast",
+    "base": {
+      "hp": 40,
+      "atk": 55,
+      "def": 40,
+      "spa": 65,
+      "spd": 45,
+      "spe": 85
+    },
+    "learnset": [
+      [
+        1,
+        "Quick Jab"
+      ],
+      [
+        3,
+        "Gust Snap"
+      ],
+      [
+        7,
+        "Spark Dive"
+      ],
+      [
+        11,
+        "Battle Cry"
+      ],
+      [
+        15,
+        "Storm Lance"
+      ],
+      [
+        18,
+        "Sky Dive"
+      ]
+    ]
   },
   "Pebblit": {
-    "types": ["Rock"], "ability": "Thick Shell", "catch_rate": 190, "exp_yield": 50, "growth": "medium",
-    "base": { "hp": 50, "atk": 70, "def": 80, "spa": 25, "spd": 35, "spe": 20 },
-    "learnset": [[1, "Bash"], [3, "Battle Cry"], [6, "Pebble Toss"], [12, "Quake Stomp"]]
+    "types": [
+      "Rock"
+    ],
+    "ability": "Thick Shell",
+    "catch_rate": 190,
+    "exp_yield": 50,
+    "growth": "medium",
+    "base": {
+      "hp": 50,
+      "atk": 70,
+      "def": 80,
+      "spa": 25,
+      "spd": 35,
+      "spe": 20
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        3,
+        "Battle Cry"
+      ],
+      [
+        6,
+        "Pebble Toss"
+      ],
+      [
+        12,
+        "Quake Stomp"
+      ]
+    ],
+    "evolves": {
+      "level": 18,
+      "into": "Bouldrum"
+    }
+  },
+  "Bouldrum": {
+    "types": [
+      "Rock",
+      "Ground"
+    ],
+    "ability": "Thick Shell",
+    "catch_rate": 90,
+    "exp_yield": 128,
+    "growth": "medium",
+    "base": {
+      "hp": 75,
+      "atk": 100,
+      "def": 115,
+      "spa": 35,
+      "spd": 50,
+      "spe": 25
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        3,
+        "Battle Cry"
+      ],
+      [
+        6,
+        "Pebble Toss"
+      ],
+      [
+        12,
+        "Quake Stomp"
+      ],
+      [
+        18,
+        "Mud Shell"
+      ],
+      [
+        24,
+        "Iron Ram"
+      ]
+    ]
   },
   "Hootlet": {
-    "types": ["Normal", "Flying"], "ability": "Hover", "catch_rate": 255, "exp_yield": 45, "growth": "fast",
-    "base": { "hp": 40, "atk": 45, "def": 35, "spa": 35, "spd": 35, "spe": 60 },
-    "learnset": [[1, "Bash"], [2, "Glare"], [5, "Gust Snap"], [10, "Quick Jab"], [16, "Sky Dive"]]
+    "types": [
+      "Normal",
+      "Flying"
+    ],
+    "ability": "Hover",
+    "catch_rate": 255,
+    "exp_yield": 45,
+    "growth": "fast",
+    "base": {
+      "hp": 40,
+      "atk": 45,
+      "def": 35,
+      "spa": 35,
+      "spd": 35,
+      "spe": 60
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        2,
+        "Glare"
+      ],
+      [
+        5,
+        "Gust Snap"
+      ],
+      [
+        10,
+        "Quick Jab"
+      ],
+      [
+        16,
+        "Sky Dive"
+      ]
+    ],
+    "evolves": {
+      "level": 18,
+      "into": "Hootstorm"
+    }
+  },
+  "Hootstorm": {
+    "types": [
+      "Normal",
+      "Flying"
+    ],
+    "ability": "Hover",
+    "catch_rate": 120,
+    "exp_yield": 122,
+    "growth": "fast",
+    "base": {
+      "hp": 70,
+      "atk": 70,
+      "def": 60,
+      "spa": 55,
+      "spd": 60,
+      "spe": 95
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        2,
+        "Glare"
+      ],
+      [
+        5,
+        "Gust Snap"
+      ],
+      [
+        10,
+        "Quick Jab"
+      ],
+      [
+        16,
+        "Sky Dive"
+      ],
+      [
+        22,
+        "Storm Lance"
+      ],
+      [
+        28,
+        "Sneak Bite"
+      ]
+    ]
+  },
+  "Brawnut": {
+    "types": [
+      "Fighting"
+    ],
+    "ability": "Grit",
+    "catch_rate": 150,
+    "exp_yield": 58,
+    "growth": "medium",
+    "base": {
+      "hp": 55,
+      "atk": 75,
+      "def": 55,
+      "spa": 25,
+      "spd": 40,
+      "spe": 50
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Battle Cry"
+      ],
+      [
+        4,
+        "Palm Strike"
+      ],
+      [
+        9,
+        "Quick Jab"
+      ],
+      [
+        13,
+        "Last Stand"
+      ],
+      [
+        17,
+        "Brawl Rush"
+      ]
+    ]
+  },
+  "Mirebloat": {
+    "types": [
+      "Poison"
+    ],
+    "ability": "Toxic Skin",
+    "catch_rate": 170,
+    "exp_yield": 56,
+    "growth": "medium",
+    "base": {
+      "hp": 65,
+      "atk": 45,
+      "def": 60,
+      "spa": 55,
+      "spd": 50,
+      "spe": 30
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        3,
+        "Toxic Spit"
+      ],
+      [
+        7,
+        "Glare"
+      ],
+      [
+        11,
+        "Rest Up"
+      ],
+      [
+        15,
+        "Venom Fang"
+      ]
+    ]
+  },
+  "Thimbug": {
+    "types": [
+      "Bug"
+    ],
+    "ability": "Swarm",
+    "catch_rate": 255,
+    "exp_yield": 42,
+    "growth": "fast",
+    "base": {
+      "hp": 40,
+      "atk": 50,
+      "def": 55,
+      "spa": 25,
+      "spd": 30,
+      "spe": 45
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Silk Snare"
+      ],
+      [
+        5,
+        "Swarm Bite"
+      ],
+      [
+        10,
+        "Quick Jab"
+      ],
+      [
+        14,
+        "Last Stand"
+      ]
+    ]
+  },
+  "Wispurr": {
+    "types": [
+      "Ghost"
+    ],
+    "ability": "Hover",
+    "catch_rate": 90,
+    "exp_yield": 60,
+    "growth": "medium",
+    "base": {
+      "hp": 40,
+      "atk": 45,
+      "def": 40,
+      "spa": 70,
+      "spd": 60,
+      "spe": 70
+    },
+    "learnset": [
+      [
+        1,
+        "Glare"
+      ],
+      [
+        1,
+        "Shade Touch"
+      ],
+      [
+        6,
+        "Jeer"
+      ],
+      [
+        11,
+        "Rest Up"
+      ],
+      [
+        16,
+        "Wraith Wail"
+      ]
+    ]
+  },
+  "Rivetail": {
+    "types": [
+      "Steel"
+    ],
+    "ability": "Thick Shell",
+    "catch_rate": 100,
+    "exp_yield": 62,
+    "growth": "slow",
+    "base": {
+      "hp": 50,
+      "atk": 65,
+      "def": 85,
+      "spa": 30,
+      "spd": 55,
+      "spe": 30
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Gear Guard"
+      ],
+      [
+        6,
+        "Iron Ram"
+      ],
+      [
+        10,
+        "Battle Cry"
+      ],
+      [
+        15,
+        "Quake Stomp"
+      ]
+    ]
+  },
+  "Glimmeye": {
+    "types": [
+      "Psychic"
+    ],
+    "ability": "Meditate",
+    "catch_rate": 90,
+    "exp_yield": 62,
+    "growth": "medium",
+    "base": {
+      "hp": 45,
+      "atk": 30,
+      "def": 45,
+      "spa": 80,
+      "spd": 70,
+      "spe": 55
+    },
+    "learnset": [
+      [
+        1,
+        "Glare"
+      ],
+      [
+        1,
+        "Mind Pulse"
+      ],
+      [
+        7,
+        "Rest Up"
+      ],
+      [
+        12,
+        "Glimmer"
+      ],
+      [
+        17,
+        "Psi Lance"
+      ]
+    ]
+  },
+  "Shiverling": {
+    "types": [
+      "Ice"
+    ],
+    "ability": "Frost Heart",
+    "catch_rate": 120,
+    "exp_yield": 58,
+    "growth": "medium",
+    "base": {
+      "hp": 60,
+      "atk": 55,
+      "def": 50,
+      "spa": 60,
+      "spd": 55,
+      "spe": 40
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Frost Nip"
+      ],
+      [
+        6,
+        "Bubble Shot"
+      ],
+      [
+        11,
+        "Glare"
+      ],
+      [
+        16,
+        "Hail Spear"
+      ]
+    ]
+  },
+  "Wyrmlet": {
+    "types": [
+      "Dragon"
+    ],
+    "ability": "Drake Heart",
+    "catch_rate": 45,
+    "exp_yield": 70,
+    "growth": "slow",
+    "base": {
+      "hp": 50,
+      "atk": 70,
+      "def": 50,
+      "spa": 55,
+      "spd": 50,
+      "spe": 60
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glare"
+      ],
+      [
+        5,
+        "Ember Lash"
+      ],
+      [
+        9,
+        "Drake Claw"
+      ],
+      [
+        14,
+        "Wyrm Dance"
+      ],
+      [
+        18,
+        "Sky Dive"
+      ]
+    ]
+  },
+  "Snatchet": {
+    "types": [
+      "Dark"
+    ],
+    "ability": "Night Owl",
+    "catch_rate": 150,
+    "exp_yield": 56,
+    "growth": "fast",
+    "base": {
+      "hp": 45,
+      "atk": 65,
+      "def": 40,
+      "spa": 35,
+      "spd": 40,
+      "spe": 75
+    },
+    "learnset": [
+      [
+        1,
+        "Quick Jab"
+      ],
+      [
+        1,
+        "Jeer"
+      ],
+      [
+        5,
+        "Sneak Bite"
+      ],
+      [
+        10,
+        "Glare"
+      ],
+      [
+        15,
+        "Last Stand"
+      ]
+    ]
+  },
+  "Fluffae": {
+    "types": [
+      "Fairy"
+    ],
+    "ability": "Drowsy Dust",
+    "catch_rate": 150,
+    "exp_yield": 56,
+    "growth": "fast",
+    "base": {
+      "hp": 60,
+      "atk": 30,
+      "def": 45,
+      "spa": 60,
+      "spd": 70,
+      "spe": 40
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glimmer"
+      ],
+      [
+        6,
+        "Rest Up"
+      ],
+      [
+        11,
+        "Gust Snap"
+      ],
+      [
+        16,
+        "Moon Kiss"
+      ]
+    ]
   }
 }

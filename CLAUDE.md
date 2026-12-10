@@ -20,6 +20,7 @@ feature list and BUILDING.md for setup.
   - `gfx.rs`: `Ctx`, layers, text, `Menu`/`choose`/`pick` (SELECT-to-swap), type badges, message box
   - `battle.rs`: draws engine events
   - `overworld.rs`, `menus.rs` (party, bag, team, yes/no), `summary.rs`, `naming.rs`, `save.rs`
+  - `dex.rs` (scrolling species list), `card.rs` (player card)
   - `build.rs`: generates the sprite includes from `species.json` and `characters.json`
 - `tools/artgen`: draws all placeholder art in `assets/`. `tools/emu`: headless mGBA script
   runner.
@@ -49,10 +50,18 @@ cd game && cargo clippy && cargo fmt
   `agb::println!` output and panics as `[gba] ...`, so check that too.
 - Scripts are in `tools/emu/scripts/`: `tour`, `trainer`, `catch`, `save` (uses `restart`),
   `hello`, `devitems` (move swap, Dev Candy, then Dev Orb in a wild battle), `team` (nickname
-  the starter, the candy NPC, summary pages, move swap, rename).
-  - A new game asks whether to nickname the starter: scripts answer with `press B` (No).
+  the starter, the candy NPC, summary pages, move swap, rename), `candy` (use 13 Dev Candy at
+  once, the move prompts, evolving into Infernewt, then the summary), `dexcard` (the Dex, scrolled, then the Player Card).
+  - `catch` and `devitems` meet whichever wild monster the encounter table rolls, so they drift
+    whenever `mossy_trail.json`'s table changes. Battles no longer show "A wild ... appeared!"
+    or "Go, ...!" at the start, so older scripts that counted those presses also drift.
+  - To test a far-off map, temporarily set `start_map`/`start_x`/`start_y` in `game.json`
+    (and put it back).
+  - A new game asks for the player's name, then whether to nickname the starter: scripts answer
+    `press START` (empty name, which becomes "Robin") then `press B` (No).
   - Timing-dependent scripts drift. Spamming `press B` is a safe way to advance messages,
-    because B does nothing on the battle action menu.
+    because B does nothing on the battle action menu. In the overworld, though, B toggles
+    running, which halves the frames per step (8 to 4) and so changes how far a `hold` goes.
   - The start menu stays open after Save.
 - After a UI change, rebuild `monster-rpg.gba` at the repo root (the user keeps a copy there).
 
@@ -66,6 +75,10 @@ cd game && cargo clippy && cargo fmt
     under 208 colours (it's around 50).
   - In 16-colour mode agb's packer used all 16 banks for about 41 colours, which is why the
     backgrounds are 256-colour.
+- **Clearing layers.** `clear_all` swaps in a new background but keeps the old one (and the
+  glyph tiles of cleared text) until just before the next `frame.commit()`. Dropping a
+  background at once frees its screenblock while the screen still shows it, so the next text
+  drawn lands in it as garbage (this was the black box in the top-left on the summary screen).
 - **Text layer.** Each `TextLayer::print` owns a tile rectangle, and printing clears any text
   overlapping it.
   - Keep menu options in separate tile rows and columns. Rows are 16px apart, and text sits at
@@ -77,28 +90,52 @@ cd game && cargo clippy && cargo fmt
   bank-14 colour 2 in `gfx.rs`.
 - **Dark mode UI colours** are the `BOX`/`BOX_EDGE`/`BAR_BG` constants in `tools/artgen`.
 - **ui.png** is 10 tiles wide. Its tile indices are the `ui_tile` constants in `gfx.rs` and
-  must match artgen. Type badges start at tile 60, six per type, coloured from `colors` in
-  `types.json` (build.rs requires one per type).
+  must match artgen. Tiles 10–38 and 50–58 are an old thin HP and exp bar, now unused. 60–68 the exp bar set into a box's bottom edge, 70–123 the two-tile-tall HP bar (no frame; text goes inside; also on the summary), 124–129 spare. From tile 130 each type has ten tiles: its badge (six) then its battle icon (2×2, a 12 px rounded square with an 8×8 symbol from `type_glyph` in artgen), coloured from `colors` in
+  `types.json` (build.rs requires one per type). After the types come the summary's stat
+  bars: `STAT_TIERS` (6) colours from red to green, 18 tiles each: a 4 px band over a grey
+  track in the top half of a tile, then the bottom half (`STAT_TIERS` in artgen). Then 18
+  tiles of the blue exp bar, laid out like the HP bar.
 - **Box margins.** Box edge tiles have a 2px transparent margin (where the border used to be),
   so boxes keep a gap from the screen edge and from each other.
 - **agb text quirks** (worked around in `TextLayer`):
   - A one-byte string, or a one-byte last line, never renders, so every string gets a trailing
     space.
-  - The renderer writes a blank tile into the column just right of the text. `print_in`
-    redraws any text that starts in that column.
+  - agb's renderer wrote a blank tile into the column just right of the text. Ours
+    (`gfx::TextRenderer`) only claims tiles its pixels touch, but the shadow can still reach
+    one column past the text's area, so `print_in` still redraws text that starts there.
+  - `TextLayer::print_owning` prints text that owns a given tile area rather than its line
+    box, for text nudged a few pixels into a row it mustn't clear (type badge names are
+    raised 1px on the summary with `Ctx::type_badge_raised`).
   - Put text on whole tile rows (y a multiple of 8) when lines are 16px apart. Otherwise two
     lines share a tile row and printing one clears the other.
-- **Signs** need an `S` (sign) tile in the map layout under them. build.rs rejects a sign
+- **Text rendering.** `gfx::TextRenderer` replaces agb's `RegularBackgroundTextRenderer`. It
+  draws the shadow (colour 2) one pixel right, down and diagonally, because agb's diagonal-only
+  drop shadow left notches. Colours 3–6 of banks 15 and 14 are green, red, gold and dim: put
+  `gfx::GREEN`/`RED`/`GOLD`/`DIM` in a string to switch, and `gfx::NORMAL` to switch back.
+- **Signs** need a sign tile in the map layout under them: `S` on grass or `Z` on gravel (build.rs
+  accepts any tile whose name ends in `sign`). build.rs rejects a sign
   without one, because it would be invisible.
+- **Summary screen.** The Info/Stats/Moves tabs run along the top beside the sprite (LEFT/RIGHT
+  move between them), with the name and level (no "Lv") underneath. The HP bar is the battle
+  one. The Info page has a blue exp bar of the same kind along the bottom, with the exp still
+  needed inside it. The Stats page lists the six stats 12 px apart (each column printed as
+  one piece with `TextLayer::print_lines`, since rows that close share tile rows), with each
+  base stat as a thin bar out of 150 on the right.
+- **Title screen** shows the version from `game/Cargo.toml` as major.minor (bump it there).
 - **Menu memory.** `ctx.memory` remembers the start menu's last option and the last bag item.
   The bag is listed sorted by name, so its memory is an item id, not a row.
 - **Centring text:** measure it with `TextLayer::width`, as type badges, summary tabs and the
   name grid do.
 - **OBJ priority quirk.** A sprite earlier in OAM wins over a later one whatever its priority,
   which lets map sprites show through boxes. The summary screen doesn't draw the map.
-- **Sprites.** Characters are 16×16 GIFs with 8 frames; monsters are 64×64 PNGs. agb names each
+- **Sprites.** Characters are 16×16 GIFs with 8 frames; monsters are 64×64 PNGs, included
+  one species per `include_aseprite!` (one include for all of them ran out of the 16 sprite
+  palettes). agb names each
   sprite tag after the uppercased file stem.
-- **InfiniteScrolledMap** needs several frames after a warp. `World::draw` uses `show_if_done`.
+- **InfiniteScrolledMap** needs several frames (about 20) after a warp. `World::draw` uses
+  `show_if_done`, and the overworld loop skips input and movement until
+  `partial_update_status()` is `Done`; otherwise a held direction walks the player several
+  tiles into the new map while the screen is blank.
 
 ## Rules for this project
 
@@ -109,11 +146,15 @@ cd game && cargo clippy && cargo fmt
 ## Known gaps / next steps
 
 - No storage past 6 monsters (a catch is released when the team is full).
-- No evolution, no trainer line of sight, no sound.
+- No trainer line of sight, no sound. Evolution is by level only (`"evolves": {"level", "into"}`
+  in species.json), offered after battles and Dev Candy.
 - The bag lists only 6 items, with no scrolling.
 - Only single battles: no doubles, held items or weather.
 - Dev items (`Dev Orb`: capture `bonus` 255 always catches; `Dev Candy`: `level_up`) are in the
-  starting bag, and Tester Juno in Ashbrook gives 100 Dev Candy every time (`"repeat": true`
+  starting bag, and Tester Juno in Ashbrook gives 100 Dev Candy and 100 Dev Orb every time (`"repeat": true`
   gives without a story flag). Remove them before a real release.
-- Save format v2 added nicknames; v1 saves still load. Adding a flagged NPC or trainer before
-  existing ones renumbers story flags, which breaks old saves.
+- Save format v2 added nicknames, and v3 added `Player` (name, money, badges, dex seen and
+  caught sets). Older saves still load, with the party marked as caught. The dex stores a bit
+  per species, so build.rs caps species at 256. Adding a flagged NPC or trainer before
+  existing ones renumbers story flags, which breaks old saves. Maps are read in filename
+  order (ids and flags follow it), so new map files must sort after the existing ones.

@@ -2,12 +2,12 @@
 
 use alloc::{format, string::String, vec, vec::Vec};
 
-use agb::display::GraphicsFrame;
+use agb::{display::GraphicsFrame, input::Button};
 use content::GAME;
 use engine::{data::ItemId, mon::Mon, world::Bag};
 
 use crate::{
-    gfx::{Ctx, MESSAGE_BOX, Menu, Rect, mon_line},
+    gfx::{Ctx, MESSAGE_BOX, Menu, Pick, Rect, TextLayer},
     naming, summary,
 };
 
@@ -33,18 +33,66 @@ fn party_from(
     start: usize,
     scene: Scene,
 ) -> Option<usize> {
-    let options: Vec<String> = party.iter().map(mon_line).collect();
+    let options: Vec<String> = party.iter().map(|m| String::from(m.name(&GAME))).collect();
     ctx.clear_screen();
     ctx.show_message(MESSAGE_BOX, prompt, scene);
     let rect = Rect::new(0, 0, 30, 2 + 2 * options.len() as i32);
-    let choice = ctx.choose(
+    // The highlight covers only the names; the levels and HP bars beside them are drawn once,
+    // after the menu has drawn its box.
+    let mut drawn = false;
+    let pick = ctx.pick(
         &Menu::list(rect, &options)
+            .grid(1, PARTY_NAME_W * 8)
             .cancellable(cancel)
             .start_at(start),
         scene,
+        &mut |ctx, _| {
+            if !drawn {
+                draw_party_details(ctx, party, rect);
+                drawn = true;
+            }
+        },
     );
     ctx.clear_screen();
-    choice
+    match pick {
+        Pick::Chosen(i) => Some(i),
+        _ => None,
+    }
+}
+
+/// Party rows: the name (the menu option) in this many tiles, the level right-aligned to the
+/// end of tile column `PARTY_LEVEL_END`, then the HP bar to the box's right edge.
+const PARTY_NAME_W: i32 = 12;
+const PARTY_LEVEL_END: i32 = 16;
+
+/// Each party member's level and HP bar (numbers inside at the right, status at the left), as
+/// in battle.
+fn draw_party_details(ctx: &mut Ctx, party: &[Mon], rect: Rect) {
+    let bar_x = PARTY_LEVEL_END;
+    let bar_w = rect.x + rect.w - 1 - bar_x;
+    for (i, m) in party.iter().enumerate() {
+        let ty = rect.y + 1 + 2 * i as i32;
+        let level = format!("{}", m.level);
+        let w = TextLayer::width(&level);
+        ctx.text
+            .print(PARTY_LEVEL_END * 8 - 6 - w, ty * 8, w + 2, 12, &level);
+        let max = m.max_hp(&GAME);
+        ctx.ui.big_hp_bar(bar_x, ty, bar_w, m.hp, max);
+        let hp = format!("{}/{max}", m.hp);
+        let w = TextLayer::width(&hp);
+        ctx.text
+            .print((bar_x + bar_w) * 8 - w - 2, ty * 8, w + 2, 12, &hp);
+        if let Some(status) = m.status {
+            let label = engine::text::status_label(status);
+            ctx.text.print(
+                bar_x * 8 + 3,
+                ty * 8,
+                TextLayer::width(label) + 2,
+                12,
+                label,
+            );
+        }
+    }
 }
 
 /// Asks a yes/no question in the message box. B answers no.
@@ -58,6 +106,47 @@ pub fn yes_no(ctx: &mut Ctx, prompt: &str, scene: Scene) -> bool {
     );
     ctx.clear_screen();
     choice == Some(0)
+}
+
+/// Asks how many of something to use, from 1 to `max`, and returns `None` if B backs out.
+/// UP/DOWN change the number by one (wrapping around), RIGHT/LEFT by ten.
+pub fn quantity(ctx: &mut Ctx, prompt: &str, max: u8, scene: Scene) -> Option<u8> {
+    let max = max.max(1) as i32;
+    ctx.clear_screen();
+    ctx.show_message(MESSAGE_BOX, prompt, scene);
+    let rect = Rect::new(19, 10, 11, 4);
+    ctx.ui.draw_box(rect);
+    let (x, y) = rect.text_origin();
+    let mut n = 1;
+    let mut shown = 0;
+    let choice = loop {
+        if n != shown {
+            ctx.text
+                .print(x, y + 2, rect.w * 8 - 20, 12, &format!("x{n}  / {max}"));
+            shown = n;
+        }
+        ctx.present(scene);
+        if ctx.pressed(Button::A) {
+            break Some(n as u8);
+        }
+        if ctx.pressed(Button::B) {
+            break None;
+        }
+        if ctx.pressed(Button::Up) {
+            n = if n >= max { 1 } else { n + 1 };
+        }
+        if ctx.pressed(Button::Down) {
+            n = if n <= 1 { max } else { n - 1 };
+        }
+        if ctx.pressed(Button::Right) {
+            n = (n + 10).min(max);
+        }
+        if ctx.pressed(Button::Left) {
+            n = (n - 10).max(1);
+        }
+    };
+    ctx.clear_screen();
+    choice
 }
 
 /// The team screen from the start menu: look at, rename and reorder the party.
@@ -131,4 +220,42 @@ pub fn bag(ctx: &mut Ctx, bag: &Bag, scene: Scene) -> Option<ItemId> {
         ctx.memory.bag_item = item;
     }
     item
+}
+
+/// Teaches `move_id` to `mon` outside battle: straight away if it has a free slot, otherwise
+/// after asking which move to forget (or to skip it). Says what happened.
+pub fn learn_move(ctx: &mut Ctx, mon: &mut Mon, move_id: engine::data::MoveId, scene: Scene) {
+    if mon.knows(move_id) {
+        return;
+    }
+    let name = String::from(mon.name(&GAME));
+    let new = GAME.move_data(move_id).name;
+    if mon.try_learn(&GAME, move_id) {
+        ctx.message(&format!("{name} learned {new}!"), scene);
+        return;
+    }
+    ctx.message(
+        &format!("{name} wants to learn {new}, but already knows four moves."),
+        scene,
+    );
+    let mut options: Vec<String> = mon
+        .moves
+        .iter()
+        .flatten()
+        .map(|s| format!("Forget {}", GAME.move_data(s.id).name))
+        .collect();
+    options.push(format!("Don't learn {new}"));
+    ctx.clear_screen();
+    ctx.show_message(MESSAGE_BOX, "Which move should be forgotten?", scene);
+    let pick = ctx.choose(&Menu::list(Rect::new(0, 0, 30, 12), &options), scene);
+    ctx.clear_screen();
+    let text = match pick {
+        Some(slot) if slot < options.len() - 1 => {
+            let old = mon.replace_move(&GAME, slot, move_id);
+            let old = old.map_or("", |id| GAME.move_data(id).name);
+            format!("{name} forgot {old} and learned {new}!")
+        }
+        _ => format!("{name} did not learn {new}."),
+    };
+    ctx.message(&text, scene);
 }

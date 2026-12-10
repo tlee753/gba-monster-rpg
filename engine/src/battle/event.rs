@@ -162,6 +162,10 @@ pub enum BattleEvent {
     ItemUsed {
         item: ItemId,
     },
+    /// The chance, in percent, that a capture attempt succeeds (shown once per throw).
+    CaptureChance {
+        percent: u8,
+    },
     /// A capture attempt shook this many times (0..=3).
     CaptureShakes(u8),
     Caught {

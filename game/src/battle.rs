@@ -13,14 +13,16 @@ use engine::{
         Action, Battle, BattleError, BattleEvent, BattleKind, LearnChoice, OPPONENT, Outcome,
         PLAYER, Request, Who,
     },
-    data::{ItemEffect, SpeciesId, Status},
+    data::{AbilityEffect, Category, ItemEffect, MoveData, SpeciesData, SpeciesId, Status},
     mon::{MAX_LEVEL, Mon, Name, exp_for_level},
     text,
     world::Bag,
 };
 
 use crate::{
-    gfx::{BATTLE_BG, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu, Pick, Rect},
+    gfx::{
+        self, BATTLE_BG, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu, Pick, Rect, TextLayer,
+    },
     menus,
 };
 
@@ -47,19 +49,22 @@ impl MonView {
         (exp_for_level(growth, self.level), next)
     }
 
-    /// Pixels of the exp bar filled at `exp`.
+    /// Pixels of the exp bar filled at `exp` (all of it at the level cap).
     fn exp_px(&self, exp: u32) -> i32 {
+        let width = EXP_BAR_W as u64 * 8;
         let (base, next) = self.level_bounds();
-        if next <= base {
-            return 0;
+        if self.level >= MAX_LEVEL || next <= base {
+            return width as i32;
         }
-        (exp.saturating_sub(base).min(next - base) as u64 * 64 / (next - base) as u64) as i32
+        (exp.saturating_sub(base).min(next - base) as u64 * width / (next - base) as u64) as i32
     }
 }
 
 struct View {
     bg: RegularBackground,
     sides: [Option<MonView>; 2],
+    /// Opposing species met this battle, for the dex.
+    seen: Vec<engine::data::SpeciesId>,
 }
 
 impl View {
@@ -82,38 +87,80 @@ impl View {
     }
 }
 
-const FOE_BOX: Rect = Rect::new(1, 1, 13, 5);
-const PLAYER_BOX: Rect = Rect::new(16, 8, 13, 6);
+/// Each box: a line with the name, type icons and level, then the HP bar across the box with
+/// the HP inside it. The player's box also has the exp bar in its bottom edge.
+const FOE_BOX: Rect = Rect::new(1, 1, 15, 5);
+const PLAYER_BOX: Rect = Rect::new(14, 9, 15, 5);
+
+fn hud_box(side: usize) -> Rect {
+    if side == PLAYER { PLAYER_BOX } else { FOE_BOX }
+}
+
+/// The HP bar, with the numbers centred inside it.
+fn draw_hp(ctx: &mut Ctx, side: usize, hp: u16, max_hp: u16) {
+    let r = hud_box(side);
+    let (bar_x, bar_w) = (r.x + 1, r.w - 2);
+    ctx.ui.big_hp_bar(bar_x, r.y + 2, bar_w, hp, max_hp);
+    let text = format!("{hp}/{max_hp}");
+    let w = TextLayer::width(&text);
+    // Clear the old numbers first (a shorter string wouldn't cover them), but not the status
+    // at the left end of the bar.
+    ctx.text.clear(Rect::new(bar_x + 4, r.y + 2, bar_w - 4, 2));
+    let x = (bar_x + bar_w) * 8 - w - 2;
+    ctx.text.print(x, (r.y + 2) * 8, w + 2, 12, &text);
+}
 
 fn draw_hud(ctx: &mut Ctx, view: &View) {
-    for (side, r) in [(OPPONENT, FOE_BOX), (PLAYER, PLAYER_BOX)] {
+    for side in [OPPONENT, PLAYER] {
+        let r = hud_box(side);
         ctx.ui.clear(r);
         ctx.text.clear(r);
         let Some(m) = view.sides[side].filter(|m| m.visible) else {
             continue;
         };
         ctx.ui.draw_box(r);
-        let (x, y) = r.text_origin();
+        // Text lines up with the ends of the HP bar.
+        let (left, right) = ((r.x + 1) * 8, (r.x + r.w - 1) * 8);
+        // Top line, right to left: the level, then an icon per type.
+        let level = format!("{}", m.level);
+        let w = TextLayer::width(&level);
+        ctx.text
+            .print(right - w + 1, r.y * 8 + 2, w + 2, 12, &level);
+        let types = GAME.species(m.species).types;
+        let icons_x = r.x + r.w - 3 - 2 * types.len() as i32;
+        for (k, &t) in types.iter().enumerate() {
+            ctx.ui.type_icon(icons_x + 2 * k as i32, r.y, t);
+        }
+        // The name fills what's left of the line; a long one is trimmed rather than wrapped
+        // onto the HP bar.
         let shown = if m.nickname.is_empty() {
             GAME.species(m.species).name
         } else {
             m.nickname.as_str()
         };
-        let name = format!("{shown}  Lv{}", m.level);
-        ctx.text.print(x, y - 2, 88, 12, &name);
-        if let Some(s) = m.status {
-            ctx.text.print(x, y + 12, 22, 12, text::status_label(s));
+        let name_w = icons_x * 8 - left - 2;
+        let mut name = String::from(shown);
+        while name.len() > 1 && TextLayer::width(&name) > name_w {
+            name.pop();
         }
-        ctx.ui.hp_bar(r.x + 4, r.y + 2, m.hp, m.max_hp);
+        ctx.text.print(left, r.y * 8 + 2, name_w, 12, &name);
+        draw_hp(ctx, side, m.hp, m.max_hp);
+        // The status sits inside the bar at the left.
+        if let Some(s) = m.status {
+            let label = text::status_label(s);
+            let w = TextLayer::width(label);
+            ctx.text.print(left + 3, (r.y + 2) * 8, w + 2, 12, label);
+        }
         if side == PLAYER {
-            ctx.text
-                .print(x + 48, y + 16, 40, 12, &format!("{}/{}", m.hp, m.max_hp));
-            ctx.ui.exp_bar(EXP_BAR.0, EXP_BAR.1, m.exp_px(m.exp));
+            ctx.ui
+                .edge_exp_bar(EXP_BAR.0, EXP_BAR.1, EXP_BAR_W, m.exp_px(m.exp));
         }
     }
 }
 
-const EXP_BAR: (i32, i32) = (PLAYER_BOX.x + 4, PLAYER_BOX.y + 4);
+/// The player's exp bar sits in the bottom edge of their box, between its corners.
+const EXP_BAR: (i32, i32) = (PLAYER_BOX.x + 1, PLAYER_BOX.y + PLAYER_BOX.h - 1);
+const EXP_BAR_W: i32 = PLAYER_BOX.w - 2;
 
 /// Fills the player's exp bar towards `exp_target`, stopping at the end of the current level.
 fn animate_exp(ctx: &mut Ctx, view: &mut View) {
@@ -123,7 +170,7 @@ fn animate_exp(ctx: &mut Ctx, view: &mut View) {
     let to = m.exp_target.min(m.level_bounds().1);
     let (from_px, to_px) = (m.exp_px(m.exp), m.exp_px(to));
     for px in from_px..=to_px {
-        ctx.ui.exp_bar(EXP_BAR.0, EXP_BAR.1, px);
+        ctx.ui.edge_exp_bar(EXP_BAR.0, EXP_BAR.1, EXP_BAR_W, px);
         ctx.present(&mut |f| view.draw(f));
     }
     m.exp = m.exp.max(to);
@@ -143,8 +190,7 @@ fn animate_hp(ctx: &mut Ctx, view: &mut View, side: usize, hp: u16, max_hp: u16)
         } else {
             (m.hp + step).min(hp)
         };
-        let r = if side == PLAYER { PLAYER_BOX } else { FOE_BOX };
-        ctx.ui.hp_bar(r.x + 4, r.y + 2, m.hp, m.max_hp);
+        draw_hp(ctx, side, m.hp, m.max_hp);
         ctx.present(&mut |f| view.draw(f));
     }
     view.sides[side] = Some(m);
@@ -157,10 +203,19 @@ fn side_view(view: &mut View, who: Who) -> Option<&mut MonView> {
         .filter(|m| m.species == who.species)
 }
 
-/// Shows every pending battle event: messages, HP bars and sprites.
-fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View) {
-    for event in battle.take_events() {
+/// Shows every pending battle event: messages, HP bars and sprites. With `opening`, the
+/// monsters appear without "A wild ... appeared!" or "Go, ...!" messages, so the battle goes
+/// straight to the action menu.
+fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View, opening: bool) {
+    let events = battle.take_events();
+    for (i, &event) in events.iter().enumerate() {
         use BattleEvent as E;
+        if let E::WildAppeared { who, .. } | E::SentOut { who, .. } = event
+            && who.side == OPPONENT
+            && !view.seen.contains(&who.species)
+        {
+            view.seen.push(who.species);
+        }
         match event {
             E::WildAppeared {
                 who,
@@ -180,6 +235,9 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View) {
                     visible: true,
                 });
                 draw_hud(ctx, view);
+                if opening {
+                    continue;
+                }
             }
             E::SentOut {
                 who,
@@ -202,12 +260,43 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View) {
                     visible: true,
                 });
                 draw_hud(ctx, view);
+                if opening {
+                    continue;
+                }
             }
-            E::Withdrew { who } | E::Fainted { who } | E::Caught { who } => {
+            E::Withdrew { who } | E::Caught { who } => {
                 if let Some(m) = side_view(view, who) {
                     m.visible = false;
                 }
                 draw_hud(ctx, view);
+            }
+            // The monster just disappears: no "fainted" message.
+            E::Fainted { who } => {
+                if let Some(m) = side_view(view, who) {
+                    m.visible = false;
+                }
+                draw_hud(ctx, view);
+                continue;
+            }
+            // Effectiveness shows as the colour of the move's name instead.
+            E::SuperEffective | E::NotVeryEffective => continue,
+            E::MoveUsed { move_id, .. } => {
+                let colour = events[i + 1..]
+                    .iter()
+                    .take_while(|e| !matches!(e, E::MoveUsed { .. }))
+                    .find_map(|e| match e {
+                        E::SuperEffective => Some(gfx::GREEN),
+                        E::NotVeryEffective => Some(gfx::RED),
+                        _ => None,
+                    });
+                let mut message = text::describe(&GAME, &event).unwrap_or_default();
+                let name = GAME.move_data(move_id).name;
+                if let (Some(c), Some(at)) = (colour, message.rfind(name)) {
+                    message.insert(at + name.len(), gfx::NORMAL);
+                    message.insert(at, c);
+                }
+                ctx.message(&message, &mut |f| view.draw(f));
+                continue;
             }
             E::BrokeFree { who } => {
                 if let Some(m) = side_view(view, who) {
@@ -249,10 +338,10 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View) {
                 }
                 draw_hud(ctx, view);
             }
+            // No message for experience or for winning: the exp bar shows the gain, and the
+            // battle simply ends.
+            E::Ended(Outcome::Won) => continue,
             E::ExpGained { who, amount } => {
-                if let Some(message) = text::describe(&GAME, &event) {
-                    ctx.message(&message, &mut |f| view.draw(f));
-                }
                 if let Some(m) = side_view(view, who) {
                     m.exp_target = m.exp.saturating_add(amount);
                     animate_exp(ctx, view);
@@ -280,11 +369,6 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View) {
                     animate_exp(ctx, view);
                 }
             }
-            E::CaptureShakes(n) => {
-                for _ in 0..n {
-                    ctx.message("...the orb wobbles...", &mut |f| view.draw(f));
-                }
-            }
             _ => {}
         }
         if let Some(message) = text::describe(&GAME, &event) {
@@ -294,6 +378,30 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View) {
     // Messages leave the box drawn; tidy it before the next menu.
     ctx.ui.clear(MESSAGE_BOX);
     ctx.text.clear(MESSAGE_BOX);
+}
+
+/// The colour of a damaging move's name in the move menu: orange if it can't affect the foe
+/// (its types, or an ability that blocks the move's type), green if super effective, red if
+/// not very effective, otherwise cyan if it gets the same-type bonus. Status moves stay plain.
+fn move_colour(m: &MoveData, user: &SpeciesData, foe: &SpeciesData) -> Option<char> {
+    if m.category == Category::Status {
+        return None;
+    }
+    let t = m.typ?;
+    let blocked = matches!(GAME.ability(foe.ability).effect,
+        AbilityEffect::TypeImmunity { typ } if typ == t);
+    let eff = GAME.effectiveness(Some(t), foe.types);
+    if blocked || eff == 0 {
+        Some(gfx::ORANGE)
+    } else if eff > 4 {
+        Some(gfx::GREEN)
+    } else if eff < 4 {
+        Some(gfx::RED)
+    } else if user.types.contains(&t) {
+        Some(gfx::CYAN)
+    } else {
+        None
+    }
 }
 
 fn error_text(e: BattleError) -> &'static str {
@@ -337,6 +445,8 @@ fn choose_action(
             // SELECT marks a move and A on another swaps them, without using the turn.
             let mut start = 0;
             loop {
+                let user = GAME.species(battle.sides[PLAYER].active_mon().species);
+                let foe = GAME.species(battle.sides[OPPONENT].active_mon().species);
                 let options: Vec<String> = battle.sides[PLAYER]
                     .active_mon()
                     .moves
@@ -344,7 +454,10 @@ fn choose_action(
                     .flatten()
                     .map(|s| {
                         let m = GAME.move_data(s.id);
-                        format!("{} {}/{}", m.name, s.pp, m.pp)
+                        match move_colour(m, user, foe) {
+                            Some(c) => format!("{c}{}{} {}/{}", m.name, gfx::NORMAL, s.pp, m.pp),
+                            None => format!("{} {}/{}", m.name, s.pp, m.pp),
+                        }
                     })
                     .collect();
                 let menu = Menu::list(MESSAGE_BOX, &options)
@@ -401,6 +514,8 @@ pub struct BattleResult {
     pub outcome: Outcome,
     pub party: Vec<Mon>,
     pub caught: Option<Mon>,
+    /// Opposing species met, for the dex.
+    pub seen: Vec<engine::data::SpeciesId>,
 }
 
 /// Runs a battle to the end. Items used come out of `bag`.
@@ -422,6 +537,7 @@ pub fn run(
     let mut view = View {
         bg,
         sides: [None, None],
+        seen: Vec::new(),
     };
     let seed = ctx.frame_count.wrapping_mul(2_654_435_761) | 1;
     let mut battle = Battle::new(&GAME, kind, party, foes, seed);
@@ -429,8 +545,10 @@ pub fn run(
         ctx.message(&intro, &mut |f| view.draw(f));
     }
     let mut menu_pos = 0;
+    let mut opening = true;
     loop {
-        play_events(ctx, &mut battle, &mut view);
+        play_events(ctx, &mut battle, &mut view, opening);
+        opening = false;
         match battle.request() {
             Request::Ended(outcome) => {
                 ctx.clear_screen();
@@ -439,6 +557,7 @@ pub fn run(
                     outcome,
                     party: battle.into_player_party(),
                     caught,
+                    seen: core::mem::take(&mut view.seen),
                 };
             }
             Request::Action => {

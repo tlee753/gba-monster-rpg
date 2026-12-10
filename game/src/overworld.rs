@@ -6,7 +6,9 @@ use agb::{
     display::{
         GraphicsFrame, Priority,
         object::Object,
-        tiled::{InfiniteScrolledMap, RegularBackground, RegularBackgroundSize},
+        tiled::{
+            InfiniteScrolledMap, PartialUpdateStatus, RegularBackground, RegularBackgroundSize,
+        },
     },
     fixnum::vec2,
     input::Button,
@@ -15,14 +17,14 @@ use content::{GAME, MAPS, START};
 use engine::{
     battle::{BattleKind, Outcome},
     data::ItemEffect,
-    mon::{Mon, PARTY_SIZE},
+    mon::{MAX_LEVEL, Mon, PARTY_SIZE, Progress},
     rng::Rng,
     save::SaveData,
     world::{Facing, MapData, NpcKind},
 };
 
 use crate::{
-    battle,
+    battle, card, dex, evolve,
     gfx::{CHARACTERS, Ctx, Menu, Rect, TILESET},
     menus, naming,
     save::Saves,
@@ -30,8 +32,9 @@ use crate::{
 
 /// Where the player is drawn on screen (the camera follows them).
 const PLAYER_SCREEN: (i32, i32) = (112, 68);
-/// Frames to walk one tile.
+/// Frames to walk one tile, and to run one (B toggles running).
 const STEP_FRAMES: i32 = 8;
+const RUN_STEP_FRAMES: i32 = 4;
 
 fn facing_frame(f: Facing) -> usize {
     match f {
@@ -149,6 +152,36 @@ fn new_mon(species: u16, level: u8) -> Mon {
     Mon::new(&GAME, species, level)
 }
 
+/// Offers party member `index` each of `moves` in turn (asking which to forget when full).
+fn teach_moves(
+    ctx: &mut Ctx,
+    world: &mut World,
+    state: &mut SaveData,
+    index: usize,
+    moves: &[engine::data::MoveId],
+) {
+    // The scene only needs the player's position, so the party can be lent out.
+    let mut party = core::mem::take(&mut state.party);
+    for &id in moves {
+        menus::learn_move(ctx, &mut party[index], id, &mut |f| world.draw(state, f));
+    }
+    state.party = party;
+}
+
+/// Offers to evolve every party member whose level has reached its evolution.
+fn offer_evolutions(ctx: &mut Ctx, world: &mut World, state: &mut SaveData) {
+    let mut party = core::mem::take(&mut state.party);
+    for m in &mut party {
+        if let Some(into) = m.evolution(&GAME)
+            && evolve::offer(ctx, m, into, &mut |f| world.draw(state, f))
+        {
+            state.player.seen.insert(into);
+            state.player.caught.insert(into);
+        }
+    }
+    state.party = party;
+}
+
 /// After a battle: store the party, add a caught monster, handle losing.
 fn after_battle(
     ctx: &mut Ctx,
@@ -157,7 +190,12 @@ fn after_battle(
     result: battle::BattleResult,
 ) {
     state.party = result.party;
+    for &s in &result.seen {
+        state.player.seen.insert(s);
+    }
     if let Some(mut caught) = result.caught {
+        state.player.seen.insert(caught.species);
+        state.player.caught.insert(caught.species);
         let name = GAME.species(caught.species).name;
         if state.party.len() < PARTY_SIZE {
             caught.nickname = naming::offer_nickname(ctx, name, &mut |f| world.draw(state, f));
@@ -186,11 +224,11 @@ fn after_battle(
             ctx,
             world,
             state,
-            &[
-                "You hurried back to safety...",
-                "Your team has been healed.",
-            ],
+            &["You hurried back to safety. Your team was healed."],
         );
+    } else {
+        // Levels gained in battle can make a monster ready to evolve.
+        offer_evolutions(ctx, world, state);
     }
 }
 
@@ -200,13 +238,11 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
     match npc.kind {
         NpcKind::Talk => say(ctx, world, state, npc.lines),
         NpcKind::Healer => {
-            say(ctx, world, state, npc.lines);
             heal_party(state);
-            say(ctx, world, state, &["Your team is fully healed!"]);
+            say(ctx, world, state, &["Your team was healed."]);
         }
         NpcKind::GiveItem {
-            item,
-            count,
+            items,
             after_lines,
             flag,
         } => {
@@ -214,7 +250,11 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
                 say(ctx, world, state, after_lines);
             } else {
                 say(ctx, world, state, npc.lines);
-                state.bag.add(item, count);
+                let mut got: Vec<String> = Vec::new();
+                for &(item, count) in items {
+                    state.bag.add(item, count);
+                    got.push(format!("{count} {}", GAME.item(item).name));
+                }
                 if let Some(f) = flag {
                     state.flags.set(f);
                 }
@@ -222,7 +262,7 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
                     ctx,
                     world,
                     state,
-                    &[&format!("You received {count} {}!", GAME.item(item).name)],
+                    &[&format!("You received {}!", got.join(" and "))],
                 );
             }
         }
@@ -231,6 +271,7 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
             team,
             defeated_lines,
             flag,
+            badge,
         } => {
             if state.flags.get(flag) {
                 say(ctx, world, state, defeated_lines);
@@ -251,7 +292,18 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
             after_battle(ctx, world, state, result);
             if won {
                 state.flags.set(flag);
-                say(ctx, world, state, defeated_lines);
+                // Prize money: 20 per level of the trainer's team.
+                let prize: u32 = team.iter().map(|t| t.level as u32 * 20).sum();
+                state.player.money = state.player.money.saturating_add(prize);
+                let mut lines: Vec<String> =
+                    defeated_lines.iter().map(|l| String::from(*l)).collect();
+                lines.push(format!("You got ${prize} for winning."));
+                if let Some(b) = badge {
+                    state.player.badges |= 1 << b;
+                    lines.push(format!("You received the {}!", content::BADGES[b as usize]));
+                }
+                let refs: Vec<&str> = lines.iter().map(String::as_str).collect();
+                say(ctx, world, state, &refs);
             }
         }
     }
@@ -260,12 +312,12 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
 fn start_menu(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, saves: &mut Saves) {
     let mut pos = ctx.memory.start_menu;
     loop {
-        let options: Vec<String> = ["Team", "Bag", "Save", "Close"]
+        let options: Vec<String> = ["Team", "Bag", "Dex", "Card", "Save", "Close"]
             .iter()
             .map(|s| String::from(*s))
             .collect();
         let Some(choice) = ctx.choose(
-            &Menu::list(Rect::new(21, 0, 9, 10), &options)
+            &Menu::list(Rect::new(21, 0, 9, 14), &options)
                 .start_at(pos)
                 .cancellable(true),
             &mut |f| world.draw(state, f),
@@ -298,23 +350,67 @@ fn start_menu(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, saves: &mu
                 ) else {
                     continue;
                 };
-                if state.party[i].use_item(&GAME, item) {
-                    state.bag.take(item);
+                let level_up = matches!(GAME.item(item).effect, ItemEffect::LevelUp);
+                // Level-up items can be used several at once, up to the level cap.
+                let mut count = 1;
+                if level_up {
+                    let room = MAX_LEVEL.saturating_sub(state.party[i].level);
+                    let max = state.bag.count(item).min(room);
+                    if max > 1 {
+                        let prompt = format!("Use how many {}?", GAME.item(item).name);
+                        let Some(n) =
+                            menus::quantity(ctx, &prompt, max, &mut |f| world.draw(state, f))
+                        else {
+                            continue;
+                        };
+                        count = n;
+                    }
+                }
+                let mut used = 0;
+                // Moves reached on the way up, offered once the candies are used.
+                let mut new_moves = Vec::new();
+                if level_up {
+                    while used < count && state.party[i].level < MAX_LEVEL {
+                        let m = &mut state.party[i];
+                        for step in m.add_exp(&GAME, m.exp_to_next_level(&GAME)) {
+                            if let Progress::NewMove(id) = step {
+                                new_moves.push(id);
+                            }
+                        }
+                        state.bag.take(item);
+                        used += 1;
+                    }
+                } else {
+                    while used < count && state.party[i].use_item(&GAME, item) {
+                        state.bag.take(item);
+                        used += 1;
+                    }
+                }
+                if used > 0 {
                     let m = &state.party[i];
                     let name = m.name(&GAME);
-                    let used = format!("You used {} on {name}.", GAME.item(item).name);
-                    let grew = format!("{name} grew to Lv{}!", m.level);
-                    let lines: &[&str] = if matches!(GAME.item(item).effect, ItemEffect::LevelUp) {
-                        &[&used, &grew]
+                    let item_name = GAME.item(item).name;
+                    let used_line = if used == 1 {
+                        format!("You used {item_name} on {name}.")
                     } else {
-                        &[&used]
+                        format!("You used {used} {item_name} on {name}.")
+                    };
+                    let grew = format!("{name} grew to Lv{}!", m.level);
+                    let lines: &[&str] = if level_up {
+                        &[&used_line, &grew]
+                    } else {
+                        &[&used_line]
                     };
                     say(ctx, world, state, lines);
+                    teach_moves(ctx, world, state, i, &new_moves);
+                    offer_evolutions(ctx, world, state);
                 } else {
                     say(ctx, world, state, &["It won't have any effect."]);
                 }
             }
-            2 => {
+            2 => dex::show(ctx, &state.player),
+            3 => card::show(ctx, &state.player),
+            4 => {
                 let ok = saves.write(state);
                 ctx.clear_screen();
                 say(
@@ -338,13 +434,29 @@ fn start_menu(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, saves: &mu
 pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
     let mut world = World::new(state.map);
     let mut rng = Rng::new(ctx.frame_count | 1);
+    let mut running = false;
     ctx.clear_screen();
     loop {
         world.update_scroll(&state);
         ctx.present(&mut |f| world.draw(&state, f));
+        // After a warp the map takes some frames to fill in (the screen shows nothing until
+        // it's done). Hold everything until then, or a held direction keeps walking the player
+        // into the new map unseen.
+        if world.bg.partial_update_status() == PartialUpdateStatus::Continue {
+            continue;
+        }
 
+        // Checked before a step in progress returns early, so a press mid-step still counts.
+        if ctx.pressed(Button::B) {
+            running = !running;
+        }
         if world.walk > 0 {
-            world.walk -= 16 / STEP_FRAMES;
+            let frames = if running {
+                RUN_STEP_FRAMES
+            } else {
+                STEP_FRAMES
+            };
+            world.walk = (world.walk - 16 / frames).max(0);
             if world.walk > 0 {
                 continue;
             }

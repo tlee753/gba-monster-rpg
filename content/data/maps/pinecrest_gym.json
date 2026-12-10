@@ -1,0 +1,91 @@
+{
+  "name": "Pinecrest Gym",
+  "border": "M",
+  "layout": [
+    "MMMMMMMMMMMM",
+    "M::::::::::M",
+    "M::::::::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "MMMMM==MMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "leader",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Garrick",
+      "team": [
+        {
+          "species": "Pebblit",
+          "level": 12
+        },
+        {
+          "species": "Mossback",
+          "level": 12
+        },
+        {
+          "species": "Rivetail",
+          "level": 14
+        }
+      ],
+      "lines": [
+        "Garrick: So you climbed all the way to my gym.",
+        "Let's see if your team can crack stone!"
+      ],
+      "defeated_lines": [
+        "Garrick: Ha! You broke right through.",
+        "Take the Stone Badge. Summit Pass is yours to explore."
+      ],
+      "badge": "Stone Badge"
+    },
+    {
+      "character": "hiker",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Hiker Odo",
+      "team": [
+        {
+          "species": "Pebblit",
+          "level": 9
+        },
+        {
+          "species": "Brawnut",
+          "level": 10
+        }
+      ],
+      "lines": [
+        "Odo: Garrick trained me himself!"
+      ],
+      "defeated_lines": [
+        "Odo: The leader's much tougher than me."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "pinecrest",
+      "to_x": 14,
+      "to_y": 5
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "pinecrest",
+      "to_x": 14,
+      "to_y": 5
+    }
+  ]
+}

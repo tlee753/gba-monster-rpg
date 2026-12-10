@@ -9,9 +9,10 @@ use alloc::{string::String, vec::Vec};
 use agb::{
     display::{
         GraphicsFrame, Priority, Rgb,
-        font::{Font, Layout, LayoutSettings, RegularBackgroundTextRenderer},
+        font::{ChangeColour, Font, Layout, LayoutSettings, LetterGroup},
         tiled::{DynamicTile16, RegularBackground, RegularBackgroundSize, TileEffect, TileFormat},
     },
+    fixnum::{Vector2D, vec2},
     include_background_gfx, include_font,
     input::{Button, ButtonController},
 };
@@ -27,6 +28,10 @@ pub use bg::{battle_bg as BATTLE_BG, tileset as TILESET, ui as UI};
 
 include!(concat!(env!("OUT_DIR"), "/sprites.rs"));
 
+agb::include_aseprite!(mod portrait_sprite, "../assets/portrait.png");
+/// The player's picture on the player card (64x64, drawn by tools/artgen).
+pub static PORTRAIT: &agb::display::object::Tag = &portrait_sprite::PORTRAIT;
+
 pub static FONT: Font = include_font!("../assets/font/ark-pixel-10px-proportional-ja.ttf", 10);
 
 /// Background palette banks used by the (16-colour) text layer: normal text, the inverted
@@ -34,6 +39,18 @@ pub static FONT: Font = include_font!("../assets/font/ark-pixel-10px-proportiona
 pub const TEXT_PALETTE: u8 = 15;
 pub const SELECTED_PALETTE: u8 = 14;
 pub const MARKED_PALETTE: u8 = 13;
+
+/// Colour indices within a text palette bank.
+const TEXT_COLOUR: u32 = 1;
+const SHADOW_COLOUR: u32 = 2;
+/// Put these in a string to switch its colour: green, red, then back to the normal colour.
+pub const GREEN: char = ChangeColour::new(3).to_char();
+pub const RED: char = ChangeColour::new(4).to_char();
+pub const NORMAL: char = ChangeColour::new(TEXT_COLOUR).to_char();
+pub const GOLD: char = ChangeColour::new(5).to_char();
+pub const DIM: char = ChangeColour::new(6).to_char();
+pub const ORANGE: char = ChangeColour::new(7).to_char();
+pub const CYAN: char = ChangeColour::new(8).to_char();
 
 /// ui.png tile indices (see tools/artgen).
 pub mod ui_tile {
@@ -46,10 +63,7 @@ pub mod ui_tile {
     pub const BL: usize = 6;
     pub const B: usize = 7;
     pub const BR: usize = 8;
-    pub const BAR_GREEN: usize = 10;
-    pub const BAR_YELLOW: usize = 20;
-    pub const BAR_RED: usize = 30;
-    pub const BAR_CAP: usize = 19;
+    // 10..=38 and 50..=58 hold an older thin HP bar and exp bar, no longer used.
     pub const CLEAR: usize = 39;
     /// The rounded highlight behind a selected option: top row, then bottom row.
     pub const PILL_TL: usize = 40;
@@ -58,10 +72,21 @@ pub mod ui_tile {
     pub const PILL_BL: usize = 43;
     pub const PILL_B: usize = 44;
     pub const PILL_BR: usize = 45;
-    /// The thin experience bar, filled 0..=8 px.
-    pub const EXP: usize = 50;
-    /// Type badges: six tiles per type (top-left, top, top-right, then the bottom row).
-    pub const TYPE_BADGE: usize = 60;
+    /// The experience bar set into a box's bottom edge, filled 0..=8 px.
+    pub const EDGE_EXP: usize = 60;
+    /// The battle HP bar, two tiles tall: per colour (green, yellow, red), 9 top tiles filled
+    /// 0..=8 px, then 9 bottom tiles.
+    pub const BIG_HP: usize = 70;
+    /// Ten tiles per type: a badge (top-left, top, top-right, then the bottom row) and a
+    /// battle icon two tiles square (top-left, top-right, bottom-left, bottom-right).
+    pub const TYPE_BADGE: usize = 130;
+    /// After the type tiles (whose count depends on the game's types), the summary's stat
+    /// bars: this many colours from red to bright green, each a 4 px band filled 0..=8 px in
+    /// the top half of a tile (9 tiles), then the bottom half (9). Then the summary's blue exp
+    /// bar, 18 tiles laid out like `BIG_HP`.
+    pub const STAT_TIERS: usize = 6;
+    pub const TYPE_STRIDE: usize = 10;
+    pub const TYPE_ICON: usize = TYPE_BADGE + 6;
 }
 
 /// Type badges are this many tiles wide (and two tall).
@@ -108,6 +133,8 @@ pub struct Menu<'a> {
     pub frame: bool,
     /// Buttons that leave the menu with [`Pick::Button`].
     pub exit_on: &'a [Button],
+    /// Whether options are centred in their column (otherwise left-aligned).
+    pub centred: bool,
 }
 
 /// How a menu was left.
@@ -134,6 +161,14 @@ impl<'a> Menu<'a> {
             reorder: false,
             frame: true,
             exit_on: &[],
+            centred: false,
+        }
+    }
+
+    pub fn centred(self) -> Self {
+        Self {
+            centred: true,
+            ..self
         }
     }
 
@@ -179,17 +214,27 @@ fn new_layer(priority: Priority, format: TileFormat) -> RegularBackground {
 /// Window boxes, the cursor and HP bars, drawn from ui.png.
 pub struct UiLayer {
     pub bg: RegularBackground,
+    /// The background replaced by [`UiLayer::clear_all`], kept until the next commit.
+    old: Option<RegularBackground>,
 }
 
 impl UiLayer {
     fn new() -> Self {
         Self {
             bg: new_layer(Priority::P1, UI.tiles.format()),
+            old: None,
         }
     }
 
+    /// Clears the whole layer by starting a new background.
+    ///
+    /// The old one is kept until just before the next frame is committed. Dropping it at once
+    /// would free its screenblock while the screen still shows it, and the next text drawn
+    /// could be given that memory, showing up as garbage (a black box in the top-left corner)
+    /// until the frame is committed.
     pub fn clear_all(&mut self) {
-        self.bg = new_layer(Priority::P1, UI.tiles.format());
+        let old = core::mem::replace(&mut self.bg, new_layer(Priority::P1, UI.tiles.format()));
+        self.old.get_or_insert(old);
     }
 
     pub fn set(&mut self, x: i32, y: i32, tile: usize) {
@@ -226,29 +271,76 @@ impl UiLayer {
         }
     }
 
-    /// An 8-tile HP bar (two caps and 48 pixels of fill) starting at tile `(x, y)`.
-    pub fn hp_bar(&mut self, x: i32, y: i32, hp: u16, max: u16) {
+    /// The battle HP bar: `w` tiles wide and two tall from tile `(x, y)`, with no frame. Its
+    /// fill is 12 px tall, leaving room for text inside.
+    pub fn big_hp_bar(&mut self, x: i32, y: i32, w: i32, hp: u16, max: u16) {
         let max = max.max(1) as i32;
         let hp = hp as i32;
-        let px = if hp > 0 { (hp * 48 / max).max(1) } else { 0 };
+        let px = if hp > 0 { (hp * w * 8 / max).max(1) } else { 0 };
         let colour = if hp * 2 > max {
-            ui_tile::BAR_GREEN
+            0
         } else if hp * 5 > max {
-            ui_tile::BAR_YELLOW
+            1
         } else {
-            ui_tile::BAR_RED
+            2
         };
-        self.set(x, y, ui_tile::BAR_CAP);
-        for i in 0..6 {
-            self.set(x + 1 + i, y, colour + (px - i * 8).clamp(0, 8) as usize);
-        }
-        self.set(x + 7, y, ui_tile::BAR_CAP);
+        self.tall_bar(x, y, w, ui_tile::BIG_HP + colour * 18, px);
     }
 
-    /// An 8-tile (64 pixel) experience bar starting at tile `(x, y)`, filled `px` pixels.
-    pub fn exp_bar(&mut self, x: i32, y: i32, px: i32) {
-        for i in 0..8 {
-            self.set(x + i, y, ui_tile::EXP + (px - i * 8).clamp(0, 8) as usize);
+    /// First tile of the summary's stat bars, which follow the type tiles.
+    fn stat_bar_tiles() -> usize {
+        ui_tile::TYPE_BADGE + ui_tile::TYPE_STRIDE * content::GAME.types.len()
+    }
+
+    /// A summary stat bar: a 4 px band `w` tiles long whose top is at pixel row `band_y` (a
+    /// multiple of 4), filled to `value` out of `max` over a grey track, coloured from red
+    /// (low) to bright green (high).
+    pub fn stat_bar(&mut self, x: i32, band_y: i32, w: i32, value: u32, max: u32) {
+        let max = max.max(1);
+        let px = ((value.min(max) * w as u32 * 8 / max) as i32).max(1);
+        let tier = (value as usize * ui_tile::STAT_TIERS / (max as usize + 1))
+            .min(ui_tile::STAT_TIERS - 1);
+        let half = (band_y.rem_euclid(8) / 4) as usize;
+        let first = Self::stat_bar_tiles() + tier * 18 + half * 9;
+        for i in 0..w {
+            self.set(x + i, band_y / 8, first + (px - i * 8).clamp(0, 8) as usize);
+        }
+    }
+
+    /// The summary's exp bar: like [`UiLayer::big_hp_bar`] but blue, filled `px` pixels.
+    pub fn big_exp_bar(&mut self, x: i32, y: i32, w: i32, px: i32) {
+        let first = Self::stat_bar_tiles() + 18 * ui_tile::STAT_TIERS;
+        self.tall_bar(x, y, w, first, px);
+    }
+
+    /// A two-tile-tall bar filled `px` pixels, from 18 tiles: the top row filled 0..=8 px,
+    /// then the bottom row.
+    fn tall_bar(&mut self, x: i32, y: i32, w: i32, first: usize, px: i32) {
+        for i in 0..w {
+            let fill = (px - i * 8).clamp(0, 8) as usize;
+            self.set(x + i, y, first + fill);
+            self.set(x + i, y + 1, first + 9 + fill);
+        }
+    }
+
+    /// A type's battle icon (two tiles wide and two tall: a 12 px rounded square with a
+    /// symbol) at tile `(x, y)`.
+    pub fn type_icon(&mut self, x: i32, y: i32, t: engine::data::TypeId) {
+        let i = ui_tile::TYPE_ICON + ui_tile::TYPE_STRIDE * t as usize;
+        self.set(x, y, i);
+        self.set(x + 1, y, i + 1);
+        self.set(x, y + 1, i + 2);
+        self.set(x + 1, y + 1, i + 3);
+    }
+
+    /// An experience bar `w` tiles wide set into the bottom edge of a box, filled `px` pixels.
+    pub fn edge_exp_bar(&mut self, x: i32, y: i32, w: i32, px: i32) {
+        self.bar(x, y, w, ui_tile::EDGE_EXP, px);
+    }
+
+    fn bar(&mut self, x: i32, y: i32, w: i32, first: usize, px: i32) {
+        for i in 0..w {
+            self.set(x + i, y, first + (px - i * 8).clamp(0, 8) as usize);
         }
     }
 }
@@ -257,7 +349,13 @@ impl UiLayer {
 /// a rectangle frees the text inside it.
 pub struct TextLayer {
     pub bg: RegularBackground,
+    /// The background replaced by [`TextLayer::clear_all`], kept until the next commit.
+    old: Option<RegularBackground>,
     items: Vec<TextItem>,
+    /// Text that has been cleared but may still be on screen. Its glyph tiles are freed just
+    /// before the next frame is committed, when nothing else can be drawn into them while the
+    /// old frame still shows them.
+    retired: Vec<TextItem>,
     blank: DynamicTile16,
 }
 
@@ -265,12 +363,117 @@ pub struct TextLayer {
 /// tiles), and how to draw it again if a neighbour damages it.
 struct TextItem {
     area: Rect,
-    _renderer: RegularBackgroundTextRenderer,
+    _renderer: TextRenderer,
     redraw: Option<Redraw>,
+}
+
+/// Draws laid-out text onto a background, like agb's `RegularBackgroundTextRenderer` (which
+/// this follows), but with a shadow one pixel right, one down and one diagonally. agb's own
+/// drop shadow is only the diagonal, which leaves one-pixel notches where it doesn't touch
+/// the letters.
+pub struct TextRenderer {
+    origin: Vector2D<i32>,
+    palette_id: u8,
+    /// The glyph tiles this text owns, by tile row and column from the origin's tile.
+    tiles: Vec<Vec<Option<DynamicTile16>>>,
+}
+
+impl TextRenderer {
+    pub fn new(origin: (i32, i32), palette_id: u8) -> Self {
+        Self {
+            origin: vec2(origin.0, origin.1),
+            palette_id,
+            tiles: Vec::new(),
+        }
+    }
+
+    pub fn show(&mut self, bg: &mut RegularBackground, group: &LetterGroup) {
+        self.show_offset(bg, group, 0);
+    }
+
+    /// [`TextRenderer::show`], `dy` pixels lower (to put several layouts in one renderer).
+    pub fn show_offset(&mut self, bg: &mut RegularBackground, group: &LetterGroup, dy: i32) {
+        let inner = vec2(
+            self.origin.x.rem_euclid(8),
+            self.origin.y.rem_euclid(8) + dy,
+        );
+        let strips: Vec<(Vector2D<i32>, u32)> = group
+            .pixels_packed()
+            .map(|(p, px)| (p + inner + group.position(), px))
+            .collect();
+        // All of the group's shadow first, so it never covers its own letters.
+        for &(pos, px) in &strips {
+            let shadow = set_nibbles(px) * SHADOW_COLOUR;
+            for d in [vec2(1, 0), vec2(0, 1), vec2(1, 1)] {
+                self.blit(bg, pos + d, shadow);
+            }
+        }
+        for &(pos, px) in &strips {
+            self.blit(bg, pos, px);
+        }
+    }
+
+    /// Draws 8 packed pixels with their left edge at `pos` (relative to the origin's tile).
+    fn blit(&mut self, bg: &mut RegularBackground, pos: Vector2D<i32>, px: u32) {
+        let (x, y) = (pos.x / 8, pos.y / 8);
+        let shift = pos.x.rem_euclid(8) * 4;
+        let row_in_tile = pos.y.rem_euclid(8) as usize;
+        if px << shift != 0 {
+            overlay(
+                &mut self.tile(bg, x, y).data_mut()[row_in_tile],
+                px << shift,
+            );
+        }
+        if shift > 0 && px >> (32 - shift) != 0 {
+            overlay(
+                &mut self.tile(bg, x + 1, y).data_mut()[row_in_tile],
+                px >> (32 - shift),
+            );
+        }
+    }
+
+    /// The glyph tile at `(col, row)` from the origin's tile, put on the background the first
+    /// time something is drawn in it. Only tiles with pixels in them are claimed, so text
+    /// never blanks out a neighbour's tiles with empty ones.
+    fn tile(&mut self, bg: &mut RegularBackground, col: i32, row: i32) -> &mut DynamicTile16 {
+        let (c, r) = (col as usize, row as usize);
+        if self.tiles.len() <= r {
+            self.tiles.resize_with(r + 1, Vec::new);
+        }
+        let cells = &mut self.tiles[r];
+        if cells.len() <= c {
+            cells.resize_with(c + 1, || None);
+        }
+        let origin_tile = vec2(self.origin.x / 8, self.origin.y / 8);
+        let palette = self.palette_id;
+        cells[c].get_or_insert_with(|| {
+            let tile = DynamicTile16::new().fill_with(0);
+            bg.set_tile_dynamic16(
+                vec2(col, row) + origin_tile,
+                &tile,
+                TileEffect::default().palette(palette),
+            );
+            tile
+        })
+    }
+}
+
+/// 1 in every nibble of `px` that isn't 0 (a mask of the pixels drawn), as in agb's blitter.
+fn set_nibbles(px: u32) -> u32 {
+    let hi = px & 0x8888_8888;
+    let lo = px & 0x7777_7777;
+    (hi | ((lo + 0x7777_7777) & 0x8888_8888)) >> 3
+}
+
+/// Writes the pixels of `src` that aren't 0 over `target`.
+fn overlay(target: &mut u32, src: u32) {
+    let mask = set_nibbles(src) * 0xf;
+    *target = (*target & !mask) | src;
 }
 
 struct Redraw {
     palette: u8,
+    area: Rect,
     x: i32,
     y: i32,
     w: i32,
@@ -282,25 +485,33 @@ impl TextLayer {
     fn new() -> Self {
         Self {
             bg: new_layer(Priority::P0, TileFormat::FourBpp),
+            old: None,
             items: Vec::new(),
+            retired: Vec::new(),
             blank: DynamicTile16::new().fill_with(0),
         }
     }
 
+    /// Clears the whole layer by starting a new background. The old background and the text's
+    /// glyph tiles are kept until the next commit, as in [`UiLayer::clear_all`].
     pub fn clear_all(&mut self) {
-        self.bg = new_layer(Priority::P0, TileFormat::FourBpp);
-        self.items.clear();
+        let old = core::mem::replace(&mut self.bg, new_layer(Priority::P0, TileFormat::FourBpp));
+        self.old.get_or_insert(old);
+        self.retired.append(&mut self.items);
     }
 
     pub fn clear(&mut self, r: Rect) {
         let mut dropped = Vec::new();
-        self.items.retain(|item| {
-            let hit = item.area.overlaps(&r);
-            if hit {
+        let mut i = 0;
+        while i < self.items.len() {
+            if self.items[i].area.overlaps(&r) {
+                let item = self.items.swap_remove(i);
                 dropped.push(item.area);
+                self.retired.push(item);
+            } else {
+                i += 1;
             }
-            !hit
-        });
+        }
         dropped.push(r);
         for area in dropped {
             for y in area.y..area.y + area.h {
@@ -315,8 +526,7 @@ impl TextLayer {
     fn settings(width: i32) -> LayoutSettings {
         LayoutSettings::new()
             .with_max_line_length(width)
-            .with_palette_index(1)
-            .with_drop_shadow(2)
+            .with_palette_index(TEXT_COLOUR as u8)
             .with_max_group_width(16)
     }
 
@@ -332,7 +542,7 @@ impl TextLayer {
     /// Width in pixels of `text` on one line, including the drop shadow.
     pub fn width(text: &str) -> i32 {
         Layout::new(&Self::padded(text), &FONT, &Self::settings(1000))
-            .map(|g| g.position().x + g.bounds().x)
+            .map(|g| g.position().x + g.bounds().x + 1)
             .max()
             .unwrap_or(0)
     }
@@ -353,9 +563,43 @@ impl TextLayer {
 
     /// [`TextLayer::print`] in another palette bank.
     pub fn print_in(&mut self, palette: u8, x: i32, y: i32, w: i32, h: i32, text: &str) {
-        let area = Self::area(x, y, w, h);
+        self.print_owning(palette, Self::area(x, y, w, h), x, y, w, h, text);
+    }
+
+    /// Prints `lines` one under another, `pitch` pixels apart, as one piece of text. Lines
+    /// closer than 16 px share tile rows, which separate prints would clear for each other.
+    pub fn print_lines(&mut self, x: i32, y: i32, w: i32, pitch: i32, lines: &[&str]) {
+        let area = Self::area(x, y, w, pitch * lines.len() as i32);
         self.clear(area);
-        let mut renderer = RegularBackgroundTextRenderer::new((x, y), palette);
+        let mut renderer = TextRenderer::new((x, y), TEXT_PALETTE);
+        for (i, line) in lines.iter().enumerate() {
+            for group in Layout::new(&Self::padded(line), &FONT, &Self::settings(w)) {
+                renderer.show_offset(&mut self.bg, &group, i as i32 * pitch);
+            }
+        }
+        self.items.push(TextItem {
+            area,
+            _renderer: renderer,
+            redraw: None,
+        });
+    }
+
+    /// [`TextLayer::print_in`], owning the tiles in `area` rather than those under its line
+    /// box: for text nudged a few pixels into a row it mustn't clear, when its pixels don't
+    /// reach that row.
+    #[allow(clippy::too_many_arguments)]
+    pub fn print_owning(
+        &mut self,
+        palette: u8,
+        area: Rect,
+        x: i32,
+        y: i32,
+        w: i32,
+        h: i32,
+        text: &str,
+    ) {
+        self.clear(area);
+        let mut renderer = TextRenderer::new((x, y), palette);
         for group in Layout::new(&Self::padded(text), &FONT, &Self::settings(w)) {
             renderer.show(&mut self.bg, &group);
         }
@@ -375,6 +619,7 @@ impl TextLayer {
             _renderer: renderer,
             redraw: Some(Redraw {
                 palette,
+                area,
                 x,
                 y,
                 w,
@@ -384,10 +629,12 @@ impl TextLayer {
         });
         let mut redraws = Vec::new();
         for i in damaged.into_iter().rev() {
-            redraws.extend(self.items.remove(i).redraw);
+            let mut item = self.items.remove(i);
+            redraws.extend(item.redraw.take());
+            self.retired.push(item);
         }
         for r in redraws {
-            self.print_in(r.palette, r.x, r.y, r.w, r.h, &r.text);
+            self.print_owning(r.palette, r.area, r.x, r.y, r.w, r.h, &r.text);
         }
     }
 }
@@ -437,6 +684,37 @@ impl<'g> Ctx<'g> {
             Rgb::new(248, 204, 72).into(),
         );
         gfx.set_background_palette_colour(MARKED_PALETTE as usize, 2, Rgb::new(8, 10, 16).into());
+        // Coloured words (see GREEN, RED, GOLD and DIM): bright on dark windows, deeper on the
+        // light highlight.
+        let colours = [
+            (
+                TEXT_PALETTE,
+                [
+                    (104, 224, 112),
+                    (248, 104, 96),
+                    (248, 204, 72),
+                    (88, 96, 120),
+                    (248, 152, 56),
+                    (96, 216, 232),
+                ],
+            ),
+            (
+                SELECTED_PALETTE,
+                [
+                    (24, 136, 56),
+                    (192, 40, 40),
+                    (176, 120, 0),
+                    (128, 136, 160),
+                    (200, 96, 0),
+                    (0, 128, 160),
+                ],
+            ),
+        ];
+        for (bank, list) in colours {
+            for (k, (r, g, b)) in list.into_iter().enumerate() {
+                gfx.set_background_palette_colour(bank as usize, 3 + k, Rgb::new(r, g, b).into());
+            }
+        }
         Self {
             gfx,
             input: ButtonController::new(),
@@ -454,6 +732,11 @@ impl<'g> Ctx<'g> {
         scene(&mut frame);
         self.ui.bg.show(&mut frame);
         self.text.bg.show(&mut frame);
+        // Free what the last frame showed but this one doesn't. Nothing allocates video memory
+        // between here and the commit, after which the screen no longer shows it.
+        self.ui.old = None;
+        self.text.old = None;
+        self.text.retired.clear();
         frame.commit();
         self.input.update();
         self.frame_count = self.frame_count.wrapping_add(1);
@@ -486,7 +769,7 @@ impl<'g> Ctx<'g> {
         let (x, y) = r.text_origin();
         let w = r.w * 8 - 20;
         let mut layout = Layout::new(&TextLayer::padded(text), &FONT, &TextLayer::settings(w));
-        let mut renderer = RegularBackgroundTextRenderer::new((x, y), TEXT_PALETTE);
+        let mut renderer = TextRenderer::new((x, y), TEXT_PALETTE);
         let mut instant = false;
         loop {
             let mut done = false;
@@ -544,7 +827,12 @@ impl<'g> Ctx<'g> {
 
     /// A type badge, [`BADGE_W`] tiles wide and two tall, with the type's name on it.
     pub fn type_badge(&mut self, tx: i32, ty: i32, t: engine::data::TypeId) {
-        let base = ui_tile::TYPE_BADGE + 6 * t as usize;
+        self.type_badge_raised(tx, ty, t, 0);
+    }
+
+    /// [`Ctx::type_badge`] with its name `raise` pixels higher.
+    pub fn type_badge_raised(&mut self, tx: i32, ty: i32, t: engine::data::TypeId, raise: i32) {
+        let base = ui_tile::TYPE_BADGE + ui_tile::TYPE_STRIDE * t as usize;
         for dx in 0..BADGE_W {
             let col = if dx == 0 {
                 0
@@ -559,7 +847,16 @@ impl<'g> Ctx<'g> {
         let name = content::GAME.types[t as usize].name;
         let w = TextLayer::width(name);
         let inset = ((BADGE_W * 8 - w) / 2).max(0);
-        self.text.print(tx * 8 + inset, ty * 8, w + 2, 12, name);
+        let area = Rect::new(tx, ty, BADGE_W, 2);
+        self.text.print_owning(
+            TEXT_PALETTE,
+            area,
+            tx * 8 + inset,
+            ty * 8 - raise,
+            w + 2,
+            12,
+            name,
+        );
     }
 
     /// Shows `menu` until an option is chosen or it is left another way. `on_cursor` runs
@@ -580,6 +877,7 @@ impl<'g> Ctx<'g> {
             reorder,
             frame,
             exit_on,
+            centred,
         } = *menu;
         if frame {
             self.ui.draw_box(r);
@@ -603,8 +901,15 @@ impl<'g> Ctx<'g> {
             } else {
                 TEXT_PALETTE
             };
-            ctx.text
-                .print_in(palette, tx * 8 + 6, ty * 8, col_w - 10, 12, &options[i]);
+            if centred {
+                let w = TextLayer::width(&options[i]);
+                let x = tx * 8 + (tiles_wide * 8 - w) / 2;
+                ctx.text
+                    .print_in(palette, x, ty * 8, w + 2, 12, &options[i]);
+            } else {
+                ctx.text
+                    .print_in(palette, tx * 8 + 6, ty * 8, col_w - 10, 12, &options[i]);
+            }
         };
         let n = options.len();
         let mut cursor = start.min(n.saturating_sub(1));
@@ -668,17 +973,4 @@ impl<'g> Ctx<'g> {
             }
         }
     }
-}
-
-/// Text helpers shared by menus.
-pub fn mon_line(m: &engine::mon::Mon) -> String {
-    let data = &content::GAME;
-    let status = m.status.map_or("", engine::text::status_label);
-    alloc::format!(
-        "{}  Lv{}  {}/{} {status}",
-        m.name(data),
-        m.level,
-        m.hp,
-        m.max_hp(data)
-    )
 }

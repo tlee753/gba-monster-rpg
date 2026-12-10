@@ -94,6 +94,7 @@ pub static DATA: GameData = GameData {
                 (9, DOUBLE_HIT),
             ],
             sprite: 0,
+            evolves: None,
         },
         SpeciesData {
             name: "Sproutle",
@@ -105,6 +106,10 @@ pub static DATA: GameData = GameData {
             growth: Growth::Medium,
             learnset: &[(1, TACKLE), (1, VINE), (4, SLEEP_DUST), (6, LEECH)],
             sprite: 1,
+            evolves: Some(Evolution {
+                level: 8,
+                into: WISP,
+            }),
         },
         SpeciesData {
             name: "Wisp",
@@ -116,6 +121,7 @@ pub static DATA: GameData = GameData {
             growth: Growth::Fast,
             learnset: &[(1, GROWL)],
             sprite: 2,
+            evolves: None,
         },
     ],
     moves: &[

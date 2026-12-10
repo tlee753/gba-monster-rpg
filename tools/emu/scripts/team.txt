@@ -2,6 +2,9 @@
 wait 30
 press A
 wait 60
+# Keep the default player name.
+press START
+wait 60
 shot 01_nickname_prompt
 press A
 wait 30

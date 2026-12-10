@@ -5,12 +5,41 @@ use alloc::vec::Vec;
 use crate::{
     data::{GameData, Status},
     mon::{MAX_MOVES, Mon, MoveSlot, NAME_LEN, Name, PARTY_SIZE},
-    world::{Bag, Facing, Flags},
+    world::{Bag, Facing, Flags, SpeciesSet},
 };
 
 const MAGIC: &[u8; 4] = b"MRPG";
-/// Version 2 added nicknames. Version 1 saves still load.
-const VERSION: u8 = 2;
+/// Version 2 added nicknames; version 3 added the player record. Older saves still load.
+const VERSION: u8 = 3;
+
+/// The player's own details, for the player card and the dex.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Player {
+    /// Empty until the player is named (saves from before version 3).
+    pub name: Name,
+    pub money: u32,
+    /// One bit per badge.
+    pub badges: u8,
+    pub seen: SpeciesSet,
+    pub caught: SpeciesSet,
+}
+
+impl Player {
+    /// A player who has seen and caught just the species in `party` (for a new game, and for
+    /// saves from before the dex existed).
+    pub fn from_party(party: &[Mon]) -> Self {
+        let mut p = Self::default();
+        for m in party {
+            p.seen.insert(m.species);
+            p.caught.insert(m.species);
+        }
+        p
+    }
+
+    pub fn badge_count(&self) -> u32 {
+        self.badges.count_ones()
+    }
+}
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SaveData {
@@ -21,6 +50,7 @@ pub struct SaveData {
     pub party: Vec<Mon>,
     pub bag: Bag,
     pub flags: Flags,
+    pub player: Player,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -66,9 +96,7 @@ impl SaveData {
         out.push(self.party.len() as u8);
         for mon in &self.party {
             out.extend_from_slice(&mon.species.to_le_bytes());
-            let name = mon.nickname.as_str().as_bytes();
-            out.push(name.len() as u8);
-            out.extend_from_slice(name);
+            write_name(&mut out, mon.nickname);
             out.push(mon.level);
             out.extend_from_slice(&mon.exp.to_le_bytes());
             out.extend_from_slice(&mon.hp.to_le_bytes());
@@ -90,6 +118,13 @@ impl SaveData {
             out.push(*count);
         }
         for word in self.flags.0 {
+            out.extend_from_slice(&word.to_le_bytes());
+        }
+        let p = &self.player;
+        write_name(&mut out, p.name);
+        out.extend_from_slice(&p.money.to_le_bytes());
+        out.push(p.badges);
+        for word in p.seen.0.iter().chain(&p.caught.0) {
             out.extend_from_slice(&word.to_le_bytes());
         }
         let checksum = out
@@ -129,23 +164,7 @@ impl SaveData {
             if species as usize >= data.species.len() {
                 return Err(LoadError::Corrupt);
             }
-            let nickname = if version >= 2 {
-                let len = r.u8()? as usize;
-                if len > NAME_LEN {
-                    return Err(LoadError::Corrupt);
-                }
-                let mut bytes = [0u8; NAME_LEN];
-                for b in &mut bytes[..len] {
-                    *b = r.u8()?;
-                }
-                let name = Name::new(core::str::from_utf8(&bytes[..len]).unwrap_or(""));
-                if name.as_str().len() != len {
-                    return Err(LoadError::Corrupt);
-                }
-                name
-            } else {
-                Name::EMPTY
-            };
+            let nickname = if version >= 2 { r.name()? } else { Name::EMPTY };
             let level = r.u8()?;
             let exp = r.u32()?;
             let hp = r.u16()?;
@@ -187,6 +206,20 @@ impl SaveData {
         for word in &mut flags.0 {
             *word = r.u32()?;
         }
+        let player = if version >= 3 {
+            let mut p = Player {
+                name: r.name()?,
+                money: r.u32()?,
+                badges: r.u8()?,
+                ..Player::default()
+            };
+            for word in p.seen.0.iter_mut().chain(&mut p.caught.0) {
+                *word = r.u32()?;
+            }
+            p
+        } else {
+            Player::from_party(&party)
+        };
         let body_end = r.pos;
         let checksum = r.u16()?;
         let expected = bytes[..body_end]
@@ -203,8 +236,15 @@ impl SaveData {
             party,
             bag,
             flags,
+            player,
         })
     }
+}
+
+fn write_name(out: &mut Vec<u8>, name: Name) {
+    let bytes = name.as_str().as_bytes();
+    out.push(bytes.len() as u8);
+    out.extend_from_slice(bytes);
 }
 
 struct Reader<'a> {
@@ -232,5 +272,21 @@ impl Reader<'_> {
     }
     fn u32(&mut self) -> Result<u32, LoadError> {
         Ok(u32::from_le_bytes(self.take()?))
+    }
+    /// A length byte, then that many bytes of name.
+    fn name(&mut self) -> Result<Name, LoadError> {
+        let len = self.u8()? as usize;
+        if len > NAME_LEN {
+            return Err(LoadError::Corrupt);
+        }
+        let mut bytes = [0u8; NAME_LEN];
+        for b in &mut bytes[..len] {
+            *b = self.u8()?;
+        }
+        let name = Name::new(core::str::from_utf8(&bytes[..len]).unwrap_or(""));
+        if name.as_str().len() != len {
+            return Err(LoadError::Corrupt);
+        }
+        Ok(name)
     }
 }

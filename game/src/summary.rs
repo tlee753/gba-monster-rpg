@@ -1,6 +1,7 @@
 //! A party member's summary: info and ability, stats, and moves (which can be reordered).
 //!
-//! Tabs in the top-right corner show the page. LEFT/RIGHT change page; L/R (and UP/DOWN outside the moves page) change monster; B leaves.
+//! A row of tabs along the top shows the page. LEFT/RIGHT change page; L/R (and UP/DOWN
+//! outside the moves page) change monster; B leaves.
 //! On the moves page, SELECT marks a move and A on another swaps them.
 
 use alloc::{format, string::String, vec::Vec};
@@ -22,8 +23,10 @@ use crate::gfx::{
 
 const TOP: Rect = Rect::new(0, 0, 30, 10);
 const BOTTOM: Rect = Rect::new(0, 10, 30, 10);
-/// Where the info beside the sprite starts, in pixels.
+/// Where the info beside the sprite starts, in pixels (tile column 10).
 const INFO_X: i32 = 84;
+/// The right edge of the text beside the sprite, in pixels.
+const INFO_RIGHT: i32 = 232;
 /// Text rows in the bottom box, in pixels (one per two tile rows).
 const LINES: [i32; 4] = [88, 104, 120, 136];
 
@@ -46,15 +49,18 @@ impl Page {
     }
 }
 
-/// The page tabs, stacked down the top-right corner; the current one is highlighted.
-const TABS_X: i32 = 23;
+/// The page tabs, side by side along the top beside the sprite, in the order LEFT/RIGHT
+/// visit them; the current one is highlighted.
+const TABS_X: i32 = 10;
+const TABS_Y: i32 = 1;
 const TABS_W: i32 = 6;
 
 fn draw_tabs(ctx: &mut Ctx, current: Page) {
     for (k, page) in PAGES.into_iter().enumerate() {
-        let ty = 1 + 2 * k as i32;
+        let tx = TABS_X + k as i32 * TABS_W;
+        let ty = TABS_Y;
         let selected = page == current;
-        ctx.highlight(TABS_X, ty, TABS_W, selected);
+        ctx.highlight(tx, ty, TABS_W, selected);
         let palette = if selected {
             SELECTED_PALETTE
         } else {
@@ -63,7 +69,7 @@ fn draw_tabs(ctx: &mut Ctx, current: Page) {
         let w = TextLayer::width(page.title());
         ctx.text.print_in(
             palette,
-            TABS_X * 8 + (TABS_W * 8 - w) / 2,
+            tx * 8 + (TABS_W * 8 - w) / 2,
             ty * 8,
             w + 2,
             12,
@@ -89,17 +95,31 @@ fn nav_for(b: Button) -> Nav {
     }
 }
 
-/// Pixels of a 64-pixel exp bar filled towards the next level.
-fn exp_px(m: &Mon) -> i32 {
+/// The HP bar (two tiles tall, numbers inside) and the exp bar (set into the top box's bottom
+/// edge) run from beside the sprite to the box's right edge.
+const BAR_X: i32 = 10;
+const BAR_W: i32 = TOP.w - 1 - BAR_X;
+const HP_Y: i32 = 7;
+/// Base stats fill their bar at this value.
+const STAT_MAX: u32 = 150;
+/// The stats page's rows: the first one's top, the gap between them in pixels (12, so all six
+/// fit), and the tile column the bars start in.
+const STAT_Y: i32 = 80;
+const STAT_PITCH: i32 = 12;
+const STAT_BAR_X: i32 = 11;
+
+/// Pixels of a `w`-pixel exp bar filled towards the next level.
+fn exp_px(m: &Mon, w: i32) -> i32 {
     if m.level >= MAX_LEVEL {
-        return 64;
+        return w;
     }
     let growth = GAME.species(m.species).growth;
     let (base, next) = (
         exp_for_level(growth, m.level),
         exp_for_level(growth, m.level + 1),
     );
-    (m.exp.saturating_sub(base) as u64 * 64 / (next - base).max(1) as u64).min(64) as i32
+    (m.exp.saturating_sub(base) as u64 * w as u64 / (next - base).max(1) as u64).min(w as u64)
+        as i32
 }
 
 fn draw_header(ctx: &mut Ctx, m: &Mon, page: Page) {
@@ -107,27 +127,39 @@ fn draw_header(ctx: &mut Ctx, m: &Mon, page: Page) {
     ctx.ui.draw_box(TOP);
     ctx.ui.draw_box(BOTTOM);
     let sp = GAME.species(m.species);
-    // Everything above the HP bar stops short of the tabs (tile column 23).
-    ctx.text.print(INFO_X, 8, 88, 12, m.name(&GAME));
     draw_tabs(ctx, page);
+    // Under the tabs: the name (with the species after a nickname, if it fits), and the level
+    // and status at the right.
     let status = m.status.map_or("", text::status_label);
-    ctx.text.print(
-        INFO_X,
-        24,
-        96,
-        12,
-        &format!("{}  Lv{}  {status}", sp.name, m.level),
-    );
+    let level = if status.is_empty() {
+        format!("{}", m.level)
+    } else {
+        format!("{status}  {}", m.level)
+    };
+    let level_w = TextLayer::width(&level);
+    let level_x = (INFO_RIGHT - level_w) & !7;
+    let name_w = level_x - 8 - INFO_X;
+    let mut name = String::from(m.name(&GAME));
+    if !m.nickname.is_empty() {
+        let both = format!("{name}  ({})", sp.name);
+        if TextLayer::width(&both) <= name_w {
+            name = both;
+        }
+    }
+    ctx.text.print(INFO_X, 24, name_w, 12, &name);
+    ctx.text.print(level_x, 24, level_w + 2, 12, &level);
     if page == Page::Moves {
         return;
     }
     for (k, &t) in sp.types.iter().enumerate() {
-        ctx.type_badge(10 + k as i32 * (BADGE_W + 1), 5, t);
+        ctx.type_badge_raised(10 + k as i32 * (BADGE_W + 1), 5, t, 1);
     }
     let max = m.max_hp(&GAME);
-    ctx.ui.hp_bar(10, 7, m.hp, max);
-    ctx.text.print(152, 57, 60, 12, &format!("{}/{max}", m.hp));
-    ctx.ui.exp_bar(10, 8, exp_px(m));
+    ctx.ui.big_hp_bar(BAR_X, HP_Y, BAR_W, m.hp, max);
+    let hp = format!("{}/{max}", m.hp);
+    let w = TextLayer::width(&hp);
+    ctx.text
+        .print((BAR_X + BAR_W) * 8 - w - 2, HP_Y * 8, w + 2, 12, &hp);
 }
 
 fn draw_info(ctx: &mut Ctx, m: &Mon) {
@@ -135,14 +167,18 @@ fn draw_info(ctx: &mut Ctx, m: &Mon) {
     ctx.text
         .print(10, LINES[0], 210, 12, &format!("Ability: {}", ability.name));
     ctx.text.print(10, LINES[1], 210, 28, ability.description);
+    // Along the bottom, the exp bar (blue, like the HP bar) with the exp still needed for the
+    // next level inside it at the right.
+    let (x, y, w) = (BOTTOM.x + 1, LINES[3] / 8, BOTTOM.w - 2);
+    ctx.ui.big_exp_bar(x, y, w, exp_px(m, w * 8));
     let next = if m.level >= MAX_LEVEL {
-        String::from("Max level")
+        String::from("Max")
     } else {
-        format!("Next level: {}", m.exp_to_next_level(&GAME))
+        format!("{}", m.exp_to_next_level(&GAME))
     };
+    let text_w = TextLayer::width(&next);
     ctx.text
-        .print(10, LINES[3], 100, 12, &format!("Exp: {}", m.exp));
-    ctx.text.print(120, LINES[3], 100, 12, &next);
+        .print((x + w) * 8 - text_w - 2, y * 8, text_w + 2, 12, &next);
 }
 
 fn draw_stats(ctx: &mut Ctx, m: &Mon) {
@@ -150,30 +186,30 @@ fn draw_stats(ctx: &mut Ctx, m: &Mon) {
     let b = GAME.species(m.species).base;
     let rows = [
         ("HP", s.hp, b.hp),
-        ("Attack", s.atk, b.atk),
-        ("Defense", s.def, b.def),
-        ("Sp. Atk", s.spa, b.spa),
-        ("Sp. Def", s.spd, b.spd),
-        ("Speed", s.spe, b.spe),
+        ("Atk", s.atk, b.atk),
+        ("Def", s.def, b.def),
+        ("SpA", s.spa, b.spa),
+        ("SpD", s.spd, b.spd),
+        ("Spe", s.spe, b.spe),
     ];
-    // Two columns of three; each piece of text starts on its own tile so none overlap.
-    for (k, (label, value, base)) in rows.into_iter().enumerate() {
-        let (x, y) = ((k / 3) as i32 * 112, LINES[k % 3]);
-        ctx.text.print(x + 10, y, 44, 12, label);
-        ctx.text.print(x + 58, y, 20, 12, &format!("{value}"));
-        ctx.text.print(x + 82, y, 28, 12, &format!("({base})"));
+    // Six rows STAT_PITCH apart: the names, then the values, each column one piece of text
+    // (rows this close share tile rows). On the right, each base stat as a bar out of
+    // STAT_MAX, red when low to green when high, over a grey track.
+    let labels: Vec<&str> = rows.iter().map(|r| r.0).collect();
+    let values: Vec<String> = rows.iter().map(|r| format!("{}", r.1)).collect();
+    let values: Vec<&str> = values.iter().map(String::as_str).collect();
+    ctx.text.print_lines(10, STAT_Y, 36, STAT_PITCH, &labels);
+    ctx.text.print_lines(48, STAT_Y, 32, STAT_PITCH, &values);
+    for (k, row) in rows.iter().enumerate() {
+        let band_y = STAT_Y + STAT_PITCH * k as i32 + 8;
+        ctx.ui.stat_bar(
+            STAT_BAR_X,
+            band_y,
+            BOTTOM.w - 1 - STAT_BAR_X,
+            row.2 as u32,
+            STAT_MAX,
+        );
     }
-    let total: u32 = [b.hp, b.atk, b.def, b.spa, b.spd, b.spe]
-        .iter()
-        .map(|&v| v as u32)
-        .sum();
-    ctx.text.print(
-        10,
-        LINES[3],
-        210,
-        12,
-        &format!("(Base stats)   Base total: {total}"),
-    );
 }
 
 /// The moves page: each move's type badge and PP. The names are the menu's options.
@@ -182,7 +218,7 @@ fn draw_moves(ctx: &mut Ctx, m: &Mon) {
         let ty = BOTTOM.y + 1 + 2 * k as i32;
         let data = GAME.move_data(slot.id);
         if let Some(t) = data.typ {
-            ctx.type_badge(14, ty, t);
+            ctx.type_badge_raised(14, ty, t, 1);
         }
         ctx.text
             .print(164, ty * 8, 56, 12, &format!("PP {}/{}", slot.pp, data.pp));

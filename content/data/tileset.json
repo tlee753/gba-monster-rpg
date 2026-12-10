@@ -13,6 +13,12 @@
     { "char": "F", "name": "fence",        "collision": "block" },
     { "char": "s", "name": "sand",         "collision": "walk" },
     { "char": "R", "name": "rock",         "collision": "block" },
-    { "char": "S", "name": "sign",         "collision": "block" }
+    { "char": "S", "name": "sign",         "collision": "block" },
+    { "char": ":", "name": "gravel",       "collision": "walk" },
+    { "char": "M", "name": "cliff",        "collision": "block" },
+    { "char": ";", "name": "rocky_grass",  "collision": "grass" },
+    { "char": "O", "name": "open_door",    "collision": "walk" },
+    { "char": "B", "name": "boulder",      "collision": "block" },
+    { "char": "Z", "name": "gravel_sign",  "collision": "block" }
   ]
 }

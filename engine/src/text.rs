@@ -133,6 +133,7 @@ pub fn describe(data: &GameData, event: &BattleEvent) -> Option<String> {
             data.move_data(move_id).name
         ),
         E::ItemUsed { item } => format!("You used {}!", data.item(item).name),
+        E::CaptureChance { percent } => format!("Catch chance: {percent}%"),
         E::CaptureShakes(_) => return None,
         E::Caught { who } => format!("Gotcha! {} was caught!", data.species(who.species).name),
         E::BrokeFree { who } => {

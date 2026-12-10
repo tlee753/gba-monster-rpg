@@ -120,6 +120,14 @@ pub struct SpeciesData {
     pub learnset: &'static [(u8, MoveId)],
     /// Index into the game's monster sprite table.
     pub sprite: u16,
+    /// What this species evolves into, and from which level.
+    pub evolves: Option<Evolution>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Evolution {
+    pub level: u8,
+    pub into: SpeciesId,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

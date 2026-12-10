@@ -324,6 +324,37 @@ fn capture_with_a_perfect_item_succeeds() {
     assert_eq!(b.caught.as_ref().map(|m| m.species), Some(SPROUTLE));
 }
 
+/// The chance a throw reported, from the events after it.
+fn capture_chance(b: &mut Battle) -> Option<u8> {
+    b.take_events().into_iter().find_map(|e| match e {
+        BattleEvent::CaptureChance { percent } => Some(percent),
+        _ => None,
+    })
+}
+
+#[test]
+fn each_throw_reports_its_catch_chance() {
+    let throw = |item, foe: Mon| {
+        let mut b = Battle::new(
+            &DATA,
+            BattleKind::Wild,
+            vec![mon(EMBERPUP, 5)],
+            vec![foe],
+            4,
+        );
+        b.take_events();
+        b.act(Action::Item { item, target: 0 }).unwrap();
+        capture_chance(&mut b).expect("a CaptureChance event")
+    };
+    assert_eq!(throw(MASTER_ORB, mon(WISP, 50)), 100);
+    assert!(throw(ORB, mon(WISP, 50)) < 10);
+    let healthy = throw(ORB, mon(SPROUTLE, 5));
+    let mut weak = mon(SPROUTLE, 5);
+    weak.hp = 1;
+    let easier = throw(ORB, weak);
+    assert!(easier > healthy, "{easier}% vs {healthy}%");
+}
+
 #[test]
 fn hard_to_catch_monster_usually_breaks_free_at_full_hp() {
     let mut caught = 0;
@@ -467,6 +498,18 @@ fn save_round_trips_and_rejects_garbage() {
         party: vec![mon(EMBERPUP, 12), hurt],
         bag,
         flags,
+        player: {
+            let mut p = crate::save::Player {
+                name: crate::mon::Name::new("Robin"),
+                money: 123_456,
+                badges: 0b101,
+                ..Default::default()
+            };
+            p.seen.insert(EMBERPUP);
+            p.seen.insert(SPROUTLE);
+            p.caught.insert(EMBERPUP);
+            p
+        },
     };
     let bytes = save.to_bytes();
     assert_eq!(SaveData::from_bytes(&bytes, &DATA), Ok(save));
@@ -605,6 +648,7 @@ fn nicknames_round_trip_and_show_in_battle_text() {
         party: vec![named.clone(), mon(SPROUTLE, 3)],
         bag: Bag::default(),
         flags: Flags::default(),
+        player: crate::save::Player::default(),
     };
     assert_eq!(SaveData::from_bytes(&save.to_bytes(), &DATA), Ok(save));
 
@@ -623,19 +667,58 @@ fn nicknames_round_trip_and_show_in_battle_text() {
     assert!(texts.iter().any(|t| t == "Go, Sparky!"), "{texts:?}");
 }
 
+/// Re-checksums a save body (everything but the last two bytes) after editing it.
+fn with_checksum(mut body: Vec<u8>) -> Vec<u8> {
+    let checksum = body
+        .iter()
+        .fold(0u16, |a, b| a.wrapping_mul(31).wrapping_add(*b as u16));
+    body.extend_from_slice(&checksum.to_le_bytes());
+    body
+}
+
+/// A v2 save: a v3 one without the player record (empty name: 1 + 4 + 1 + 32 + 32 bytes).
+fn as_version_2(save: &SaveData) -> Vec<u8> {
+    let v3 = save.to_bytes();
+    let mut v2 = v3[..v3.len() - 2 - 70].to_vec();
+    v2[4] = 2;
+    with_checksum(v2)
+}
+
 #[test]
-fn version_1_saves_still_load_without_nicknames() {
+fn version_2_saves_load_with_the_party_in_the_dex() {
+    let party = vec![mon(EMBERPUP, 12), mon(SPROUTLE, 3)];
     let save = SaveData {
         map: 0,
         x: 1,
         y: 2,
         facing: Facing::Down,
-        party: vec![mon(EMBERPUP, 12)],
+        party: party.clone(),
         bag: Bag::default(),
         flags: Flags::default(),
+        player: crate::save::Player::from_party(&party),
     };
-    // A v1 save is the same, minus the nickname length byte after each species.
-    let v2 = save.to_bytes();
+    let loaded = SaveData::from_bytes(&as_version_2(&save), &DATA).unwrap();
+    assert_eq!(loaded, save);
+    assert!(loaded.player.caught.contains(SPROUTLE));
+    assert_eq!(loaded.player.caught.len(), 2);
+    assert_eq!(loaded.player.money, 0);
+}
+
+#[test]
+fn version_1_saves_still_load_without_nicknames() {
+    let party = vec![mon(EMBERPUP, 12)];
+    let save = SaveData {
+        map: 0,
+        x: 1,
+        y: 2,
+        facing: Facing::Down,
+        party: party.clone(),
+        bag: Bag::default(),
+        flags: Flags::default(),
+        player: crate::save::Player::from_party(&party),
+    };
+    // A v1 save is a v2 one minus the nickname length byte after each species.
+    let v2 = as_version_2(&save);
     let party_start = 4 + 1 + 2 + 2 + 2 + 1 + 1;
     let mut v1 = v2[..v2.len() - 2].to_vec();
     v1[4] = 1;
@@ -664,4 +747,30 @@ fn moves_can_be_reordered_mid_battle_without_taking_a_turn() {
     assert!(b.take_events().is_empty());
     assert_eq!(b.request(), Request::Action);
     assert_eq!(b.swap_moves(0, 9), Err(BattleError::NoSuchMove));
+}
+
+#[test]
+fn evolution_is_ready_from_its_level_and_keeps_the_monster() {
+    let mut m = mon(SPROUTLE, 7);
+    assert_eq!(m.evolution(&DATA), None);
+    m.add_exp(&DATA, m.exp_to_next_level(&DATA));
+    assert_eq!(m.level, 8);
+    assert_eq!(m.evolution(&DATA), Some(WISP));
+
+    m.nickname = crate::mon::Name::new("Leafy");
+    m.hp -= 3;
+    let moves = m.moves;
+    let (old_hp, old_max) = (m.hp, m.max_hp(&DATA));
+    m.evolve(&DATA, WISP);
+    assert_eq!(m.species, WISP);
+    assert_eq!((m.level, m.moves, m.nickname.as_str()), (8, moves, "Leafy"));
+    // Extra max HP heals by the same amount; less max HP only caps it.
+    let new_max = m.max_hp(&DATA);
+    assert_eq!(
+        m.hp,
+        (old_hp + new_max.saturating_sub(old_max)).min(new_max)
+    );
+    assert_eq!(m.evolution(&DATA), None);
+    // Its experience stays inside level 8 on the new species' curve.
+    assert!(m.exp_to_next_level(&DATA) > 0);
 }

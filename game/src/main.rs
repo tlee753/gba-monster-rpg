@@ -9,6 +9,9 @@
 extern crate alloc;
 
 mod battle;
+mod card;
+mod dex;
+mod evolve;
 mod gfx;
 mod menus;
 mod naming;
@@ -20,28 +23,33 @@ use alloc::{string::String, vec::Vec};
 
 use content::{GAME, START};
 use engine::{
-    mon::Mon,
-    save::SaveData,
+    mon::{Mon, Name},
+    save::{Player, SaveData},
     world::{Bag, Flags},
 };
 
-use gfx::{Ctx, Menu, Rect};
+use gfx::{Ctx, Menu, Rect, TextLayer};
+
+/// The player's name if they leave it empty (and on the card for saves from before names).
+pub const DEFAULT_PLAYER_NAME: &str = "Robin";
 
 fn new_game() -> SaveData {
     let mut bag = Bag::default();
     for (item, count) in START.bag {
         bag.add(*item, *count);
     }
+    let party: Vec<Mon> = START
+        .party
+        .iter()
+        .map(|t| Mon::new(&GAME, t.species, t.level))
+        .collect();
     SaveData {
         map: START.map,
         x: START.x,
         y: START.y,
         facing: START.facing,
-        party: START
-            .party
-            .iter()
-            .map(|t| Mon::new(&GAME, t.species, t.level))
-            .collect(),
+        player: Player::from_party(&party),
+        party,
         bag,
         flags: Flags::default(),
     }
@@ -49,16 +57,26 @@ fn new_game() -> SaveData {
 
 fn title(ctx: &mut Ctx, has_save: bool) -> bool {
     ctx.clear_screen();
-    ctx.ui.draw_box(Rect::new(3, 3, 24, 6));
-    ctx.text.print(40, 36, 160, 12, "MONSTER RPG TEMPLATE");
-    ctx.text.print(40, 52, 160, 12, "Built with agb");
+    for (y, line) in [(36, "MONSTER RPG TEMPLATE"), (52, "Built with agb")] {
+        let w = TextLayer::width(line);
+        ctx.text.print((240 - w) / 2, y, w + 2, 12, line);
+    }
+    // The version from game/Cargo.toml, as major.minor, in the bottom-right corner.
+    let version = concat!(
+        "v",
+        env!("CARGO_PKG_VERSION_MAJOR"),
+        ".",
+        env!("CARGO_PKG_VERSION_MINOR")
+    );
+    let w = TextLayer::width(version);
+    ctx.text.print(232 - w, 144, w + 2, 12, version);
     let mut options: Vec<String> = Vec::new();
     if has_save {
         options.push("Continue".into());
     }
     options.push("New Game".into());
     let choice = ctx.choose(
-        &Menu::list(Rect::new(9, 11, 12, 2 + 2 * options.len() as i32), &options),
+        &Menu::list(Rect::new(9, 11, 12, 2 + 2 * options.len() as i32), &options).centred(),
         &mut |_| {},
     );
     ctx.clear_screen();
@@ -71,9 +89,20 @@ fn main(mut gba: agb::Gba) -> ! {
     let mut saves = save::Saves::new(&mut gba.save);
     let saved = saves.load();
     let state = if title(&mut ctx, saved.is_some()) {
-        saved.unwrap()
+        let mut state = saved.unwrap();
+        // Saves from before version 3 have no player name.
+        if state.player.name.is_empty() {
+            state.player.name = Name::new(DEFAULT_PLAYER_NAME);
+        }
+        state
     } else {
         let mut state = new_game();
+        let name = naming::enter_name(&mut ctx, "Your name?", Name::EMPTY, &mut |_| {});
+        state.player.name = if name.is_empty() {
+            Name::new(DEFAULT_PLAYER_NAME)
+        } else {
+            name
+        };
         for m in &mut state.party {
             let species = GAME.species(m.species).name;
             m.nickname = naming::offer_nickname(&mut ctx, species, &mut |_| {});

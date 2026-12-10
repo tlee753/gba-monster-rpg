@@ -531,7 +531,15 @@ impl<'d> Battle<'d> {
             / (3 * max * 100))
             .min(255);
         let who = self.who(OPPONENT);
-        if bonus == ItemEffect::ALWAYS_CATCHES || self.rng.below(256) < a.max(1) {
+        let sure = bonus == ItemEffect::ALWAYS_CATCHES;
+        let percent = if sure {
+            100
+        } else {
+            (a.max(1) * 100).div_ceil(256).min(100) as u8
+        };
+        self.events
+            .push_back(BattleEvent::CaptureChance { percent });
+        if sure || self.rng.below(256) < a.max(1) {
             self.events.push_back(BattleEvent::CaptureShakes(3));
             self.events.push_back(BattleEvent::Caught { who });
             self.caught = Some(foe);

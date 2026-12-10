@@ -5,5 +5,13 @@
   "Rootbound": { "description": "Restores a little HP each turn.", "effect": { "kind": "end_of_turn_heal", "sixteenths": 1 } },
   "Static": { "description": "Contact may paralyze the attacker.", "effect": { "kind": "contact_status", "status": "paralysis", "chance": 30 } },
   "Hover": { "description": "Ground moves have no effect.", "effect": { "kind": "type_immunity", "type": "Ground" } },
-  "Thick Shell": { "description": "Can't be burned.", "effect": { "kind": "status_immunity", "status": "burn" } }
+  "Thick Shell": { "description": "Can't be burned.", "effect": { "kind": "status_immunity", "status": "burn" } },
+  "Grit": { "description": "Powers up Fighting moves at half HP or less.", "effect": { "kind": "pinch_boost", "type": "Fighting" } },
+  "Toxic Skin": { "description": "Contact may poison the attacker.", "effect": { "kind": "contact_status", "status": "poison", "chance": 30 } },
+  "Swarm": { "description": "Powers up Bug moves at half HP or less.", "effect": { "kind": "pinch_boost", "type": "Bug" } },
+  "Meditate": { "description": "Restores a little HP each turn.", "effect": { "kind": "end_of_turn_heal", "sixteenths": 1 } },
+  "Frost Heart": { "description": "Powers up Ice moves at half HP or less.", "effect": { "kind": "pinch_boost", "type": "Ice" } },
+  "Drake Heart": { "description": "Powers up Dragon moves at half HP or less.", "effect": { "kind": "pinch_boost", "type": "Dragon" } },
+  "Night Owl": { "description": "Can't fall asleep.", "effect": { "kind": "status_immunity", "status": "sleep" } },
+  "Drowsy Dust": { "description": "Contact may put the attacker to sleep.", "effect": { "kind": "contact_status", "status": "sleep", "chance": 20 } }
 }

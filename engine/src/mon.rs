@@ -237,6 +237,33 @@ impl Mon {
         }
     }
 
+    /// The species this monster is ready to evolve into: its level has reached the evolution
+    /// level. (Evolving is offered, so a monster can stay ready without evolving.)
+    pub fn evolution(&self, data: &GameData) -> Option<SpeciesId> {
+        data.species(self.species)
+            .evolves
+            .filter(|e| self.level >= e.level)
+            .map(|e| e.into)
+    }
+
+    /// Turns this monster into `into`, keeping its level, moves, nickname and status. Gaining
+    /// max HP also heals by the same amount, as a level-up does.
+    pub fn evolve(&mut self, data: &GameData, into: SpeciesId) {
+        let old_max = self.max_hp(data);
+        self.species = into;
+        let new_max = self.max_hp(data);
+        if !self.is_fainted() {
+            self.hp = (self.hp + new_max.saturating_sub(old_max)).min(new_max);
+        }
+        self.hp = self.hp.min(new_max);
+        // The exp curve may differ: keep the level, starting it from the bottom.
+        let growth = data.species(into).growth;
+        self.exp = self.exp.max(exp_for_level(growth, self.level));
+        if self.level < MAX_LEVEL {
+            self.exp = self.exp.min(exp_for_level(growth, self.level + 1) - 1);
+        }
+    }
+
     /// Experience still needed for the next level, or 0 at the level cap.
     pub fn exp_to_next_level(&self, data: &GameData) -> u32 {
         if self.level >= MAX_LEVEL {

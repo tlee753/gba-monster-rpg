@@ -54,21 +54,18 @@ fn main() {
     )
     .unwrap();
 
-    let mut mon_files = Vec::new();
+    // One include per species: a single include packs every sprite's colours into the 16
+    // sprite palettes at once, which stops fitting as species are added. agb gives each
+    // sprite's palette a slot only while it's on screen, so per-species includes only need
+    // room for what's shown together.
     for s in &species {
-        for side in ["front", "back"] {
-            mon_files.push(format!(
-                "\"../assets/monsters/{}_{side}.png\"",
-                file_name(s)
-            ));
-        }
+        let f = file_name(s);
+        writeln!(
+            out,
+            "agb::include_aseprite!(mod mon_{f}, \"../assets/monsters/{f}_front.png\", \"../assets/monsters/{f}_back.png\");"
+        )
+        .unwrap();
     }
-    writeln!(
-        out,
-        "agb::include_aseprite!(mod monster_sprites, {});",
-        mon_files.join(", ")
-    )
-    .unwrap();
     for side in ["FRONT", "BACK"] {
         writeln!(
             out,
@@ -76,7 +73,10 @@ fn main() {
             species.len(),
             species
                 .iter()
-                .map(|s| format!("&monster_sprites::{}_{side}", file_name(s).to_uppercase()))
+                .map(|s| {
+                    let f = file_name(s);
+                    format!("&mon_{f}::{}_{side}", f.to_uppercase())
+                })
                 .collect::<Vec<_>>()
                 .join(", ")
         )

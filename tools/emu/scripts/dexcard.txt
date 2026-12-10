@@ -1,0 +1,36 @@
+# New game (default name), then the Dex (scrolled) and the Player Card from the start menu.
+wait 60
+press A
+wait 60
+# Keep the default player name.
+press START
+wait 60
+# No nickname for the starter.
+press B
+wait 40
+press START
+wait 20
+shot 01_menu
+press DOWN
+wait 5
+press DOWN
+wait 5
+press A
+wait 30
+shot 02_dex
+hold DOWN 60
+wait 20
+shot 03_dex_scrolled
+press R
+wait 20
+shot 04_dex_page
+press B
+wait 20
+press DOWN
+wait 5
+press A
+wait 30
+shot 05_card
+press B
+wait 20
+shot 06_menu_again

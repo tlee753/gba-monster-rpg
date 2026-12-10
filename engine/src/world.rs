@@ -64,12 +64,13 @@ pub enum NpcKind {
         team: &'static [TeamMember],
         defeated_lines: &'static [&'static str],
         flag: FlagId,
+        /// A gym leader's badge (an index into the game's badge names), given on winning.
+        badge: Option<u8>,
     },
-    /// Gives `count` of `item`: once if there is a `flag` (set when given), otherwise every
-    /// time the player talks to them.
+    /// Gives `items` (each with a count): once if there is a `flag` (set when given), otherwise
+    /// every time the player talks to them.
     GiveItem {
-        item: ItemId,
-        count: u8,
+        items: &'static [(ItemId, u8)],
         after_lines: &'static [&'static str],
         flag: Option<FlagId>,
     },
@@ -188,6 +189,30 @@ impl MapData {
             roll -= slot.weight as u32;
         }
         None
+    }
+}
+
+/// A set of species ids below 256: the dex's seen and caught lists.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct SpeciesSet(pub [u32; 8]);
+
+impl SpeciesSet {
+    pub fn contains(&self, species: SpeciesId) -> bool {
+        species < 256 && self.0[(species / 32) as usize] & (1 << (species % 32)) != 0
+    }
+
+    pub fn insert(&mut self, species: SpeciesId) {
+        if species < 256 {
+            self.0[(species / 32) as usize] |= 1 << (species % 32);
+        }
+    }
+
+    pub fn len(&self) -> u32 {
+        self.0.iter().map(|w| w.count_ones()).sum()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
     }
 }
 

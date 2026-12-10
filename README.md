@@ -12,12 +12,26 @@ What works out of the box:
   flags remember what has happened.
 - **Battles:** one-on-one against wild monsters or trainers with up to 6 monsters each. They
   cover:
-  - type matchups, same-type bonus, critical hits, accuracy and priority
+  - all 18 genre-standard types and their matchup chart, same-type bonus, critical hits,
+    accuracy and priority
   - stat stages, burn/paralysis/poison/sleep, flinching
   - multi-hit, drain, recoil, healing and "stronger when low" moves
   - abilities, a simple AI, switching, items, running away and catching
   - experience, level-ups and learning moves (with a "forget which move?" prompt)
-- **Menus:** team (pick a leader), bag (use healing items), save.
+  - a move's name turns green when it's super effective and red when it's not very
+    effective, and each throw shows its catch chance
+  - in the move menu, names are coloured too: orange for no effect, green for super
+    effective, red for not very effective, cyan for a same-type move (when neutral)
+  - evolution at a level, offered with a yes/no after a battle or Dev Candy
+- **Content:** 20 original monsters, at least one of each type. Cindrake, Puddlit, Pebblit and
+  Hootlet evolve (into Infernewt, Tidalisk, Bouldrum and Hootstorm). The route runs Ashbrook →
+  Mossy Trail → Pinecrest (healer, and a gym with Leader Garrick) → Summit Pass, a 40×40
+  mountain of terraces and cliffs where the 10 newer monsters live.
+- **Menus:** team (summary with Info/Stats/Moves tabs, rename, reorder), bag (use items;
+  level-up items can be used several at once, offering each move reached on the way), a dex of every species marking the ones seen and
+  caught, a player card (portrait, name, money, badges out of 8), save.
+- **Progress:** trainers pay prize money (20 per level of their team), and gym leaders give
+  badges.
 - **Saving:** battery save (SRAM) with a versioned, checksummed format, and Continue on the
   title screen.
 - **Tests and tools:** host-side tests for the rules and the content, a headless emulator runner
@@ -58,18 +72,19 @@ agb-gbafix target/thumbv4t-none-eabi/release/game -o ../monster-rpg.gba
 |-------------|-------------------------------|------------------------|
 | D-pad       | walk / turn                   | move the cursor        |
 | A           | talk, read signs              | choose, next message   |
-| B           |                               | back, next message     |
-| Start       | open the menu (Team, Bag, Save) |                      |
+| B           | toggle running                | back, next message     |
+| Start       | open the menu (Team, Bag, Dex, Card, Save) |           |
 
 ## Making it your own
 
 Everything game-specific is JSON in `content/data/`. A mistake there (a misspelled move, a warp
 onto a wall, a learnset out of order) fails the build with a message naming the file and entry.
 
-- `types.json`: type names and the type chart (multipliers 0, 0.5, 1 or 2; anything not
-  listed is 1).
+- `types.json`: type names, badge colours and the type chart (multipliers 0, 0.5, 1 or 2;
+  anything not listed is 1). It has the 18 standard types; append new ones at the end.
 - `species.json`, `moves.json`, `abilities.json`, `items.json`: the data. The order in each
   file sets each entry's id, so append to the end once you have saves you care about.
+  - A species can have `"evolves": {"level": 16, "into": "Other"}`.
   - Move effect kinds: `status`, `stat`, `flinch`, `drain`, `recoil`, `heal`, `multi_hit`,
     `high_crit`, `power_when_low`.
   - Ability effect kinds: `pinch_boost`, `contact_status`, `end_of_turn_heal`,
@@ -80,7 +95,8 @@ onto a wall, a learnset out of order) fails the build with a message naming the 
 - `tileset.json`: the 16×16 map tiles, in the same order as in `assets/tileset.png`, with the
   character each one uses in layouts and its collision (`walk`, `block`, `grass`).
 - `characters.json`: overworld sprite names. The first one is the player.
-- `game.json`: the starting map, position, team and bag, and where you wake up after losing.
+- `game.json`: the starting map, position, team and bag, where you wake up after losing, and
+  the names of the 8 badges. A trainer with `"badge": "<name>"` is a gym leader who gives it.
 
 New behaviour (a new move effect, say) goes in three places:
 
@@ -103,6 +119,7 @@ replace the files with your own of the same size and name:
 | `assets/battle_bg.png`                 | 240×160                                             |
 | `assets/characters/<name>.gif`         | 16×16, 8 frames: down, down-step, up, up-step, left, left-step, right, right-step |
 | `assets/monsters/<name>_front.png`, `<name>_back.png` | 64×64, transparent background        |
+| `assets/portrait.png`                  | 64×64, the player on the player card                |
 
 Limits:
 
@@ -135,12 +152,12 @@ so does a panic.
 These are the natural next steps. None of them needs engine changes beyond what is described.
 
 - Storage for monsters past the sixth (a caught one is released when the team is full).
-- Evolution.
+- Other ways to evolve (items, trading and so on): evolution is by level only.
 - Trainers who spot you from a distance, and scripted cutscenes.
 - Double battles, held items, weather and multi-turn moves.
 - Sound and music (agb has a mixer; see its examples).
 - Bag scrolling: the bag shows up to 6 kinds of item.
-- Shops and money.
+- Shops (money is earned but there's nothing to spend it on yet).
 
 ## Credits and licences
 

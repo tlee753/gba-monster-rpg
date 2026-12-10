@@ -165,3 +165,67 @@ fn every_species_can_be_built_at_every_level() {
     }
     assert_eq!(GAME.species(species::CINDRAKE).name, "Cindrake");
 }
+
+#[test]
+fn type_chart_follows_the_standard_matchups() {
+    use content::types::*;
+    let e = |a, d: &[u8]| GAME.effectiveness(Some(a), d);
+    assert_eq!(GAME.types.len(), 18);
+    // Quarters: 0 none, 2 half, 4 normal, 8 double, 16 quadruple.
+    assert_eq!(e(NORMAL, &[GHOST]), 0);
+    assert_eq!(e(FIGHTING, &[GHOST]), 0);
+    assert_eq!(e(GHOST, &[NORMAL]), 0);
+    assert_eq!(e(DRAGON, &[FAIRY]), 0);
+    assert_eq!(e(POISON, &[STEEL]), 0);
+    assert_eq!(e(PSYCHIC, &[DARK]), 0);
+    assert_eq!(e(ELECTRIC, &[GROUND]), 0);
+    assert_eq!(e(GROUND, &[FLYING]), 0);
+    assert_eq!(e(FIRE, &[STEEL]), 8);
+    assert_eq!(e(ICE, &[DRAGON]), 8);
+    assert_eq!(e(FAIRY, &[DRAGON]), 8);
+    assert_eq!(e(BUG, &[PSYCHIC]), 8);
+    assert_eq!(e(STEEL, &[FAIRY]), 8);
+    assert_eq!(e(ICE, &[GRASS, GROUND]), 16);
+    assert_eq!(e(FIGHTING, &[FAIRY]), 2);
+    assert_eq!(e(BUG, &[FIRE, FLYING]), 1);
+}
+
+#[test]
+fn every_type_has_a_monster() {
+    for t in 0..GAME.types.len() as u8 {
+        assert!(
+            GAME.species.iter().any(|s| s.types.contains(&t)),
+            "no monster of type {}",
+            GAME.types[t as usize].name
+        );
+    }
+}
+
+#[test]
+fn evolutions_lead_to_stronger_species_without_loops() {
+    let total = |s: &engine::data::SpeciesData| {
+        let b = s.base;
+        b.hp as u32 + b.atk as u32 + b.def as u32 + b.spa as u32 + b.spd as u32 + b.spe as u32
+    };
+    for (id, s) in GAME.species.iter().enumerate() {
+        let Some(e) = s.evolves else { continue };
+        let into = GAME.species(e.into);
+        assert!(total(into) > total(s), "{} -> {}", s.name, into.name);
+        // Follow the chain: it must end.
+        let mut at = e.into;
+        for _ in 0..GAME.species.len() {
+            match GAME.species(at).evolves {
+                Some(next) => {
+                    assert_ne!(next.into as usize, id, "{} evolves in a loop", s.name);
+                    assert!(
+                        next.level > e.level,
+                        "{}: later stages need higher levels",
+                        s.name
+                    );
+                    at = next.into;
+                }
+                None => break,
+            }
+        }
+    }
+}
