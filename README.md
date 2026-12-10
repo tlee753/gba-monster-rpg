@@ -5,16 +5,20 @@ A starting point for a monster-collecting RPG on the Game Boy Advance, written i
 content, art and names here are all placeholders meant to be replaced with your own.
 
 <p>
-  <img src="docs/screenshots/ashbrook.png" width="200" alt="Ashbrook, the starting town">
-  <img src="docs/screenshots/battle.png" width="200" alt="A wild battle on Summit Pass">
-  <img src="docs/screenshots/bag.png" width="200" alt="The bag's pockets in battle">
-  <img src="docs/screenshots/summit_pass.png" width="200" alt="Summit Pass">
+  <img src="docs/screenshots/ashbrook.png" width="360" alt="Ashbrook, the starting town">
+  <img src="docs/screenshots/battle.png" width="360" alt="A wild battle on Summit Pass">
 </p>
 <p>
-  <img src="docs/screenshots/shop.png" width="200" alt="The Pinecrest shop">
-  <img src="docs/screenshots/pc_box.png" width="200" alt="A PC storage box">
-  <img src="docs/screenshots/dex.png" width="200" alt="The Dex">
-  <img src="docs/screenshots/player_card.png" width="200" alt="The player card">
+  <img src="docs/screenshots/bag.png" width="360" alt="The bag's pockets in battle">
+  <img src="docs/screenshots/summit_pass.png" width="360" alt="Summit Pass">
+</p>
+<p>
+  <img src="docs/screenshots/shop.png" width="360" alt="The Pinecrest shop">
+  <img src="docs/screenshots/pc_box.png" width="360" alt="A PC storage box">
+</p>
+<p>
+  <img src="docs/screenshots/dex.png" width="360" alt="The Dex">
+  <img src="docs/screenshots/player_card.png" width="360" alt="The player card">
 </p>
 
 What works out of the box:
