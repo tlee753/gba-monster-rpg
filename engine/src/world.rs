@@ -74,6 +74,8 @@ pub enum NpcKind {
         after_lines: &'static [&'static str],
         flag: Option<FlagId>,
     },
+    /// Sells `items` at their prices.
+    Shop { items: &'static [ItemId] },
 }
 
 #[derive(Debug, Clone, Copy)]

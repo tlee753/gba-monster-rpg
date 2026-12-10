@@ -12,7 +12,10 @@ use agb::{
 use content::GAME;
 use engine::save::Player;
 
-use crate::gfx::{self, Ctx, MONSTER_FRONT, Rect, SELECTED_PALETTE, TEXT_PALETTE, TextLayer};
+use crate::gfx::{
+    self, Ctx, MONSTER_FRONT, REPEAT_DELAY, REPEAT_EVERY, Rect, SELECTED_PALETTE, TEXT_PALETTE,
+    TextLayer,
+};
 
 const LEFT: Rect = Rect::new(0, 0, 11, 20);
 const RIGHT: Rect = Rect::new(11, 0, 19, 20);
@@ -23,10 +26,6 @@ const ROW_X: i32 = 12;
 const ROW_W: i32 = 17;
 /// The tile column of the caught mark.
 const MARK_X: i32 = 27;
-
-/// Frames a direction is held before the cursor starts repeating, then frames per step.
-const REPEAT_DELAY: u32 = 16;
-const REPEAT_EVERY: u32 = 3;
 
 fn draw(ctx: &mut Ctx, player: &Player, top: usize, cursor: usize) {
     ctx.clear_screen();

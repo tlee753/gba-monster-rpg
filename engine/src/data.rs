@@ -292,4 +292,34 @@ pub struct ItemData {
     pub name: &'static str,
     pub description: &'static str,
     pub effect: ItemEffect,
+    /// What a shop charges for one (0 if shops don't sell it).
+    pub price: u32,
+}
+
+impl ItemData {
+    /// The bag pocket the item is kept in.
+    pub fn pocket(&self) -> Pocket {
+        match self.effect {
+            ItemEffect::Capture { .. } => Pocket::Orbs,
+            _ => Pocket::Medicine,
+        }
+    }
+}
+
+/// The bag's pockets, in the order the bag shows them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Pocket {
+    Medicine,
+    Orbs,
+}
+
+impl Pocket {
+    pub const ALL: [Pocket; 2] = [Pocket::Medicine, Pocket::Orbs];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Pocket::Medicine => "Medicine",
+            Pocket::Orbs => "Orbs",
+        }
+    }
 }

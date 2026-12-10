@@ -11,15 +11,17 @@ feature list and BUILDING.md for setup.
   - `battle/moves.rs`: damage and effects
   - `battle/ai.rs`
   - `data.rs`: data types
-  - `mon.rs`, `world.rs`, `save.rs`
+  - `mon.rs`, `world.rs`, `save.rs`, `storage.rs` (PC boxes)
   - `text.rs`: English event text
 - `content/`: JSON in `content/data/`. `build.rs` validates it and generates statics
   (`GAME`, `MAPS`, `START`, `CHARACTERS`, `species::*`, `items::*`, `maps::*`). Ids are file
   order (`serde_json` `preserve_order`).
 - `game/`: the agb ROM.
-  - `gfx.rs`: `Ctx`, layers, text, `Menu`/`choose`/`pick` (SELECT-to-swap), type badges, message box
+  - `gfx.rs`: `Ctx`, layers, text, `Menu`/`choose`/`pick` (SELECT-to-swap), `scroll_list`
+    (scrolling two-column list used by the bag, shop and PC), type badges, message box
   - `battle.rs`: draws engine events
-  - `overworld.rs`, `menus.rs` (party, bag, team, yes/no), `summary.rs`, `naming.rs`, `save.rs`
+  - `overworld.rs`, `menus.rs` (party, bag with pockets, team, yes/no, quantity), `summary.rs`,
+    `naming.rs`, `save.rs`, `shop.rs`, `pc.rs` (deposit, box browser)
   - `dex.rs` (scrolling species list), `card.rs` (player card)
   - `build.rs`: generates the sprite includes from `species.json` and `characters.json`
 - `tools/artgen`: draws all placeholder art in `assets/`. `tools/emu`: headless mGBA script
@@ -52,6 +54,8 @@ cd game && cargo clippy && cargo fmt
   `hello`, `devitems` (move swap, Dev Candy, then Dev Orb in a wild battle), `team` (nickname
   the starter, the candy NPC, summary pages, move swap, rename), `candy` (use 13 Dev Candy at
   once, the move prompts, evolving into Infernewt, then the summary), `dexcard` (the Dex, scrolled, then the Player Card).
+  - `catch`, `devitems` and `candy` were written before the bag had pockets (Medicine, then
+    Orbs; LEFT/RIGHT switch), so their bag presses may need updating.
   - `catch` and `devitems` meet whichever wild monster the encounter table rolls, so they drift
     whenever `mossy_trail.json`'s table changes. Battles no longer show "A wild ... appeared!"
     or "Go, ...!" at the start, so older scripts that counted those presses also drift.
@@ -88,9 +92,11 @@ cd game && cargo clippy && cargo fmt
 - **Selection highlight.** A rounded "pill" (ui.png tiles 40–45) is drawn behind the selected
   option, whose text is reprinted with `SELECTED_PALETTE`. `PILL` in artgen must match the
   bank-14 colour 2 in `gfx.rs`.
-- **Dark mode UI colours** are the `BOX`/`BOX_EDGE`/`BAR_BG` constants in `tools/artgen`.
+- **Dark mode UI colours** are the `BOX`/`BAR_BG` constants in `tools/artgen`. artgen asserts
+  that tileset, ui and battle_bg share fewer than 208 colours (it prints the count).
 - **ui.png** is 10 tiles wide. Its tile indices are the `ui_tile` constants in `gfx.rs` and
-  must match artgen. Tiles 10–38 and 50–58 are an old thin HP and exp bar, now unused. 60–68 the exp bar set into a box's bottom edge, 70–123 the two-tile-tall HP bar (no frame; text goes inside; also on the summary), 124–129 spare. From tile 130 each type has ten tiles: its badge (six) then its battle icon (2×2, a 12 px rounded square with an 8×8 symbol from `type_glyph` in artgen), coloured from `colors` in
+  must match artgen. Tiles 10–36 are the player card's badge bar (three tiles per badge colour,
+  then three grey), 37–38 spare, 50–58 an old thin exp bar, now unused. 60–68 the exp bar set into a box's bottom edge, 70–123 the two-tile-tall HP bar (no frame; text goes inside; also on the summary), 124–129 spare. From tile 130 each type has ten tiles: its badge (six) then its battle icon (2×2, a 12 px rounded square with an 8×8 symbol from `type_glyph` in artgen), coloured from `colors` in
   `types.json` (build.rs requires one per type). After the types come the summary's stat
   bars: `STAT_TIERS` (6) colours from red to green, 18 tiles each: a 4 px band over a grey
   track in the top half of a tile, then the bottom half (`STAT_TIERS` in artgen). Then 18
@@ -122,13 +128,15 @@ cd game && cargo clippy && cargo fmt
   one piece with `TextLayer::print_lines`, since rows that close share tile rows), with each
   base stat as a thin bar out of 150 on the right.
 - **Title screen** shows the version from `game/Cargo.toml` as major.minor (bump it there).
-- **Menu memory.** `ctx.memory` remembers the start menu's last option and the last bag item.
+- **Menu memory.** `ctx.memory` remembers the start menu's last option, the last bag item
+  (which also picks the pocket) and the PC box last viewed (where deposits and catches go first).
   The bag is listed sorted by name, so its memory is an item id, not a row.
 - **Centring text:** measure it with `TextLayer::width`, as type badges, summary tabs and the
   name grid do.
 - **OBJ priority quirk.** A sprite earlier in OAM wins over a later one whatever its priority,
   which lets map sprites show through boxes. The summary screen doesn't draw the map.
-- **Sprites.** Characters are 16×16 GIFs with 8 frames; monsters are 64×64 PNGs, included
+- **Sprites.** Characters are 16×16 GIFs with 8 frames (the player, Robin, is hand-placed
+  pixel grids in artgen's `player_frame`; `portrait.png` is that sprite at 4×); monsters are 64×64 PNGs, included
   one species per `include_aseprite!` (one include for all of them ran out of the 16 sprite
   palettes). agb names each
   sprite tag after the uppercased file stem.
@@ -145,16 +153,19 @@ cd game && cargo clippy && cargo fmt
 
 ## Known gaps / next steps
 
-- No storage past 6 monsters (a catch is released when the team is full).
+- Storage is 8 boxes of 30 (`engine::storage`) on PC tiles (`P`, the tile named `pc`; build.rs
+  emits `PC_TILE`). A catch with a full team goes to a box; it is released only if every box
+  is full.
 - No trainer line of sight, no sound. Evolution is by level only (`"evolves": {"level", "into"}`
   in species.json), offered after battles and Dev Candy.
-- The bag lists only 6 items, with no scrolling.
+- Shops are NPCs with `"kind": "shop"` and `"items"`; each item needs a `price` in
+  items.json. There is no selling yet. Pinecrest's shop has a blue roof (`v`, `shop_roof`).
 - Only single battles: no doubles, held items or weather.
 - Dev items (`Dev Orb`: capture `bonus` 255 always catches; `Dev Candy`: `level_up`) are in the
-  starting bag, and Tester Juno in Ashbrook gives 100 Dev Candy and 100 Dev Orb every time (`"repeat": true`
+  starting bag, and Tester Juno in Ashbrook gives 10 Capture Orb, 5 Dev Orb and 100 Dev Candy every time (`"repeat": true`
   gives without a story flag). Remove them before a real release.
-- Save format v2 added nicknames, and v3 added `Player` (name, money, badges, dex seen and
-  caught sets). Older saves still load, with the party marked as caught. The dex stores a bit
+- Save format v2 added nicknames, v3 added `Player` (name, money, badges, dex seen and
+  caught sets) and v4 the storage boxes. Older saves still load, with the party marked as caught. The dex stores a bit
   per species, so build.rs caps species at 256. Adding a flagged NPC or trainer before
   existing ones renumbers story flags, which breaks old saves. Maps are read in filename
   order (ids and flags follow it), so new map files must sort after the existing ones.

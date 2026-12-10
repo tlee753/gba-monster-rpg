@@ -26,8 +26,9 @@ use engine::{
 use crate::{
     battle, card, dex, evolve,
     gfx::{CHARACTERS, Ctx, Menu, Rect, TILESET},
-    menus, naming,
+    menus, naming, pc,
     save::Saves,
+    shop,
 };
 
 /// Where the player is drawn on screen (the camera follows them).
@@ -197,19 +198,21 @@ fn after_battle(
         state.player.seen.insert(caught.species);
         state.player.caught.insert(caught.species);
         let name = GAME.species(caught.species).name;
+        caught.nickname = naming::offer_nickname(ctx, name, &mut |f| world.draw(state, f));
+        let shown = String::from(caught.name(&GAME));
         if state.party.len() < PARTY_SIZE {
-            caught.nickname = naming::offer_nickname(ctx, name, &mut |f| world.draw(state, f));
-            let joined = format!("{} joined your team!", caught.name(&GAME));
             state.party.push(caught);
-            say(ctx, world, state, &[&joined]);
+            say(ctx, world, state, &[&format!("{shown} joined your team!")]);
         } else {
-            // There is no storage system in the template yet; see README.
-            say(
-                ctx,
-                world,
-                state,
-                &[&format!("Your team is full, so {name} was released.")],
-            );
+            // A full team sends the catch to the PC's boxes.
+            let line = match state.storage.deposit(ctx.memory.pc_box, caught) {
+                Ok(b) => format!(
+                    "Your team is full, so {shown} was sent to Box {} on the PC.",
+                    b + 1
+                ),
+                Err(_) => format!("Every box is full, so {shown} was released."),
+            };
+            say(ctx, world, state, &[&line]);
         }
     }
     if result.outcome == Outcome::Lost {
@@ -258,13 +261,27 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
                 if let Some(f) = flag {
                     state.flags.set(f);
                 }
-                say(
-                    ctx,
-                    world,
-                    state,
-                    &[&format!("You received {}!", got.join(" and "))],
-                );
+                // "a", "a and b", "a, b and c".
+                let list = match got.split_last() {
+                    Some((last, rest)) if !rest.is_empty() => {
+                        format!("{} and {last}", rest.join(", "))
+                    }
+                    _ => got.concat(),
+                };
+                say(ctx, world, state, &[&format!("You received {list}!")]);
             }
+        }
+        NpcKind::Shop { items } => {
+            say(ctx, world, state, npc.lines);
+            // The scene only needs the player's position, so the bag and money can be lent out.
+            let mut bag = core::mem::take(&mut state.bag);
+            let mut money = state.player.money;
+            shop::run(ctx, items, &mut money, &mut bag, &mut |f| {
+                world.draw(state, f)
+            });
+            state.bag = bag;
+            state.player.money = money;
+            say(ctx, world, state, &["Please come again!"]);
         }
         NpcKind::Trainer {
             name,
@@ -491,6 +508,16 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
             }
             if let Some(sign) = world.map.sign_at(tx, ty) {
                 say(ctx, &world, &state, sign.lines);
+                continue;
+            }
+            if content::PC_TILE == Some(world.map.tile(tx, ty)) {
+                let mut party = core::mem::take(&mut state.party);
+                let mut storage = core::mem::take(&mut state.storage);
+                pc::run(ctx, &mut party, &mut storage, &mut |f| {
+                    world.draw(&state, f)
+                });
+                state.party = party;
+                state.storage = storage;
                 continue;
             }
         }

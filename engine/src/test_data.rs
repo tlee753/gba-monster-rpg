@@ -215,11 +215,13 @@ pub static DATA: GameData = GameData {
             name: "Potion",
             description: "",
             effect: ItemEffect::HealHp(20),
+            price: 200,
         },
         ItemData {
             name: "Orb",
             description: "",
             effect: ItemEffect::Capture { bonus: 10 },
+            price: 200,
         },
         ItemData {
             name: "Master Orb",
@@ -227,11 +229,13 @@ pub static DATA: GameData = GameData {
             effect: ItemEffect::Capture {
                 bonus: ItemEffect::ALWAYS_CATCHES,
             },
+            price: 0,
         },
         ItemData {
             name: "Candy",
             description: "",
             effect: ItemEffect::LevelUp,
+            price: 0,
         },
     ],
 };

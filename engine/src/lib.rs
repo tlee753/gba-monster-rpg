@@ -15,6 +15,7 @@ pub mod data;
 pub mod mon;
 pub mod rng;
 pub mod save;
+pub mod storage;
 pub mod text;
 pub mod world;
 

@@ -241,12 +241,13 @@ fn run() -> Res<()> {
     gen_abilities(&mut out, &names, &read(&dir.join("abilities.json"))?)?;
     gen_moves(&mut out, &names, &read(&dir.join("moves.json"))?)?;
     gen_species(&mut out, &names, &read(&dir.join("species.json"))?)?;
-    gen_items(&mut out, &names, &read(&dir.join("items.json"))?)?;
+    let items_json = read(&dir.join("items.json"))?;
+    gen_items(&mut out, &names, &items_json)?;
     out.push_str(
         "pub static GAME: GameData = GameData {\n    types: &TYPES,\n    type_chart: &TYPE_CHART,\n    species: &SPECIES,\n    moves: &MOVES,\n    abilities: &ABILITIES,\n    items: &ITEMS,\n};\n\n",
     );
     let tileset = gen_tileset(&mut out, &read(&dir.join("tileset.json"))?)?;
-    gen_maps(&mut out, &names, &tileset, &map_files)?;
+    gen_maps(&mut out, &names, &tileset, &map_files, &items_json)?;
     writeln!(
         out,
         "/// Character sprite names, in sprite-index order (see characters.json).\npub static CHARACTERS: [&str; {}] = [{}];\n",
@@ -615,13 +616,14 @@ fn gen_items(out: &mut String, names: &Names, json: &Value) -> Res<()> {
             other => return Err(format!("{what}: unknown effect kind \"{other}\"")),
         };
         entries.push(format!(
-            "    ItemData {{ name: {}, description: {}, effect: {effect} }},",
+            "    ItemData {{ name: {}, description: {}, effect: {effect}, price: {} }},",
             rust_str(name),
             rust_str(
                 item.get("description")
                     .and_then(Value::as_str)
                     .unwrap_or("")
-            )
+            ),
+            opt_u64(item, "price", 0, &what)?
         ));
     }
     writeln!(out, "pub mod items {{").unwrap();
@@ -684,10 +686,23 @@ fn gen_tileset(out: &mut String, json: &Value) -> Res<Vec<Tile>> {
         });
     }
     writeln!(out, "/// Number of 16x16 metatiles in assets/tileset.png.\npub const METATILE_COUNT: usize = {};\n", result.len()).unwrap();
+    // Pressing A facing this tile opens the PC's storage boxes.
+    let pc = result.iter().position(|t| t.name == "pc");
+    writeln!(
+        out,
+        "/// The metatile of the PC (the tile named \"pc\" in tileset.json), if there is one.\npub const PC_TILE: Option<u8> = {pc:?};\n"
+    )
+    .unwrap();
     Ok(result)
 }
 
-fn gen_maps(out: &mut String, names: &Names, tileset: &[Tile], files: &[PathBuf]) -> Res<()> {
+fn gen_maps(
+    out: &mut String,
+    names: &Names,
+    tileset: &[Tile],
+    files: &[PathBuf],
+    json_items: &Value,
+) -> Res<()> {
     let mut maps = Vec::new();
     let mut flag = 0u32;
     let mut flag_comments = Vec::new();
@@ -861,9 +876,36 @@ fn gen_maps(out: &mut String, names: &Names, tileset: &[Tile], files: &[PathBuf]
                         str_list(n.get("after_lines").unwrap_or(&Value::Array(vec![])), &what)?,
                     )
                 }
+                "shop" => {
+                    let mut stock = Vec::new();
+                    for item in get(n, "items", &what)?
+                        .as_array()
+                        .ok_or(format!("{what}: items must be a list of item names"))?
+                    {
+                        let name = item
+                            .as_str()
+                            .ok_or(format!("{what}: item names must be strings"))?;
+                        let id = lookup(&names.items, name, "item", &what)?;
+                        let price = obj(json_items, &what)?
+                            .get(name)
+                            .and_then(|i| i.get("price"))
+                            .and_then(Value::as_u64)
+                            .unwrap_or(0);
+                        if price == 0 {
+                            return Err(format!(
+                                "{what}: \"{name}\" has no price in items.json, so it can't be sold"
+                            ));
+                        }
+                        stock.push(id.to_string());
+                    }
+                    if stock.is_empty() {
+                        return Err(format!("{what}: a shop needs items to sell"));
+                    }
+                    format!("NpcKind::Shop {{ items: &[{}] }}", stock.join(", "))
+                }
                 other => {
                     return Err(format!(
-                        "{what}: unknown kind \"{other}\" (talk, healer, trainer, give_item)"
+                        "{what}: unknown kind \"{other}\" (talk, healer, trainer, give_item, shop)"
                     ));
                 }
             };

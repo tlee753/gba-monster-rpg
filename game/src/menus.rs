@@ -4,10 +4,17 @@ use alloc::{format, string::String, vec, vec::Vec};
 
 use agb::{display::GraphicsFrame, input::Button};
 use content::GAME;
-use engine::{data::ItemId, mon::Mon, world::Bag};
+use engine::{
+    data::{ItemId, Pocket},
+    mon::Mon,
+    world::Bag,
+};
 
 use crate::{
-    gfx::{Ctx, MESSAGE_BOX, Menu, Pick, Rect, TextLayer},
+    gfx::{
+        self, Ctx, MESSAGE_BOX, Menu, Pick, Rect, SELECTED_PALETTE, ScrollArea, TEXT_PALETTE,
+        TextLayer,
+    },
     naming, summary,
 };
 
@@ -25,7 +32,7 @@ pub fn party(
 }
 
 /// [`party`] with the cursor starting on member `start`.
-fn party_from(
+pub fn party_from(
     ctx: &mut Ctx,
     party: &[Mon],
     prompt: &str,
@@ -111,6 +118,17 @@ pub fn yes_no(ctx: &mut Ctx, prompt: &str, scene: Scene) -> bool {
 /// Asks how many of something to use, from 1 to `max`, and returns `None` if B backs out.
 /// UP/DOWN change the number by one (wrapping around), RIGHT/LEFT by ten.
 pub fn quantity(ctx: &mut Ctx, prompt: &str, max: u8, scene: Scene) -> Option<u8> {
+    quantity_with(ctx, prompt, max, &|n| format!("x{n}  / {max}"), scene)
+}
+
+/// [`quantity`], showing `label(n)` for the number chosen (a price, say).
+pub fn quantity_with(
+    ctx: &mut Ctx,
+    prompt: &str,
+    max: u8,
+    label: &dyn Fn(u8) -> String,
+    scene: Scene,
+) -> Option<u8> {
     let max = max.max(1) as i32;
     ctx.clear_screen();
     ctx.show_message(MESSAGE_BOX, prompt, scene);
@@ -122,7 +140,7 @@ pub fn quantity(ctx: &mut Ctx, prompt: &str, max: u8, scene: Scene) -> Option<u8
     let choice = loop {
         if n != shown {
             ctx.text
-                .print(x, y + 2, rect.w * 8 - 20, 12, &format!("x{n}  / {max}"));
+                .print(x, y + 2, rect.w * 8 - 20, 12, &label(n as u8));
             shown = n;
         }
         ctx.present(scene);
@@ -188,38 +206,127 @@ pub fn team(ctx: &mut Ctx, party: &mut [Mon], scene: Scene) {
     }
 }
 
-/// Lists the bag and returns the chosen item.
+/// The bag screen: pocket tabs along the top, the pocket's items below (scrolling), and the
+/// item under the cursor described in the message box.
+const BAG_BOX: Rect = Rect::new(0, 0, 30, 14);
+const BAG_LIST: ScrollArea = ScrollArea {
+    x: 1,
+    y: 3,
+    w: 26,
+    rows: 5,
+    right_w: 5,
+};
+/// Pocket tabs: this many tiles wide each, from tile column 1 on tile row 1.
+const TAB_W: i32 = 9;
+
+/// Shows `text` in the message box at once (for descriptions that follow a cursor).
+pub fn describe(ctx: &mut Ctx, text: &str) {
+    ctx.ui.draw_box(MESSAGE_BOX);
+    let inner = Rect::new(
+        MESSAGE_BOX.x + 1,
+        MESSAGE_BOX.y + 1,
+        MESSAGE_BOX.w - 2,
+        MESSAGE_BOX.h - 2,
+    );
+    ctx.text.clear(inner);
+    let (x, y) = MESSAGE_BOX.text_origin();
+    ctx.text.print(x, y, MESSAGE_BOX.w * 8 - 20, 28, text);
+}
+
+/// Pocket tabs along the top of a box, the current one highlighted.
+fn draw_pocket_tabs(ctx: &mut Ctx, current: Pocket) {
+    for (k, p) in Pocket::ALL.iter().enumerate() {
+        let tx = 1 + TAB_W * k as i32;
+        let selected = *p == current;
+        ctx.highlight(tx, 1, TAB_W, selected);
+        let name = p.name();
+        let w = TextLayer::width(name);
+        let palette = if selected {
+            SELECTED_PALETTE
+        } else {
+            TEXT_PALETTE
+        };
+        ctx.text
+            .print_in(palette, tx * 8 + (TAB_W * 8 - w) / 2, 8, w + 2, 12, name);
+    }
+    let hint = "L/R: pocket";
+    let w = TextLayer::width(hint);
+    ctx.text.print(
+        (BAG_BOX.w - 1) * 8 - w - 4,
+        8,
+        w + 2,
+        12,
+        &format!("{}{hint}", gfx::DIM),
+    );
+}
+
+/// Lists the bag, a pocket at a time (LEFT/RIGHT or L/R switch pockets), and returns the
+/// chosen item. Clears the screen afterwards.
 pub fn bag(ctx: &mut Ctx, bag: &Bag, scene: Scene) -> Option<ItemId> {
-    let mut items: Vec<(ItemId, u8)> = bag.0.clone();
-    items.sort_by_key(|(item, _)| GAME.item(*item).name);
     ctx.clear_screen();
-    if items.is_empty() {
+    if bag.0.is_empty() {
         ctx.message("The bag is empty.", scene);
         ctx.clear_screen();
         return None;
     }
-    let options: Vec<String> = items
-        .iter()
-        .map(|(item, count)| format!("{}  x{count}", GAME.item(*item).name))
-        .collect();
-    ctx.show_message(MESSAGE_BOX, "Use which item?", scene);
-    let rect = Rect::new(0, 0, 30, 2 + 2 * options.len().min(6) as i32);
-    // Start on the item chosen last time (it may have been used up).
-    let start = ctx
+    // Open on the pocket of the item chosen last time, or the first with something in it.
+    let in_pocket = |p: Pocket| -> Vec<(ItemId, u8)> {
+        let mut items: Vec<(ItemId, u8)> = bag
+            .0
+            .iter()
+            .copied()
+            .filter(|(item, _)| GAME.item(*item).pocket() == p)
+            .collect();
+        items.sort_by_key(|(item, _)| GAME.item(*item).name);
+        items
+    };
+    let mut pocket = ctx
         .memory
         .bag_item
-        .and_then(|last| items.iter().position(|(item, _)| *item == last))
-        .unwrap_or(0);
-    let choice = ctx.choose(
-        &Menu::list(rect, &options).cancellable(true).start_at(start),
-        scene,
-    );
+        .filter(|&i| bag.count(i) > 0)
+        .map(|i| GAME.item(i).pocket())
+        .or_else(|| Pocket::ALL.into_iter().find(|&p| !in_pocket(p).is_empty()))
+        .unwrap_or(Pocket::ALL[0]);
+    let choice = loop {
+        let items = in_pocket(pocket);
+        ctx.clear_screen();
+        ctx.ui.draw_box(BAG_BOX);
+        draw_pocket_tabs(ctx, pocket);
+        let options: Vec<(String, String)> = items
+            .iter()
+            .map(|(item, count)| (String::from(GAME.item(*item).name), format!("x{count}")))
+            .collect();
+        if items.is_empty() {
+            describe(ctx, "");
+        }
+        let start = ctx
+            .memory
+            .bag_item
+            .and_then(|last| items.iter().position(|(item, _)| *item == last))
+            .unwrap_or(0);
+        let pick = ctx.scroll_list(
+            BAG_LIST,
+            &options,
+            "Nothing in this pocket.",
+            start,
+            &[Button::Left, Button::Right, Button::L, Button::R],
+            scene,
+            &mut |ctx, i| describe(ctx, GAME.item(items[i].0).description),
+        );
+        let n = Pocket::ALL.len();
+        let k = Pocket::ALL.iter().position(|&p| p == pocket).unwrap_or(0);
+        match pick {
+            Pick::Chosen(i) => break Some(items[i].0),
+            Pick::Button(Button::Left | Button::L, _) => pocket = Pocket::ALL[(k + n - 1) % n],
+            Pick::Button(..) => pocket = Pocket::ALL[(k + 1) % n],
+            _ => break None,
+        }
+    };
     ctx.clear_screen();
-    let item = choice.map(|i| items[i].0);
-    if item.is_some() {
-        ctx.memory.bag_item = item;
+    if choice.is_some() {
+        ctx.memory.bag_item = choice;
     }
-    item
+    choice
 }
 
 /// Teaches `move_id` to `mon` outside battle: straight away if it has a free slot, otherwise

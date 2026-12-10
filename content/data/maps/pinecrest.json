@@ -7,16 +7,16 @@
     "T.^^^^^.==.^^^^^^^.T",
     "T.#####.==.#######.T",
     "T.##D##.==.###O###.T",
-    "T.......==....=....T",
+    "T.....P.==....=....T",
     "T.ff....========...T",
     "T.ff....==.....S...T",
     "T.......==.........T",
-    "TRR.....==......~~~T",
-    "TRRR....==......~~~T",
-    "T.......==.........T",
-    "T..S....==...ff....T",
+    "TRR.....==.vvvvv...T",
+    "TRRR....==.#####...T",
+    "T.......==.##D##...T",
+    "T..S....==...=..~~~T",
+    "T.......==...ff.~~~T",
     "T.......==...ff....T",
-    "T.......==.........T",
     "TTTTTTTT==TTTTTTTTTT"
   ],
   "npcs": [
@@ -29,8 +29,8 @@
     },
     {
       "character": "villager",
-      "x": 11,
-      "y": 11,
+      "x": 17,
+      "y": 8,
       "facing": "left",
       "kind": "talk",
       "lines": [
@@ -47,6 +47,23 @@
       "lines": [
         "Summit Pass is just north of here.",
         "Monsters you won't see anywhere else live up there."
+      ]
+    },
+    {
+      "character": "clerk",
+      "x": 13,
+      "y": 12,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Potion",
+        "Super Potion",
+        "Remedy",
+        "Capture Orb",
+        "Great Orb"
+      ],
+      "lines": [
+        "Welcome to the Pinecrest Shop!"
       ]
     }
   ],

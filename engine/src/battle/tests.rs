@@ -510,6 +510,12 @@ fn save_round_trips_and_rejects_garbage() {
             p.caught.insert(EMBERPUP);
             p
         },
+        storage: {
+            let mut s = crate::storage::Storage::default();
+            s.deposit(0, mon(SPROUTLE, 20)).unwrap();
+            s.deposit(5, mon(WISP, 9)).unwrap();
+            s
+        },
     };
     let bytes = save.to_bytes();
     assert_eq!(SaveData::from_bytes(&bytes, &DATA), Ok(save));
@@ -649,6 +655,7 @@ fn nicknames_round_trip_and_show_in_battle_text() {
         bag: Bag::default(),
         flags: Flags::default(),
         player: crate::save::Player::default(),
+        storage: Default::default(),
     };
     assert_eq!(SaveData::from_bytes(&save.to_bytes(), &DATA), Ok(save));
 
@@ -676,10 +683,12 @@ fn with_checksum(mut body: Vec<u8>) -> Vec<u8> {
     body
 }
 
-/// A v2 save: a v3 one without the player record (empty name: 1 + 4 + 1 + 32 + 32 bytes).
+/// A v2 save: a v4 one with empty storage, without the storage (a count, then a length per
+/// box) or the player record (empty name: 1 + 4 + 1 + 32 + 32 bytes).
 fn as_version_2(save: &SaveData) -> Vec<u8> {
-    let v3 = save.to_bytes();
-    let mut v2 = v3[..v3.len() - 2 - 70].to_vec();
+    let v4 = save.to_bytes();
+    let storage = 1 + crate::storage::BOX_COUNT;
+    let mut v2 = v4[..v4.len() - 2 - storage - 70].to_vec();
     v2[4] = 2;
     with_checksum(v2)
 }
@@ -696,6 +705,7 @@ fn version_2_saves_load_with_the_party_in_the_dex() {
         bag: Bag::default(),
         flags: Flags::default(),
         player: crate::save::Player::from_party(&party),
+        storage: Default::default(),
     };
     let loaded = SaveData::from_bytes(&as_version_2(&save), &DATA).unwrap();
     assert_eq!(loaded, save);
@@ -716,6 +726,7 @@ fn version_1_saves_still_load_without_nicknames() {
         bag: Bag::default(),
         flags: Flags::default(),
         player: crate::save::Player::from_party(&party),
+        storage: Default::default(),
     };
     // A v1 save is a v2 one minus the nickname length byte after each species.
     let v2 = as_version_2(&save);
@@ -773,4 +784,24 @@ fn evolution_is_ready_from_its_level_and_keeps_the_monster() {
     assert_eq!(m.evolution(&DATA), None);
     // Its experience stays inside level 8 on the new species' curve.
     assert!(m.exp_to_next_level(&DATA) > 0);
+}
+
+#[test]
+fn version_3_saves_load_with_empty_storage() {
+    let party = vec![mon(EMBERPUP, 12)];
+    let save = SaveData {
+        map: 0,
+        x: 1,
+        y: 2,
+        facing: Facing::Down,
+        party: party.clone(),
+        bag: Bag::default(),
+        flags: Flags::default(),
+        player: crate::save::Player::from_party(&party),
+        storage: Default::default(),
+    };
+    let v4 = save.to_bytes();
+    let mut v3 = v4[..v4.len() - 2 - (1 + crate::storage::BOX_COUNT)].to_vec();
+    v3[4] = 3;
+    assert_eq!(SaveData::from_bytes(&with_checksum(v3), &DATA), Ok(save));
 }

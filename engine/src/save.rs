@@ -5,12 +5,14 @@ use alloc::vec::Vec;
 use crate::{
     data::{GameData, Status},
     mon::{MAX_MOVES, Mon, MoveSlot, NAME_LEN, Name, PARTY_SIZE},
+    storage::{BOX_COUNT, BOX_SIZE, Storage},
     world::{Bag, Facing, Flags, SpeciesSet},
 };
 
 const MAGIC: &[u8; 4] = b"MRPG";
-/// Version 2 added nicknames; version 3 added the player record. Older saves still load.
-const VERSION: u8 = 3;
+/// Version 2 added nicknames, version 3 the player record and version 4 the storage boxes.
+/// Older saves still load.
+const VERSION: u8 = 4;
 
 /// The player's own details, for the player card and the dex.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -51,6 +53,7 @@ pub struct SaveData {
     pub bag: Bag,
     pub flags: Flags,
     pub player: Player,
+    pub storage: Storage,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -95,22 +98,7 @@ impl SaveData {
         out.push(self.facing as u8);
         out.push(self.party.len() as u8);
         for mon in &self.party {
-            out.extend_from_slice(&mon.species.to_le_bytes());
-            write_name(&mut out, mon.nickname);
-            out.push(mon.level);
-            out.extend_from_slice(&mon.exp.to_le_bytes());
-            out.extend_from_slice(&mon.hp.to_le_bytes());
-            out.push(status_code(mon.status));
-            out.push(mon.sleep_turns);
-            for slot in &mon.moves {
-                match slot {
-                    Some(m) => {
-                        out.extend_from_slice(&m.id.to_le_bytes());
-                        out.push(m.pp);
-                    }
-                    None => out.extend_from_slice(&[0xFF, 0xFF, 0]),
-                }
-            }
+            write_mon(&mut out, mon);
         }
         out.push(self.bag.0.len() as u8);
         for (item, count) in &self.bag.0 {
@@ -126,6 +114,13 @@ impl SaveData {
         out.push(p.badges);
         for word in p.seen.0.iter().chain(&p.caught.0) {
             out.extend_from_slice(&word.to_le_bytes());
+        }
+        out.push(self.storage.boxes.len() as u8);
+        for b in &self.storage.boxes {
+            out.push(b.len() as u8);
+            for mon in b {
+                write_mon(&mut out, mon);
+            }
         }
         let checksum = out
             .iter()
@@ -160,37 +155,7 @@ impl SaveData {
         }
         let mut party = Vec::with_capacity(party_len);
         for _ in 0..party_len {
-            let species = r.u16()?;
-            if species as usize >= data.species.len() {
-                return Err(LoadError::Corrupt);
-            }
-            let nickname = if version >= 2 { r.name()? } else { Name::EMPTY };
-            let level = r.u8()?;
-            let exp = r.u32()?;
-            let hp = r.u16()?;
-            let status = status_from(r.u8()?).ok_or(LoadError::Corrupt)?;
-            let sleep_turns = r.u8()?;
-            let mut moves = [None; MAX_MOVES];
-            for slot in &mut moves {
-                let id = r.u16()?;
-                let pp = r.u8()?;
-                if id != 0xFFFF {
-                    if id as usize >= data.moves.len() {
-                        return Err(LoadError::Corrupt);
-                    }
-                    *slot = Some(MoveSlot { id, pp });
-                }
-            }
-            party.push(Mon {
-                species,
-                nickname,
-                level,
-                exp,
-                hp,
-                status,
-                sleep_turns,
-                moves,
-            });
+            party.push(r.mon(version, data)?);
         }
         let bag_len = r.u8()? as usize;
         let mut bag = Bag::default();
@@ -220,6 +185,22 @@ impl SaveData {
         } else {
             Player::from_party(&party)
         };
+        let mut storage = Storage::default();
+        if version >= 4 {
+            let boxes = r.u8()? as usize;
+            if boxes != BOX_COUNT {
+                return Err(LoadError::Corrupt);
+            }
+            for b in &mut storage.boxes {
+                let len = r.u8()? as usize;
+                if len > BOX_SIZE {
+                    return Err(LoadError::Corrupt);
+                }
+                for _ in 0..len {
+                    b.push(r.mon(version, data)?);
+                }
+            }
+        }
         let body_end = r.pos;
         let checksum = r.u16()?;
         let expected = bytes[..body_end]
@@ -237,7 +218,27 @@ impl SaveData {
             bag,
             flags,
             player,
+            storage,
         })
+    }
+}
+
+fn write_mon(out: &mut Vec<u8>, mon: &Mon) {
+    out.extend_from_slice(&mon.species.to_le_bytes());
+    write_name(out, mon.nickname);
+    out.push(mon.level);
+    out.extend_from_slice(&mon.exp.to_le_bytes());
+    out.extend_from_slice(&mon.hp.to_le_bytes());
+    out.push(status_code(mon.status));
+    out.push(mon.sleep_turns);
+    for slot in &mon.moves {
+        match slot {
+            Some(m) => {
+                out.extend_from_slice(&m.id.to_le_bytes());
+                out.push(m.pp);
+            }
+            None => out.extend_from_slice(&[0xFF, 0xFF, 0]),
+        }
     }
 }
 
@@ -273,6 +274,41 @@ impl Reader<'_> {
     fn u32(&mut self) -> Result<u32, LoadError> {
         Ok(u32::from_le_bytes(self.take()?))
     }
+    /// One monster, as [`write_mon`] wrote it (saves before version 2 have no nickname).
+    fn mon(&mut self, version: u8, data: &GameData) -> Result<Mon, LoadError> {
+        let species = self.u16()?;
+        if species as usize >= data.species.len() {
+            return Err(LoadError::Corrupt);
+        }
+        let nickname = if version >= 2 { self.name()? } else { Name::EMPTY };
+        let level = self.u8()?;
+        let exp = self.u32()?;
+        let hp = self.u16()?;
+        let status = status_from(self.u8()?).ok_or(LoadError::Corrupt)?;
+        let sleep_turns = self.u8()?;
+        let mut moves = [None; MAX_MOVES];
+        for slot in &mut moves {
+            let id = self.u16()?;
+            let pp = self.u8()?;
+            if id != 0xFFFF {
+                if id as usize >= data.moves.len() {
+                    return Err(LoadError::Corrupt);
+                }
+                *slot = Some(MoveSlot { id, pp });
+            }
+        }
+        Ok(Mon {
+            species,
+            nickname,
+            level,
+            exp,
+            hp,
+            status,
+            sleep_turns,
+            moves,
+        })
+    }
+
     /// A length byte, then that many bytes of name.
     fn name(&mut self) -> Result<Name, LoadError> {
         let len = self.u8()? as usize;

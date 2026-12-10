@@ -477,8 +477,10 @@ fn choose_action(
             }
         }
         1 => {
-            let item = menus::bag(ctx, bag, &mut |f| view.draw(f))?;
+            // The bag covers the battle boxes, so they're drawn again however it was left.
+            let item = menus::bag(ctx, bag, &mut |f| view.draw(f));
             draw_hud(ctx, view);
+            let item = item?;
             let target = match GAME.item(item).effect {
                 ItemEffect::Capture { .. } => 0,
                 _ => {

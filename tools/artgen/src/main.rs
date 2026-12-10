@@ -245,6 +245,95 @@ fn grass_base(c: &mut Canvas, oy: i32, seed: u32) {
     }
 }
 
+/// Roof tiles in rows of shingles, offset every other row.
+fn roof(c: &mut Canvas, oy: i32, colour: C, dark: C) {
+    c.rect(0, oy, 16, 16, colour);
+    for y in (3..16).step_by(4) {
+        c.rect(0, oy + y, 16, 1, dark);
+        let off = if (y / 4) % 2 == 0 { 0 } else { 4 };
+        for x in (off..16).step_by(8) {
+            c.rect(x, oy + y - 3, 1, 3, dark);
+        }
+    }
+}
+
+/// Craggy rock for cliffs and mountains: two overlapping rows of jagged peaks, the lower in
+/// front, each lit on the faces that rise to the right (towards a light at the top-left) and
+/// shaded on those that fall away, with dark crevices between them. Each row's ends meet at
+/// the same height, so tiles side by side join without a seam.
+fn crag(c: &mut Canvas, oy: i32) {
+    let darkest = rgb(80, 64, 56);
+    let shadow = shade(CLIFF, -22);
+    const ROWS: [&[(f32, f32)]; 3] = [
+        &[
+            (0.0, 3.0),
+            (2.0, 1.0),
+            (4.0, 2.5),
+            (6.5, 0.0),
+            (9.0, 3.0),
+            (11.0, 1.5),
+            (13.5, 4.5),
+            (16.0, 3.0),
+            (16.0, 10.0),
+            (0.0, 10.0),
+        ],
+        &[
+            (0.0, 11.0),
+            (2.5, 7.0),
+            (4.5, 9.0),
+            (7.5, 5.5),
+            (10.0, 9.5),
+            (12.5, 6.0),
+            (14.5, 8.5),
+            (16.0, 11.0),
+            (16.0, 16.0),
+            (0.0, 16.0),
+        ],
+        // A boulder in front, for something that isn't a row.
+        &[
+            (3.0, 16.0),
+            (3.5, 13.0),
+            (5.5, 11.5),
+            (8.0, 12.5),
+            (9.0, 14.5),
+            (8.5, 16.0),
+        ],
+    ];
+    c.rect(0, oy, 16, 16, CLIFF_DARK);
+    for points in ROWS {
+        let mut mask = Canvas::new(16, 16);
+        mask.poly(points, WHITE);
+        let inside = |x: i32, y: i32| mask.get(x.rem_euclid(16), y)[3] != 0;
+        // The top of the row in each column, to tell rising faces from falling ones.
+        let top = |x: i32| (0..16).find(|&y| inside(x, y)).unwrap_or(16);
+        for y in 0..16 {
+            for x in 0..16 {
+                if !inside(x, y) {
+                    // A dark crevice just above the row's ridge line.
+                    if y < 15 && inside(x, y + 1) {
+                        c.set(x, oy + y, darkest);
+                    }
+                    continue;
+                }
+                let rising = top(x + 2) + top(x + 1) < top(x - 1) + top(x - 2);
+                let col = if !inside(x, y - 1) {
+                    if rising { CLIFF_LIGHT } else { CLIFF }
+                } else if rising {
+                    if y - top(x) < 4 { CLIFF_LIGHT } else { CLIFF }
+                } else {
+                    shadow
+                };
+                c.set(x, oy + y, col);
+            }
+        }
+    }
+    // A few chips in the rock.
+    for (x, y) in [(5, 6), (12, 3), (2, 13), (13, 13)] {
+        c.set(x, oy + y, darkest);
+        c.set(x + 1, oy + y, CLIFF_LIGHT);
+    }
+}
+
 fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
     let seed = name_seed(name);
     match name {
@@ -308,15 +397,22 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             c.rect(7, oy + 5, 1, 5, WALL);
             c.rect(5, oy + 7, 6, 1, WALL);
         }
-        "roof" => {
-            c.rect(0, oy, 16, 16, ROOF);
-            for y in (3..16).step_by(4) {
-                c.rect(0, oy + y, 16, 1, ROOF_DARK);
-                let off = if (y / 4) % 2 == 0 { 0 } else { 4 };
-                for x in (off..16).step_by(8) {
-                    c.rect(x, oy + y - 3, 1, 3, ROOF_DARK);
-                }
-            }
+        "roof" => roof(c, oy, ROOF, ROOF_DARK),
+        // The shop's roof is blue.
+        "shop_roof" => roof(c, oy, rgb(72, 128, 216), rgb(40, 80, 160)),
+        "pc" => {
+            // A PC terminal: a grey cabinet with a glowing screen and a keyboard ledge.
+            grass_base(c, oy, seed);
+            let (case, case_dark) = (rgb(200, 204, 216), rgb(128, 132, 152));
+            c.rect(2, oy + 1, 12, 14, case_dark);
+            c.rect(3, oy + 2, 10, 11, case);
+            c.rect(4, oy + 3, 8, 6, rgb(32, 40, 64));
+            c.rect(5, oy + 4, 6, 4, rgb(96, 208, 232));
+            c.rect(5, oy + 4, 6, 1, rgb(184, 240, 248));
+            c.rect(6, oy + 6, 3, 1, rgb(32, 40, 64));
+            c.rect(3, oy + 10, 10, 2, case_dark);
+            c.set(4, oy + 13, rgb(88, 208, 104));
+            c.set(6, oy + 13, RED);
         }
         "door" => {
             c.rect(0, oy, 16, 16, WALL);
@@ -378,18 +474,7 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
                 }
             }
         }
-        "cliff" => {
-            // A rock face of stacked ledges, lit from the top-left.
-            c.rect(0, oy, 16, 16, CLIFF);
-            for (y, off) in [(0, 0), (5, 5), (10, 2)] {
-                c.rect(0, oy + y, 16, 1, CLIFF_LIGHT);
-                c.rect(0, oy + y + 4, 16, 1, CLIFF_DARK);
-                for x in [off, off + 8] {
-                    c.rect(x % 16, oy + y + 1, 1, 3, CLIFF_DARK);
-                }
-            }
-            c.rect(0, oy + 15, 16, 1, CLIFF_DARK);
-        }
+        "cliff" => crag(c, oy),
         "open_door" => {
             // A doorway standing open into a dark hall, with a mat in front.
             c.rect(0, oy, 16, 16, WALL);
@@ -441,13 +526,24 @@ fn tileset(root: &Path) {
 
 // Dark mode windows. Keep PILL in step with the selected-text palette in game/src/gfx.rs.
 const BOX: C = rgb(28, 32, 44);
-const BOX_EDGE: C = rgb(92, 104, 136);
 const BAR_BG: C = rgb(56, 60, 76);
 const PILL: C = rgb(216, 222, 240);
 const HP_GREEN: C = rgb(88, 208, 104);
 const HP_YELLOW: C = rgb(240, 200, 56);
 const HP_RED: C = rgb(232, 72, 64);
 const EXP_BLUE: C = rgb(72, 160, 240);
+/// The player card's badge bar, one colour per badge: red, orange, yellow, green, cyan, blue,
+/// violet and magenta.
+const BADGE_COLOURS: [C; 8] = [
+    rgb(232, 72, 64),
+    rgb(248, 144, 48),
+    rgb(248, 216, 64),
+    rgb(88, 200, 96),
+    rgb(72, 208, 224),
+    rgb(64, 112, 232),
+    rgb(144, 88, 224),
+    rgb(224, 72, 184),
+];
 /// The summary's base-stat bars, from low (red) to high (bright green). Keep the count in step
 /// with `STAT_TIERS` in the game's `ui_tile` module.
 const STAT_TIERS: [C; 6] = [
@@ -627,28 +723,31 @@ fn ui(root: &Path) {
     tile(&mut c, 8, &|x, y| frame(x, y, false, true, false, true));
     // 9: spare (plain fill).
     tile(&mut c, 9, &|_, _| BOX);
-    // 10..=18 green bar filled 0..=8 px, 20..=28 yellow, 30..=38 red. Row 1 and 6 are the frame.
-    for (row, col) in [(1, HP_GREEN), (2, HP_YELLOW), (3, HP_RED)] {
-        for fill in 0..=8 {
-            tile(&mut c, row * 10 + fill, &|x, y| match y {
-                0 | 7 => BOX,
-                1 | 6 => BOX_EDGE,
-                _ if x < fill => {
-                    if y == 2 {
-                        shade(col, 40)
-                    } else {
-                        col
-                    }
+    // 10..=36: the player card's badge bar, eight segments in rainbow order, each three
+    // tiles (left end, middle, right end) of a 6 px band with rounded ends. Then the same
+    // three tiles in grey for a badge not yet won. 37 and 38 are spare; 39 is transparent.
+    for (k, col) in BADGE_COLOURS.iter().copied().chain([BAR_BG]).enumerate() {
+        let lit = col != BAR_BG;
+        for part in 0..3 {
+            tile(&mut c, 10 + 3 * k as i32 + part, &|x, y| {
+                // Distance from the segment's end: one pixel of gap, then a rounded corner.
+                let end = match part {
+                    0 => x,
+                    2 => 7 - x,
+                    _ => 8,
+                };
+                if !(1..=6).contains(&y) || end == 0 || (end == 1 && (y == 1 || y == 6)) {
+                    BOX
+                } else if lit && y == 1 {
+                    shade(col, 48)
+                } else if lit && y == 6 {
+                    shade(col, -40)
+                } else {
+                    col
                 }
-                _ => BAR_BG,
             });
         }
     }
-    // 19: solid edge colour (bar caps), 29: dark text-box shadow, 39: transparent.
-    tile(&mut c, 19, &|_, y| {
-        if y == 0 || y == 7 { BOX } else { BOX_EDGE }
-    });
-    tile(&mut c, 29, &|_, _| BOX_EDGE);
     // 40..=45: the rounded highlight behind a selected menu option, two tiles tall:
     // top-left, top, top-right, bottom-left, bottom, bottom-right.
     let pill = |x: i32, y: i32, left: bool, right: bool, top: bool| -> C {
@@ -886,13 +985,7 @@ struct Look {
 fn look(name: &str) -> Look {
     let skin = rgb(248, 208, 168);
     match name {
-        "player" => Look {
-            hair: rgb(208, 56, 56),
-            skin,
-            shirt: rgb(56, 112, 200),
-            pants: rgb(56, 56, 80),
-            hat: true,
-        },
+        // The player is drawn by `player_frame` instead.
         "nurse" => Look {
             hair: rgb(240, 144, 184),
             skin,
@@ -934,6 +1027,13 @@ fn look(name: &str) -> Look {
             shirt: rgb(120, 96, 72),
             pants: rgb(64, 56, 48),
             hat: false,
+        },
+        "clerk" => Look {
+            hair: rgb(96, 64, 40),
+            skin,
+            shirt: rgb(64, 112, 208),
+            pants: rgb(48, 56, 88),
+            hat: true,
         },
         other => {
             let s = name_seed(other);
@@ -1021,20 +1121,115 @@ fn character_frame(l: &Look, dir: Dir, step: bool) -> Canvas {
     c
 }
 
+/// The player, Robin: spiky red hair, an open blue jacket over a white tee, a yellow
+/// satchel on a strap, dark trousers and red shoes. Hand-placed pixels, one grid per pose.
+fn player_frame(dir: Dir, step: bool) -> Canvas {
+    let head: [&str; 9] = match dir {
+        Dir::Down => [
+            "................",
+            "....H...H...H...",
+            "...HH..hH..HH...",
+            "..HHHhHHHhHHHH..",
+            ".HHhHHHHhHHHHHH.",
+            "..HHHHHHHHHHHH..",
+            "..dHsHHsHHsHHd..",
+            "..dssessssessd..",
+            "...kssssssssk...",
+        ],
+        Dir::Up => [
+            "................",
+            "....H...H...H...",
+            "...HH..hH..HH...",
+            "..HHHhHHHhHHHH..",
+            ".HHhHHHHhHHHHHH.",
+            "..HHHHHHHHHHHH..",
+            "..dHHhHHHhHHHd..",
+            "..dHHHHHHHHHHd..",
+            "...kdHHHHHHdk...",
+        ],
+        Dir::Side => [
+            "................",
+            "......H...H.....",
+            ".....HH..hH...H.",
+            "....HHHhHHHHHHH.",
+            "...HHhHHHhHHHHHH",
+            "...HHHHHHHHHHHH.",
+            "..sHsHHHHHHHHd..",
+            "..ssessskHHHd...",
+            "...sssssdHd.....",
+        ],
+    };
+    let body: [&str; 4] = match dir {
+        Dir::Down => [
+            "...jJbwwwwwJj...",
+            "..jJJwbwwwwJJj..",
+            "..sJJwwbwwwJJs..",
+            "...jJJJJbbbbj...",
+        ],
+        Dir::Up => [
+            "...jJJbbbbJJj...",
+            "..jJJbbwwbbJJj..",
+            "..sJJbbbbbbJJs..",
+            "...jJJJJJJJJj...",
+        ],
+        Dir::Side => [
+            ".....jJJJJb.....",
+            "....jJwJJJbb....",
+            "....sJJJJJbb....",
+            ".....jJJJJj.....",
+        ],
+    };
+    let legs: [&str; 2] = match (dir, step) {
+        (Dir::Side, false) => [".....PPPP.......", "....ddddd......."],
+        (Dir::Side, true) => ["....PP..PP......", "...dd...dd......"],
+        (_, false) => ["....PPP..PPP....", "....ddd..ddd...."],
+        (_, true) => ["....ddd..PPP....", ".........ddd...."],
+    };
+    let hair = rgb(216, 64, 56);
+    let palette = [
+        ('H', hair),
+        ('h', rgb(248, 136, 96)),
+        ('d', rgb(136, 32, 40)),
+        ('s', rgb(248, 208, 168)),
+        ('k', rgb(216, 160, 128)),
+        ('e', BLACK),
+        ('w', WHITE),
+        ('J', rgb(56, 112, 200)),
+        ('j', rgb(32, 72, 144)),
+        ('b', rgb(240, 184, 64)),
+        ('P', rgb(56, 56, 80)),
+    ];
+    let mut c = Canvas::new(16, 16);
+    for (y, row) in head.iter().chain(&body).chain(&legs).enumerate() {
+        assert_eq!(row.len(), 16, "player row {y}: {row:?}");
+        for (x, ch) in row.chars().enumerate() {
+            if let Some(&(_, col)) = palette.iter().find(|(k, _)| *k == ch) {
+                c.set(x as i32, y as i32, col);
+            }
+        }
+    }
+    c.outline();
+    c
+}
+
 fn characters(root: &Path) {
     let json = read_json(&root.join("content/data/characters.json"));
     for name in json["characters"].as_array().unwrap() {
         let name = name.as_str().unwrap();
         let l = look(name);
+        let frame = |dir: Dir, step: bool| {
+            if name == "player" {
+                player_frame(dir, step)
+            } else {
+                character_frame(&l, dir, step)
+            }
+        };
         let mut frames = Vec::new();
         for dir in [Dir::Down, Dir::Up] {
-            frames.push(character_frame(&l, dir, false));
-            frames.push(character_frame(&l, dir, true));
+            frames.push(frame(dir, false));
+            frames.push(frame(dir, true));
         }
-        let left = [
-            character_frame(&l, Dir::Side, false),
-            character_frame(&l, Dir::Side, true),
-        ];
+        let left = [frame(Dir::Side, false), frame(Dir::Side, true)];
         let right = [left[0].flipped(), left[1].flipped()];
         frames.extend(left);
         frames.extend(right);
@@ -1677,50 +1872,30 @@ fn monsters(root: &Path) {
     }
 }
 
-/// The player's head and shoulders for the player card, in the overworld sprite's colours.
+/// The player on the player card: the overworld sprite facing down, four times the size.
 fn portrait(root: &Path) {
-    let l = look("player");
+    let sprite = player_frame(Dir::Down, false);
     let mut c = Canvas::new(64, 64);
-    let skin_dark = shade(l.skin, -40);
-    // Shoulders and shirt, with a collar.
-    c.ball(32.0, 66.0, 26.0, 16.0, l.shirt);
-    c.poly(&[(24.0, 50.0), (40.0, 50.0), (32.0, 58.0)], WHITE);
-    c.rect(29, 46, 6, 6, skin_dark);
-    // Hair at the back, then the face, ears and fringe.
-    c.ball(32.0, 30.0, 17.0, 16.0, l.hair);
-    c.ball(32.0, 32.0, 13.0, 14.0, l.skin);
-    c.ellipse(18.5, 33.0, 2.5, 3.5, skin_dark);
-    c.ellipse(45.5, 33.0, 2.5, 3.5, skin_dark);
-    c.poly(
-        &[
-            (19.0, 24.0),
-            (45.0, 24.0),
-            (44.0, 28.0),
-            (36.0, 26.0),
-            (30.0, 29.0),
-            (24.0, 26.0),
-            (20.0, 30.0),
-        ],
-        l.hair,
-    );
-    // A cap: crown, then a peak sticking out to the left.
-    c.ball(32.0, 19.0, 16.0, 9.0, l.shirt);
-    c.rect(15, 19, 34, 5, l.shirt);
-    c.rect(10, 23, 26, 3, shade(l.shirt, -40));
-    c.rect(29, 13, 6, 4, WHITE);
-    // Eyes, brows and a smile.
-    for x in [26, 38] {
-        c.rect(x - 1, 32, 3, 4, BLACK);
-        c.set(x, 32, WHITE);
-        c.rect(x - 2, 29, 5, 1, shade(l.hair, -60));
+    for y in 0..64 {
+        for x in 0..64 {
+            c.set(x, y, sprite.get(x / 4, y / 4));
+        }
     }
-    c.rect(29, 41, 6, 1, shade(l.skin, -90));
-    c.set(28, 40, shade(l.skin, -90));
-    c.set(35, 40, shade(l.skin, -90));
-    c.ellipse(22.0, 38.0, 2.0, 1.0, shade(rgb(248, 160, 160), 0));
-    c.ellipse(42.0, 38.0, 2.0, 1.0, shade(rgb(248, 160, 160), 0));
-    c.outline();
     c.save(&root.join("assets/portrait.png"));
+}
+
+/// The background art shares one 256-colour palette, of which the game keeps the top three
+/// banks for text (see game/src/gfx.rs), so the three images may use 208 colours between them.
+fn check_background_colours(root: &Path) {
+    let mut all = std::collections::HashSet::new();
+    for name in ["tileset", "ui", "battle_bg"] {
+        let img = image::open(root.join(format!("assets/{name}.png")))
+            .unwrap()
+            .to_rgba8();
+        all.extend(img.pixels().filter(|p| p.0[3] == 255).map(|p| p.0));
+    }
+    println!("background art: {} colours (at most 208)", all.len());
+    assert!(all.len() < 208, "too many background colours");
 }
 
 fn read_json(path: &Path) -> serde_json::Value {
@@ -1740,6 +1915,7 @@ fn main() {
     tileset(&root);
     ui(&root);
     battle_bg(&root);
+    check_background_colours(&root);
     characters(&root);
     monsters(&root);
     portrait(&root);

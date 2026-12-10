@@ -4,6 +4,19 @@ A starting point for a monster-collecting RPG on the Game Boy Advance, written i
 [agb](https://agbrs.dev). It is an original engine, not a port of any existing game: the rules,
 content, art and names here are all placeholders meant to be replaced with your own.
 
+<p>
+  <img src="docs/screenshots/ashbrook.png" width="200" alt="Ashbrook, the starting town">
+  <img src="docs/screenshots/battle.png" width="200" alt="A wild battle">
+  <img src="docs/screenshots/bag.png" width="200" alt="The bag's pockets in battle">
+  <img src="docs/screenshots/summit_pass.png" width="200" alt="Summit Pass">
+</p>
+<p>
+  <img src="docs/screenshots/shop.png" width="200" alt="The Pinecrest shop">
+  <img src="docs/screenshots/pc_box.png" width="200" alt="A PC storage box">
+  <img src="docs/screenshots/dex.png" width="200" alt="The Dex">
+  <img src="docs/screenshots/player_card.png" width="200" alt="The player card">
+</p>
+
 What works out of the box:
 
 - **Overworld:** tile maps bigger than the screen, walking with animation, NPCs who turn to face
@@ -151,13 +164,11 @@ so does a panic.
 
 These are the natural next steps. None of them needs engine changes beyond what is described.
 
-- Storage for monsters past the sixth (a caught one is released when the team is full).
 - Other ways to evolve (items, trading and so on): evolution is by level only.
 - Trainers who spot you from a distance, and scripted cutscenes.
 - Double battles, held items, weather and multi-turn moves.
 - Sound and music (agb has a mixer; see its examples).
-- Bag scrolling: the bag shows up to 6 kinds of item.
-- Shops (money is earned but there's nothing to spend it on yet).
+- Selling items, and more than one shop's stock per town.
 
 ## Credits and licences
 

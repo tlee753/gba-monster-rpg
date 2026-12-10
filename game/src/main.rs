@@ -16,7 +16,9 @@ mod gfx;
 mod menus;
 mod naming;
 mod overworld;
+mod pc;
 mod save;
+mod shop;
 mod summary;
 
 use alloc::{string::String, vec::Vec};
@@ -52,6 +54,7 @@ fn new_game() -> SaveData {
         party,
         bag,
         flags: Flags::default(),
+        storage: Default::default(),
     }
 }
 

@@ -19,6 +19,8 @@
     { "char": ";", "name": "rocky_grass",  "collision": "grass" },
     { "char": "O", "name": "open_door",    "collision": "walk" },
     { "char": "B", "name": "boulder",      "collision": "block" },
-    { "char": "Z", "name": "gravel_sign",  "collision": "block" }
+    { "char": "Z", "name": "gravel_sign",  "collision": "block" },
+    { "char": "v", "name": "shop_roof",    "collision": "block" },
+    { "char": "P", "name": "pc",           "collision": "block" }
   ]
 }

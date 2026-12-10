@@ -1,4 +1,4 @@
-//! The player card: portrait, name, money, dex progress and the eight badge slots. B leaves.
+//! The player card: portrait, name, money, dex progress and the badge bar. B leaves.
 
 use alloc::{format, string::String};
 
@@ -8,7 +8,7 @@ use agb::{
 };
 use engine::save::Player;
 
-use crate::gfx::{self, Ctx, PORTRAIT, Rect, TextLayer};
+use crate::gfx::{Ctx, PORTRAIT, Rect, TextLayer, ui_tile};
 
 const CARD: Rect = Rect::new(0, 0, 30, 20);
 /// The frame around the portrait; the 64x64 picture sits in it at `PORTRAIT_POS`.
@@ -17,9 +17,9 @@ const PORTRAIT_POS: (i32, i32) = (16, 32);
 /// Where the details start, in pixels, and the column their values line up in.
 const INFO_X: i32 = 96;
 const VALUE_X: i32 = 152;
-/// The badge row: the first slot's tile column, the gap between slots in tiles, and the tile row.
+/// The badge bar: eight segments, each `BADGE_W` tiles wide, from tile `(BADGES_X, BADGES_Y)`.
 const BADGES_X: i32 = 3;
-const BADGE_STEP: i32 = 3;
+const BADGE_W: i32 = 3;
 const BADGES_Y: i32 = 15;
 
 fn draw(ctx: &mut Ctx, player: &Player) {
@@ -42,16 +42,23 @@ fn draw(ctx: &mut Ctx, player: &Player) {
         ctx.text.print(VALUE_X, y, 232 - VALUE_X, 12, value);
     }
 
-    // A gold star for each badge earned, a dim one for each still to win.
+    // The badge bar: a segment per badge, lit in its own colour once won (red through
+    // magenta), grey until then.
     for b in 0..8 {
         let earned = player.badges & (1 << b) != 0;
-        let star = if earned {
-            format!("{}★", gfx::GOLD)
-        } else {
-            format!("{}☆", gfx::DIM)
-        };
-        ctx.text
-            .print((BADGES_X + b * BADGE_STEP) * 8, BADGES_Y * 8, 12, 12, &star);
+        let colour = if earned { b } else { 8 };
+        let first = ui_tile::BADGE_BAR + 3 * colour as usize;
+        for part in 0..BADGE_W {
+            let end = if part == 0 {
+                0
+            } else if part == BADGE_W - 1 {
+                2
+            } else {
+                1
+            };
+            ctx.ui
+                .set(BADGES_X + b * BADGE_W + part, BADGES_Y, first + end);
+        }
     }
 }
 

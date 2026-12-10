@@ -4,7 +4,7 @@
 //!   P3  battle backdrop          P2  overworld map, then sprites (objects) on P2
 //!   P1  UI boxes and HP bars     P0  text
 
-use alloc::{string::String, vec::Vec};
+use alloc::{format, string::String, vec::Vec};
 
 use agb::{
     display::{
@@ -47,6 +47,7 @@ const SHADOW_COLOUR: u32 = 2;
 pub const GREEN: char = ChangeColour::new(3).to_char();
 pub const RED: char = ChangeColour::new(4).to_char();
 pub const NORMAL: char = ChangeColour::new(TEXT_COLOUR).to_char();
+#[allow(dead_code)]
 pub const GOLD: char = ChangeColour::new(5).to_char();
 pub const DIM: char = ChangeColour::new(6).to_char();
 pub const ORANGE: char = ChangeColour::new(7).to_char();
@@ -63,7 +64,11 @@ pub mod ui_tile {
     pub const BL: usize = 6;
     pub const B: usize = 7;
     pub const BR: usize = 8;
-    // 10..=38 and 50..=58 hold an older thin HP bar and exp bar, no longer used.
+    /// The player card's badge bar: per badge (red, orange, yellow, green, cyan, blue,
+    /// violet, magenta), then for a badge not yet won, three tiles: left end, middle, right
+    /// end.
+    pub const BADGE_BAR: usize = 10;
+    // 50..=58 hold an older thin exp bar, no longer used.
     pub const CLEAR: usize = 39;
     /// The rounded highlight behind a selected option: top row, then bottom row.
     pub const PILL_TL: usize = 40;
@@ -206,6 +211,23 @@ impl<'a> Menu<'a> {
 
 /// The message box along the bottom of the screen.
 pub const MESSAGE_BOX: Rect = Rect::new(0, 14, 30, 6);
+
+/// Where a scrolling list ([`Ctx::scroll_list`]) goes: `rows` options at once, two tiles
+/// apart from tile `(x, y)`, each `w` tiles wide. The last `right_w` tiles of a row hold the
+/// option's right-aligned second column. ▲ and ▼ show in the column just right of the rows
+/// when there is more above or below.
+#[derive(Clone, Copy, Debug)]
+pub struct ScrollArea {
+    pub x: i32,
+    pub y: i32,
+    pub w: i32,
+    pub rows: usize,
+    pub right_w: i32,
+}
+
+/// Frames a direction is held before a list starts scrolling by itself, then frames per step.
+pub const REPEAT_DELAY: u32 = 16;
+pub const REPEAT_EVERY: u32 = 3;
 
 fn new_layer(priority: Priority, format: TileFormat) -> RegularBackground {
     RegularBackground::new(priority, RegularBackgroundSize::Background32x32, format)
@@ -657,6 +679,8 @@ pub struct MenuMemory {
     pub start_menu: usize,
     /// The last item chosen from the bag (by id, since the bag is sorted by name).
     pub bag_item: Option<engine::data::ItemId>,
+    /// The PC box last looked at, where deposited and caught monsters go first.
+    pub pc_box: usize,
 }
 
 impl<'g> Ctx<'g> {
@@ -857,6 +881,117 @@ impl<'g> Ctx<'g> {
             12,
             name,
         );
+    }
+
+    /// Shows a list of `(left, right)` options in `area`, scrolling to keep the cursor in view
+    /// (UP/DOWN, held to repeat). Returns when one is chosen, B is pressed, or one of `exit_on`
+    /// is. `on_cursor` runs whenever the cursor lands on an option, including the first. With
+    /// no options, `empty` shows dimmed in the first row and only B and `exit_on` do anything.
+    #[allow(clippy::too_many_arguments)]
+    pub fn scroll_list(
+        &mut self,
+        area: ScrollArea,
+        options: &[(String, String)],
+        empty: &str,
+        start: usize,
+        exit_on: &[Button],
+        scene: &mut dyn FnMut(&mut GraphicsFrame),
+        on_cursor: &mut dyn FnMut(&mut Self, usize),
+    ) -> Pick {
+        let n = options.len();
+        let rows = area.rows;
+        let mut cursor = start.min(n.saturating_sub(1));
+        let mut top = cursor.saturating_sub(rows - 1);
+        let row_y = |top: usize, i: usize| area.y + 2 * (i - top) as i32;
+        let draw_row = |ctx: &mut Self, top: usize, i: usize, selected: bool| {
+            let ty = row_y(top, i);
+            ctx.highlight(area.x, ty, area.w, selected);
+            let palette = if selected {
+                SELECTED_PALETTE
+            } else {
+                TEXT_PALETTE
+            };
+            let (left, right) = &options[i];
+            let left_w = (area.w - area.right_w) * 8 - 8;
+            ctx.text
+                .print_in(palette, area.x * 8 + 6, ty * 8, left_w, 12, left);
+            if !right.is_empty() {
+                let w = TextLayer::width(right);
+                let x = (area.x + area.w) * 8 - 4 - w;
+                ctx.text.print_in(palette, x, ty * 8, w + 2, 12, right);
+            }
+        };
+        let draw_all = |ctx: &mut Self, top: usize, cursor: usize| {
+            let h = 2 * rows as i32;
+            ctx.text.clear(Rect::new(area.x, area.y, area.w + 2, h));
+            for k in 0..rows {
+                ctx.highlight(area.x, area.y + 2 * k as i32, area.w, false);
+            }
+            for i in top..(top + rows).min(n) {
+                draw_row(ctx, top, i, i == cursor);
+            }
+            if n == 0 {
+                let text = format!("{DIM}{empty}");
+                let w = (area.w - 1) * 8;
+                ctx.text.print(area.x * 8 + 6, area.y * 8, w, 12, &text);
+            }
+            let mark_x = (area.x + area.w) * 8;
+            if top > 0 {
+                ctx.text.print(mark_x, area.y * 8, 10, 12, "▲");
+            }
+            if top + rows < n {
+                ctx.text.print(mark_x, (area.y + h - 2) * 8, 10, 12, "▼");
+            }
+        };
+        draw_all(self, top, cursor);
+        if n > 0 {
+            on_cursor(self, cursor);
+        }
+        let mut held = 0u32;
+        loop {
+            self.present(scene);
+            if self.pressed(Button::A) && n > 0 {
+                return Pick::Chosen(cursor);
+            }
+            if self.pressed(Button::B) {
+                return Pick::Cancelled;
+            }
+            if let Some(&b) = exit_on.iter().find(|&&b| self.pressed(b)) {
+                return Pick::Button(b, cursor);
+            }
+            let dir: isize = if self.input.is_pressed(Button::Up) {
+                -1
+            } else if self.input.is_pressed(Button::Down) {
+                1
+            } else {
+                0
+            };
+            if dir == 0 {
+                held = 0;
+                continue;
+            }
+            held += 1;
+            if !(held == 1 || (held > REPEAT_DELAY && held.is_multiple_of(REPEAT_EVERY))) {
+                continue;
+            }
+            let next = cursor as isize + dir;
+            if n == 0 || next < 0 || next >= n as isize {
+                continue;
+            }
+            let before = cursor;
+            cursor = next as usize;
+            if cursor < top {
+                top = cursor;
+                draw_all(self, top, cursor);
+            } else if cursor >= top + rows {
+                top = cursor + 1 - rows;
+                draw_all(self, top, cursor);
+            } else {
+                draw_row(self, top, before, false);
+                draw_row(self, top, cursor, true);
+            }
+            on_cursor(self, cursor);
+        }
     }
 
     /// Shows `menu` until an option is chosen or it is left another way. `on_cursor` runs

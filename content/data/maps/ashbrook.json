@@ -7,7 +7,7 @@
     "T.^^^^^..==..^^^^^.T",
     "T.#####..==..#####.T",
     "T.##D##..==..##D##.T",
-    "T..S=....==....=...T",
+    "T..S=....==....=.P.T",
     "T...============...T",
     "T.ff....S==.....ff.T",
     "T.ff.....==.....ff.T",
@@ -30,8 +30,8 @@
       "lines": ["Oda: Off to catch monsters? Take these!", "Throw an orb at a weakened wild monster."],
       "after_lines": ["Oda: Weaken them first, and they're easier to catch."] },
     { "character": "camper", "x": 12, "y": 8, "facing": "down", "kind": "give_item",
-      "items": [["Dev Candy", 100], ["Dev Orb", 100]], "repeat": true,
-      "lines": ["Tester Juno: Dev build perks!", "Candy, and orbs that never miss a catch."] }
+      "items": [["Capture Orb", 10], ["Dev Orb", 5], ["Dev Candy", 100]], "repeat": true,
+      "lines": ["Tester Juno: Dev build perks!", "Orbs, a few that never miss, and candy."] }
   ],
   "signs": [
     { "x": 8, "y": 7, "lines": ["ASHBROOK", "Where every journey starts."] },
