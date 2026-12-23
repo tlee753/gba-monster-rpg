@@ -13,7 +13,7 @@ use agb::{
     fixnum::vec2,
     input::Button,
 };
-use content::{GAME, MAPS, START};
+use content::{GAME, MAPS};
 use engine::{
     battle::{BattleKind, Outcome},
     data::ItemEffect,
@@ -59,17 +59,40 @@ pub struct World {
 impl World {
     fn new(map_id: u16) -> Self {
         let map = &MAPS[map_id as usize];
-        let bg = RegularBackground::new(
-            Priority::P2,
-            RegularBackgroundSize::Background32x32,
-            TILESET.tiles.format(),
-        );
         Self {
             map,
-            bg: InfiniteScrolledMap::new(bg),
+            bg: Self::empty_map(),
             npc_facing: map.npcs.iter().map(|n| n.facing).collect(),
             walk: 0,
             stride: false,
+        }
+    }
+
+    fn empty_map() -> InfiniteScrolledMap {
+        InfiniteScrolledMap::new(RegularBackground::new(
+            Priority::P2,
+            RegularBackgroundSize::Background32x32,
+            TILESET.tiles.format(),
+        ))
+    }
+
+    /// Frees the map's tiles (a battle backdrop needs the video memory), then shows one empty
+    /// frame so nothing allocates over them while they are still on screen.
+    fn unload(&mut self, ctx: &mut Ctx) {
+        self.bg = Self::empty_map();
+        ctx.present(&mut |_| {});
+    }
+
+    /// Fills the map in again after [`World::unload`], showing nothing until it is done.
+    fn reload(&mut self, ctx: &mut Ctx, state: &SaveData) {
+        // One empty frame first: what was on screen (the battle) has just been freed.
+        ctx.present(&mut |_| {});
+        loop {
+            self.update_scroll(state);
+            ctx.present(&mut |f| self.draw(state, f));
+            if self.bg.partial_update_status() != PartialUpdateStatus::Continue {
+                break;
+            }
         }
     }
 
@@ -184,6 +207,30 @@ fn offer_evolutions(ctx: &mut Ctx, world: &mut World, state: &mut SaveData) {
 }
 
 /// After a battle: store the party, add a caught monster, handle losing.
+/// Runs a battle with the map unloaded, since the backdrop needs its video memory.
+fn fight(
+    ctx: &mut Ctx,
+    world: &mut World,
+    state: &mut SaveData,
+    kind: BattleKind,
+    intro: Option<String>,
+    foes: Vec<Mon>,
+) -> battle::BattleResult {
+    world.unload(ctx);
+    let party = core::mem::take(&mut state.party);
+    let result = battle::run(
+        ctx,
+        kind,
+        world.map.backdrop,
+        intro,
+        party,
+        foes,
+        &mut state.bag,
+    );
+    world.reload(ctx, state);
+    result
+}
+
 fn after_battle(
     ctx: &mut Ctx,
     world: &mut World,
@@ -217,12 +264,28 @@ fn after_battle(
     }
     if result.outcome == Outcome::Lost {
         heal_party(state);
-        state.map = START.heal_map;
-        state.x = START.heal_x;
-        state.y = START.heal_y;
+        // Losing to anyone in the League means starting its challenge again.
+        // (League rooms have no wild monsters, so a loss there was to its trainer.)
+        let league_lost = world
+            .map
+            .npcs
+            .iter()
+            .any(|n| matches!(n.kind, NpcKind::Trainer { league: true, .. }));
+        if league_lost {
+            for npc in MAPS.iter().flat_map(|m| m.npcs) {
+                if let NpcKind::Trainer {
+                    league: true, flag, ..
+                } = npc.kind
+                {
+                    state.flags.clear(flag);
+                }
+            }
+        }
+        (state.map, state.x, state.y) = world.map.respawn;
         state.facing = Facing::Down;
+        world.unload(ctx);
         *world = World::new(state.map);
-        world.update_scroll(state);
+        world.reload(ctx, state);
         say(
             ctx,
             world,
@@ -289,6 +352,7 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
             defeated_lines,
             flag,
             badge,
+            ..
         } => {
             if state.flags.get(flag) {
                 say(ctx, world, state, defeated_lines);
@@ -296,15 +360,13 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
             }
             say(ctx, world, state, npc.lines);
             let foes = team.iter().map(|t| new_mon(t.species, t.level)).collect();
-            let party = core::mem::take(&mut state.party);
-            let result = battle::run(
+            let result = fight(
                 ctx,
+                world,
+                state,
                 BattleKind::Trainer,
-                world.map.backdrop,
                 Some(format!("{name} wants to battle!")),
-                party,
                 foes,
-                &mut state.bag,
             );
             let won = result.outcome == Outcome::Won;
             after_battle(ctx, world, state, result);
@@ -489,16 +551,7 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
             }
             if let Some((species, level)) = world.map.roll_encounter(state.x, state.y, &mut rng) {
                 let wild = alloc::vec![new_mon(species, level)];
-                let party = core::mem::take(&mut state.party);
-                let result = battle::run(
-                    ctx,
-                    BattleKind::Wild,
-                    world.map.backdrop,
-                    None,
-                    party,
-                    wild,
-                    &mut state.bag,
-                );
+                let result = fight(ctx, &mut world, &mut state, BattleKind::Wild, None, wild);
                 after_battle(ctx, &mut world, &mut state, result);
                 continue;
             }
@@ -534,6 +587,20 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
             state.facing = dir;
             let (dx, dy) = dir.delta();
             let (tx, ty) = (state.x + dx, state.y + dy);
+            if let Some(warp) = world.map.warp_at(tx, ty)
+                && !warp.is_open(state.player.badge_count(), &state.flags)
+            {
+                let need = format!("You need {} badges to go this way.", warp.badges);
+                let lines: Vec<&str> = if !warp.locked_lines.is_empty() {
+                    warp.locked_lines.to_vec()
+                } else if state.player.badge_count() < warp.badges as u32 {
+                    alloc::vec![need.as_str()]
+                } else {
+                    alloc::vec!["The way is shut."]
+                };
+                say(ctx, &world, &state, &lines);
+                continue;
+            }
             if world.map.can_walk(tx, ty) || world.map.warp_at(tx, ty).is_some() {
                 state.x = tx;
                 state.y = ty;

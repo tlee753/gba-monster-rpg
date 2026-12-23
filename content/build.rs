@@ -179,15 +179,37 @@ fn run() -> Res<()> {
         }
     }
 
-    let mut map_files: Vec<PathBuf> = fs::read_dir(dir.join("maps"))
-        .map_err(|e| e.to_string())?
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|e| e == "json"))
-        .collect();
-    map_files.sort();
-
     let characters_json = read(&dir.join("characters.json"))?;
     let game_json = read(&dir.join("game.json"))?;
+
+    // Maps are numbered in the order game.json's "maps" lists them (saves store map ids and
+    // story flags, which follow this order, so new maps go at the end).
+    let mut map_files: Vec<PathBuf> = Vec::new();
+    for m in get(obj(&game_json, "game.json")?, "maps", "game.json")?
+        .as_array()
+        .ok_or("game.json: \"maps\" must be a list of map file names (without .json)")?
+    {
+        let m = m.as_str().ok_or("game.json: map names must be strings")?;
+        let path = dir.join("maps").join(format!("{m}.json"));
+        if !path.is_file() {
+            return Err(format!(
+                "game.json: maps lists \"{m}\" but maps/{m}.json doesn't exist"
+            ));
+        }
+        if map_files.contains(&path) {
+            return Err(format!("game.json: maps lists \"{m}\" twice"));
+        }
+        map_files.push(path);
+    }
+    for entry in fs::read_dir(dir.join("maps")).map_err(|e| e.to_string())? {
+        let path = entry.map_err(|e| e.to_string())?.path();
+        if path.extension().is_some_and(|e| e == "json") && !map_files.contains(&path) {
+            return Err(format!(
+                "{}: add this map to the end of game.json's \"maps\" list",
+                path.display()
+            ));
+        }
+    }
     let badges: Vec<String> = get(obj(&game_json, "game.json")?, "badges", "game.json")?
         .as_array()
         .ok_or("game.json: \"badges\" must be a list of 8 names")?
@@ -704,6 +726,7 @@ fn gen_maps(
     json_items: &Value,
 ) -> Res<()> {
     let mut maps = Vec::new();
+    let mut respawns: Vec<(Option<String>, Option<(i64, i64)>)> = Vec::new();
     let mut flag = 0u32;
     let mut flag_comments = Vec::new();
     for (map_index, path) in files.iter().enumerate() {
@@ -761,6 +784,10 @@ fn gen_maps(
         };
 
         let mut npcs = Vec::new();
+        // Trainers on this map by name, with their flags, for warps that open after them.
+        let mut trainer_flags: Vec<(String, u32)> = Vec::new();
+        // The tile in front of this map's first healer, if it has one.
+        let mut healer: Option<(i64, i64)> = None;
         for (i, n) in m
             .get("npcs")
             .and_then(Value::as_array)
@@ -781,7 +808,10 @@ fn gen_maps(
             let lines = str_list(n.get("lines").unwrap_or(&Value::Array(vec![])), &what)?;
             let kind = match get_str(n, "kind", &what)? {
                 "talk" => "NpcKind::Talk".to_owned(),
-                "healer" => "NpcKind::Healer".to_owned(),
+                "healer" => {
+                    healer.get_or_insert((x, y + 1));
+                    "NpcKind::Healer".to_owned()
+                }
                 "trainer" => {
                     let mut team = Vec::new();
                     for member in get(n, "team", &what)?
@@ -805,14 +835,16 @@ fn gen_maps(
                     }
                     let name = get_str(n, "name", &what)?;
                     flag_comments.push(format!("{flag}: beat {name} ({id})"));
+                    trainer_flags.push((name.to_owned(), flag));
                     flag += 1;
+                    let league = n.get("league").and_then(Value::as_bool).unwrap_or(false);
                     // A gym leader gives one of game.json's badges.
                     let badge = match n.get("badge").and_then(Value::as_str) {
                         Some(b) => format!("Some({})", lookup(&names.badges, b, "badge", &what)?),
                         None => "None".to_owned(),
                     };
                     format!(
-                        "NpcKind::Trainer {{ name: {}, team: &[{}], defeated_lines: {}, flag: {}, badge: {badge} }}",
+                        "NpcKind::Trainer {{ name: {}, team: &[{}], defeated_lines: {}, flag: {}, badge: {badge}, league: {league} }}",
                         rust_str(name),
                         team.join(", "),
                         str_list(
@@ -957,8 +989,23 @@ fn gen_maps(
             let w = obj(w, &what)?;
             let (x, y) = pos(w, &what)?;
             let to = lookup(&names.maps, get_str(w, "to", &what)?, "map", &what)?;
+            // Optional gates: "badges" needed, and a trainer on this map to beat ("after").
+            let badges = opt_u64(w, "badges", 0, &what)?;
+            if badges > 8 {
+                return Err(format!("{what}: badges must be 0 to 8"));
+            }
+            let after = match w.get("after").and_then(Value::as_str) {
+                None => "None".to_owned(),
+                Some(t) => {
+                    let f = trainer_flags.iter().find(|(n, _)| n == t).ok_or(format!(
+                        "{what}: \"after\" names \"{t}\", who isn't a trainer on this map"
+                    ))?;
+                    format!("Some({})", f.1)
+                }
+            };
+            let locked = str_list(w.get("locked").unwrap_or(&Value::Array(vec![])), &what)?;
             warps.push(format!(
-                "WarpData {{ x: {x}, y: {y}, to_map: {to}, to_x: {}, to_y: {} }}",
+                "WarpData {{ x: {x}, y: {y}, to_map: {to}, to_x: {}, to_y: {}, badges: {badges}, after: {after}, locked_lines: {locked} }}",
                 get(w, "to_x", &what)?
                     .as_i64()
                     .ok_or(format!("{what}: to_x must be a number"))?,
@@ -1016,7 +1063,7 @@ fn gen_maps(
         maps.push((
             id.clone(),
             format!(
-                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop} }}",
+                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop}, respawn: __RESPAWN__ }}",
                 rust_str(get_str(m, "name", &what)?),
                 tiles.iter().map(|t| t.parse::<u8>().unwrap()).collect::<Vec<_>>(),
                 collision.join(", "),
@@ -1031,6 +1078,42 @@ fn gen_maps(
             height,
             collision.iter().map(|c| *c != "Collision::Block").collect::<Vec<bool>>(),
         ));
+        // Where to wake up after losing here: this map's healer, the healer of the map named
+        // by "respawn", or game.json's heal spot.
+        respawns.push((
+            m.get("respawn").and_then(Value::as_str).map(str::to_owned),
+            healer,
+        ));
+    }
+    let mut respawn_code = Vec::new();
+    for (i, (named, own)) in respawns.iter().enumerate() {
+        let id = &names.maps[i];
+        let spot = match named {
+            Some(name) => {
+                let j = lookup(&names.maps, name, "map", &format!("maps/{id}.json respawn"))?;
+                let (x, y) = respawns[j].1.ok_or(format!(
+                    "maps/{id}.json: respawn names {name}, which has no healer"
+                ))?;
+                Some((j, x, y))
+            }
+            None => own.map(|(x, y)| (i, x, y)),
+        };
+        respawn_code.push(match spot {
+            Some((j, x, y)) => {
+                let (w, walk) = (maps[j].3 as i64, &maps[j].5);
+                if !walk.get((y * w + x) as usize).copied().unwrap_or(false) {
+                    return Err(format!(
+                        "maps/{}.json: the tile in front of the healer ({x}, {y}) must be walkable",
+                        names.maps[j]
+                    ));
+                }
+                format!("({j}, {x}, {y})")
+            }
+            None => "(START_HEAL.0, START_HEAL.1, START_HEAL.2)".to_owned(),
+        });
+    }
+    for (m, code) in maps.iter_mut().zip(respawn_code) {
+        m.1 = m.1.replace("__RESPAWN__", &code);
     }
 
     // Check every warp lands on a walkable tile of its target map.
@@ -1135,6 +1218,13 @@ fn gen_start(out: &mut String, names: &Names, json: &Value) -> Res<()> {
         facing(get_str(g, "start_facing", what)?, what)?,
         party.join(", "),
         bag.join(", "),
+        get_u64(g, "heal_x", what)?,
+        get_u64(g, "heal_y", what)?,
+    )
+    .unwrap();
+    writeln!(
+        out,
+        "/// game.json's heal spot, where losing on a map with no nearer healer sends the player.\nconst START_HEAL: (u16, i32, i32) = ({heal_map}, {}, {});",
         get_u64(g, "heal_x", what)?,
         get_u64(g, "heal_y", what)?,
     )

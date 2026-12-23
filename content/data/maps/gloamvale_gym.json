@@ -1,0 +1,92 @@
+{
+  "name": "Gloamvale Gym",
+  "border": "T",
+  "respawn": "gloamvale",
+  "layout": [
+    "TTTTTTTTTTTT",
+    "T..........T",
+    "T....==....T",
+    "T.T..==..T.T",
+    "T....==....T",
+    "T.T..==..T.T",
+    "T....==....T",
+    "T.T..==..T.T",
+    "T....==....T",
+    "T....==....T",
+    "T....==....T",
+    "TTTTT==TTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "morrow",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Morrow",
+      "team": [
+        {
+          "species": "Nightrook",
+          "level": 40
+        },
+        {
+          "species": "Toxigulp",
+          "level": 40
+        },
+        {
+          "species": "Shadepaw",
+          "level": 42
+        }
+      ],
+      "lines": [
+        "Morrow: Shadows only exist where there is light.",
+        "Let us see how long yours lasts."
+      ],
+      "defeated_lines": [
+        "Morrow: How bright you burn. The shadows step aside.",
+        "Take the Shade Badge. The cliffs to the west await."
+      ],
+      "badge": "Shade Badge"
+    },
+    {
+      "character": "mystic",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Mystic Ula",
+      "team": [
+        {
+          "species": "Shadepaw",
+          "level": 38
+        },
+        {
+          "species": "Wispurr",
+          "level": 38
+        }
+      ],
+      "lines": [
+        "Ula: Morrow sees what others cannot."
+      ],
+      "defeated_lines": [
+        "Ula: I didn't see that coming."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "gloamvale",
+      "to_x": 18,
+      "to_y": 5
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "gloamvale",
+      "to_x": 18,
+      "to_y": 5
+    }
+  ]
+}

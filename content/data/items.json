@@ -5,5 +5,7 @@
   "Capture Orb": { "description": "Throw to catch a wild monster.", "effect": { "kind": "capture", "bonus": 10 }, "price": 200 },
   "Great Orb":   { "description": "A better orb for catching.", "effect": { "kind": "capture", "bonus": 15 }, "price": 600 },
   "Dev Orb":     { "description": "Dev item: always catches.", "effect": { "kind": "capture", "bonus": 255 } },
-  "Dev Candy":   { "description": "Dev item: raises a level.", "effect": { "kind": "level_up" } }
+  "Dev Candy":   { "description": "Dev item: raises a level.", "effect": { "kind": "level_up" } },
+  "Hyper Potion": { "description": "Restores 150 HP.", "effect": {"kind": "heal_hp", "amount": 150}, "price": 1200 },
+  "Ultra Orb":    { "description": "An excellent orb for catching.", "effect": {"kind": "capture", "bonus": 20}, "price": 1200 }
 }

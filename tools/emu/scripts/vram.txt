@@ -1,0 +1,68 @@
+# Wild battles on Summit Pass (the mountain backdrop, the most tiles), opening the party and
+# bag inside them, then back out to the map. Start on Summit Pass at (7, 2) to run this:
+# set start_map/start_x/start_y in game.json (and put them back).
+wait 30
+press A
+wait 60
+press START
+wait 60
+press B
+wait 40
+hold LEFT 40
+hold RIGHT 40
+hold LEFT 40
+hold RIGHT 40
+hold LEFT 40
+hold RIGHT 40
+wait 20
+shot 01_walked
+press B
+wait 30
+press B
+wait 30
+press B
+wait 30
+press B
+wait 30
+shot 02_battle_menu
+# Party, then back.
+press DOWN
+wait 5
+press A
+wait 40
+shot 03_party
+press B
+wait 30
+# Bag, then back.
+press UP
+press RIGHT
+wait 5
+press A
+wait 40
+shot 04_bag
+press B
+wait 30
+shot 05_back
+# Run.
+press DOWN
+press RIGHT
+wait 5
+press A
+wait 60
+press B
+wait 60
+press B
+wait 60
+shot 06_after
+hold LEFT 40
+hold RIGHT 40
+hold LEFT 40
+hold RIGHT 40
+wait 20
+press B
+wait 30
+press B
+wait 30
+press B
+wait 30
+shot 07_second

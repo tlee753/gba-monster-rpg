@@ -7,6 +7,14 @@
   "starting_bag": [["Potion", 3], ["Capture Orb", 5], ["Dev Orb", 99], ["Dev Candy", 99]],
   "badges": ["Stone Badge", "Tide Badge", "Bloom Badge", "Spark Badge",
              "Frost Badge", "Shade Badge", "Gale Badge", "Crest Badge"],
+  "maps": [
+    "ashbrook", "mossy_trail", "pinecrest", "pinecrest_gym", "summit_pass", "cascade_path",
+    "tidewater", "tidewater_gym", "bloom_road", "fernhollow", "fernhollow_gym", "static_moor",
+    "voltport", "voltport_gym", "frostline_trail", "rimefall", "rimefall_gym", "duskwood",
+    "gloamvale", "gloamvale_gym", "windward_cliffs", "skyreach", "skyreach_gym",
+    "dragons_spine", "crestholm", "crestholm_gym", "victory_road", "league", "league_brigid",
+    "league_corvin", "league_seraphine", "league_torvald", "league_champion"
+  ],
   "heal_map": "ashbrook",
   "heal_x": 9,
   "heal_y": 9

@@ -1,0 +1,80 @@
+{
+  "name": "Elite Brigid's Hall",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "league",
+  "layout": [
+    "MMMMMMMMMMMM",
+    "M::::OO::::M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "MMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "brigid",
+      "x": 5,
+      "y": 3,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Elite Brigid",
+      "team": [
+        {
+          "species": "Thimblade",
+          "level": 54
+        },
+        {
+          "species": "Crackernut",
+          "level": 55
+        },
+        {
+          "species": "Girderon",
+          "level": 55
+        },
+        {
+          "species": "Crackernut",
+          "level": 56
+        }
+      ],
+      "lines": [
+        "Brigid: I am Brigid of the Elite. Fists and steel, that is my way.",
+        "Nothing gets past me without breaking first!"
+      ],
+      "defeated_lines": [
+        "Brigid: You didn't break. Go on, the next door is open."
+      ],
+      "league": true
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 1,
+      "to": "league_corvin",
+      "to_x": 5,
+      "to_y": 10,
+      "after": "Elite Brigid",
+      "locked": [
+        "The door won't open until Elite Brigid is beaten."
+      ]
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "to": "league_corvin",
+      "to_x": 6,
+      "to_y": 10,
+      "after": "Elite Brigid",
+      "locked": [
+        "The door won't open until Elite Brigid is beaten."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "name": "Duskwood",
+  "border": "T",
+  "respawn": "rimefall",
+  "layout": [
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "T,,,,,.....==TTTTTTTTT.T",
+    "T,,,,,.....==TTTTTTTTT.T",
+    "T,,,,,.....==TTTTTTTTT.T",
+    "T,,,,,.======..........T",
+    "T,,,,,.=====...........T",
+    "T,,,,,.==,,,,,,,,,,,,..T",
+    "T,,,,,.==,,,,,,,,,,,,..T",
+    "T,,,,,.==,,,,,,,,,,,,..T",
+    "T,,,,,.==,,,,,,,,,,,TTTT",
+    "T......==,,,,,,,,,,,TTTT",
+    "T......==..............T",
+    "T......=============...T",
+    "T......=============...T",
+    "T,,,,,,,,.........==,,,T",
+    "T,,,,,,,,TTTTTTTT.==,,,T",
+    "T,,,,,,,,TTTTTTTT.==,,,T",
+    "T,,,,,,,,TTTTTTTT.==,,,T",
+    "T,,,,,,,,TTTTTTTT.==,,,T",
+    "T,,,,,,,,TTTTTTTT.==,,,T",
+    "T,,,,,,,,TTTTTTTT.==,,,T",
+    "T.................==...T",
+    "T...================...T",
+    "T...===============....T",
+    "T...==.................T",
+    "T...==,,,,,,,,,,.......T",
+    "T...==,,,,,,,,TTTTTTTT.T",
+    "T...==,,,,,,,,TTTTTTTT.T",
+    "T...==,,,,,,,,TTTTTTTT.T",
+    "T...==,,,,,,,,TTTTTTTT.T",
+    "T...==.................T",
+    "T...=========,,,,,,,,,.T",
+    "TTT.=========,,,,,,,,,.T",
+    "TTT...TTTT.==,,,,,,,,,.T",
+    "TTT...TTTT.==,,,,,,,,,.T",
+    "TTT...TTTT.==,,,,,,,,,.T",
+    "TTT........==S.........T",
+    "TTTTTTTTTTT==TTTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "mystic",
+      "x": 6,
+      "y": 28,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Mystic Nell",
+      "team": [
+        {
+          "species": "Wispurr",
+          "level": 35
+        },
+        {
+          "species": "Glimmeye",
+          "level": 35
+        },
+        {
+          "species": "Shadepaw",
+          "level": 36
+        }
+      ],
+      "lines": [
+        "Nell: The trees are watching. So am I."
+      ],
+      "defeated_lines": [
+        "Nell: Even the trees are impressed."
+      ]
+    },
+    {
+      "character": "ace",
+      "x": 15,
+      "y": 21,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Ace Rook",
+      "team": [
+        {
+          "species": "Nightrook",
+          "level": 36
+        },
+        {
+          "species": "Toxigulp",
+          "level": 36
+        }
+      ],
+      "lines": [
+        "Rook: Nobody gets through Duskwood without a fight."
+      ],
+      "defeated_lines": [
+        "Rook: Except you, apparently."
+      ]
+    },
+    {
+      "character": "camper",
+      "x": 20,
+      "y": 13,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Camper Moss",
+      "team": [
+        {
+          "species": "Thimblade",
+          "level": 36
+        },
+        {
+          "species": "Mossback",
+          "level": 36
+        },
+        {
+          "species": "Snatchet",
+          "level": 35
+        }
+      ],
+      "lines": [
+        "Moss: I got lost in here three days ago. Battle?"
+      ],
+      "defeated_lines": [
+        "Moss: Still lost. Still beaten."
+      ]
+    },
+    {
+      "character": "lass",
+      "x": 9,
+      "y": 5,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Lass Wren",
+      "team": [
+        {
+          "species": "Lumifluff",
+          "level": 37
+        },
+        {
+          "species": "Petalynx",
+          "level": 37
+        }
+      ],
+      "lines": [
+        "Wren: Not that Wren! A different one. Everyone asks."
+      ],
+      "defeated_lines": [
+        "Wren: The famous one is stronger, I hear."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 13,
+      "y": 36,
+      "lines": [
+        "DUSKWOOD",
+        "NORTH: GLOAMVALE. Stay on the path."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 11,
+      "y": 37,
+      "to": "rimefall",
+      "to_x": 11,
+      "to_y": 1
+    },
+    {
+      "x": 12,
+      "y": 37,
+      "to": "rimefall",
+      "to_x": 12,
+      "to_y": 1
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "to": "gloamvale",
+      "to_x": 11,
+      "to_y": 16
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "to": "gloamvale",
+      "to_x": 12,
+      "to_y": 16
+    }
+  ],
+  "encounters": {
+    "rate": 36,
+    "table": [
+      {
+        "species": "Wispurr",
+        "min_level": 34,
+        "max_level": 37,
+        "weight": 20
+      },
+      {
+        "species": "Snatchet",
+        "min_level": 34,
+        "max_level": 37,
+        "weight": 16
+      },
+      {
+        "species": "Mirebloat",
+        "min_level": 34,
+        "max_level": 37,
+        "weight": 14
+      },
+      {
+        "species": "Thimblade",
+        "min_level": 35,
+        "max_level": 38,
+        "weight": 12
+      },
+      {
+        "species": "Nightrook",
+        "min_level": 35,
+        "max_level": 38,
+        "weight": 10
+      },
+      {
+        "species": "Toxigulp",
+        "min_level": 35,
+        "max_level": 38,
+        "weight": 10
+      },
+      {
+        "species": "Shadepaw",
+        "min_level": 36,
+        "max_level": 38,
+        "weight": 6
+      },
+      {
+        "species": "Fluffae",
+        "min_level": 34,
+        "max_level": 37,
+        "weight": 8
+      }
+    ]
+  }
+}

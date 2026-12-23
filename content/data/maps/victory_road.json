@@ -1,0 +1,259 @@
+{
+  "name": "Champion's Climb",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "crestholm",
+  "layout": [
+    "MMMMMMMMMMMMM==MMMMMMMMMMMMM",
+    "M;;;;;;::::::==;;;;;;;;;;;:M",
+    "M;;;;;;::::::==;;;;;;;;;;;:M",
+    "M;;;;;;::::::==;;;;;;;;;;;:M",
+    "M;;;;;;::::::==;;;;;B;;;;;:M",
+    "M;;;;;;::::::==;;;;;;;;;;;:M",
+    "M;;;;;;:=======;;;;;;;;;;;:M",
+    "M;;;;;;:======:;;;;;;;;;;;:M",
+    "M;;;;;;:==MMM::;;;;;;;;;;;:M",
+    "M;;B;;;:==MMM::;;;;;;;;;;;:M",
+    "M;;;;;;:==MMM::;;;;;;;;;;;:M",
+    "M;;;;;;:==MMM::::::::::::::M",
+    "M;;;;;;:==:::::::::::::::::M",
+    "M:::::::==:::::::::::::::B:M",
+    "M:::::::================:::M",
+    "M:::::::================:::M",
+    "M;;;;;;:::;;;;;;;;;;::==MMMM",
+    "M;;;;;;:::;;;;;;;;;;::==MMMM",
+    "M;;;;;;:::;;;;;;;;;;::==MMMM",
+    "M;;;;;;:::;;;;B;;;;;::==MMMM",
+    "M;;;;;;:::;;;;;;;;;;::==MMMM",
+    "M;;;;;;:::;;;;;;;;;;::==MMMM",
+    "M;;;;;;:::::::::::::::==MMMM",
+    "M:::::::::::::::::::::==:::M",
+    "M:::====================:::M",
+    "M:::===================::::M",
+    "M:::==;;;;;;;::;;;;;;:::MMMM",
+    "M:::==;;;;;;;::;;;;;;:::MMMM",
+    "M:::==;;B;;;;::;;;;;;:::MMMM",
+    "M:::==;;;;;;;::;;;;;;:::MMMM",
+    "M:::==;;;;;;;::;;;B;;:::MMMM",
+    "M:::==;;;;;;;::;;;;;;:::MMMM",
+    "M:::==:::::::::::::::::::::M",
+    "M:::===========::::::::::::M",
+    "MMM:===========;;;;;;;;;;;:M",
+    "MMM:::MMMMM::==;;;;;;;;;;;:M",
+    "MMM:::MMMMM::==;;;;;;;;;;;:M",
+    "MMM::::::::::==;;;;;;;;;;;:M",
+    "M::::::::::::==Z:::::::::::M",
+    "MMMMMMMMMMMMM==MMMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "ace",
+      "x": 2,
+      "y": 29,
+      "facing": "right",
+      "kind": "trainer",
+      "name": "Ace Bryn",
+      "team": [
+        {
+          "species": "Crackernut",
+          "level": 50
+        },
+        {
+          "species": "Kelphound",
+          "level": 50
+        },
+        {
+          "species": "Stormkite",
+          "level": 51
+        }
+      ],
+      "lines": [
+        "Bryn: Eight badges, same as me. Only one of us goes on."
+      ],
+      "defeated_lines": [
+        "Bryn: Go on, then. Win it for both of us."
+      ]
+    },
+    {
+      "character": "mystic",
+      "x": 17,
+      "y": 21,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Mystic Odette",
+      "team": [
+        {
+          "species": "Oracleye",
+          "level": 51
+        },
+        {
+          "species": "Shadepaw",
+          "level": 51
+        },
+        {
+          "species": "Lumifluff",
+          "level": 51
+        }
+      ],
+      "lines": [
+        "Odette: I have foreseen this battle. I lose, I think."
+      ],
+      "defeated_lines": [
+        "Odette: I was right."
+      ]
+    },
+    {
+      "character": "hiker",
+      "x": 6,
+      "y": 16,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Hiker Magnus",
+      "team": [
+        {
+          "species": "Bouldrum",
+          "level": 51
+        },
+        {
+          "species": "Girderon",
+          "level": 51
+        },
+        {
+          "species": "Groveshell",
+          "level": 52
+        }
+      ],
+      "lines": [
+        "Magnus: I've climbed this road twenty times. Never reached the top."
+      ],
+      "defeated_lines": [
+        "Magnus: Maybe I'll follow you up."
+      ]
+    },
+    {
+      "character": "ace",
+      "x": 15,
+      "y": 4,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Ace Kira",
+      "team": [
+        {
+          "species": "Drakoryn",
+          "level": 52
+        },
+        {
+          "species": "Glacirn",
+          "level": 52
+        },
+        {
+          "species": "Emberam",
+          "level": 52
+        },
+        {
+          "species": "Toxigulp",
+          "level": 52
+        }
+      ],
+      "lines": [
+        "Kira: The League is right behind me. Show me you're ready!"
+      ],
+      "defeated_lines": [
+        "Kira: You're ready."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 15,
+      "y": 38,
+      "lines": [
+        "CHAMPION'S CLIMB",
+        "The last road to the League."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 13,
+      "y": 39,
+      "to": "crestholm",
+      "to_x": 11,
+      "to_y": 1
+    },
+    {
+      "x": 14,
+      "y": 39,
+      "to": "crestholm",
+      "to_x": 12,
+      "to_y": 1
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "to": "league",
+      "to_x": 7,
+      "to_y": 12
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "to": "league",
+      "to_x": 8,
+      "to_y": 12
+    }
+  ],
+  "encounters": {
+    "rate": 32,
+    "table": [
+      {
+        "species": "Drakoryn",
+        "min_level": 48,
+        "max_level": 51,
+        "weight": 8
+      },
+      {
+        "species": "Girderon",
+        "min_level": 48,
+        "max_level": 52,
+        "weight": 14
+      },
+      {
+        "species": "Glacirn",
+        "min_level": 48,
+        "max_level": 52,
+        "weight": 14
+      },
+      {
+        "species": "Crackernut",
+        "min_level": 48,
+        "max_level": 52,
+        "weight": 14
+      },
+      {
+        "species": "Emberam",
+        "min_level": 48,
+        "max_level": 52,
+        "weight": 14
+      },
+      {
+        "species": "Shadepaw",
+        "min_level": 48,
+        "max_level": 52,
+        "weight": 12
+      },
+      {
+        "species": "Oracleye",
+        "min_level": 48,
+        "max_level": 52,
+        "weight": 12
+      },
+      {
+        "species": "Bouldrum",
+        "min_level": 48,
+        "max_level": 52,
+        "weight": 12
+      }
+    ]
+  }
+}

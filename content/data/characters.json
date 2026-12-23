@@ -1,4 +1,4 @@
 {
   "comment": "Overworld character sprites, by name. Each needs assets/characters/<name>.gif (8 frames: down, down-step, up, up-step, left, left-step, right, right-step). The first is the player.",
-  "characters": ["player", "nurse", "rival", "villager", "camper", "hiker", "leader", "clerk"]
+  "characters": ["player", "nurse", "rival", "villager", "camper", "hiker", "leader", "clerk", "marina", "sorrel", "pike", "neve", "morrow", "kestrel", "sable", "brigid", "corvin", "seraphine", "torvald", "swimmer", "lass", "ace", "mystic", "guard"]
 }

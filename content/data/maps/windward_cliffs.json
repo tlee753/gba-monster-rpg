@@ -1,0 +1,219 @@
+{
+  "name": "Windward Cliffs",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "gloamvale",
+  "layout": [
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "M;;;;;;;;:::::::MMMMMM::::::MMMMMM::::;;;;;M",
+    "M;;;;;;;;:::::B:MMMMMM::::::MMMMMM::::;;;;;M",
+    "M;;;;;;;;:::::::::::::::::::MMMMMM::::;;;;;M",
+    "M;;;;;;;;:================::::::::::::;;;;;M",
+    "M;;;;;;;;:================::::::::::::;;;;;M",
+    "M;;;;;;;;:==::::::::::::==:;;;;;;;;:::;;;;;M",
+    "M:::::::::==:;;;;;;;B;;:==:;;;;;;;;::::::::M",
+    "============:;;;;;;;;;;:==:;;;;;;;;:========",
+    "===========::;;;;;;;;;;:==:;;;;;;;;:========",
+    "M::M:::::::::;;;;;;;;;;:==:;;;;;;;;:==:::Z:M",
+    "M;;;;;;;;::::;;;;;;;;;;:==:;;;;;;;;:==::B::M",
+    "M;;;;;;;;:::::::::::::::==::::::::::==MMMM:M",
+    "M;;;;;B;;:::;;;;;;;;;;;:==============MMMM:M",
+    "M;;;;;;;;:::;;;;;;;;;;;:=============:MMMM:M",
+    "M;;;;;;;;:::;;;;;;;;;;;::::::::::B::::MMMM:M",
+    "M::::::::::::::::::::::::::::::::::::::::::M",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "hiker",
+      "x": 34,
+      "y": 10,
+      "facing": "right",
+      "kind": "trainer",
+      "name": "Hiker Tor",
+      "team": [
+        {
+          "species": "Bouldrum",
+          "level": 40
+        },
+        {
+          "species": "Girderon",
+          "level": 41
+        },
+        {
+          "species": "Crackernut",
+          "level": 40
+        }
+      ],
+      "lines": [
+        "Tor: Hold your hat! The wind's fierce here."
+      ],
+      "defeated_lines": [
+        "Tor: Blown away!"
+      ]
+    },
+    {
+      "character": "kestrel",
+      "x": 26,
+      "y": 10,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Pilot Skye",
+      "team": [
+        {
+          "species": "Hootstorm",
+          "level": 41
+        },
+        {
+          "species": "Stormkite",
+          "level": 41
+        }
+      ],
+      "lines": [
+        "Skye: I fly the mail run to Skyreach. Race you!"
+      ],
+      "defeated_lines": [
+        "Skye: You'd make a fine pilot."
+      ]
+    },
+    {
+      "character": "ace",
+      "x": 16,
+      "y": 6,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Ace Vera",
+      "team": [
+        {
+          "species": "Emberam",
+          "level": 42
+        },
+        {
+          "species": "Nightrook",
+          "level": 41
+        },
+        {
+          "species": "Glacirn",
+          "level": 42
+        }
+      ],
+      "lines": [
+        "Vera: Six badges. Impressive. Not enough, though."
+      ],
+      "defeated_lines": [
+        "Vera: More than enough, it turns out."
+      ]
+    },
+    {
+      "character": "mystic",
+      "x": 5,
+      "y": 7,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Mystic Ione",
+      "team": [
+        {
+          "species": "Oracleye",
+          "level": 42
+        },
+        {
+          "species": "Shadepaw",
+          "level": 42
+        }
+      ],
+      "lines": [
+        "Ione: The wind carries voices from the League."
+      ],
+      "defeated_lines": [
+        "Ione: They say your name now."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 41,
+      "y": 10,
+      "lines": [
+        "WINDWARD CLIFFS",
+        "WEST: SKYREACH, above the clouds."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 43,
+      "y": 8,
+      "to": "gloamvale",
+      "to_x": 1,
+      "to_y": 8
+    },
+    {
+      "x": 43,
+      "y": 9,
+      "to": "gloamvale",
+      "to_x": 1,
+      "to_y": 9
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "to": "skyreach",
+      "to_x": 22,
+      "to_y": 8
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "to": "skyreach",
+      "to_x": 22,
+      "to_y": 9
+    }
+  ],
+  "encounters": {
+    "rate": 32,
+    "table": [
+      {
+        "species": "Hootstorm",
+        "min_level": 39,
+        "max_level": 42,
+        "weight": 18
+      },
+      {
+        "species": "Stormkite",
+        "min_level": 39,
+        "max_level": 42,
+        "weight": 14
+      },
+      {
+        "species": "Nightrook",
+        "min_level": 39,
+        "max_level": 42,
+        "weight": 14
+      },
+      {
+        "species": "Emberam",
+        "min_level": 39,
+        "max_level": 43,
+        "weight": 14
+      },
+      {
+        "species": "Crackernut",
+        "min_level": 39,
+        "max_level": 43,
+        "weight": 12
+      },
+      {
+        "species": "Girderon",
+        "min_level": 40,
+        "max_level": 43,
+        "weight": 10
+      },
+      {
+        "species": "Wyrmlet",
+        "min_level": 40,
+        "max_level": 42,
+        "weight": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "name": "Cascade Path",
+  "border": "T",
+  "respawn": "pinecrest",
+  "layout": [
+    "TTTTTTTTT==TTTTTTTTT",
+    "T........==........T",
+    "T,,,,,,,.==,,,,~~~.T",
+    "T,,,,,,,.==,,,,~~~.T",
+    "T,,,,,,,.==,,,,~~~.T",
+    "T,,,,,,,.==,,,,,,,.T",
+    "T,,,,,,,.==,,,,,,,.T",
+    "T........==........T",
+    "T........======....T",
+    "T........======....T",
+    "T.....TTTTTT.==,,,,T",
+    "T.....TTTTTT.==,,,,T",
+    "TTT...TTTTTT.==,,,,T",
+    "TTT..........==,,,,T",
+    "TTT..........==,,,,T",
+    "TTT..........==,,,,T",
+    "T............==,,,,T",
+    "T...===========,,,,T",
+    "T...==========.,,,,T",
+    "T...==,,,,,,...,,,,T",
+    "T,,,==,,,,,,.......T",
+    "T,,,==,,,,,,.......T",
+    "T,,,==,,,,,,...TTTTT",
+    "T,,,==,,,,,,...TTTTT",
+    "T,,,==,,,,,,...TTTTT",
+    "T,,,==.............T",
+    "T,,,=======........T",
+    "T,,,=======,,,,,,,.T",
+    "T,,,..~~.==,,,,,,,.T",
+    "T.....~~.==,,,,,,,.T",
+    "TTTTTT~~.==,,,,,,,.T",
+    "TTTTTTT..==S,,,,,,.T",
+    "T........==........T",
+    "TTTTTTTTT==TTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "lass",
+      "x": 8,
+      "y": 22,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Lass Mira",
+      "team": [
+        {
+          "species": "Fluffae",
+          "level": 16
+        },
+        {
+          "species": "Sprigle",
+          "level": 17
+        }
+      ],
+      "lines": [
+        "Mira: The wind off the sea smells so fresh!"
+      ],
+      "defeated_lines": [
+        "Mira: You and your team look so close!"
+      ]
+    },
+    {
+      "character": "camper",
+      "x": 15,
+      "y": 14,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Camper Dov",
+      "team": [
+        {
+          "species": "Hootlet",
+          "level": 16
+        },
+        {
+          "species": "Kelpup",
+          "level": 17
+        },
+        {
+          "species": "Thimbug",
+          "level": 16
+        }
+      ],
+      "lines": [
+        "Dov: I camp here every summer. Battle me!"
+      ],
+      "defeated_lines": [
+        "Dov: Back to my tent, then."
+      ]
+    },
+    {
+      "character": "hiker",
+      "x": 11,
+      "y": 5,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Hiker Pell",
+      "team": [
+        {
+          "species": "Pebblit",
+          "level": 18
+        },
+        {
+          "species": "Brawnut",
+          "level": 18
+        }
+      ],
+      "lines": [
+        "Pell: Coming down is harder on the knees than going up!"
+      ],
+      "defeated_lines": [
+        "Pell: Oof. My knees and my team both."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 11,
+      "y": 31,
+      "lines": [
+        "CASCADE PATH",
+        "NORTH: TIDEWATER, by the sea."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 9,
+      "y": 0,
+      "to": "tidewater",
+      "to_x": 11,
+      "to_y": 16
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "to": "tidewater",
+      "to_x": 12,
+      "to_y": 16
+    },
+    {
+      "x": 9,
+      "y": 33,
+      "to": "summit_pass",
+      "to_x": 24,
+      "to_y": 1
+    },
+    {
+      "x": 10,
+      "y": 33,
+      "to": "summit_pass",
+      "to_x": 25,
+      "to_y": 1
+    }
+  ],
+  "encounters": {
+    "rate": 32,
+    "table": [
+      {
+        "species": "Kelpup",
+        "min_level": 15,
+        "max_level": 18,
+        "weight": 22
+      },
+      {
+        "species": "Hootlet",
+        "min_level": 15,
+        "max_level": 17,
+        "weight": 18
+      },
+      {
+        "species": "Snatchet",
+        "min_level": 15,
+        "max_level": 18,
+        "weight": 16
+      },
+      {
+        "species": "Voltwing",
+        "min_level": 16,
+        "max_level": 18,
+        "weight": 14
+      },
+      {
+        "species": "Fluffae",
+        "min_level": 15,
+        "max_level": 17,
+        "weight": 12
+      },
+      {
+        "species": "Thimbug",
+        "min_level": 15,
+        "max_level": 17,
+        "weight": 12
+      },
+      {
+        "species": "Sprigle",
+        "min_level": 15,
+        "max_level": 17,
+        "weight": 6
+      }
+    ]
+  }
+}

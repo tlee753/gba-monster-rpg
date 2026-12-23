@@ -1,0 +1,93 @@
+{
+  "name": "Rimefall Gym",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "rimefall",
+  "layout": [
+    "MMMMMMMMMMMM",
+    "M::::::::::M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "MMMMM==MMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "neve",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Neve",
+      "team": [
+        {
+          "species": "Frostbun",
+          "level": 35
+        },
+        {
+          "species": "Shiverling",
+          "level": 35
+        },
+        {
+          "species": "Glacirn",
+          "level": 37
+        }
+      ],
+      "lines": [
+        "Neve: Snow falls quietly, but it buries everything in the end.",
+        "Your journey stops here, under the ice."
+      ],
+      "defeated_lines": [
+        "Neve: ...The thaw came early this year.",
+        "Take the Frost Badge. The woods to the north await."
+      ],
+      "badge": "Frost Badge"
+    },
+    {
+      "character": "neve",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Skier Sol",
+      "team": [
+        {
+          "species": "Shiverling",
+          "level": 33
+        },
+        {
+          "species": "Frostbun",
+          "level": 33
+        }
+      ],
+      "lines": [
+        "Sol: Neve never smiles. Except when she battles."
+      ],
+      "defeated_lines": [
+        "Sol: Brr. That stung."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "rimefall",
+      "to_x": 11,
+      "to_y": 14
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "rimefall",
+      "to_x": 11,
+      "to_y": 14
+    }
+  ]
+}

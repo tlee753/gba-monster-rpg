@@ -1,0 +1,92 @@
+{
+  "name": "Fernhollow Gym",
+  "border": "T",
+  "respawn": "fernhollow",
+  "layout": [
+    "TTTTTTTTTTTT",
+    "T..........T",
+    "T....==....T",
+    "T.f..==..f.T",
+    "T....==....T",
+    "T.f..==..f.T",
+    "T....==....T",
+    "T.f..==..f.T",
+    "T....==....T",
+    "T....==....T",
+    "T....==....T",
+    "TTTTT==TTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "sorrel",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Sorrel",
+      "team": [
+        {
+          "species": "Sprigle",
+          "level": 25
+        },
+        {
+          "species": "Mossback",
+          "level": 25
+        },
+        {
+          "species": "Petalynx",
+          "level": 27
+        }
+      ],
+      "lines": [
+        "Sorrel: Everything here grew from a single seed, with patience.",
+        "Let's see what you've grown into!"
+      ],
+      "defeated_lines": [
+        "Sorrel: What a bloom! You've tended your team well.",
+        "Take the Bloom Badge. The moor to the north is yours to cross."
+      ],
+      "badge": "Bloom Badge"
+    },
+    {
+      "character": "lass",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Lass Briar",
+      "team": [
+        {
+          "species": "Sprigle",
+          "level": 23
+        },
+        {
+          "species": "Fluffae",
+          "level": 23
+        }
+      ],
+      "lines": [
+        "Briar: Mind the flowers! And mind my team!"
+      ],
+      "defeated_lines": [
+        "Briar: The flowers are fine. My team, less so."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "fernhollow",
+      "to_x": 11,
+      "to_y": 14
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "fernhollow",
+      "to_x": 11,
+      "to_y": 14
+    }
+  ]
+}

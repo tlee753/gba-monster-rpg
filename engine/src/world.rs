@@ -66,6 +66,9 @@ pub enum NpcKind {
         flag: FlagId,
         /// A gym leader's badge (an index into the game's badge names), given on winning.
         badge: Option<u8>,
+        /// One of the League's Elites or its Champion: losing to any of them clears every
+        /// League trainer's flag, so the challenge starts again.
+        league: bool,
     },
     /// Gives `items` (each with a count): once if there is a `flag` (set when given), otherwise
     /// every time the player talks to them.
@@ -75,7 +78,9 @@ pub enum NpcKind {
         flag: Option<FlagId>,
     },
     /// Sells `items` at their prices.
-    Shop { items: &'static [ItemId] },
+    Shop {
+        items: &'static [ItemId],
+    },
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -103,6 +108,19 @@ pub struct WarpData {
     pub to_map: u16,
     pub to_x: i32,
     pub to_y: i32,
+    /// Badges needed to pass.
+    pub badges: u8,
+    /// A story flag (a trainer on this map beaten) needed to pass.
+    pub after: Option<FlagId>,
+    /// Said when the warp is closed.
+    pub locked_lines: &'static [&'static str],
+}
+
+impl WarpData {
+    /// Whether a player with `badges` badges and these flags may pass.
+    pub fn is_open(&self, badges: u32, flags: &Flags) -> bool {
+        badges >= self.badges as u32 && self.after.is_none_or(|f| flags.get(f))
+    }
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -138,6 +156,8 @@ pub struct MapData {
     pub encounter_rate: u8,
     pub encounters: &'static [EncounterSlot],
     pub backdrop: Backdrop,
+    /// Where the player wakes up after losing a battle here: in front of the nearest healer.
+    pub respawn: (u16, i32, i32),
 }
 
 impl MapData {
@@ -238,6 +258,10 @@ impl Flags {
 
     pub fn set(&mut self, flag: FlagId) {
         self.0[(flag / 32) as usize] |= 1 << (flag % 32);
+    }
+
+    pub fn clear(&mut self, flag: FlagId) {
+        self.0[(flag / 32) as usize] &= !(1 << (flag % 32));
     }
 }
 

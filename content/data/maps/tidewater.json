@@ -1,0 +1,145 @@
+{
+  "name": "Tidewater",
+  "border": "T",
+  "layout": [
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "T~~~~~~~~~~~~~~~~~~~~~~T",
+    "T~~~~~~~~~~~~~~~~~~~~~~T",
+    "TssssssssssssssssssssssT",
+    "T......................T",
+    "T.^^^^^.vvvvv..^^^^^^^.T",
+    "T.#####.#####..#######.T",
+    "T.##D##.##D##..###O###.T",
+    "T.....P.......S...=....T",
+    "T...=.....=.......=....T",
+    "T=======================",
+    "T=======================",
+    "T..........==..........T",
+    "Tff^^^^^...==..^^^^^ff.T",
+    "Tff#####...==..#####ff.T",
+    "Tff##D##...==S.##D##...T",
+    "T..........==..........T",
+    "TTTTTTTTTTT==TTTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 4,
+      "y": 8,
+      "facing": "down",
+      "kind": "healer"
+    },
+    {
+      "character": "clerk",
+      "x": 10,
+      "y": 8,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Potion",
+        "Super Potion",
+        "Remedy",
+        "Capture Orb",
+        "Great Orb"
+      ]
+    },
+    {
+      "character": "swimmer",
+      "x": 7,
+      "y": 3,
+      "facing": "up",
+      "kind": "talk",
+      "lines": [
+        "The sea is too rough to swim today.",
+        "Maybe one day someone will sail across it!"
+      ]
+    },
+    {
+      "character": "lass",
+      "x": 20,
+      "y": 9,
+      "facing": "left",
+      "kind": "give_item",
+      "lines": [
+        "You came all the way over the mountains? Take these!"
+      ],
+      "items": [
+        [
+          "Great Orb",
+          5
+        ]
+      ],
+      "after_lines": [
+        "Great Orbs catch better than Capture Orbs."
+      ]
+    },
+    {
+      "character": "villager",
+      "x": 8,
+      "y": 13,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Kelpup love the cascades south of town.",
+        "Their kelp ears flop when they shake off water."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 13,
+      "y": 15,
+      "lines": [
+        "TIDEWATER",
+        "Where the mountain streams meet the sea."
+      ]
+    },
+    {
+      "x": 14,
+      "y": 8,
+      "lines": [
+        "TIDEWATER GYM",
+        "Leader: Marina, the unbreakable wave."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 18,
+      "y": 7,
+      "to": "tidewater_gym",
+      "to_x": 5,
+      "to_y": 10
+    },
+    {
+      "x": 11,
+      "y": 17,
+      "to": "cascade_path",
+      "to_x": 9,
+      "to_y": 1
+    },
+    {
+      "x": 12,
+      "y": 17,
+      "to": "cascade_path",
+      "to_x": 10,
+      "to_y": 1
+    },
+    {
+      "x": 23,
+      "y": 10,
+      "to": "bloom_road",
+      "to_x": 1,
+      "to_y": 7,
+      "badges": 2
+    },
+    {
+      "x": 23,
+      "y": 11,
+      "to": "bloom_road",
+      "to_x": 1,
+      "to_y": 8,
+      "badges": 2
+    }
+  ]
+}

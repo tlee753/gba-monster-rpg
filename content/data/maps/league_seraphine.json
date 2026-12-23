@@ -1,0 +1,79 @@
+{
+  "name": "Elite Seraphine's Hall",
+  "border": "T",
+  "respawn": "league",
+  "layout": [
+    "TTTTTTTTTTTT",
+    "T====OO====T",
+    "T==========T",
+    "T=f======f=T",
+    "T==========T",
+    "T==========T",
+    "T=f======f=T",
+    "T==========T",
+    "T==========T",
+    "T=f======f=T",
+    "T==========T",
+    "TTTTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "seraphine",
+      "x": 5,
+      "y": 3,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Elite Seraphine",
+      "team": [
+        {
+          "species": "Lumifluff",
+          "level": 56
+        },
+        {
+          "species": "Petalynx",
+          "level": 57
+        },
+        {
+          "species": "Glimmeye",
+          "level": 56
+        },
+        {
+          "species": "Oracleye",
+          "level": 58
+        }
+      ],
+      "lines": [
+        "Seraphine: I knew you would come. I saw it in a dream.",
+        "In the dream, though, I won."
+      ],
+      "defeated_lines": [
+        "Seraphine: Dreams change. The next door is open."
+      ],
+      "league": true
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 1,
+      "to": "league_torvald",
+      "to_x": 5,
+      "to_y": 10,
+      "after": "Elite Seraphine",
+      "locked": [
+        "The door won't open until Elite Seraphine is beaten."
+      ]
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "to": "league_torvald",
+      "to_x": 6,
+      "to_y": 10,
+      "after": "Elite Seraphine",
+      "locked": [
+        "The door won't open until Elite Seraphine is beaten."
+      ]
+    }
+  ]
+}

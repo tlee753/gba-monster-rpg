@@ -471,8 +471,12 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             c.set(7, oy + 13, WOOD_DARK);
             c.ellipse(8.0, oy as f32 + 6.5, 7.8, 6.8, LEAF_EDGE);
             c.ellipse(8.0, oy as f32 + 6.5, 7.0, 6.0, DEEP_GREEN);
-            for (x, y, r) in [(5.0, 6.0, 3.6), (10.5, 5.0, 3.4), (8.0, 9.0, 3.5), (7.5, 3.5, 3.0)]
-            {
+            for (x, y, r) in [
+                (5.0, 6.0, 3.6),
+                (10.5, 5.0, 3.4),
+                (8.0, 9.0, 3.5),
+                (7.5, 3.5, 3.0),
+            ] {
                 c.ellipse(x, oy as f32 + y, r, r * 0.85, GRASS_DARK);
                 c.ellipse(x - 0.8, oy as f32 + y - 0.8, r * 0.6, r * 0.5, GRASS);
             }
@@ -587,7 +591,14 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             for (row, base) in [(0, 8), (1, 15)] {
                 for k in 0..4 {
                     let x = k * 4 + if row == 0 { 1 } else { 3 };
-                    tuft(c, x % 16, oy + base, 6, if row == 0 { dark } else { blade }, tip);
+                    tuft(
+                        c,
+                        x % 16,
+                        oy + base,
+                        6,
+                        if row == 0 { dark } else { blade },
+                        tip,
+                    );
                 }
             }
         }
@@ -1099,7 +1110,9 @@ fn battle_bg(root: &Path) {
     c.rect(0, 72, 240, 88, GRASS);
     for y in 72..160 {
         for x in 0..240 {
-            if hash(x / 2, y / 2, 7).is_multiple_of(19) {
+            // Noise repeats every 16 px so the ground is only a few distinct tiles (video
+            // memory holds about 500 256-colour tiles in all).
+            if hash((x % 16) / 2, (y % 16) / 2, 7).is_multiple_of(19) {
                 c.set(x, y, GRASS_DARK);
             }
         }
@@ -1127,7 +1140,13 @@ fn battle_bg_mountain(root: &Path) {
     }
     // Far peaks, lit on their left faces, with snow on top.
     let (far, far_shadow) = (rgb(152, 168, 200), rgb(120, 136, 176));
-    let peaks = [(20.0, 18.0), (70.0, 6.0), (118.0, 22.0), (168.0, 4.0), (222.0, 16.0)];
+    let peaks = [
+        (20.0, 18.0),
+        (70.0, 6.0),
+        (118.0, 22.0),
+        (168.0, 4.0),
+        (222.0, 16.0),
+    ];
     for x in 0..240 {
         let xf = x as f32;
         // The highest of the peaks' slopes at this column.
@@ -1149,15 +1168,17 @@ fn battle_bg_mountain(root: &Path) {
     // A nearer ridge of jagged crags along the horizon: two sawtooth waves, lit where the
     // ridge rises to the right, with a few cracks.
     let tri = |x: i32, p: f32, amp: f32| ((x as f32 / p).fract() - 0.5).abs() * 2.0 * amp;
-    let ridge = |x: i32| 46.0 + tri(x, 37.0, 12.0) + tri(x, 9.0, 2.5);
+    let ridge = |x: i32| 46.0 + tri(x, 40.0, 12.0) + tri(x, 8.0, 2.5);
     for x in 0..240 {
         let h = ridge(x);
         // Lit on the big peaks' left faces; the small teeth only roughen the top.
-        let rising = tri(x + 1, 37.0, 12.0) < tri(x, 37.0, 12.0);
+        let rising = tri(x + 1, 40.0, 12.0) < tri(x, 40.0, 12.0);
         for y in h as i32..80 {
             let col = if y == h as i32 {
                 CLIFF_LIGHT
-            } else if hash(x, y, 13) % 37 == 0 || hash(x + 1, y + 1, 13) % 37 == 0 {
+            } else if hash(x % 16, y, 13).is_multiple_of(37)
+                || hash((x + 1) % 16, y + 1, 13).is_multiple_of(37)
+            {
                 CLIFF_DARK
             } else if rising {
                 CLIFF
@@ -1171,7 +1192,7 @@ fn battle_bg_mountain(root: &Path) {
     c.rect(0, 72, 240, 88, GRAVEL);
     for y in 72..160 {
         for x in 0..240 {
-            match hash(x / 2, y / 2, 9) % 23 {
+            match hash((x % 16) / 2, (y % 16) / 2, 9) % 23 {
                 0 => c.set(x, y, GRAVEL_DARK),
                 1 => c.set(x, y, GRAVEL_LIGHT),
                 _ => {}
@@ -1221,6 +1242,10 @@ enum Hair {
     Buzz,
     /// Bald on top, grey at the sides, with glasses and a moustache.
     Elder,
+    /// Straight to the shoulders with a full fringe.
+    Long,
+    /// Soft spikes all over (Robin).
+    Spiky,
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -1236,6 +1261,10 @@ enum Outfit {
     Pack,
     /// Sleeveless, with a belt.
     Vest,
+    /// An open jacket over a tee, with a satchel strap across it (Robin).
+    Jacket,
+    /// A long robe with a sash down the front.
+    Robe,
 }
 
 fn look(name: &str) -> Look {
@@ -1351,6 +1380,240 @@ fn look(name: &str) -> Look {
             ]);
             (Hair::Cap, Outfit::Apron, false)
         }
+        // Robin: soft red spikes, an open blue jacket over a white tee with a yellow satchel
+        // strap, dark trousers and red shoes.
+        "player" => {
+            add(&[
+                ('H', rgb(216, 64, 56)),
+                ('h', rgb(248, 136, 96)),
+                ('d', rgb(136, 32, 40)),
+                ('s', skin),
+                ('J', rgb(56, 112, 200)),
+                ('j', rgb(32, 72, 144)),
+                ('w', WHITE),
+                ('b', rgb(240, 184, 64)),
+                ('P', rgb(56, 56, 80)),
+                ('S', rgb(136, 32, 40)),
+            ]);
+            (Hair::Spiky, Outfit::Jacket, false)
+        }
+        // Marina, the Tide leader: long teal hair, a navy dress with a white sash.
+        "marina" => {
+            add(&hair(rgb(64, 176, 184)));
+            add(&[
+                ('s', tan),
+                ('J', rgb(48, 80, 160)),
+                ('j', rgb(32, 52, 112)),
+                ('b', WHITE),
+                ('S', rgb(232, 232, 240)),
+            ]);
+            (Hair::Long, Outfit::Dress, true)
+        }
+        // Sorrel, the Bloom leader: a gardener in a green apron.
+        "sorrel" => {
+            add(&hair(rgb(176, 112, 56)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(248, 232, 200)),
+                ('j', rgb(208, 184, 152)),
+                ('b', rgb(88, 160, 72)),
+                ('P', rgb(112, 88, 64)),
+                ('S', rgb(80, 56, 40)),
+            ]);
+            (Hair::Bun, Outfit::Apron, false)
+        }
+        // Pike, the Spark leader: yellow spikes and an orange jacket.
+        "pike" => {
+            add(&hair(rgb(240, 200, 56)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(232, 128, 40)),
+                ('j', rgb(176, 88, 24)),
+                ('w', rgb(48, 48, 60)),
+                ('b', rgb(48, 48, 60)),
+                ('P', rgb(48, 48, 60)),
+                ('S', rgb(232, 200, 56)),
+            ]);
+            (Hair::Spiky, Outfit::Jacket, false)
+        }
+        // Neve, the Frost leader: long white hair and a pale blue parka.
+        "neve" => {
+            add(&hair(rgb(224, 232, 248)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(136, 192, 232)),
+                ('j', rgb(88, 144, 200)),
+                ('w', WHITE),
+                ('b', WHITE),
+                ('S', rgb(88, 144, 200)),
+            ]);
+            (Hair::Long, Outfit::Hoodie, true)
+        }
+        // Morrow, the Shade leader: violet hair over one eye and a dark robe.
+        "morrow" => {
+            add(&hair(rgb(144, 96, 200)));
+            add(&[
+                ('s', rgb(232, 216, 224)),
+                ('J', rgb(56, 44, 80)),
+                ('j', rgb(36, 28, 56)),
+                ('w', rgb(200, 120, 232)),
+                ('b', rgb(200, 120, 232)),
+                ('P', rgb(36, 28, 56)),
+                ('S', rgb(36, 28, 56)),
+            ]);
+            (Hair::Swept, Outfit::Robe, false)
+        }
+        // Kestrel, the Gale leader: a pilot's cap and a sky-blue vest.
+        "kestrel" => {
+            add(&hair(rgb(120, 80, 48)));
+            add(&[
+                ('s', tan),
+                ('c', rgb(104, 72, 48)),
+                ('C', rgb(72, 48, 32)),
+                ('J', rgb(112, 176, 232)),
+                ('j', rgb(72, 128, 192)),
+                ('w', WHITE),
+                ('b', rgb(72, 48, 32)),
+                ('P', rgb(88, 88, 104)),
+                ('S', rgb(72, 48, 32)),
+            ]);
+            (Hair::Cap, Outfit::Vest, false)
+        }
+        // Sable, the Crest leader: long black hair and a crimson robe.
+        "sable" => {
+            add(&hair(rgb(48, 44, 56)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(184, 40, 56)),
+                ('j', rgb(128, 24, 40)),
+                ('w', rgb(240, 200, 72)),
+                ('b', rgb(240, 200, 72)),
+                ('P', rgb(48, 44, 56)),
+                ('S', rgb(48, 44, 56)),
+            ]);
+            (Hair::Long, Outfit::Robe, false)
+        }
+        // The Elites: Brigid (red crop, steel vest), Corvin (black hair, dark hoodie),
+        // Seraphine (lavender bun, pink dress) and Torvald (bearded, in a lava-red vest).
+        "brigid" => {
+            add(&hair(rgb(216, 72, 48)));
+            add(&[
+                ('s', tan),
+                ('c', rgb(144, 156, 176)),
+                ('C', rgb(96, 104, 124)),
+                ('J', rgb(144, 156, 176)),
+                ('j', rgb(96, 104, 124)),
+                ('w', rgb(48, 48, 60)),
+                ('b', rgb(48, 48, 60)),
+                ('P', rgb(64, 64, 80)),
+                ('S', rgb(40, 40, 48)),
+            ]);
+            (Hair::Buzz, Outfit::Vest, false)
+        }
+        "corvin" => {
+            add(&hair(rgb(52, 48, 64)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(80, 56, 104)),
+                ('j', rgb(52, 36, 72)),
+                ('b', rgb(144, 208, 72)),
+                ('w', rgb(144, 208, 72)),
+                ('P', rgb(40, 36, 52)),
+                ('S', rgb(144, 208, 72)),
+            ]);
+            (Hair::Swept, Outfit::Hoodie, false)
+        }
+        "seraphine" => {
+            add(&hair(rgb(200, 176, 240)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(240, 176, 208)),
+                ('j', rgb(208, 128, 168)),
+                ('b', rgb(160, 120, 232)),
+                ('S', rgb(160, 120, 232)),
+            ]);
+            (Hair::Bun, Outfit::Dress, true)
+        }
+        "torvald" => {
+            add(&hair(rgb(232, 120, 48)));
+            add(&[
+                ('s', tan),
+                ('c', rgb(96, 64, 48)),
+                ('C', rgb(64, 40, 32)),
+                ('J', rgb(192, 64, 40)),
+                ('j', rgb(136, 40, 24)),
+                ('w', rgb(248, 176, 64)),
+                ('b', rgb(64, 40, 32)),
+                ('P', rgb(88, 64, 48)),
+                ('S', rgb(64, 40, 32)),
+            ]);
+            (Hair::Bandana, Outfit::Vest, false)
+        }
+        // Trainer classes.
+        "swimmer" => {
+            add(&hair(rgb(232, 184, 72)));
+            add(&[
+                ('s', tan),
+                ('J', rgb(232, 88, 88)),
+                ('j', rgb(176, 56, 64)),
+                ('w', WHITE),
+                ('P', tan),
+                ('S', tan),
+            ]);
+            (Hair::Short, Outfit::Shirt, false)
+        }
+        "lass" => {
+            add(&hair(rgb(160, 96, 56)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(248, 200, 96)),
+                ('j', rgb(216, 152, 56)),
+                ('b', WHITE),
+                ('S', rgb(200, 72, 96)),
+            ]);
+            (Hair::Long, Outfit::Dress, true)
+        }
+        "ace" => {
+            add(&hair(rgb(40, 40, 52)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(232, 232, 240)),
+                ('j', rgb(184, 184, 200)),
+                ('w', rgb(200, 56, 56)),
+                ('b', rgb(200, 56, 56)),
+                ('P', rgb(48, 56, 96)),
+                ('S', rgb(200, 56, 56)),
+            ]);
+            (Hair::Swept, Outfit::Jacket, false)
+        }
+        "mystic" => {
+            add(&hair(rgb(232, 232, 240)));
+            add(&[
+                ('s', skin),
+                ('J', rgb(96, 72, 160)),
+                ('j', rgb(64, 48, 112)),
+                ('w', rgb(240, 200, 72)),
+                ('b', rgb(240, 200, 72)),
+                ('P', rgb(64, 48, 112)),
+                ('S', rgb(64, 48, 112)),
+            ]);
+            (Hair::Bun, Outfit::Robe, false)
+        }
+        "guard" => {
+            add(&hair(rgb(72, 56, 40)));
+            add(&[
+                ('s', skin),
+                ('c', rgb(48, 64, 128)),
+                ('C', rgb(32, 40, 88)),
+                ('J', rgb(64, 88, 160)),
+                ('j', rgb(40, 56, 112)),
+                ('w', rgb(232, 200, 72)),
+                ('b', rgb(232, 200, 72)),
+                ('P', rgb(40, 48, 80)),
+                ('S', rgb(32, 32, 40)),
+            ]);
+            (Hair::Cap, Outfit::Vest, false)
+        }
         other => {
             let s = name_seed(other);
             let pick = |k: u32| {
@@ -1372,8 +1635,12 @@ fn look(name: &str) -> Look {
             (Hair::Short, Outfit::Shirt, false)
         }
     };
-    let skin = palette.iter().find(|(k, _)| *k == 's').map_or(skin, |p| p.1);
+    let skin = palette
+        .iter()
+        .find(|(k, _)| *k == 's')
+        .map_or(skin, |p| p.1);
     palette.push(('k', shade(skin, -40)));
+    palette.push(('r', rgb(248, 152, 152)));
     palette.push(('e', BLACK));
     palette.push(('W', WHITE));
     Look {
@@ -1391,260 +1658,358 @@ enum Dir {
     Side,
 }
 
-/// The face every character shares, rows 0 to 8: facing down, away (no eyes), or left.
-fn face(dir: Dir) -> [&'static str; 9] {
-    match dir {
-        Dir::Down | Dir::Up => [
-            "................",
-            "................",
-            "................",
-            ".....ssssss.....",
-            "....ssssssss....",
-            "....ssssssss....",
-            "....ssssssss....",
-            if dir == Dir::Down {
-                "....sesssses...."
-            } else {
-                "....ssssssss...."
-            },
-            ".....kssssk.....",
+/// The face every character shares, rows 0 to 9: facing down, away (no eyes), or left.
+/// The head is the same round shape from every side (6, then 10, then 12 pixels wide), with
+/// eyes two pixels tall and a little blush under them.
+fn face(dir: Dir) -> [&'static str; 10] {
+    const E: &str = "................";
+    const TOP: [&str; 6] = [
+        E,
+        ".....ssssss.....",
+        "...ssssssssss...",
+        "..ssssssssssss..",
+        "..ssssssssssss..",
+        "..ssssssssssss..",
+    ];
+    let lower: [&str; 4] = match dir {
+        Dir::Down => [
+            "..sssessssesss..",
+            "..sssessssesss..",
+            "..ssrssssssrss..",
+            "...kssssssssk...",
+        ],
+        Dir::Up => [
+            "..ssssssssssss..",
+            "..ssssssssssss..",
+            "..ssssssssssss..",
+            "...kssssssssk...",
         ],
         Dir::Side => [
-            "................",
-            "................",
-            "................",
-            ".....ssssss.....",
-            "....sssssss.....",
-            "...ssssssss.....",
-            "...ssssssss.....",
-            "..ssessssss.....",
-            "...ssssk........",
+            "..ssesssssssss..",
+            "..ssesssssssss..",
+            "..srssssssssss..",
+            "...ssssssssssk..",
         ],
-    }
+    };
+    [
+        TOP[0], TOP[1], TOP[2], TOP[3], TOP[4], TOP[5], lower[0], lower[1], lower[2], lower[3],
+    ]
 }
 
-/// A hair style over the face, rows 0 to 8 ('.' shows the face through).
-fn hair(style: Hair, dir: Dir) -> [&'static str; 9] {
+/// A hair style over the face, rows 0 to 9 ('.' shows the face through).
+fn hair(style: Hair, dir: Dir) -> [&'static str; 10] {
     const E: &str = "................";
     match (style, dir) {
         (Hair::Short, Dir::Down) => [
             E,
+            ".....HHHHHH.....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HH.HH..HH.HH..",
+            "..H..........H..",
             E,
-            "......HHHH......",
-            "....HHhhHHHH....",
-            "...HHhHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...HHH.HH.HHH...",
-            "...H........H...",
+            E,
             E,
         ],
         (Hair::Short, Dir::Up) => [
             E,
-            E,
-            "......HHHH......",
-            "....HHhhHHHH....",
-            "...HHhHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...dHHHHHHHHd...",
+            ".....HHHHHH.....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
             E,
         ],
         (Hair::Short, Dir::Side) => [
             E,
-            E,
-            ".....HHHHH......",
-            "....HHhhHHHH....",
-            "...HHhHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "....H..HHHHHH...",
-            "........HHHHd...",
-            ".........Hd.....",
+            ".....HHHHHH.....",
+            "...HHHHHHhhHH...",
+            "..HHHHHHHHHhHH..",
+            "..HHHHHHHHHHHH..",
+            "..H.HH.HHHHHHH..",
+            "......HHHHHHHH..",
+            ".......HHHHHHH..",
+            "........HHHHHd..",
+            "..........dd....",
         ],
         (Hair::Swept, Dir::Down) => [
             E,
-            E,
             ".....HHHHHH.....",
-            "....HhhHHHHHd...",
-            "...HHHhHHHHHHd..",
-            "...HHHHHHHHHHd..",
-            "...HHHHHH...Hd..",
-            "...H........d...",
+            "...HhhHHHHHHd...",
+            "..HHhHHHHHHHHd..",
+            "..HHHHHHHHHHHd..",
+            "..HHHHHHHHH.Hd..",
+            "..HHHHHH.....d..",
+            "..HH.........d..",
+            E,
             E,
         ],
         (Hair::Swept, Dir::Up) => [
             E,
-            E,
             ".....HHHHHH.....",
-            "....HhhHHHHHd...",
-            "...HHHhHHHHHHd..",
-            "...HHHHHHHHHHd..",
-            "...HHHHHHHHHHd..",
-            "...dHHHHHHHHdd..",
+            "...HhhHHHHHHd...",
+            "..HHhHHHHHHHHd..",
+            "..HHHHHHHHHHHd..",
+            "..HHHHHHHHHHHd..",
+            "..HHHHHHHHHHHd..",
+            "..HHHHHHHHHHHd..",
+            "..dHHHHHHHHHdd..",
             E,
         ],
         (Hair::Swept, Dir::Side) => [
             E,
-            E,
             ".....HHHHHH.....",
-            "...HHhhHHHHHd...",
-            "..HHHHhHHHHHHd..",
-            "...HHHHHHHHHHd..",
-            "....H..HHHHHHd..",
-            "........HHHHd...",
-            ".........Hd.....",
+            "...HhhHHHHHHd...",
+            ".HHHhHHHHHHHHd..",
+            ".HHHHHHHHHHHHd..",
+            "..HHHHHHHHHHHd..",
+            "...H..HHHHHHHd..",
+            ".......HHHHHd...",
+            "........HHHd....",
+            E,
         ],
         (Hair::Bun, Dir::Down) => [
-            E,
-            "......hHHH......",
-            "......HHHd......",
-            "....HHhHHHHH....",
-            "...HHhHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...HH.HHHH.HH...",
-            "...H........H...",
-            "...d........d...",
+            "......hHHd......",
+            ".....HHHHHH.....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHH....HHHH..",
+            "..HH........HH..",
+            "..HH........HH..",
+            "..HH........HH..",
+            "..dH........Hd..",
         ],
         (Hair::Bun, Dir::Up) => [
-            E,
-            "......hHHH......",
-            "......HHHd......",
-            "....HHhHHHHH....",
-            "...HHhHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...dHHHHHHHHd...",
+            "......hHHd......",
+            ".....HHHHHH.....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
         ],
         (Hair::Bun, Dir::Side) => [
+            ".........hHHd...",
+            ".....HHHHHHH....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..H..HHHHHHHHH..",
+            "......HHHHHHHH..",
+            "......HHHHHHHH..",
+            "......HHHHHHHH..",
+            "......dHHHHHHd..",
+        ],
+        (Hair::Long, Dir::Down) => [
             E,
-            "..........hHH...",
-            ".....HHHH.HHd...",
-            "....HHhHHHHH....",
-            "...HHhHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "....H..HHHHHH...",
-            "........HHHHH...",
-            "........HHHd....",
+            ".....HHHHHH.....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HH........HH..",
+            "..HH........HH..",
+            "..HH........HH..",
+            "..dH........Hd..",
+        ],
+        (Hair::Long, Dir::Up) => [
+            E,
+            ".....HHHHHH.....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
+        ],
+        (Hair::Long, Dir::Side) => [
+            E,
+            ".....HHHHHH.....",
+            "...HHhhHHHHHH...",
+            "..HHhHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "......HHHHHHHH..",
+            "......HHHHHHHH..",
+            ".......HHHHHHH..",
+            ".......dHHHHHd..",
+        ],
+        (Hair::Spiky, Dir::Down) => [
+            E,
+            "....H..HH..H....",
+            "...HHhHHHHhHH...",
+            "..HHhHHHHHHhHH..",
+            ".HHHHHHHHHHHHHH.",
+            "..HH.HHHHHH.HH..",
+            "..d..........d..",
+            E,
+            E,
+            E,
+        ],
+        (Hair::Spiky, Dir::Up) => [
+            E,
+            "....H..HH..H....",
+            "...HHhHHHHhHH...",
+            "..HHhHHHHHHhHH..",
+            ".HHHHHHHHHHHHHH.",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
+            "...dHHHHHHHHd...",
+            E,
+        ],
+        (Hair::Spiky, Dir::Side) => [
+            E,
+            "......H..HH.....",
+            "....HHhHHHHH.H..",
+            "..HHhHHHHHHHHHH.",
+            "..HHHHHHHHHHHHH.",
+            "..H.HHHHHHHHHH..",
+            "......HHHHHHHHH.",
+            ".......HHHHHHd..",
+            "........HHHHd...",
+            "..........d.....",
         ],
         (Hair::Cap, Dir::Down) => [
             E,
-            E,
             ".....cccccc.....",
-            "....ccccWccc....",
-            "....cccccccc....",
-            "...CCCCCCCCCC...",
-            "...H........H...",
-            "...H........H...",
+            "...ccccWWcccc...",
+            "..cccccccccccc..",
+            "..CCCCCCCCCCCC..",
+            "..HH........HH..",
+            "..H..........H..",
+            E,
+            E,
             E,
         ],
         (Hair::Cap, Dir::Up) => [
             E,
-            E,
             ".....cccccc.....",
-            "....cccccccc....",
-            "....cccccccc....",
-            "...HCCCCCCCCH...",
-            "...HHHHHHHHHH...",
-            "...dHHHHHHHHd...",
+            "...cccccccccc...",
+            "..cccccccccccc..",
+            "..CccccccccccC..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
             E,
         ],
         (Hair::Cap, Dir::Side) => [
             E,
-            E,
             ".....cccccc.....",
-            "....ccccccccc...",
-            "....ccccccccc...",
-            ".CCCCCcccccc....",
-            ".......HHHHHH...",
-            "........HHHHd...",
-            ".........Hd.....",
+            "...cccccWcccc...",
+            "..cccccccccccc..",
+            ".CCCCCcccccccc..",
+            "......HHHHHHHH..",
+            ".......HHHHHHH..",
+            "........HHHHHd..",
+            "..........dd....",
+            E,
         ],
         (Hair::Bandana, Dir::Down) => [
             E,
-            E,
             ".....cccccc.....",
-            "....cccccccc....",
-            "....ccCccccc....",
-            "...HccccccccH...",
-            "...H........H...",
-            "...H........H...",
-            "....HhHHHHHH....",
+            "...cccccccccc...",
+            "..ccCccccccccc..",
+            "..cccccccccccc..",
+            "..H..........H..",
+            "..H..........H..",
+            "..H..........H..",
+            "..HHH......HHH..",
+            "...HHHHhHHHHH...",
         ],
         (Hair::Bandana, Dir::Up) => [
             E,
-            E,
             ".....cccccc.....",
-            "....cccccccc....",
-            "....cccccccc....",
-            "...HccccCcccH...",
-            "...HHHHCCHHHH...",
-            "...dHHHHHHHHd...",
+            "...cccccccccc...",
+            "..cccccccccccc..",
+            "..ccccCCcccccc..",
+            "..HHHHCCHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
             E,
         ],
         (Hair::Bandana, Dir::Side) => [
             E,
-            E,
             ".....cccccc.....",
-            "....cccccccc....",
-            "....cccccccCC...",
-            "...Hcccccccc.CC.",
-            "....H..HHHHHH...",
-            "........HHHHd...",
-            "...HhHHHd.......",
+            "...cccccccccc...",
+            "..cccccccccccC..",
+            "..cccccccccccCC.",
+            "......HHHHHHHH..",
+            ".......HHHHHHH..",
+            "........HHHHHd..",
+            "..HHHHH.........",
+            "...HHHH.........",
         ],
         (Hair::Buzz, Dir::Down) => [
             E,
-            E,
-            E,
             ".....HHHHHH.....",
-            "....HHhHHHHH....",
-            "...cccccccccc...",
-            "...H........H...",
-            "...d........d...",
-            "....dHHHHHHd....",
+            "...HHhHHHHHHH...",
+            "..HHHHHHHHHHHH..",
+            "..cccccccccccc..",
+            "..H..........H..",
+            "..H..........H..",
+            E,
+            "..d..........d..",
+            "...dHHHHHHHHd...",
         ],
         (Hair::Buzz, Dir::Up) => [
             E,
-            E,
-            E,
             ".....HHHHHH.....",
-            "....HHhHHHHH....",
-            "...cccccccccc...",
-            "...HHHHHHHHHH...",
-            "...dHHHHHHHHd...",
+            "...HHhHHHHHHH...",
+            "..HHHHHHHHHHHH..",
+            "..cccccccccccc..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
             E,
         ],
         (Hair::Buzz, Dir::Side) => [
             E,
-            E,
-            E,
             ".....HHHHHH.....",
-            "....HHhHHHHH....",
-            "...ccccccccccC..",
-            "....H..HHHHH.C..",
-            "........HHHd....",
-            "...dHHHHd.......",
+            "...HHhHHHHHHH...",
+            "..HHHHHHHHHHHH..",
+            "..ccccccccccccC.",
+            "......HHHHHHH.C.",
+            ".......HHHHHH...",
+            "........HHHHd...",
+            "..d.......d.....",
+            "...ddHHHd.......",
         ],
         (Hair::Elder, Dir::Down) => [
             E,
             E,
             E,
             E,
-            "...HH......HH...",
-            "...HH......HH...",
-            "...H........H...",
-            "....geg..geg....",
-            "......HHHH......",
+            "..HH........HH..",
+            "..HH........HH..",
+            "..H.geggggeg.H..",
+            "..H.geg..geg.H..",
+            "..H...HHHH...H..",
+            E,
         ],
         (Hair::Elder, Dir::Up) => [
             E,
             E,
             E,
             E,
-            "...HH......HH...",
-            "...HHHHHHHHHH...",
-            "...HHHHHHHHHH...",
-            "...dHHHHHHHHd...",
+            "..HH........HH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
+            "..dHHHHHHHHHHd..",
             E,
         ],
         (Hair::Elder, Dir::Side) => [
@@ -1652,138 +2017,63 @@ fn hair(style: Hair, dir: Dir) -> [&'static str; 9] {
             E,
             E,
             E,
-            "........HHHH....",
-            "........HHHHH...",
-            "........HHHHH...",
-            "...geg..HHHd....",
-            "..HH............",
+            "........HHHHHH..",
+            "........HHHHHH..",
+            "...geg..HHHHHH..",
+            "...geg..HHHHHd..",
+            "..HHH....HHd....",
+            E,
         ],
     }
 }
 
-/// The body, rows 9 to 12.
-fn outfit(o: Outfit, dir: Dir) -> [&'static str; 4] {
+/// The body, rows 10 to 12: short and round, arms at the sides.
+fn outfit(o: Outfit, dir: Dir) -> [&'static str; 3] {
     match (o, dir) {
-        (Outfit::Shirt, Dir::Down) => [
-            "....jJJwwJJj....",
-            "...JJJJJJJJJJ...",
-            "...sJJJJJJJJs...",
-            "....jJJJJJJj....",
-        ],
-        (Outfit::Shirt | Outfit::Cardigan | Outfit::Dress, Dir::Up) => [
-            "....jJJJJJJj....",
-            "...JJJJJJJJJJ...",
-            "...sJJJJJJJJs...",
-            "....jJJJJJJj....",
-        ],
-        (Outfit::Shirt | Outfit::Dress, Dir::Side) => [
-            ".....jJJJJj.....",
-            ".....JJJJJJ.....",
-            ".....sJJJJj.....",
-            ".....jJJJJj.....",
-        ],
-        (Outfit::Cardigan, Dir::Down) => [
-            "....jJwwwwJj....",
-            "...JJJJwwJJJJ...",
-            "...sJJJwwJJJs...",
-            "....jJJbbJJj....",
-        ],
-        (Outfit::Cardigan, Dir::Side) => [
-            ".....jJJJJj.....",
-            ".....wJJJJJ.....",
-            ".....sJJJJj.....",
-            ".....bJJJJj.....",
-        ],
-        (Outfit::Hoodie, Dir::Down) => [
-            "...jJJwwwwJJj...",
-            "..jJJbwwwwbJJj..",
-            "..sJJJwwwwJJJs..",
-            "...jJJJJJJJJj...",
-        ],
-        (Outfit::Hoodie, Dir::Up) => [
-            "...jjJJJJJJjj...",
-            "..jJJjjjjjjJJj..",
-            "..sJJJJJJJJJJs..",
-            "...jJJJJJJJJj...",
-        ],
-        (Outfit::Hoodie, Dir::Side) => [
-            ".....jJJJJjj....",
-            "....jJwJJJJj....",
-            "....sJJbJJJ.....",
-            ".....jJJJJj.....",
-        ],
-        (Outfit::Dress, Dir::Down) => [
-            "....jJJJJJJj....",
-            "...JJJJbbJJJJ...",
-            "...sJJbbbbJJs...",
-            "....jJJbbJJj....",
-        ],
-        (Outfit::Apron, Dir::Down) => [
-            "....jJbbbbJj....",
-            "...JJbbbbbbJJ...",
-            "...sJbbbbbbJs...",
-            "....jbbbbbbj....",
-        ],
-        (Outfit::Apron, Dir::Up) => [
-            "....jJJJJJJj....",
-            "...JJJJbbJJJJ...",
-            "...sbbbbbbbbs...",
-            "....jJJJJJJj....",
-        ],
-        (Outfit::Apron, Dir::Side) => [
-            ".....jJJJJj.....",
-            ".....bbJJJJ.....",
-            ".....sbbJJj.....",
-            ".....bbJJJj.....",
-        ],
-        (Outfit::Pack, Dir::Down) => [
-            "....jbJJJJbj....",
-            "...JJbJJJJbJJ...",
-            "...sJbJJJJbJs...",
-            "....jJJJJJJj....",
-        ],
-        (Outfit::Pack, Dir::Up) => [
-            "...MmmmmmmmmM...",
-            "...MmmMMMMmmM...",
-            "...smmmmmmmms...",
-            "....MmmmmmmM....",
-        ],
-        (Outfit::Pack, Dir::Side) => [
-            ".....jJJJmmm....",
-            ".....JJJJmmmM...",
-            ".....sJJJmmmM...",
-            ".....jJJjMMM....",
-        ],
-        (Outfit::Vest, Dir::Down) => [
-            "....jJJwwJJj....",
-            "...sJJwwwwJJs...",
-            "...sJJwwwwJJs...",
-            "....bbbbbbbb....",
-        ],
-        (Outfit::Vest, Dir::Up) => [
-            "....jJJJJJJj....",
-            "...sJJJJJJJJs...",
-            "...sJJJJJJJJs...",
-            "....bbbbbbbb....",
-        ],
-        (Outfit::Vest, Dir::Side) => [
-            ".....jJJJJj.....",
-            ".....sJJJJj.....",
-            ".....sJJJJj.....",
-            ".....bbbbbb.....",
-        ],
+        (Outfit::Shirt, Dir::Down) => ["....jJJwwJJj....", "...sJJJJJJJJs...", "....jJJJJJJj...."],
+        (Outfit::Shirt | Outfit::Cardigan | Outfit::Dress, Dir::Up) => {
+            ["....jJJJJJJj....", "...sJJJJJJJJs...", "....jJJJJJJj...."]
+        }
+        (Outfit::Shirt | Outfit::Dress, Dir::Side) => {
+            [".....jJJJJj.....", "....sJJJJJj.....", ".....jJJJJj....."]
+        }
+        (Outfit::Cardigan, Dir::Down) => {
+            ["....jJwwwwJj....", "...sJJJwwJJJs...", "....jJJbbJJj...."]
+        }
+        (Outfit::Cardigan, Dir::Side) => {
+            [".....wJJJJj.....", "....sJJJJJj.....", ".....bJJJJj....."]
+        }
+        (Outfit::Hoodie, Dir::Down) => ["...jJJwwwwJJj...", "..sJJbwwwwbJJs..", "...jJJJJJJJJj..."],
+        (Outfit::Hoodie, Dir::Up) => ["...jjJJJJJJjj...", "..sJJjjjjjjJJs..", "...jJJJJJJJJj..."],
+        (Outfit::Hoodie, Dir::Side) => [".....jJJJJjj....", "....sJwbJJJj....", ".....jJJJJj....."],
+        (Outfit::Dress, Dir::Down) => ["....jJJbbJJj....", "...sJJbbbbJJs...", "....jJJbbJJj...."],
+        (Outfit::Apron, Dir::Down) => ["....jJbbbbJj....", "...sJbbbbbbJs...", "....jbbbbbbj...."],
+        (Outfit::Apron, Dir::Up) => ["....jJJbbJJj....", "...sbbbbbbbbs...", "....jJJJJJJj...."],
+        (Outfit::Apron, Dir::Side) => [".....bbJJJj.....", "....sbbJJJj.....", ".....bbJJJj....."],
+        (Outfit::Pack, Dir::Down) => ["....jbJJJJbj....", "...sJbJJJJbJs...", "....jJJJJJJj...."],
+        (Outfit::Pack, Dir::Up) => ["...MmmmmmmmmM...", "...smmMMMMmms...", "...MmmmmmmmmM..."],
+        (Outfit::Pack, Dir::Side) => [".....jJJJmmm....", "....sJJJJmmmM...", ".....jJJjMMM...."],
+        (Outfit::Vest, Dir::Down) => ["....jJJwwJJj....", "...sJJwwwwJJs...", "....bbbbbbbb...."],
+        (Outfit::Vest, Dir::Up) => ["....jJJJJJJj....", "...sJJJJJJJJs...", "....bbbbbbbb...."],
+        (Outfit::Vest, Dir::Side) => [".....jJJJJj.....", "....sJJJJJj.....", ".....bbbbbb....."],
+        (Outfit::Jacket, Dir::Down) => ["....jbwwwwJj....", "...sJwbwwwJJs...", "....jJJJbbbj...."],
+        (Outfit::Jacket, Dir::Up) => ["....jJJJJbJj....", "...sJJJJbJJJs...", "....jJJbJJJj...."],
+        (Outfit::Jacket, Dir::Side) => [".....jJJJJb.....", "....sJwJJJbb....", ".....jJJJJbb...."],
+        (Outfit::Robe, Dir::Down) => ["....jJbwwbJj....", "...sJJJbbJJJs...", "...jJJJbbJJJj..."],
+        (Outfit::Robe, Dir::Up) => ["....jJJJJJJj....", "...sJJJJJJJJs...", "...jJJJJJJJJj..."],
+        (Outfit::Robe, Dir::Side) => [".....jJbJJj.....", "....sJJbJJj.....", "....jJJbJJJj...."],
     }
 }
 
-/// The legs, rows 13 and 14, standing or mid-step.
+/// The legs, rows 13 and 14, standing or mid-step: short and stubby.
 fn legs(skirt: bool, dir: Dir, step: bool) -> [&'static str; 2] {
     match (skirt, dir == Dir::Side, step) {
-        (false, true, false) => [".....PPPP.......", "....SSSSS......."],
-        (false, true, true) => ["....PP..PP......", "...SS...SS......"],
-        (false, false, false) => ["....PPP..PPP....", "....SSS..SSS...."],
-        (false, false, true) => ["....SSS..PPP....", ".........SSS...."],
-        (true, true, false) => [".....JJJJJ......", ".....SS.SS......"],
-        (true, true, true) => [".....JJJJJ......", "....SS...SS....."],
+        (false, true, false) => ["......PPPP......", ".....SSSSS......"],
+        (false, true, true) => [".....PP..PP.....", "....SS...SS....."],
+        (false, false, false) => [".....PP..PP.....", "....SSS..SSS...."],
+        (false, false, true) => ["....SSS..PP.....", ".........SSS...."],
+        (true, true, false) => [".....JJJJJJ.....", ".....SS.SS......"],
+        (true, true, true) => [".....JJJJJJ.....", "....SS...SS....."],
         (true, false, false) => ["...JJJJJJJJJJ...", ".....SS..SS....."],
         (true, false, true) => ["...JJJJJJJJJJ...", ".....SS...SS...."],
     }
@@ -1804,99 +2094,8 @@ fn character_frame(l: &Look, dir: Dir, step: bool) -> Canvas {
     };
     paint(&face(dir), 0);
     paint(&hair(l.hair, dir), 0);
-    paint(&outfit(l.outfit, dir), 9);
+    paint(&outfit(l.outfit, dir), 10);
     paint(&legs(l.skirt, dir, step), 13);
-    c.outline();
-    c
-}
-
-/// The player, Robin: spiky red hair, an open blue jacket over a white tee, a yellow
-/// satchel on a strap, dark trousers and red shoes. Hand-placed pixels, one grid per pose.
-fn player_frame(dir: Dir, step: bool) -> Canvas {
-    let head: [&str; 9] = match dir {
-        Dir::Down => [
-            "................",
-            "....H...H...H...",
-            "...HH..hH..HH...",
-            "..HHHhHHHhHHHH..",
-            ".HHhHHHHhHHHHHH.",
-            "..HHHHHHHHHHHH..",
-            "..dHsHHsHHsHHd..",
-            "..dssessssessd..",
-            "...kssssssssk...",
-        ],
-        Dir::Up => [
-            "................",
-            "....H...H...H...",
-            "...HH..hH..HH...",
-            "..HHHhHHHhHHHH..",
-            ".HHhHHHHhHHHHHH.",
-            "..HHHHHHHHHHHH..",
-            "..dHHhHHHhHHHd..",
-            "..dHHHHHHHHHHd..",
-            "...kdHHHHHHdk...",
-        ],
-        Dir::Side => [
-            "................",
-            "......H...H.....",
-            ".....HH..hH...H.",
-            "....HHHhHHHHHHH.",
-            "...HHhHHHhHHHHHH",
-            "...HHHHHHHHHHHH.",
-            "..sHsHHHHHHHHd..",
-            "..ssessskHHHd...",
-            "...sssssdHd.....",
-        ],
-    };
-    let body: [&str; 4] = match dir {
-        Dir::Down => [
-            "...jJbwwwwwJj...",
-            "..jJJwbwwwwJJj..",
-            "..sJJwwbwwwJJs..",
-            "...jJJJJbbbbj...",
-        ],
-        Dir::Up => [
-            "...jJJbbbbJJj...",
-            "..jJJbbwwbbJJj..",
-            "..sJJbbbbbbJJs..",
-            "...jJJJJJJJJj...",
-        ],
-        Dir::Side => [
-            ".....jJJJJb.....",
-            "....jJwJJJbb....",
-            "....sJJJJJbb....",
-            ".....jJJJJj.....",
-        ],
-    };
-    let legs: [&str; 2] = match (dir, step) {
-        (Dir::Side, false) => [".....PPPP.......", "....ddddd......."],
-        (Dir::Side, true) => ["....PP..PP......", "...dd...dd......"],
-        (_, false) => ["....PPP..PPP....", "....ddd..ddd...."],
-        (_, true) => ["....ddd..PPP....", ".........ddd...."],
-    };
-    let hair = rgb(216, 64, 56);
-    let palette = [
-        ('H', hair),
-        ('h', rgb(248, 136, 96)),
-        ('d', rgb(136, 32, 40)),
-        ('s', rgb(248, 208, 168)),
-        ('k', rgb(216, 160, 128)),
-        ('e', BLACK),
-        ('w', WHITE),
-        ('J', rgb(56, 112, 200)),
-        ('j', rgb(32, 72, 144)),
-        ('b', rgb(240, 184, 64)),
-        ('P', rgb(56, 56, 80)),
-    ];
-    let mut c = Canvas::new(16, 16);
-    for (y, row) in head.iter().chain(&body).chain(&legs).enumerate() {
-        assert_eq!(row.len(), 16, "player row {y}: {row:?}");
-        for (x, ch) in row.chars().enumerate() {
-            if let Some(&(_, col)) = palette.iter().find(|(k, _)| *k == ch) {
-                c.set(x as i32, y as i32, col);
-            }
-        }
-    }
     c.outline();
     c
 }
@@ -1906,13 +2105,7 @@ fn characters(root: &Path) {
     for name in json["characters"].as_array().unwrap() {
         let name = name.as_str().unwrap();
         let l = look(name);
-        let frame = |dir: Dir, step: bool| {
-            if name == "player" {
-                player_frame(dir, step)
-            } else {
-                character_frame(&l, dir, step)
-            }
-        };
+        let frame = |dir: Dir, step: bool| character_frame(&l, dir, step);
         let mut frames = Vec::new();
         for dir in [Dir::Down, Dir::Up] {
             frames.push(frame(dir, false));
@@ -2531,6 +2724,579 @@ fn monster(name: &str, face: bool) -> Canvas {
             c.ball(26.0, 58.0, 3.0, 2.0, rgb(232, 152, 48));
             c.ball(38.0, 58.0, 3.0, 2.0, rgb(232, 152, 48));
         }
+        "Drakoryn" => {
+            // Wyrmlet grown up: broad wings, a long neck and horns swept back.
+            let scale = rgb(80, 88, 200);
+            let belly = rgb(240, 224, 160);
+            let wing = rgb(136, 88, 192);
+            c.poly(
+                &[
+                    (30.0, 30.0),
+                    (58.0, 4.0),
+                    (62.0, 20.0),
+                    (56.0, 22.0),
+                    (60.0, 34.0),
+                    (42.0, 40.0),
+                ],
+                shade(wing, -30),
+            );
+            c.poly(
+                &[(40.0, 48.0), (62.0, 50.0), (60.0, 56.0), (40.0, 56.0)],
+                scale,
+            );
+            c.poly(
+                &[(57.0, 46.0), (63.0, 44.0), (62.0, 56.0)],
+                rgb(232, 120, 72),
+            );
+            c.ball(22.0, 58.0, 5.0, 4.0, shade(scale, -30));
+            c.ball(40.0, 58.0, 5.0, 4.0, shade(scale, -30));
+            c.ball(32.0, 44.0, 15.0, 14.0, scale);
+            c.ellipse(29.0, 47.0, 8.0, 10.0, belly);
+            c.poly(
+                &[(18.0, 36.0), (14.0, 20.0), (26.0, 18.0), (30.0, 34.0)],
+                scale,
+            );
+            c.ball(18.0, 16.0, 10.0, 8.0, scale);
+            c.ball(9.0, 19.0, 6.0, 4.0, scale);
+            c.poly(&[(20.0, 10.0), (30.0, 2.0), (26.0, 12.0)], belly);
+            c.poly(&[(14.0, 10.0), (18.0, 1.0), (19.0, 10.0)], belly);
+            c.poly(
+                &[
+                    (34.0, 34.0),
+                    (54.0, 12.0),
+                    (56.0, 24.0),
+                    (50.0, 26.0),
+                    (52.0, 36.0),
+                    (40.0, 42.0),
+                ],
+                wing,
+            );
+            if face {
+                eye(&mut c, 15.0, 15.0, 2.5);
+                c.set(5, 18, BLACK);
+                c.rect(4, 22, 8, 1, shade(scale, -80));
+            }
+        }
+        "Glacirn" => {
+            // Shiverling grown into a great tusked seal with ice crystals along its back.
+            let fur = rgb(208, 228, 244);
+            let shadow = rgb(144, 184, 216);
+            let ice = rgb(120, 200, 232);
+            for (x, h) in [(30.0, 14.0), (38.0, 18.0), (46.0, 14.0), (53.0, 10.0)] {
+                c.poly(&[(x - 5.0, 30.0), (x, 30.0 - h), (x + 5.0, 30.0)], ice);
+            }
+            c.poly(
+                &[(46.0, 44.0), (62.0, 38.0), (62.0, 52.0), (46.0, 54.0)],
+                shadow,
+            );
+            c.ball(34.0, 42.0, 24.0, 16.0, fur);
+            c.ball(16.0, 32.0, 13.0, 12.0, fur);
+            c.ellipse(20.0, 57.0, 7.0, 3.0, shadow);
+            c.ellipse(42.0, 57.0, 7.0, 3.0, shadow);
+            if face {
+                c.poly(&[(10.0, 38.0), (13.0, 38.0), (11.0, 50.0)], WHITE);
+                c.poly(&[(19.0, 38.0), (22.0, 38.0), (21.0, 50.0)], WHITE);
+                eye(&mut c, 10.0, 29.0, 3.0);
+                eye(&mut c, 21.0, 29.0, 3.0);
+                c.ellipse(15.5, 36.0, 3.0, 2.0, BLACK);
+            }
+        }
+        "Stormkite" => {
+            // Voltwing grown sleek: long swept wings, a forked tail and a crest.
+            let body = rgb(248, 216, 64);
+            let wing = rgb(64, 88, 168);
+            c.poly(
+                &[
+                    (34.0, 30.0),
+                    (62.0, 4.0),
+                    (56.0, 22.0),
+                    (62.0, 26.0),
+                    (40.0, 40.0),
+                ],
+                shade(wing, -20),
+            );
+            c.poly(
+                &[
+                    (36.0, 46.0),
+                    (48.0, 62.0),
+                    (42.0, 54.0),
+                    (36.0, 62.0),
+                    (30.0, 50.0),
+                ],
+                wing,
+            );
+            c.ball(32.0, 38.0, 12.0, 15.0, body);
+            c.ball(26.0, 20.0, 9.0, 8.0, body);
+            c.poly(
+                &[
+                    (28.0, 13.0),
+                    (20.0, 2.0),
+                    (26.0, 4.0),
+                    (30.0, 0.0),
+                    (32.0, 12.0),
+                ],
+                wing,
+            );
+            c.poly(
+                &[
+                    (30.0, 34.0),
+                    (4.0, 20.0),
+                    (12.0, 32.0),
+                    (2.0, 38.0),
+                    (26.0, 46.0),
+                ],
+                wing,
+            );
+            c.poly(&[(14.0, 28.0), (22.0, 32.0), (12.0, 34.0)], body);
+            if face {
+                eye(&mut c, 22.0, 19.0, 3.0);
+                c.poly(
+                    &[(17.0, 21.0), (8.0, 23.0), (17.0, 25.0)],
+                    rgb(232, 136, 48),
+                );
+            }
+        }
+        "Shadepaw" => {
+            // Wispurr grown into a lean shadow cat whose tail trails off into smoke.
+            let fur = rgb(88, 72, 128);
+            let dark = rgb(56, 44, 88);
+            let glow = rgb(200, 120, 232);
+            c.poly(
+                &[
+                    (44.0, 40.0),
+                    (58.0, 22.0),
+                    (60.0, 8.0),
+                    (62.0, 24.0),
+                    (48.0, 46.0),
+                ],
+                dark,
+            );
+            c.ellipse(60.0, 8.0, 3.0, 3.0, glow);
+            for (x, top) in [(18, 46), (28, 48), (40, 48), (48, 46)] {
+                c.rect(x, top, 4, 58 - top, fur);
+                c.rect(x, 57, 4, 2, dark);
+            }
+            c.ball(34.0, 42.0, 15.0, 10.0, fur);
+            c.ball(18.0, 28.0, 11.0, 10.0, fur);
+            c.poly(&[(9.0, 22.0), (8.0, 9.0), (16.0, 19.0)], fur);
+            c.poly(&[(21.0, 19.0), (28.0, 8.0), (28.0, 23.0)], fur);
+            c.poly(&[(10.0, 19.0), (10.0, 13.0), (13.0, 18.0)], glow);
+            c.poly(&[(24.0, 19.0), (27.0, 12.0), (27.0, 20.0)], glow);
+            if face {
+                c.ellipse(13.0, 28.0, 2.5, 2.0, glow);
+                c.ellipse(23.0, 28.0, 2.5, 2.0, glow);
+                c.set(13, 28, WHITE);
+                c.set(23, 28, WHITE);
+                c.rect(16, 33, 4, 1, dark);
+            }
+        }
+        "Thimblade" => {
+            // Thimbug grown a steel shell and two blade-like forelegs.
+            let shell = rgb(168, 176, 196);
+            let body = rgb(120, 160, 64);
+            let blade = rgb(220, 228, 240);
+            for x in [26, 36, 46] {
+                c.rect(x, 48, 2, 10, shade(body, -30));
+            }
+            c.ball(36.0, 40.0, 18.0, 13.0, shell);
+            c.rect(36, 28, 1, 24, shade(shell, -50));
+            c.ball(16.0, 38.0, 9.0, 8.0, body);
+            c.poly(&[(14.0, 31.0), (8.0, 20.0), (16.0, 30.0)], body);
+            c.poly(&[(20.0, 31.0), (22.0, 18.0), (23.0, 31.0)], body);
+            c.poly(
+                &[(8.0, 46.0), (0.0, 26.0), (4.0, 25.0), (12.0, 44.0)],
+                blade,
+            );
+            c.poly(
+                &[(22.0, 48.0), (18.0, 28.0), (22.0, 27.0), (26.0, 46.0)],
+                blade,
+            );
+            if face {
+                eye(&mut c, 12.0, 37.0, 2.5);
+                eye(&mut c, 19.0, 37.0, 2.5);
+            }
+        }
+        "Toxigulp" => {
+            // Mirebloat grown into a great swamp toad, its throat sac swollen with venom.
+            let skin = rgb(136, 88, 168);
+            let sac = rgb(176, 232, 96);
+            c.ball(14.0, 56.0, 7.0, 4.0, shade(skin, -30));
+            c.ball(50.0, 56.0, 7.0, 4.0, shade(skin, -30));
+            c.ball(32.0, 42.0, 24.0, 17.0, skin);
+            c.ball(20.0, 24.0, 7.0, 7.0, skin);
+            c.ball(44.0, 24.0, 7.0, 7.0, skin);
+            for (x, y) in [(46.0, 34.0), (52.0, 42.0), (12.0, 40.0), (40.0, 30.0)] {
+                c.ellipse(x, y, 2.0, 2.0, shade(skin, -45));
+            }
+            if face {
+                c.ellipse(32.0, 48.0, 14.0, 8.0, sac);
+                c.ellipse(29.0, 46.0, 5.0, 3.0, shade(sac, 40));
+                eye(&mut c, 20.0, 23.0, 3.5);
+                eye(&mut c, 44.0, 23.0, 3.5);
+                c.rect(22, 36, 20, 1, shade(skin, -70));
+            }
+        }
+        "Crackernut" => {
+            // Brawnut grown huge, its shell split down the front and its fists wrapped.
+            let shell = rgb(168, 112, 64);
+            let dark = rgb(112, 72, 40);
+            let wrap = rgb(232, 72, 64);
+            let skin = rgb(232, 192, 140);
+            c.ball(22.0, 58.0, 6.0, 4.0, dark);
+            c.ball(42.0, 58.0, 6.0, 4.0, dark);
+            c.ball(32.0, 36.0, 19.0, 21.0, shell);
+            for (x, y) in [(31, 16), (33, 22), (31, 28), (33, 34)] {
+                c.rect(x, y, 2, 6, dark);
+            }
+            c.poly(
+                &[(14.0, 34.0), (4.0, 40.0), (8.0, 46.0), (16.0, 42.0)],
+                skin,
+            );
+            c.ball(6.0, 45.0, 6.0, 6.0, wrap);
+            c.poly(
+                &[(50.0, 34.0), (60.0, 40.0), (56.0, 46.0), (48.0, 42.0)],
+                skin,
+            );
+            c.ball(58.0, 45.0, 5.0, 6.0, wrap);
+            if face {
+                eye(&mut c, 24.0, 30.0, 3.0);
+                eye(&mut c, 41.0, 30.0, 3.0);
+                c.rect(21, 25, 7, 1, BLACK);
+                c.rect(38, 25, 7, 1, BLACK);
+                c.rect(28, 41, 9, 1, BLACK);
+            }
+        }
+        "Girderon" => {
+            // Rivetail grown into a low, riveted digger with a plated back and big claws.
+            let plate = rgb(144, 156, 176);
+            let dark = rgb(96, 104, 124);
+            let claw = rgb(232, 232, 240);
+            c.poly(
+                &[(48.0, 44.0), (62.0, 36.0), (62.0, 42.0), (50.0, 52.0)],
+                dark,
+            );
+            c.ball(16.0, 56.0, 6.0, 5.0, dark);
+            c.ball(46.0, 56.0, 6.0, 5.0, dark);
+            c.ball(34.0, 40.0, 22.0, 15.0, plate);
+            for x in [26, 36, 46] {
+                c.rect(x, 28, 2, 22, dark);
+            }
+            for (x, y) in [(21.0, 34.0), (31.0, 31.0), (41.0, 31.0), (51.0, 36.0)] {
+                c.ellipse(x, y, 1.5, 1.5, claw);
+            }
+            c.ball(13.0, 40.0, 10.0, 9.0, plate);
+            c.poly(&[(4.0, 40.0), (0.0, 46.0), (8.0, 45.0)], claw);
+            c.poly(&[(12.0, 58.0), (6.0, 62.0), (16.0, 61.0)], claw);
+            c.poly(&[(42.0, 58.0), (36.0, 62.0), (46.0, 61.0)], claw);
+            if face {
+                eye(&mut c, 10.0, 37.0, 2.5);
+                c.set(4, 42, BLACK);
+            }
+        }
+        "Oracleye" => {
+            // Glimmeye grown a ring of orbiting crystals and gauzy wings.
+            let body = rgb(232, 136, 184);
+            let wing = rgb(248, 216, 240);
+            let gem = rgb(160, 120, 232);
+            c.poly(&[(30.0, 30.0), (4.0, 10.0), (8.0, 36.0)], wing);
+            c.poly(&[(34.0, 30.0), (60.0, 10.0), (56.0, 36.0)], wing);
+            c.poly(
+                &[(26.0, 46.0), (32.0, 60.0), (38.0, 46.0)],
+                shade(body, -30),
+            );
+            c.ball(32.0, 34.0, 16.0, 16.0, body);
+            for (x, y) in [
+                (12.0, 46.0),
+                (20.0, 56.0),
+                (44.0, 56.0),
+                (52.0, 46.0),
+                (32.0, 11.0),
+            ] {
+                c.ball(x, y, 3.0, 3.0, gem);
+            }
+            if face {
+                c.ellipse(32.0, 34.0, 9.0, 8.0, WHITE);
+                c.ellipse(33.0, 35.0, 5.0, 5.5, rgb(120, 64, 176));
+                c.ellipse(33.0, 35.0, 2.5, 3.0, BLACK);
+                c.set(31, 32, WHITE);
+            }
+        }
+        "Nightrook" => {
+            // Snatchet grown into a hooded night crow with a ragged cape of feathers.
+            let feather = rgb(64, 56, 88);
+            let light = rgb(104, 96, 136);
+            let beak = rgb(232, 184, 72);
+            c.poly(
+                &[
+                    (36.0, 30.0),
+                    (62.0, 14.0),
+                    (56.0, 30.0),
+                    (62.0, 34.0),
+                    (42.0, 48.0),
+                ],
+                shade(feather, -20),
+            );
+            c.poly(
+                &[(34.0, 50.0), (48.0, 62.0), (38.0, 58.0), (30.0, 62.0)],
+                feather,
+            );
+            c.ball(32.0, 40.0, 14.0, 15.0, feather);
+            c.ellipse(28.0, 44.0, 7.0, 8.0, light);
+            c.ball(26.0, 22.0, 10.0, 9.0, feather);
+            c.poly(&[(24.0, 14.0), (30.0, 2.0), (32.0, 14.0)], feather);
+            c.ball(26.0, 58.0, 3.0, 2.0, beak);
+            c.ball(36.0, 58.0, 3.0, 2.0, beak);
+            if face {
+                c.poly(&[(18.0, 22.0), (6.0, 25.0), (18.0, 28.0)], beak);
+                c.ellipse(22.0, 20.0, 3.0, 2.5, rgb(232, 64, 64));
+                c.set(21, 20, BLACK);
+                c.rect(18, 16, 8, 1, BLACK);
+            }
+        }
+        "Lumifluff" => {
+            // Fluffae grown into a drifting puff of glowing down, with a star on its brow.
+            let fluff = rgb(248, 232, 240);
+            let pink = rgb(240, 176, 208);
+            for (x, y, r) in [
+                (16.0, 38.0, 11.0),
+                (48.0, 38.0, 11.0),
+                (22.0, 26.0, 10.0),
+                (42.0, 26.0, 10.0),
+                (32.0, 48.0, 13.0),
+            ] {
+                c.ball(x, y, r, r, fluff);
+            }
+            c.ball(32.0, 34.0, 16.0, 15.0, fluff);
+            c.poly(
+                &[
+                    (32.0, 14.0),
+                    (35.0, 20.0),
+                    (41.0, 20.0),
+                    (36.0, 24.0),
+                    (38.0, 30.0),
+                    (32.0, 26.0),
+                    (26.0, 30.0),
+                    (28.0, 24.0),
+                    (23.0, 20.0),
+                    (29.0, 20.0),
+                ],
+                YELLOW,
+            );
+            if face {
+                eye(&mut c, 26.0, 37.0, 3.0);
+                eye(&mut c, 38.0, 37.0, 3.0);
+                c.ellipse(21.0, 43.0, 2.5, 1.5, pink);
+                c.ellipse(43.0, 43.0, 2.5, 1.5, pink);
+                c.rect(30, 44, 4, 1, shade(pink, -60));
+            }
+        }
+        "Groveshell" => {
+            // Mossback grown so old that a little grove has taken root on its shell.
+            let shell = rgb(120, 96, 64);
+            let skin = rgb(144, 168, 96);
+            let leaf = rgb(72, 152, 72);
+            c.ball(16.0, 56.0, 6.0, 5.0, skin);
+            c.ball(46.0, 56.0, 6.0, 5.0, skin);
+            for (x, top) in [(24, 16), (36, 8), (48, 18)] {
+                c.rect(x - 1, top + 8, 3, 34 - (top + 8), WOOD_DARK);
+            }
+            c.ball(34.0, 44.0, 24.0, 13.0, shell);
+            c.ellipse(34.0, 49.0, 20.0, 5.0, shade(shell, -25));
+            for (x, top) in [(24.0, 16.0), (36.0, 8.0), (48.0, 18.0)] {
+                c.ball(x, top + 6.0, 7.0, 7.0, leaf);
+            }
+            c.ball(10.0, 40.0, 9.0, 8.0, skin);
+            if face {
+                eye(&mut c, 7.0, 38.0, 2.5);
+                c.rect(2, 44, 6, 1, shade(skin, -70));
+            }
+        }
+        "Kelpup" => {
+            // A sea pup with floppy kelp ears and a fin tail.
+            let fur = rgb(88, 160, 216);
+            let kelp = rgb(72, 144, 96);
+            let belly = rgb(200, 232, 248);
+            c.poly(
+                &[(44.0, 44.0), (58.0, 34.0), (56.0, 48.0), (46.0, 52.0)],
+                shade(fur, -20),
+            );
+            c.ball(22.0, 56.0, 4.0, 4.0, shade(fur, -30));
+            c.ball(40.0, 56.0, 4.0, 4.0, shade(fur, -30));
+            c.ball(32.0, 46.0, 15.0, 11.0, fur);
+            c.ellipse(30.0, 50.0, 8.0, 5.0, belly);
+            c.ball(22.0, 32.0, 12.0, 11.0, fur);
+            c.poly(
+                &[(12.0, 26.0), (4.0, 40.0), (10.0, 42.0), (15.0, 30.0)],
+                kelp,
+            );
+            c.poly(
+                &[(30.0, 24.0), (38.0, 38.0), (32.0, 40.0), (27.0, 28.0)],
+                kelp,
+            );
+            if face {
+                eye(&mut c, 17.0, 31.0, 3.0);
+                eye(&mut c, 26.0, 31.0, 3.0);
+                c.ellipse(21.5, 37.0, 2.0, 1.5, BLACK);
+            }
+        }
+        "Kelphound" => {
+            // Kelpup grown into a lean sea hound with a dorsal fin and a mane of kelp.
+            let fur = rgb(48, 96, 160);
+            let kelp = rgb(56, 120, 80);
+            let belly = rgb(168, 208, 232);
+            c.poly(
+                &[(46.0, 38.0), (62.0, 26.0), (60.0, 44.0), (48.0, 48.0)],
+                shade(fur, -20),
+            );
+            c.rect(18, 46, 5, 12, shade(fur, -25));
+            c.rect(42, 46, 5, 12, shade(fur, -25));
+            c.poly(
+                &[(30.0, 32.0), (40.0, 16.0), (44.0, 32.0)],
+                rgb(120, 184, 232),
+            );
+            c.ball(34.0, 40.0, 18.0, 11.0, fur);
+            c.ellipse(32.0, 46.0, 10.0, 4.0, belly);
+            c.ball(16.0, 28.0, 11.0, 9.0, fur);
+            c.ball(6.0, 32.0, 6.0, 4.0, fur);
+            for (x, y) in [(22.0, 20.0), (26.0, 27.0), (24.0, 34.0)] {
+                c.poly(&[(x, y), (x + 10.0, y + 4.0), (x + 2.0, y + 6.0)], kelp);
+            }
+            if face {
+                eye(&mut c, 14.0, 26.0, 2.8);
+                c.set(1, 31, BLACK);
+                c.rect(2, 35, 8, 1, shade(fur, -70));
+            }
+        }
+        "Sprigle" => {
+            // A round seedling with two leaves on its head and stubby root feet.
+            let body = rgb(144, 208, 112);
+            let leaf = rgb(72, 160, 72);
+            c.ball(24.0, 56.0, 4.0, 3.0, WOOD_MID);
+            c.ball(40.0, 56.0, 4.0, 3.0, WOOD_MID);
+            c.ball(32.0, 42.0, 16.0, 15.0, body);
+            c.rect(31, 18, 2, 10, leaf);
+            c.poly(&[(32.0, 20.0), (18.0, 12.0), (22.0, 22.0)], leaf);
+            c.poly(&[(32.0, 18.0), (46.0, 8.0), (44.0, 20.0)], leaf);
+            if face {
+                eye(&mut c, 26.0, 40.0, 3.0);
+                eye(&mut c, 38.0, 40.0, 3.0);
+                c.ellipse(21.0, 46.0, 2.0, 1.2, rgb(240, 160, 176));
+                c.ellipse(43.0, 46.0, 2.0, 1.2, rgb(240, 160, 176));
+            }
+        }
+        "Petalynx" => {
+            // Sprigle grown into a lynx with a ruff of petals and leaf-tufted ears.
+            let fur = rgb(120, 192, 104);
+            let petal = rgb(240, 144, 184);
+            let leaf = rgb(56, 136, 64);
+            c.poly(
+                &[(46.0, 40.0), (60.0, 28.0), (62.0, 34.0), (50.0, 48.0)],
+                fur,
+            );
+            c.rect(20, 46, 5, 12, shade(fur, -25));
+            c.rect(42, 46, 5, 12, shade(fur, -25));
+            c.ball(34.0, 40.0, 17.0, 11.0, fur);
+            for k in 0..8 {
+                let a = k as f32 * core::f32::consts::FRAC_PI_4;
+                c.ellipse(
+                    18.0 + a.cos() * 12.0,
+                    30.0 + a.sin() * 11.0,
+                    5.0,
+                    5.0,
+                    petal,
+                );
+            }
+            c.ball(18.0, 30.0, 10.0, 9.0, fur);
+            c.poly(&[(10.0, 24.0), (8.0, 8.0), (16.0, 20.0)], fur);
+            c.poly(&[(21.0, 20.0), (28.0, 6.0), (28.0, 23.0)], fur);
+            c.poly(&[(9.0, 12.0), (8.0, 4.0), (12.0, 10.0)], leaf);
+            c.poly(&[(27.0, 10.0), (30.0, 2.0), (29.0, 12.0)], leaf);
+            if face {
+                eye(&mut c, 14.0, 29.0, 2.8);
+                eye(&mut c, 23.0, 29.0, 2.8);
+                c.ellipse(18.5, 35.0, 1.5, 1.0, rgb(176, 72, 96));
+            }
+        }
+        "Frostbun" => {
+            // A snow hare with frost-tipped ears and a powder-puff tail.
+            let fur = rgb(240, 244, 252);
+            let blue = rgb(136, 192, 232);
+            c.ball(48.0, 46.0, 6.0, 6.0, fur);
+            c.ball(22.0, 58.0, 6.0, 3.0, shade(fur, -30));
+            c.ball(40.0, 58.0, 6.0, 3.0, shade(fur, -30));
+            c.ball(32.0, 46.0, 14.0, 12.0, fur);
+            c.ellipse(20.0, 14.0, 4.0, 10.0, fur);
+            c.ellipse(31.0, 12.0, 4.0, 10.0, fur);
+            c.ellipse(20.0, 7.0, 3.0, 3.5, blue);
+            c.ellipse(31.0, 5.0, 3.0, 3.5, blue);
+            c.ball(26.0, 30.0, 11.0, 10.0, fur);
+            if face {
+                eye(&mut c, 21.0, 29.0, 3.0);
+                eye(&mut c, 31.0, 29.0, 3.0);
+                c.ellipse(26.0, 35.0, 1.5, 1.0, rgb(232, 136, 160));
+                c.ellipse(16.0, 34.0, 2.0, 1.2, rgb(240, 184, 200));
+                c.ellipse(36.0, 34.0, 2.0, 1.2, rgb(240, 184, 200));
+            }
+        }
+        "Joltoad" => {
+            // A pond toad that stores lightning in the yellow sacs on its cheeks.
+            let skin = rgb(64, 144, 200);
+            let belly = rgb(200, 232, 240);
+            let volt = rgb(248, 224, 72);
+            c.ball(14.0, 56.0, 7.0, 4.0, shade(skin, -30));
+            c.ball(50.0, 56.0, 7.0, 4.0, shade(skin, -30));
+            c.ball(32.0, 44.0, 22.0, 14.0, skin);
+            c.ellipse(32.0, 50.0, 13.0, 6.0, belly);
+            c.ball(22.0, 28.0, 7.0, 7.0, skin);
+            c.ball(42.0, 28.0, 7.0, 7.0, skin);
+            c.ball(12.0, 40.0, 5.0, 4.0, volt);
+            c.ball(52.0, 40.0, 5.0, 4.0, volt);
+            c.poly(
+                &[
+                    (44.0, 34.0),
+                    (50.0, 40.0),
+                    (45.0, 41.0),
+                    (49.0, 48.0),
+                    (41.0, 40.0),
+                    (46.0, 39.0),
+                ],
+                volt,
+            );
+            if face {
+                eye(&mut c, 22.0, 27.0, 3.5);
+                eye(&mut c, 42.0, 27.0, 3.5);
+                c.rect(24, 38, 16, 1, shade(skin, -70));
+            }
+        }
+        "Emberam" => {
+            // A ram with curled stone horns and a fleece that smoulders like coals.
+            let wool = rgb(216, 96, 56);
+            let ember = rgb(248, 176, 64);
+            let horn = rgb(168, 144, 120);
+            let hide = rgb(96, 64, 56);
+            for (x, top) in [(20, 48), (28, 50), (40, 50), (48, 48)] {
+                c.rect(x, top, 4, 58 - top, hide);
+            }
+            for (x, y, r) in [
+                (22.0, 36.0, 9.0),
+                (34.0, 32.0, 10.0),
+                (46.0, 36.0, 9.0),
+                (28.0, 44.0, 9.0),
+                (42.0, 44.0, 9.0),
+            ] {
+                c.ball(x, y, r, r, wool);
+            }
+            for (x, y) in [(26.0, 30.0), (38.0, 28.0), (47.0, 34.0), (33.0, 42.0)] {
+                c.ellipse(x, y, 2.5, 2.0, ember);
+            }
+            c.ball(14.0, 34.0, 8.0, 9.0, hide);
+            c.ellipse(19.0, 26.0, 7.0, 6.0, horn);
+            c.ellipse(19.0, 26.0, 3.5, 3.0, shade(horn, -40));
+            if face {
+                eye(&mut c, 11.0, 33.0, 2.5);
+                c.set(7, 39, BLACK);
+            }
+        }
         other => {
             // Generic blob in colours picked from the name.
             let s = name_seed(other);
@@ -2563,7 +3329,7 @@ fn monsters(root: &Path) {
 
 /// The player on the player card: the overworld sprite facing down, four times the size.
 fn portrait(root: &Path) {
-    let sprite = player_frame(Dir::Down, false);
+    let sprite = character_frame(&look("player"), Dir::Down, false);
     let mut c = Canvas::new(64, 64);
     for y in 0..64 {
         for x in 0..64 {
@@ -2584,6 +3350,24 @@ fn check_background_colours(root: &Path) {
         all.extend(img.pixels().filter(|p| p.0[3] == 255).map(|p| p.0));
     }
     println!("background art: {} colours (at most 208)", all.len());
+    // Video memory holds 512 256-colour tiles, shared by the backdrop, the overworld map, the
+    // UI and the text, so a battle backdrop must repeat itself.
+    for name in ["battle_bg", "battle_bg_mountain"] {
+        let img = image::open(root.join(format!("assets/{name}.png")))
+            .unwrap()
+            .to_rgba8();
+        let mut tiles = std::collections::HashSet::new();
+        for ty in 0..img.height() / 8 {
+            for tx in 0..img.width() / 8 {
+                let t: Vec<[u8; 4]> = (0..64)
+                    .map(|i| img.get_pixel(tx * 8 + i % 8, ty * 8 + i / 8).0)
+                    .collect();
+                tiles.insert(t);
+            }
+        }
+        println!("{name}: {} distinct tiles (at most 200)", tiles.len());
+        assert!(tiles.len() <= 200, "{name} has too many distinct tiles");
+    }
     assert!(all.len() < 208, "too many background colours");
 }
 

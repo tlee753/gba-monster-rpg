@@ -32,23 +32,26 @@ fn main() {
     println!("cargo:rerun-if-changed={}", root.join("assets").display());
 
     let mut out = String::new();
-    let char_files: Vec<String> = characters
-        .iter()
-        .map(|c| format!("\"../assets/characters/{}.gif\"", file_name(c)))
-        .collect();
-    writeln!(
-        out,
-        "agb::include_aseprite!(mod character_sprites, {});",
-        char_files.join(", ")
-    )
-    .unwrap();
+    // One include per character, like the species below: together they need more than the 16
+    // sprite palettes.
+    for c in &characters {
+        let f = file_name(c);
+        writeln!(
+            out,
+            "agb::include_aseprite!(mod char_{f}, \"../assets/characters/{f}.gif\");"
+        )
+        .unwrap();
+    }
     writeln!(
         out,
         "pub static CHARACTERS: [&agb::display::object::Tag; {}] = [{}];",
         characters.len(),
         characters
             .iter()
-            .map(|c| format!("&character_sprites::{}", file_name(c).to_uppercase()))
+            .map(|c| {
+                let f = file_name(c);
+                format!("&char_{f}::{}", f.to_uppercase())
+            })
             .collect::<Vec<_>>()
             .join(", ")
     )

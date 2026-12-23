@@ -1,0 +1,217 @@
+{
+  "name": "Dragon's Spine",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "skyreach",
+  "layout": [
+    "MMMMMMMMM==MMMMMMMMM",
+    "M::::::::==MMM:;;;;M",
+    "M;;;;;;;:==MMM:;;;;M",
+    "M;;;;;;;:==MMM:;;;;M",
+    "M;;;;;;;:==::::;B;;M",
+    "M;;;;;;;:======;;;;M",
+    "M;;;;;;;:======;;;;M",
+    "M;;;;;;;:::::==;;;;M",
+    "M;;;;;MMMMMM:==;;;;M",
+    "M;;;;;MMMMMM:==;;;;M",
+    "M:::::MMMMMM:==;;;;M",
+    "M::::::::::::==::::M",
+    "M::============::::M",
+    "M::===========::;;;M",
+    "M::==::B::::::::;;;M",
+    "M::==:;;;;;;;;::;;;M",
+    "M::==:;;;;;;;;::;;;M",
+    "M::==:;;;;;;;;::;;;M",
+    "M::==:;;;;;;;B::;;;M",
+    "M::==:;;;;;;;;::;;;M",
+    "M::==:;;;;;;;;::;;;M",
+    "M::==::::::::::::::M",
+    "M::==============::M",
+    "M::==============::M",
+    "MM:::::::::::::==::M",
+    "MM::::MMMM:;;;:==::M",
+    "MM::::MMMM:;;;:==::M",
+    "MM::::MMMM:;;;:==::M",
+    "MM::::MMMM:;;;:==::M",
+    "MM:::::::::;;;:==::M",
+    "M:B::::::::;;;:==::M",
+    "M::::::::::::::==::M",
+    "M::::::::========::M",
+    "M;;;;;;;:=======:::M",
+    "M;;;;;;;:==:MMMMMM:M",
+    "M;;;;;;;:==:MMMMMB:M",
+    "M;;;;;;;:==:MMMMMM:M",
+    "M;;;;;;;:==Z:::::::M",
+    "M::::::::==::::::::M",
+    "MMMMMMMMM==MMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "ace",
+      "x": 17,
+      "y": 27,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Ace Darro",
+      "team": [
+        {
+          "species": "Drakoryn",
+          "level": 45
+        },
+        {
+          "species": "Glacirn",
+          "level": 45
+        }
+      ],
+      "lines": [
+        "Darro: Only dragon tamers make it over the Spine."
+      ],
+      "defeated_lines": [
+        "Darro: Maybe you're one of them."
+      ]
+    },
+    {
+      "character": "hiker",
+      "x": 5,
+      "y": 18,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Hiker Brann",
+      "team": [
+        {
+          "species": "Girderon",
+          "level": 45
+        },
+        {
+          "species": "Bouldrum",
+          "level": 45
+        },
+        {
+          "species": "Emberam",
+          "level": 46
+        }
+      ],
+      "lines": [
+        "Brann: Rock, steel and fire. The Spine's whole story."
+      ],
+      "defeated_lines": [
+        "Brann: And you're the next chapter."
+      ]
+    },
+    {
+      "character": "mystic",
+      "x": 12,
+      "y": 9,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Mystic Tamsin",
+      "team": [
+        {
+          "species": "Oracleye",
+          "level": 46
+        },
+        {
+          "species": "Lumifluff",
+          "level": 46
+        },
+        {
+          "species": "Shadepaw",
+          "level": 46
+        }
+      ],
+      "lines": [
+        "Tamsin: The dragons dream of a champion. Is it you?"
+      ],
+      "defeated_lines": [
+        "Tamsin: The dreams grow clearer."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 11,
+      "y": 37,
+      "lines": [
+        "DRAGON'S SPINE",
+        "NORTH: CRESTHOLM, the dragon city."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 9,
+      "y": 39,
+      "to": "skyreach",
+      "to_x": 11,
+      "to_y": 1
+    },
+    {
+      "x": 10,
+      "y": 39,
+      "to": "skyreach",
+      "to_x": 12,
+      "to_y": 1
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "to": "crestholm",
+      "to_x": 11,
+      "to_y": 16
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "to": "crestholm",
+      "to_x": 12,
+      "to_y": 16
+    }
+  ],
+  "encounters": {
+    "rate": 32,
+    "table": [
+      {
+        "species": "Wyrmlet",
+        "min_level": 44,
+        "max_level": 47,
+        "weight": 16
+      },
+      {
+        "species": "Emberam",
+        "min_level": 44,
+        "max_level": 48,
+        "weight": 16
+      },
+      {
+        "species": "Girderon",
+        "min_level": 44,
+        "max_level": 48,
+        "weight": 14
+      },
+      {
+        "species": "Glacirn",
+        "min_level": 44,
+        "max_level": 48,
+        "weight": 12
+      },
+      {
+        "species": "Crackernut",
+        "min_level": 44,
+        "max_level": 48,
+        "weight": 12
+      },
+      {
+        "species": "Oracleye",
+        "min_level": 45,
+        "max_level": 48,
+        "weight": 10
+      },
+      {
+        "species": "Drakoryn",
+        "min_level": 46,
+        "max_level": 48,
+        "weight": 3
+      }
+    ]
+  }
+}

@@ -40,10 +40,11 @@ What works out of the box:
   - in the move menu, names are coloured too: orange for no effect, green for super
     effective, red for not very effective, cyan for a same-type move (when neutral)
   - evolution at a level, offered with a yes/no after a battle or Dev Candy
-- **Content:** 20 original monsters, at least one of each type. Cindrake, Puddlit, Pebblit and
-  Hootlet evolve (into Infernewt, Tidalisk, Bouldrum and Hootstorm). The route runs Ashbrook →
-  Mossy Trail → Pinecrest (healer, and a gym with Leader Garrick) → Summit Pass, a 40×40
-  mountain of terraces and cliffs where the 10 newer monsters live.
+- **Content:** 39 original monsters, at least one of each type, 16 of which evolve. Eight
+  towns, each with a healer, a shop and a gym, joined by routes from Ashbrook through Summit
+  Pass, the coast, a moor, the snowline, a dark wood and the cliffs to Crestholm. Then
+  Champion's Climb leads to the Crest League: four Elites and the Champion, fought one after
+  another (losing to any of them starts the League again).
 - **Menus:** team (summary with Info/Stats/Moves tabs, rename, reorder), bag (use items;
   level-up items can be used several at once, offering each move reached on the way), a dex of every species marking the ones seen and
   caught, a player card (portrait, name, money, badges out of 8), save.
@@ -108,12 +109,16 @@ onto a wall, a learnset out of order) fails the build with a message naming the 
     `type_immunity`, `status_immunity`.
   - Item effect kinds: `heal_hp`, `cure_status`, `capture`.
 - `maps/*.json`: each map is an ASCII layout using the characters in `tileset.json`, plus NPCs,
-  signs, warps and an encounter table. The file name is the map's id in warps.
+  signs, warps and an encounter table. The file name is the map's id in warps. A warp can
+  need `"badges"` or a beaten trainer (`"after"`), and `"respawn"` names the town whose healer
+  you wake up at after losing there.
 - `tileset.json`: the 16×16 map tiles, in the same order as in `assets/tileset.png`, with the
   character each one uses in layouts and its collision (`walk`, `block`, `grass`).
 - `characters.json`: overworld sprite names. The first one is the player.
-- `game.json`: the starting map, position, team and bag, where you wake up after losing, and
-  the names of the 8 badges. A trainer with `"badge": "<name>"` is a gym leader who gives it.
+- `game.json`: the starting map, position, team and bag, every map in id order (`"maps"`; new
+  ones go at the end, since saves store map ids), where you wake up after losing if nowhere
+  nearer, and the names of the 8 badges. A trainer with `"badge": "<name>"` is a gym leader
+  who gives it, and one with `"league": true` is in the League.
 
 New behaviour (a new move effect, say) goes in three places:
 

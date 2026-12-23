@@ -51,7 +51,7 @@ cd game && cargo clippy && cargo fmt
 - UI: build the ROM and run an emu script, then look at the PNGs. The emu prints the game's
   `agb::println!` output and panics as `[gba] ...`, so check that too.
 - Scripts are in `tools/emu/scripts/`: `tour`, `trainer`, `catch`, `save` (uses `restart`),
-  `hello`, `devitems` (move swap, Dev Candy, then Dev Orb in a wild battle), `team` (nickname
+  `hello`, `vram` (Summit Pass battles with menus open; start there to run it), `devitems` (move swap, Dev Candy, then Dev Orb in a wild battle), `team` (nickname
   the starter, the candy NPC, summary pages, move swap, rename), `candy` (use 13 Dev Candy at
   once, the move prompts, evolving into Infernewt, then the summary), `dexcard` (the Dex, scrolled, then the Player Card).
   - `catch`, `devitems` and `candy` were written before the bag had pockets (Medicine, then
@@ -99,6 +99,10 @@ cd game && cargo clippy && cargo fmt
 - **Battle backdrops.** A map's `"backdrop"` (`grass`, the default, or `mountain`) becomes
   `MapData::backdrop`, and `battle::run` draws `BATTLE_BG` or `BATTLE_BG_MOUNTAIN`. Summit
   Pass is the mountain one.
+- **Background VRAM** holds 512 256-colour tiles (agb panics "Ran out of video RAM for tiles"
+  in `tile_allocator.rs` when it runs out). Battle backdrops repeat their ground every 16 px
+  so they stay under 200 distinct tiles (artgen asserts it), and `overworld::fight` unloads
+  the map (`World::unload`/`reload`) for the length of a battle.
 - **ui.png** is 10 tiles wide. Its tile indices are the `ui_tile` constants in `gfx.rs` and
   must match artgen. Tiles 10–36 are the player card's badge bar (three tiles per badge colour,
   then three grey), 37–38 spare, 50–58 an old thin exp bar, now unused. 60–68 the exp bar set into a box's bottom edge, 70–123 the two-tile-tall HP bar (no frame; text goes inside; also on the summary), 124–129 spare. From tile 130 each type has ten tiles: its badge (six) then its battle icon (2×2, a 12 px rounded square with an 8×8 symbol from `type_glyph` in artgen), coloured from `colors` in
@@ -140,14 +144,14 @@ cd game && cargo clippy && cargo fmt
   name grid do.
 - **OBJ priority quirk.** A sprite earlier in OAM wins over a later one whatever its priority,
   which lets map sprites show through boxes. The summary screen doesn't draw the map.
-- **Sprites.** Characters are 16×16 GIFs with 8 frames. Robin is hand-placed pixel grids in
-  artgen's `player_frame` (`portrait.png` is that sprite at 4×). Everyone else is layered from
-  grids in artgen: a shared `face`, then a `Hair` style, an `Outfit` and `legs`, coloured by
-  role letters from `look()` (a new character name gets short hair and a shirt in colours
-  from its name); monsters are 64×64 PNGs, included
-  one species per `include_aseprite!` (one include for all of them ran out of the 16 sprite
-  palettes). agb names each
-  sprite tag after the uppercased file stem.
+- **Sprites.** Characters are 16×16 GIFs with 8 frames, layered from grids in artgen: a
+  shared round `face` (the same 12 px head from every side, two-pixel eyes, blush), then a
+  `Hair` style, a three-row `Outfit` and stubby `legs`, coloured by role letters from
+  `look()` (a new character name gets short hair and a shirt in colours from its name).
+  Robin is `look("player")` (`Hair::Spiky`, `Outfit::Jacket`; `portrait.png` is that sprite
+  at 4×). Characters and monsters (64×64 PNGs) are each their own `include_aseprite!`, since
+  one include for all of them runs out of the 16 sprite palettes. agb names each sprite tag
+  after the uppercased file stem.
 - **InfiniteScrolledMap** needs several frames (about 20) after a warp. `World::draw` uses
   `show_if_done`, and the overworld loop skips input and movement until
   `partial_update_status()` is `Done`; otherwise a held direction walks the player several
@@ -158,6 +162,23 @@ cd game && cargo clippy && cargo fmt
 - Original content only. Don't recreate real monsters, characters, names or art from existing
   games: Cindrake was redrawn as a newt for this reason, and the rival is "Wren".
 - Don't commit unless asked. The repo has had `git init` but has no commits yet.
+
+## World
+
+- Ashbrook → Mossy Trail → Pinecrest (Stone, Garrick) → Summit Pass → Cascade Path →
+  Tidewater (Tide, Marina) → Bloom Road → Fernhollow (Bloom, Sorrel) → Static Moor → Voltport
+  (Spark, Pike) → Frostline Trail → Rimefall (Frost, Neve) → Duskwood → Gloamvale (Shade,
+  Morrow) → Windward Cliffs → Skyreach (Gale, Kestrel) → Dragon's Spine → Crestholm (Crest,
+  Sable) → Champion's Climb → Crest League (Elites Brigid, Corvin, Seraphine, Torvald, then
+  Champion Wren). Gyms are `<town>_gym`.
+- **Warps** can be gated: `"badges": n` and `"after": "<trainer on this map>"`, with optional
+  `"locked"` lines (otherwise "You need n badges..."). Each town's exit onward needs the
+  badges won so far.
+- **Losing** sends the player to `MapData::respawn`: in front of the map's own healer, or
+  the healer of the map named by `"respawn"`, or game.json's heal spot.
+- **The League**: trainers with `"league": true`. Each room's exit opens `"after"` its trainer
+  and rooms have no way back; losing on a League map clears every League flag.
+- The new maps were generated by a throwaway script; the JSON is now the source.
 
 ## Known gaps / next steps
 
@@ -175,5 +196,8 @@ cd game && cargo clippy && cargo fmt
 - Save format v2 added nicknames, v3 added `Player` (name, money, badges, dex seen and
   caught sets) and v4 the storage boxes. Older saves still load, with the party marked as caught. The dex stores a bit
   per species, so build.rs caps species at 256. Adding a flagged NPC or trainer before
-  existing ones renumbers story flags, which breaks old saves. Maps are read in filename
-  order (ids and flags follow it), so new map files must sort after the existing ones.
+  existing ones renumbers story flags, which breaks old saves. Maps are numbered in the
+  order of game.json's `"maps"` list (ids and flags follow it; build.rs rejects a map file
+  that isn't listed), so add new maps at the end. `original_maps_and_flags_keep_their_ids`
+  in content_test pins the old ones. Species, moves and items are numbered by file order too:
+  append new ones.

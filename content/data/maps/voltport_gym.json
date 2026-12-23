@@ -1,0 +1,92 @@
+{
+  "name": "Voltport Gym",
+  "border": "R",
+  "respawn": "voltport",
+  "layout": [
+    "RRRRRRRRRRRR",
+    "R==========R",
+    "R==========R",
+    "R=F======F=R",
+    "R==========R",
+    "R=F======F=R",
+    "R==========R",
+    "R=F======F=R",
+    "R==========R",
+    "R==========R",
+    "R==========R",
+    "RRRRR==RRRRR"
+  ],
+  "npcs": [
+    {
+      "character": "pike",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Pike",
+      "team": [
+        {
+          "species": "Voltwing",
+          "level": 30
+        },
+        {
+          "species": "Joltoad",
+          "level": 30
+        },
+        {
+          "species": "Stormkite",
+          "level": 32
+        }
+      ],
+      "lines": [
+        "Pike: Voltport runs on lightning, and so do I!",
+        "Let's see if you can keep up!"
+      ],
+      "defeated_lines": [
+        "Pike: Shocking! You were faster than a thunderbolt.",
+        "The Spark Badge is yours. Head east for Rimefall."
+      ],
+      "badge": "Spark Badge"
+    },
+    {
+      "character": "ace",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Ace Tesla",
+      "team": [
+        {
+          "species": "Voltwing",
+          "level": 28
+        },
+        {
+          "species": "Joltoad",
+          "level": 28
+        }
+      ],
+      "lines": [
+        "Tesla: Pike's team is charged to the max!"
+      ],
+      "defeated_lines": [
+        "Tesla: I'm all out of charge."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "voltport",
+      "to_x": 18,
+      "to_y": 4
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "voltport",
+      "to_x": 18,
+      "to_y": 4
+    }
+  ]
+}

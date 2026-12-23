@@ -1,0 +1,97 @@
+{
+  "name": "Crestholm Gym",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "crestholm",
+  "layout": [
+    "MMMMMMMMMMMM",
+    "M::::::::::M",
+    "M::::==::::M",
+    "M:~::==::~:M",
+    "M::::==::::M",
+    "M:~::==::~:M",
+    "M::::==::::M",
+    "M:~::==::~:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "MMMMM==MMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "sable",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Sable",
+      "team": [
+        {
+          "species": "Drakoryn",
+          "level": 50
+        },
+        {
+          "species": "Emberam",
+          "level": 50
+        },
+        {
+          "species": "Glacirn",
+          "level": 50
+        },
+        {
+          "species": "Drakoryn",
+          "level": 52
+        }
+      ],
+      "lines": [
+        "Sable: Dragons answer only to those who never look away.",
+        "I am the last gym. Look me in the eye, and battle!"
+      ],
+      "defeated_lines": [
+        "Sable: ...You never looked away. Not once.",
+        "The Crest Badge completes your eight. Champion's Climb is open to you."
+      ],
+      "badge": "Crest Badge"
+    },
+    {
+      "character": "ace",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Ace Wyn",
+      "team": [
+        {
+          "species": "Drakoryn",
+          "level": 48
+        },
+        {
+          "species": "Wyrmlet",
+          "level": 48
+        }
+      ],
+      "lines": [
+        "Wyn: Sable is the strongest leader there is."
+      ],
+      "defeated_lines": [
+        "Wyn: You might be stronger."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "crestholm",
+      "to_x": 6,
+      "to_y": 14
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "crestholm",
+      "to_x": 6,
+      "to_y": 14
+    }
+  ]
+}

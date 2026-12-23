@@ -1,0 +1,219 @@
+{
+  "name": "Frostline Trail",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "voltport",
+  "layout": [
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMM::::B::::::::::;;;;;;;;;::::;;;;;;;;;:M",
+    "MMMMM:::::::::::::::;;;;;;;;;::::;;;;;;;;B:M",
+    "MMMMM::=============;;;;;;;;;::::;;;;;;;;;:M",
+    "MMMMM::=============;;;;;;;;;::::;;;;;;;;;:M",
+    "M::::::==::::::B::==;;;;;;;;;::::;;;;;;;;;:M",
+    "M::::::==:;;;;;;;:==:::::::::::::::::::::::M",
+    "M:B::::==:;;;;;;;:==::::MMM:::::::::::M::::M",
+    "=========:;;;;;;;:==::::MMM:::==============",
+    "========::;;;;;;;:==::::MMM:::==============",
+    "M::::Z::::;;;;;;;:==::::::::::==:::::::::::M",
+    "M;;;;;::::;;;;;;;:==::::::::::==:;;B;;;;;;:M",
+    "M;;;;;::::::::::::==============:;;;;;;;;;:M",
+    "M;;;;;::::MMMMMM::=============::;;;;;;;;;:M",
+    "M;;;;;::::MMMMMM:::::;;;;;B;;::::;;;;;;;;;:M",
+    "M;;;;;::::MMMMMM:::::;;;;;;;;::::;;;;;;;;;:M",
+    "M::::::::::::::::::::::::::::::::::::::::::M",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "hiker",
+      "x": 10,
+      "y": 4,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Hiker Grum",
+      "team": [
+        {
+          "species": "Pebblit",
+          "level": 30
+        },
+        {
+          "species": "Rivetail",
+          "level": 30
+        },
+        {
+          "species": "Bouldrum",
+          "level": 31
+        }
+      ],
+      "lines": [
+        "Grum: The cold keeps the weak ones away."
+      ],
+      "defeated_lines": [
+        "Grum: Guess you're not weak."
+      ]
+    },
+    {
+      "character": "neve",
+      "x": 20,
+      "y": 10,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Skier Ilse",
+      "team": [
+        {
+          "species": "Frostbun",
+          "level": 31
+        },
+        {
+          "species": "Shiverling",
+          "level": 31
+        }
+      ],
+      "lines": [
+        "Ilse: Fresh powder all the way to Rimefall!"
+      ],
+      "defeated_lines": [
+        "Ilse: Wipeout!"
+      ]
+    },
+    {
+      "character": "mystic",
+      "x": 28,
+      "y": 11,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Mystic Vale",
+      "team": [
+        {
+          "species": "Glimmeye",
+          "level": 31
+        },
+        {
+          "species": "Wispurr",
+          "level": 31
+        },
+        {
+          "species": "Oracleye",
+          "level": 32
+        }
+      ],
+      "lines": [
+        "Vale: The mountain whispers your name."
+      ],
+      "defeated_lines": [
+        "Vale: It whispers it a little louder now."
+      ]
+    },
+    {
+      "character": "ace",
+      "x": 37,
+      "y": 10,
+      "facing": "up",
+      "kind": "trainer",
+      "name": "Ace Hale",
+      "team": [
+        {
+          "species": "Stormkite",
+          "level": 32
+        },
+        {
+          "species": "Crackernut",
+          "level": 32
+        }
+      ],
+      "lines": [
+        "Hale: Four badges and heading for five?"
+      ],
+      "defeated_lines": [
+        "Hale: Five it is, I think."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 5,
+      "y": 10,
+      "lines": [
+        "FROSTLINE TRAIL",
+        "EAST: RIMEFALL, above the snowline."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 0,
+      "y": 8,
+      "to": "voltport",
+      "to_x": 22,
+      "to_y": 8
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "to": "voltport",
+      "to_x": 22,
+      "to_y": 9
+    },
+    {
+      "x": 43,
+      "y": 8,
+      "to": "rimefall",
+      "to_x": 1,
+      "to_y": 8
+    },
+    {
+      "x": 43,
+      "y": 9,
+      "to": "rimefall",
+      "to_x": 1,
+      "to_y": 9
+    }
+  ],
+  "encounters": {
+    "rate": 32,
+    "table": [
+      {
+        "species": "Shiverling",
+        "min_level": 29,
+        "max_level": 32,
+        "weight": 20
+      },
+      {
+        "species": "Frostbun",
+        "min_level": 29,
+        "max_level": 32,
+        "weight": 18
+      },
+      {
+        "species": "Pebblit",
+        "min_level": 29,
+        "max_level": 32,
+        "weight": 14
+      },
+      {
+        "species": "Rivetail",
+        "min_level": 30,
+        "max_level": 33,
+        "weight": 14
+      },
+      {
+        "species": "Glimmeye",
+        "min_level": 30,
+        "max_level": 33,
+        "weight": 12
+      },
+      {
+        "species": "Brawnut",
+        "min_level": 29,
+        "max_level": 32,
+        "weight": 12
+      },
+      {
+        "species": "Wyrmlet",
+        "min_level": 31,
+        "max_level": 33,
+        "weight": 4
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 {
   "name": "Pinecrest Gym",
   "border": "M",
+  "respawn": "pinecrest",
   "layout": [
     "MMMMMMMMMMMM",
     "M::::::::::M",

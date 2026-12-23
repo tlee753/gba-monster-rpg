@@ -1,0 +1,127 @@
+{
+  "name": "Crestholm",
+  "border": "T",
+  "backdrop": "mountain",
+  "layout": [
+    "TTTTTTTTTTT==TTTTTTTTTTT",
+    "TRRR.......==.......RRRT",
+    "TRRR.......==.......RRRT",
+    "T..........==..........T",
+    "T.^^^^^....==..vvvvv...T",
+    "T.#####....==..#####...T",
+    "T.##D##....==..##D##...T",
+    "T.....P....==..........T",
+    "T...=......==....=.....T",
+    "T...===============....T",
+    "T...===============....T",
+    "T..^^^^^^^.==..........T",
+    "T..#######.==...^^^^^..T",
+    "T..###O###.==...#####..T",
+    "T.....=======...##D##..T",
+    "T.........S==..........T",
+    "T..........==S.....fff.T",
+    "TTTTTTTTTTT==TTTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 4,
+      "y": 7,
+      "facing": "down",
+      "kind": "healer"
+    },
+    {
+      "character": "clerk",
+      "x": 17,
+      "y": 7,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    },
+    {
+      "character": "guard",
+      "x": 13,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Champion's Climb lies north.",
+        "Only trainers with all eight badges may pass."
+      ]
+    },
+    {
+      "character": "villager",
+      "x": 19,
+      "y": 11,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The League has four Elites and a Champion.",
+        "Once you go in, there's no stopping until you win or fall."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 13,
+      "y": 16,
+      "lines": [
+        "CRESTHOLM",
+        "The city of dragons."
+      ]
+    },
+    {
+      "x": 10,
+      "y": 15,
+      "lines": [
+        "CRESTHOLM GYM",
+        "Leader: Sable, the dragon's crest."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 13,
+      "to": "crestholm_gym",
+      "to_x": 5,
+      "to_y": 10
+    },
+    {
+      "x": 11,
+      "y": 17,
+      "to": "dragons_spine",
+      "to_x": 9,
+      "to_y": 1
+    },
+    {
+      "x": 12,
+      "y": 17,
+      "to": "dragons_spine",
+      "to_x": 10,
+      "to_y": 1
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "to": "victory_road",
+      "to_x": 13,
+      "to_y": 38,
+      "badges": 8
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "to": "victory_road",
+      "to_x": 14,
+      "to_y": 38,
+      "badges": 8
+    }
+  ]
+}

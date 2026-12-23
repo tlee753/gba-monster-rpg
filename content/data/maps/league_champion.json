@@ -1,0 +1,87 @@
+{
+  "name": "Champion's Room",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "league",
+  "layout": [
+    "MMMMMMMMMMMM",
+    "M====OO====M",
+    "M==========M",
+    "M=f======f=M",
+    "M==========M",
+    "M==========M",
+    "M=f======f=M",
+    "M==========M",
+    "M==========M",
+    "M=f======f=M",
+    "M==========M",
+    "MMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "rival",
+      "x": 5,
+      "y": 3,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Champion Wren",
+      "team": [
+        {
+          "species": "Hootstorm",
+          "level": 58
+        },
+        {
+          "species": "Stormkite",
+          "level": 58
+        },
+        {
+          "species": "Glacirn",
+          "level": 59
+        },
+        {
+          "species": "Drakoryn",
+          "level": 60
+        },
+        {
+          "species": "Tidalisk",
+          "level": 62
+        }
+      ],
+      "lines": [
+        "Wren: Took you long enough!",
+        "I beat the League while you were still collecting badges. I'm the Champion now.",
+        "Since that first battle in Ashbrook, I've wanted this rematch. Let's go!"
+      ],
+      "defeated_lines": [
+        "Wren: ...Ha. Of course it's you.",
+        "From today, you are the Champion of the Crest League!",
+        "Your name goes in the Hall of Fame, right above mine."
+      ],
+      "league": true
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 1,
+      "to": "league",
+      "to_x": 7,
+      "to_y": 11,
+      "after": "Champion Wren",
+      "locked": [
+        "The Champion stands in the way."
+      ]
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "to": "league",
+      "to_x": 7,
+      "to_y": 11,
+      "after": "Champion Wren",
+      "locked": [
+        "The Champion stands in the way."
+      ]
+    }
+  ]
+}

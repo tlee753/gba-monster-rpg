@@ -1,0 +1,127 @@
+{
+  "name": "Skyreach",
+  "border": "M",
+  "backdrop": "mountain",
+  "layout": [
+    "MMMMMMMMMMM==MMMMMMMMMMM",
+    "M::::::B:::==::::::::::M",
+    "M::::::::::==::::::::B:M",
+    "M:vvvvv::::==::^^^^^:::M",
+    "M:#####::::==::#####:::M",
+    "M:##D##::::==::##D##:::M",
+    "M::::::::::==::::::P:::M",
+    "M:::=::::::==::::=:::::M",
+    "M:::====================",
+    "MB::::::::==============",
+    "M:::::::::=::::::::Z:::M",
+    "M::^^^^^^^=:::::^^^^^::M",
+    "M::#######=::;;:#####::M",
+    "M::###O###=::;;:##D##::M",
+    "M:::::=====::::::::::::M",
+    "M::::::::::Z::B::::::::M",
+    "M:::::::::::::::::::B::M",
+    "MMMMMMMMMMMMMMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 17,
+      "y": 6,
+      "facing": "down",
+      "kind": "healer"
+    },
+    {
+      "character": "clerk",
+      "x": 4,
+      "y": 6,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    },
+    {
+      "character": "villager",
+      "x": 13,
+      "y": 10,
+      "facing": "up",
+      "kind": "talk",
+      "lines": [
+        "The Dragon's Spine is a hard climb.",
+        "Wild Wyrmlet nest along its ridges."
+      ]
+    },
+    {
+      "character": "swimmer",
+      "x": 21,
+      "y": 15,
+      "facing": "up",
+      "kind": "talk",
+      "lines": [
+        "I came for the view. Can you see the sea from here?",
+        "That's Tidewater, way down there!"
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 19,
+      "y": 10,
+      "lines": [
+        "SKYREACH",
+        "The town above the clouds."
+      ]
+    },
+    {
+      "x": 11,
+      "y": 15,
+      "lines": [
+        "SKYREACH GYM",
+        "Leader: Kestrel, rider of the gale."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 13,
+      "to": "skyreach_gym",
+      "to_x": 5,
+      "to_y": 10
+    },
+    {
+      "x": 23,
+      "y": 8,
+      "to": "windward_cliffs",
+      "to_x": 1,
+      "to_y": 8
+    },
+    {
+      "x": 23,
+      "y": 9,
+      "to": "windward_cliffs",
+      "to_x": 1,
+      "to_y": 9
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "to": "dragons_spine",
+      "to_x": 9,
+      "to_y": 38,
+      "badges": 7
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "to": "dragons_spine",
+      "to_x": 10,
+      "to_y": 38,
+      "badges": 7
+    }
+  ]
+}

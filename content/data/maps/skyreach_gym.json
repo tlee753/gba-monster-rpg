@@ -1,0 +1,97 @@
+{
+  "name": "Skyreach Gym",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "skyreach",
+  "layout": [
+    "MMMMMMMMMMMM",
+    "M::::::::::M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M:B::==::B:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "MMMMM==MMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "kestrel",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Kestrel",
+      "team": [
+        {
+          "species": "Hootstorm",
+          "level": 45
+        },
+        {
+          "species": "Nightrook",
+          "level": 45
+        },
+        {
+          "species": "Stormkite",
+          "level": 45
+        },
+        {
+          "species": "Drakoryn",
+          "level": 47
+        }
+      ],
+      "lines": [
+        "Kestrel: Up here, the wind decides who stays and who falls.",
+        "Let's see which way it blows for you!"
+      ],
+      "defeated_lines": [
+        "Kestrel: Ha! You flew higher than I've ever seen.",
+        "The Gale Badge is yours. Crestholm lies north, over the Dragon's Spine."
+      ],
+      "badge": "Gale Badge"
+    },
+    {
+      "character": "kestrel",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Pilot Lark",
+      "team": [
+        {
+          "species": "Hootstorm",
+          "level": 43
+        },
+        {
+          "species": "Stormkite",
+          "level": 43
+        }
+      ],
+      "lines": [
+        "Lark: Kestrel taught me to fly. I mean, to battle!"
+      ],
+      "defeated_lines": [
+        "Lark: Grounded."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "skyreach",
+      "to_x": 6,
+      "to_y": 14
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "skyreach",
+      "to_x": 6,
+      "to_y": 14
+    }
+  ]
+}

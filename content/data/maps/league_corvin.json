@@ -1,0 +1,79 @@
+{
+  "name": "Elite Corvin's Hall",
+  "border": "T",
+  "respawn": "league",
+  "layout": [
+    "TTTTTTTTTTTT",
+    "T....OO....T",
+    "T....==....T",
+    "T.T..==..T.T",
+    "T....==....T",
+    "T....==....T",
+    "T.T..==..T.T",
+    "T....==....T",
+    "T....==....T",
+    "T.T..==..T.T",
+    "T....==....T",
+    "TTTTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "corvin",
+      "x": 5,
+      "y": 3,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Elite Corvin",
+      "team": [
+        {
+          "species": "Toxigulp",
+          "level": 55
+        },
+        {
+          "species": "Kelphound",
+          "level": 56
+        },
+        {
+          "species": "Nightrook",
+          "level": 56
+        },
+        {
+          "species": "Shadepaw",
+          "level": 57
+        }
+      ],
+      "lines": [
+        "Corvin: Welcome to the dark. I'm Corvin, and I fight dirty.",
+        "Poison and shadow. Try to keep up."
+      ],
+      "defeated_lines": [
+        "Corvin: Clean as a whistle. Annoying. The next door is open."
+      ],
+      "league": true
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 1,
+      "to": "league_seraphine",
+      "to_x": 5,
+      "to_y": 10,
+      "after": "Elite Corvin",
+      "locked": [
+        "The door won't open until Elite Corvin is beaten."
+      ]
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "to": "league_seraphine",
+      "to_x": 6,
+      "to_y": 10,
+      "after": "Elite Corvin",
+      "locked": [
+        "The door won't open until Elite Corvin is beaten."
+      ]
+    }
+  ]
+}

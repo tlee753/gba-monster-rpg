@@ -1,0 +1,134 @@
+{
+  "name": "Gloamvale",
+  "border": "T",
+  "layout": [
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "T...................TTTT",
+    "T.^^^^^..vvvvv.^^^^^^^TT",
+    "T.#####..#####.#######TT",
+    "T.##D##..##D##.###O###.T",
+    "T.....P...........=....T",
+    "T...=......=..S...=....T",
+    "T...=......=......=....T",
+    "=============.....=....T",
+    "===================....T",
+    "T..........==..........T",
+    "T.^^^^^....==..........T",
+    "T.#####....==...^^^^^..T",
+    "T.##D##TT..==...#####..T",
+    "T......TT..==...##D##..T",
+    "TTTT...TT..==STT.......T",
+    "TTTT.......==.TT.......T",
+    "TTTTTTTTTTT==TTTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 4,
+      "y": 5,
+      "facing": "down",
+      "kind": "healer"
+    },
+    {
+      "character": "clerk",
+      "x": 11,
+      "y": 5,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    },
+    {
+      "character": "mystic",
+      "x": 20,
+      "y": 9,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Past the western cliffs is Skyreach, high above the clouds.",
+        "Its leader commands the wind itself."
+      ]
+    },
+    {
+      "character": "villager",
+      "x": 9,
+      "y": 11,
+      "facing": "right",
+      "kind": "give_item",
+      "lines": [
+        "You look tired. Here, these helped me through Duskwood."
+      ],
+      "items": [
+        [
+          "Ultra Orb",
+          3
+        ]
+      ],
+      "after_lines": [
+        "Ultra Orbs are the best orbs money can buy."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 13,
+      "y": 15,
+      "lines": [
+        "GLOAMVALE",
+        "The town of long shadows."
+      ]
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "lines": [
+        "GLOAMVALE GYM",
+        "Leader: Morrow, keeper of shadows."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 18,
+      "y": 4,
+      "to": "gloamvale_gym",
+      "to_x": 5,
+      "to_y": 10
+    },
+    {
+      "x": 11,
+      "y": 17,
+      "to": "duskwood",
+      "to_x": 11,
+      "to_y": 1
+    },
+    {
+      "x": 12,
+      "y": 17,
+      "to": "duskwood",
+      "to_x": 12,
+      "to_y": 1
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "to": "windward_cliffs",
+      "to_x": 42,
+      "to_y": 8,
+      "badges": 6
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "to": "windward_cliffs",
+      "to_x": 42,
+      "to_y": 9,
+      "badges": 6
+    }
+  ]
+}

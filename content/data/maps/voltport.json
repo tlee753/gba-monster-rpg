@@ -1,0 +1,135 @@
+{
+  "name": "Voltport",
+  "border": "T",
+  "layout": [
+    "TTTTTTTTTTTTTTTTTTTTTTTT",
+    "T..............^^^^^^^.T",
+    "T.^^^^^..vvvvv.#######.T",
+    "T.#####..#####.###O###.T",
+    "T.##D##..##D##....=....T",
+    "T.....P...........=....T",
+    "T...=......=......=....T",
+    "T...=......=......=.S..T",
+    "T.======================",
+    "T.======================",
+    "T..........==..........T",
+    "T.^^^^^FF..==...^^^^^..T",
+    "T.#####FF..==...#####..T",
+    "T.##D##....==...##D##..T",
+    "T..........==..........T",
+    "TRRR.......==S......RRRT",
+    "TRRR.......==.......RRRT",
+    "TTTTTTTTTTT==TTTTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 4,
+      "y": 5,
+      "facing": "down",
+      "kind": "healer"
+    },
+    {
+      "character": "clerk",
+      "x": 11,
+      "y": 5,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Potion",
+        "Super Potion",
+        "Remedy",
+        "Capture Orb",
+        "Great Orb",
+        "Hyper Potion"
+      ]
+    },
+    {
+      "character": "villager",
+      "x": 9,
+      "y": 12,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "The road east climbs to the Frostline.",
+        "Wrap up warm. The monsters there bite with frost."
+      ]
+    },
+    {
+      "character": "ace",
+      "x": 14,
+      "y": 12,
+      "facing": "left",
+      "kind": "give_item",
+      "lines": [
+        "You'll want these where you're going."
+      ],
+      "items": [
+        [
+          "Hyper Potion",
+          3
+        ]
+      ],
+      "after_lines": [
+        "Hyper Potions restore a lot of HP."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 13,
+      "y": 15,
+      "lines": [
+        "VOLTPORT",
+        "The harbour that never sleeps."
+      ]
+    },
+    {
+      "x": 20,
+      "y": 7,
+      "lines": [
+        "VOLTPORT GYM",
+        "Leader: Pike, the living spark."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 18,
+      "y": 3,
+      "to": "voltport_gym",
+      "to_x": 5,
+      "to_y": 10
+    },
+    {
+      "x": 11,
+      "y": 17,
+      "to": "static_moor",
+      "to_x": 9,
+      "to_y": 1
+    },
+    {
+      "x": 12,
+      "y": 17,
+      "to": "static_moor",
+      "to_x": 10,
+      "to_y": 1
+    },
+    {
+      "x": 23,
+      "y": 8,
+      "to": "frostline_trail",
+      "to_x": 1,
+      "to_y": 8,
+      "badges": 4
+    },
+    {
+      "x": 23,
+      "y": 9,
+      "to": "frostline_trail",
+      "to_x": 1,
+      "to_y": 9,
+      "badges": 4
+    }
+  ]
+}

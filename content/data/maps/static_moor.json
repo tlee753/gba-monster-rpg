@@ -1,0 +1,244 @@
+{
+  "name": "Static Moor",
+  "border": "T",
+  "respawn": "fernhollow",
+  "layout": [
+    "TTTTTTTTT==TTTTTTTTT",
+    "T,,,,....==RR..~~~~T",
+    "T,,,,....==RR..~~~~T",
+    "T,,,,....==....~~~~T",
+    "T,,,,.=====........T",
+    "T,,,,.====,,,,,,,,.T",
+    "T,,,,.==,,,,,,,,,,.T",
+    "T,,,,.==,,,,,,,,,,.T",
+    "T,,,,.==,,,,,,,,,,.T",
+    "T.....==...........T",
+    "T.....==========...T",
+    "T.....==========...T",
+    "T.............==,,,T",
+    "T........RRRR.==,,,T",
+    "T,,,,,,,.RRRR.==,,,T",
+    "T,,,,,,,......==,,,T",
+    "T,,,,,,,......==,,,T",
+    "T,,,,,,,......==,,,T",
+    "T,,,,,,,......==,,,T",
+    "T.............==,,,T",
+    "T..=============...T",
+    "T..============....T",
+    "T..==..............T",
+    "T..==.,,,,,,,......T",
+    "T..==.,,,,,,,...RRRT",
+    "T..==.,,,,,,,...RRRT",
+    "T..==.,,,,,,,...RRRT",
+    "T..==.,,,,,,,...RRRT",
+    "T..==.,,,,,,,......T",
+    "T..==..............T",
+    "T..========........T",
+    "T..========,,,,,,,.T",
+    "T....~~~.==,,,,,,,.T",
+    "TRRRR~~~.==,,,,,,,.T",
+    "TRRRRR...==,,,,,,,.T",
+    "TRRRRR...==,,,,,,,.T",
+    "T........==S.......T",
+    "TTTTTTTTT==TTTTTTTTT"
+  ],
+  "npcs": [
+    {
+      "character": "ace",
+      "x": 6,
+      "y": 26,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Ace Juno",
+      "team": [
+        {
+          "species": "Voltwing",
+          "level": 25
+        },
+        {
+          "species": "Joltoad",
+          "level": 25
+        },
+        {
+          "species": "Snatchet",
+          "level": 26
+        }
+      ],
+      "lines": [
+        "Juno: The air crackles out here. Feel it?"
+      ],
+      "defeated_lines": [
+        "Juno: That was electric!"
+      ]
+    },
+    {
+      "character": "mystic",
+      "x": 1,
+      "y": 22,
+      "facing": "right",
+      "kind": "trainer",
+      "name": "Mystic Oren",
+      "team": [
+        {
+          "species": "Glimmeye",
+          "level": 26
+        },
+        {
+          "species": "Mirebloat",
+          "level": 26
+        }
+      ],
+      "lines": [
+        "Oren: I sense a storm in your future."
+      ],
+      "defeated_lines": [
+        "Oren: I didn't sense that."
+      ]
+    },
+    {
+      "character": "camper",
+      "x": 16,
+      "y": 18,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Camper Ash",
+      "team": [
+        {
+          "species": "Brawnut",
+          "level": 26
+        },
+        {
+          "species": "Hootlet",
+          "level": 25
+        },
+        {
+          "species": "Kelpup",
+          "level": 26
+        }
+      ],
+      "lines": [
+        "Ash: My tent blew away. I need a battle to cheer up!"
+      ],
+      "defeated_lines": [
+        "Ash: Still no tent, but that was fun."
+      ]
+    },
+    {
+      "character": "swimmer",
+      "x": 8,
+      "y": 2,
+      "facing": "right",
+      "kind": "trainer",
+      "name": "Swimmer Lia",
+      "team": [
+        {
+          "species": "Joltoad",
+          "level": 27
+        },
+        {
+          "species": "Kelphound",
+          "level": 27
+        }
+      ],
+      "lines": [
+        "Lia: The pond up here is full of Joltoad!"
+      ],
+      "defeated_lines": [
+        "Lia: Zapped and splashed."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 11,
+      "y": 36,
+      "lines": [
+        "STATIC MOOR",
+        "NORTH: VOLTPORT. Storms gather here."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 9,
+      "y": 37,
+      "to": "fernhollow",
+      "to_x": 11,
+      "to_y": 1
+    },
+    {
+      "x": 10,
+      "y": 37,
+      "to": "fernhollow",
+      "to_x": 12,
+      "to_y": 1
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "to": "voltport",
+      "to_x": 11,
+      "to_y": 16
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "to": "voltport",
+      "to_x": 12,
+      "to_y": 16
+    }
+  ],
+  "encounters": {
+    "rate": 32,
+    "table": [
+      {
+        "species": "Voltwing",
+        "min_level": 24,
+        "max_level": 27,
+        "weight": 20
+      },
+      {
+        "species": "Joltoad",
+        "min_level": 24,
+        "max_level": 27,
+        "weight": 16
+      },
+      {
+        "species": "Snatchet",
+        "min_level": 24,
+        "max_level": 27,
+        "weight": 14
+      },
+      {
+        "species": "Mirebloat",
+        "min_level": 24,
+        "max_level": 27,
+        "weight": 14
+      },
+      {
+        "species": "Brawnut",
+        "min_level": 25,
+        "max_level": 28,
+        "weight": 12
+      },
+      {
+        "species": "Glimmeye",
+        "min_level": 25,
+        "max_level": 28,
+        "weight": 10
+      },
+      {
+        "species": "Kelpup",
+        "min_level": 24,
+        "max_level": 26,
+        "weight": 10
+      },
+      {
+        "species": "Wispurr",
+        "min_level": 26,
+        "max_level": 28,
+        "weight": 4
+      }
+    ]
+  }
+}

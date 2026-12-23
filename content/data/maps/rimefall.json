@@ -1,0 +1,126 @@
+{
+  "name": "Rimefall",
+  "border": "M",
+  "backdrop": "mountain",
+  "layout": [
+    "MMMMMMMMMMM==MMMMMMMMMMM",
+    "M:::::B::::==::::::::::M",
+    "M::::::::::==::::::::B:M",
+    "M:^^^^^::::==::vvvvv:::M",
+    "M:#####::::==::#####:::M",
+    "M:##D##::::==::##D##:::M",
+    "M:::::P::::==::::::::::M",
+    "M:::=::::::==::::=:::::M",
+    "==================:::::M",
+    "=============::::::::::M",
+    "M:::::::::Z::::=:::::::M",
+    "MB::::::^^^^^^^=:^^^^^:M",
+    "M:B:::::#######=:#####:M",
+    "M:::::::###O###=:##D##:M",
+    "M;;::::::::=====:::::::M",
+    "M;;B::::::::::::Z::::::M",
+    "M;;:::::::::::::::::B::M",
+    "MMMMMMMMMMMMMMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 4,
+      "y": 6,
+      "facing": "down",
+      "kind": "healer"
+    },
+    {
+      "character": "clerk",
+      "x": 17,
+      "y": 6,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    },
+    {
+      "character": "villager",
+      "x": 19,
+      "y": 9,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "North of here is Duskwood. It's dark even at noon.",
+        "Ghost monsters drift between the trees."
+      ]
+    },
+    {
+      "character": "hiker",
+      "x": 5,
+      "y": 13,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Frostbun are fast. Their ears pick up a snowflake landing!"
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 10,
+      "y": 10,
+      "lines": [
+        "RIMEFALL",
+        "The village above the snowline."
+      ]
+    },
+    {
+      "x": 16,
+      "y": 15,
+      "lines": [
+        "RIMEFALL GYM",
+        "Leader: Neve, the silent snowfall."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 11,
+      "y": 13,
+      "to": "rimefall_gym",
+      "to_x": 5,
+      "to_y": 10
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "to": "frostline_trail",
+      "to_x": 42,
+      "to_y": 8
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "to": "frostline_trail",
+      "to_x": 42,
+      "to_y": 9
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "to": "duskwood",
+      "to_x": 11,
+      "to_y": 36,
+      "badges": 5
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "to": "duskwood",
+      "to_x": 12,
+      "to_y": 36,
+      "badges": 5
+    }
+  ]
+}

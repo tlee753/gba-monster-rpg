@@ -1,0 +1,96 @@
+{
+  "name": "Crest League",
+  "border": "#",
+  "layout": [
+    "################",
+    "################",
+    "#######OO#######",
+    "#==============#",
+    "#=====S========#",
+    "#ff==========ff#",
+    "#ff==========ff#",
+    "#==============#",
+    "#==============#",
+    "#=P============#",
+    "#==============#",
+    "#==============#",
+    "#==============#",
+    "#######==#######"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 3,
+      "y": 9,
+      "facing": "right",
+      "kind": "healer"
+    },
+    {
+      "character": "clerk",
+      "x": 12,
+      "y": 9,
+      "facing": "left",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    },
+    {
+      "character": "guard",
+      "x": 9,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Beyond this door wait the four Elites, then the Champion.",
+        "Lose once, and you start again from the first."
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "x": 6,
+      "y": 4,
+      "lines": [
+        "CREST LEAGUE",
+        "Only the best may call themselves Champion."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 7,
+      "y": 2,
+      "to": "league_brigid",
+      "to_x": 5,
+      "to_y": 10,
+      "badges": 8
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "to": "league_brigid",
+      "to_x": 6,
+      "to_y": 10,
+      "badges": 8
+    },
+    {
+      "x": 7,
+      "y": 13,
+      "to": "victory_road",
+      "to_x": 13,
+      "to_y": 1
+    },
+    {
+      "x": 8,
+      "y": 13,
+      "to": "victory_road",
+      "to_x": 14,
+      "to_y": 1
+    }
+  ]
+}

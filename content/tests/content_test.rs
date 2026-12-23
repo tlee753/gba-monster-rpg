@@ -229,3 +229,99 @@ fn evolutions_lead_to_stronger_species_without_loops() {
         }
     }
 }
+
+/// Saves store map ids and story flags, so the maps and trainers that existed before the
+/// world grew must keep theirs.
+#[test]
+fn original_maps_and_flags_keep_their_ids() {
+    let names: Vec<&str> = MAPS.iter().take(5).map(|m| m.name).collect();
+    assert_eq!(
+        names,
+        [
+            "Ashbrook",
+            "Mossy Trail",
+            "Pinecrest",
+            "Pinecrest Gym",
+            "Summit Pass"
+        ]
+    );
+    let flag_of = |map: usize, trainer: &str| {
+        MAPS[map]
+            .npcs
+            .iter()
+            .find_map(|n| match n.kind {
+                NpcKind::Trainer { name, flag, .. } if name == trainer => Some(flag),
+                _ => None,
+            })
+            .unwrap()
+    };
+    assert_eq!(flag_of(0, "Rival Wren"), 0);
+    assert_eq!(flag_of(3, "Leader Garrick"), 4);
+    assert_eq!(flag_of(4, "Ace Tova"), 9);
+}
+
+#[test]
+fn each_badge_is_won_from_exactly_one_leader() {
+    let mut given = [0; 8];
+    for npc in MAPS.iter().flat_map(|m| m.npcs) {
+        if let NpcKind::Trainer { badge: Some(b), .. } = npc.kind {
+            given[b as usize] += 1;
+        }
+    }
+    assert_eq!(given, [1; 8]);
+}
+
+/// Gates ask for badges in the order the gyms are met, and the League's rooms each open after
+/// their own trainer, ending with the Champion.
+#[test]
+fn gates_and_the_league_follow_the_story() {
+    let mut league = Vec::new();
+    for map in &MAPS {
+        for w in map.warps {
+            if let Some(flag) = w.after {
+                let beaten_here = map.npcs.iter().any(|n| {
+                    matches!(n.kind, NpcKind::Trainer { flag: f, league: true, .. } if f == flag)
+                });
+                assert!(
+                    beaten_here,
+                    "{}: a warp waits on someone not here",
+                    map.name
+                );
+                league.push(map.name);
+            }
+        }
+    }
+    league.dedup();
+    assert_eq!(league.len(), 5, "four Elites and the Champion: {league:?}");
+    // Every badge count from 1 to 8 guards some way forward.
+    for badges in 1..=8 {
+        assert!(
+            MAPS.iter()
+                .flat_map(|m| m.warps)
+                .any(|w| w.badges == badges),
+            "no gate needs {badges} badges"
+        );
+    }
+}
+
+#[test]
+fn losing_anywhere_wakes_you_in_front_of_a_healer() {
+    for map in &MAPS {
+        let (m, x, y) = map.respawn;
+        let home = &MAPS[m as usize];
+        assert!(
+            home.can_walk(x, y),
+            "{} respawns on a blocked tile",
+            map.name
+        );
+        let healer_above = home
+            .npc_at(x, y - 1)
+            .is_some_and(|i| matches!(home.npcs[i].kind, NpcKind::Healer));
+        let start = (m, x, y) == (START.heal_map, START.heal_x, START.heal_y);
+        assert!(
+            healer_above || start,
+            "{} respawns away from a healer",
+            map.name
+        );
+    }
+}

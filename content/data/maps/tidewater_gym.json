@@ -1,0 +1,92 @@
+{
+  "name": "Tidewater Gym",
+  "border": "R",
+  "respawn": "tidewater",
+  "layout": [
+    "RRRRRRRRRRRR",
+    "RssssssssssR",
+    "Rssss==ssssR",
+    "Rs~ss==ss~sR",
+    "Rssss==ssssR",
+    "Rs~ss==ss~sR",
+    "Rssss==ssssR",
+    "Rs~ss==ss~sR",
+    "Rssss==ssssR",
+    "Rssss==ssssR",
+    "Rssss==ssssR",
+    "RRRRR==RRRRR"
+  ],
+  "npcs": [
+    {
+      "character": "marina",
+      "x": 5,
+      "y": 2,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Leader Marina",
+      "team": [
+        {
+          "species": "Kelpup",
+          "level": 20
+        },
+        {
+          "species": "Joltoad",
+          "level": 20
+        },
+        {
+          "species": "Tidalisk",
+          "level": 22
+        }
+      ],
+      "lines": [
+        "Marina: The tide comes in, the tide goes out, and nothing stands against it.",
+        "Show me you can keep your footing!"
+      ],
+      "defeated_lines": [
+        "Marina: You rode the wave instead of fighting it. Well done.",
+        "The Tide Badge is yours. The road east to Fernhollow is open."
+      ],
+      "badge": "Tide Badge"
+    },
+    {
+      "character": "swimmer",
+      "x": 8,
+      "y": 6,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Swimmer Kai",
+      "team": [
+        {
+          "species": "Kelpup",
+          "level": 18
+        },
+        {
+          "species": "Puddlit",
+          "level": 18
+        }
+      ],
+      "lines": [
+        "Kai: Marina taught me to swim before I could walk!"
+      ],
+      "defeated_lines": [
+        "Kai: Glub... You washed me right out."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 11,
+      "to": "tidewater",
+      "to_x": 18,
+      "to_y": 8
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "tidewater",
+      "to_x": 18,
+      "to_y": 8
+    }
+  ]
+}

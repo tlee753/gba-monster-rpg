@@ -1,0 +1,84 @@
+{
+  "name": "Elite Torvald's Hall",
+  "border": "M",
+  "backdrop": "mountain",
+  "respawn": "league",
+  "layout": [
+    "MMMMMMMMMMMM",
+    "M::::OO::::M",
+    "M::::==::::M",
+    "M:R::==::R:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M:R::==::R:M",
+    "M::::==::::M",
+    "M::::==::::M",
+    "M:R::==::R:M",
+    "M::::==::::M",
+    "MMMMMMMMMMMM"
+  ],
+  "npcs": [
+    {
+      "character": "torvald",
+      "x": 5,
+      "y": 3,
+      "facing": "down",
+      "kind": "trainer",
+      "name": "Elite Torvald",
+      "team": [
+        {
+          "species": "Bouldrum",
+          "level": 57
+        },
+        {
+          "species": "Groveshell",
+          "level": 57
+        },
+        {
+          "species": "Emberam",
+          "level": 58
+        },
+        {
+          "species": "Infernewt",
+          "level": 58
+        },
+        {
+          "species": "Emberam",
+          "level": 59
+        }
+      ],
+      "lines": [
+        "Torvald: I am the last of the Elite. The mountain's heart burns in me!",
+        "Earth and fire, child. Stand firm!"
+      ],
+      "defeated_lines": [
+        "Torvald: Hah! You stood firm. The Champion waits beyond."
+      ],
+      "league": true
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 1,
+      "to": "league_champion",
+      "to_x": 5,
+      "to_y": 10,
+      "after": "Elite Torvald",
+      "locked": [
+        "The door won't open until Elite Torvald is beaten."
+      ]
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "to": "league_champion",
+      "to_x": 6,
+      "to_y": 10,
+      "after": "Elite Torvald",
+      "locked": [
+        "The door won't open until Elite Torvald is beaten."
+      ]
+    }
+  ]
+}
