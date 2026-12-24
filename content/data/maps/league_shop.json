@@ -1,0 +1,41 @@
+{
+  "name": "Crownhaven Shop",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "league",
+  "layout": [
+    "ĴĴĶĴĴĴĴĴĴĴĴ",
+    "ĵĵĵĵĵĵĵĵĵĵĵ",
+    "ĺĺĺĺŝŝŝŝŝŝĺ",
+    "ĺśĺśĺĺĺĺĺĺĺ",
+    "ĺĺĺĺĺĺĺĺĺĺĺ",
+    "ĺĺĺĺĺĺŝŝŝĺĺ",
+    "ĺŞĺĺĺĺĺĺĺŞĺ",
+    "ĺĺĺĺĺšĺĺĺĺĺ"
+  ],
+  "npcs": [
+    {
+      "character": "clerk",
+      "x": 2,
+      "y": 3,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "league",
+      "to_x": 28,
+      "to_y": 13
+    }
+  ]
+}

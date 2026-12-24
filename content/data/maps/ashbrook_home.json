@@ -1,0 +1,38 @@
+{
+  "name": "Your House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "ashbrook",
+  "layout": [
+    "īĭīĭīīīīīī",
+    "ĬĬĬĬĬĬĬĬĬĬ",
+    "ķĻķŀķŁľķľķ",
+    "ķļķķķķķķķķ",
+    "ķķķńķķķĿķķ",
+    "ķķķķķķķķĽķ",
+    "ķķķķķķķķķķ",
+    "ķķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "mum",
+      "x": 2,
+      "y": 2,
+      "facing": "down",
+      "kind": "healer",
+      "lines": [
+        "Mum: Back already? You look tired.",
+        "Let me fix you all something to eat..."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "ashbrook",
+      "to_x": 21,
+      "to_y": 17
+    }
+  ]
+}

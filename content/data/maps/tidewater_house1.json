@@ -1,0 +1,36 @@
+{
+  "name": "Fisher's House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "tidewater",
+  "layout": [
+    "ĮĮĮĮİĮĮİĮ",
+    "įįįįįįįįį",
+    "ķľŀľŁķķĻķ",
+    "ķķķķķķķļķ",
+    "ķĿķŃķķĽķķ",
+    "ķķķķķķķķķ",
+    "ķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "fisher",
+      "x": 6,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The tide brings Kelpup right up to the docks at dawn."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 4,
+      "y": 6,
+      "to": "tidewater",
+      "to_x": 5,
+      "to_y": 12
+    }
+  ]
+}

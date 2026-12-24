@@ -70,6 +70,11 @@ cd game && cargo clippy && cargo fmt
     at `"starter_level"`; `game/src/starter.rs`), then whether to nickname it: scripts answer
     `press START` (empty name, which becomes "Robin"), `press A` twice (Cindrake, Yes),
     then `press B` (No).
+  - A new game starts in the bedroom of `ashbrook_home` (Mum is there, and heals). From the
+    start, `hold DOWN 16`, `hold RIGHT 32`, `hold DOWN 12` walks out of the front door
+    The older positional scripts (`tour`, `trainer`, `catch`,
+    `team`, ...) were written for the old Ashbrook and now drift: they need a walk out of
+    the house and new routes to their NPCs.
   - Timing-dependent scripts drift. Spamming `press B` is a safe way to advance messages,
     because B does nothing on the battle action menu. In the overworld, though, B toggles
     running, which halves the frames per step (8 to 4) and so changes how far a `hold` goes.
@@ -100,12 +105,17 @@ cd game && cargo clippy && cargo fmt
   option, whose text is reprinted with `SELECTED_PALETTE`. `PILL` in artgen must match the
   bank-14 colour 2 in `gfx.rs`.
 - **Dark mode UI colours** are the `BOX`/`BAR_BG` constants in `tools/artgen`. artgen asserts
-  that tileset, ui and both battle backdrops share fewer than 208 colours (it prints the
-  count; it's around 195, and region_map counts too). Tiles reuse shared constants (one `WOOD_*` set for trunks, doors,
-  fences and signs) rather than `shade()` variants, which each add a colour.
-- **Battle backdrops.** A map's `"backdrop"` (`grass`, the default, or `mountain`) becomes
-  `MapData::backdrop`, and `battle::run` draws `BATTLE_BG` or `BATTLE_BG_MOUNTAIN`. Summit
-  Pass is the mountain one.
+  that tileset, ui, every battle backdrop and region_map share fewer than 208 colours
+  (`BACKGROUNDS` in artgen). The town tiles and backdrops brought it to about 500, so
+  `reduce_background_colours` merges the least-used colours into their nearest neighbours
+  (weighted by pixel count) until 207 remain, rewriting the PNGs; ui.png's colours are
+  pinned so the UI never shifts. Prefer reusing shared constants (one `WOOD_*` set for
+  trunks, doors, fences and signs) anyway: every merge costs a little fidelity.
+- **Battle backdrops.** A map's `"backdrop"` becomes `MapData::backdrop`, and `battle::run`
+  draws `gfx::backdrop(b)`: `grass` (the default), `mountain`, `snow`, `beach`, `marsh`,
+  `desert`, `canyon` (Dragon's Spine, Crestholm), `dusk` (Duskwood, Gloamvale) and `indoor`
+  (every interior, gyms and League rooms included). The new ones are drawn in
+  `tools/artgen/src/backdrops.rs` (each 93–123 distinct tiles).
 - **Background VRAM** holds 512 256-colour tiles (agb panics "Ran out of video RAM for tiles"
   in `tile_allocator.rs` when it runs out). Battle backdrops repeat their ground every 16 px
   so they stay under 200 distinct tiles (artgen asserts it), and `overworld::fight` unloads
@@ -143,8 +153,23 @@ cd game && cargo clippy && cargo fmt
   Rimefall are snow and ice, Cascade Path (south half) and Tidewater tropical beach, Static
   Moor marsh, Windward Cliffs desert, Dragon's Spine red rock. The new colours are the
   `SNOW`/`RED_ROCK`/`MUD`/`BOG` constants in artgen; everything else reuses existing ones.
-  The PC stands on a stone slab so it suits any ground. There are still only two battle
-  backdrops (grass, mountain).
+  The PC stands on a stone slab so it suits any ground.
+- **Town and interior tiles** (`tools/artgen/src/town.rs`, appended to tileset.json after the
+  biomes, 207 tiles in all; map tiles are a u8, so 256 at most). Layout characters for them
+  are Latin-1/Latin Extended-A letters (build.rs reads layouts with `chars()`); look tiles up
+  by name in tileset.json rather than memorising them.
+  - Each town style (`ash`, `pine`, `tide`, `fern`, `volt`, `rime`, `gloam`, `sky`, `crest`,
+    `crown`) has `<style>_roof`, `_eave`, `_wall`, `_window` and `_door`. Healing Centres use
+    `center_roof` with a `center_sign` tile, shops `v` + `shop_sign`, gyms `g` + `gym_sign`,
+    the League hall `G`.
+  - Town grounds and decorations: `pavement`, `cobble`, `dusk_grass`, `boardwalk`, `dock`,
+    `crosswalk`, and props per town (`well`, `minecart`, `umbrella`, `boat`, `pylon`,
+    `snowman`, `gravestone`, `glowshroom`, `windmill`, `dragon_statue`, the 2×2 `fountain_*`
+    and more).
+  - Interiors: `iwall_`/`iwallb_`/`iwindow_<wood|paper|stone|marble>` (two wall rows),
+    `floor_<wood|tile|stone|marble>`, and furniture named `<thing>@<floor>` (bed, table,
+    bookshelf, stove, tv, fireplace, counter, heal_machine, shelf, pillar, mat, rug...).
+    `void` (black) is every interior's border. `crown_door` is the League rooms' way on.
 - **Region map.** game.json's `"region_map"` lists pins in travel order (`map`, tile `x`/`y`
   in 30×16, `biome`, `town`). The world matches it: consecutive pins sit in a straight line,
   and the warps between them are on facing edges (north edge of one, south edge of the
@@ -224,7 +249,22 @@ cd game && cargo clippy && cargo fmt
   `trophy_sign` tiles, `U`), whose `"resets_league": true` (`MapData::resets_league`) clears
   every League flag on entering, so the Elites and the Champion can be fought again; its
   door leads back out to Crownhaven.
-- The new maps were generated by a throwaway script; the JSON is now the source.
+- **Buildings you can enter.** Every town has a Healing Centre (`<town>_center`, the nurse
+  behind a counter, the PC in the corner), a shop (`<town>_shop`, the clerk) and two homes
+  (`<town>_house1`/`2`; Ashbrook has `ashbrook_home`, `ashbrook_house` and `ashbrook_wren`)
+  with talkative residents. A door is a warp on the building's door tile (it blocks, but
+  the player may step onto any warp); inside, the exit is a warp on the mat at the bottom.
+  Gyms are interiors with an arena in the town's type (rocks, pools, garden, power station,
+  ice, graves, wind, canyon). The League rooms are marble halls walked bottom to top.
+- **Respawn and flying.** Healers stand in Healing Centres now. A map's `"respawn"` is
+  followed as a chain (a route names its town, a town its centre, the shop and homes their
+  town); build.rs resolves it and rejects loops. `MapData::arrival` is where flying lands:
+  in front of an outdoor healer, else just outside the door that leads to the respawn map.
+- Save v7 (maps capped at 256, `MapSet` of 8 words). A v6 save loads with its maps visited
+  but the player at `save::UNPLACED`, and `main.rs` puts them at their map's respawn, since
+  every map's layout changed.
+- The maps were generated by a throwaway script (`gen.py`, from the v0.2 maps); the JSON is
+  now the source.
 
 ## Known gaps / next steps
 
@@ -245,7 +285,7 @@ cd game && cargo clippy && cargo fmt
   species and its earlier forms, at any level, that the monster doesn't know now.
 - Save format v2 added nicknames, v3 added `Player` (name, money, badges, dex seen and
   caught sets), v4 the storage boxes and v5 `Player::visited` (a bit per map, so build.rs
-  caps maps at 64). v6 reordered species.json and reshaped the routes, so saves before v6
+  capped maps at 64; v7 raised it to 256). v6 reordered species.json and reshaped the routes, so saves before v6
   are rejected and the game starts anew. The dex doesn't use ids for its order:
   `GameData::dex_order` lists each base form followed by its whole line (content_test
   checks it), so a new stage such as Salamagma or Forestudo (the third stages of the Cindrake

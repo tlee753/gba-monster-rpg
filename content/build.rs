@@ -210,8 +210,8 @@ fn run() -> Res<()> {
             ));
         }
     }
-    if map_files.len() > 64 {
-        return Err("game.json: at most 64 maps (saves store a visited bit per map)".into());
+    if map_files.len() > 256 {
+        return Err("game.json: at most 256 maps (saves store a visited bit per map)".into());
     }
     let badges: Vec<String> = get(obj(&game_json, "game.json")?, "badges", "game.json")?
         .as_array()
@@ -729,7 +729,8 @@ fn gen_maps(
     json_items: &Value,
 ) -> Res<()> {
     let mut maps = Vec::new();
-    let mut respawns: Vec<(Option<String>, Option<(i64, i64)>)> = Vec::new();
+    type Respawn = (Option<String>, Option<(i64, i64)>);
+    let mut respawns: Vec<Respawn> = Vec::new();
     let mut flag = 0u32;
     let mut flag_comments = Vec::new();
     for (map_index, path) in files.iter().enumerate() {
@@ -1063,16 +1064,23 @@ fn gen_maps(
         let backdrop = match m.get("backdrop").and_then(Value::as_str).unwrap_or("grass") {
             "grass" => "Backdrop::Grass",
             "mountain" => "Backdrop::Mountain",
+            "snow" => "Backdrop::Snow",
+            "beach" => "Backdrop::Beach",
+            "marsh" => "Backdrop::Marsh",
+            "desert" => "Backdrop::Desert",
+            "canyon" => "Backdrop::Canyon",
+            "dusk" => "Backdrop::Dusk",
+            "indoor" => "Backdrop::Indoor",
             other => {
                 return Err(format!(
-                    "{what}: unknown backdrop \"{other}\" (grass, mountain)"
+                    "{what}: unknown backdrop \"{other}\" (grass, mountain, snow, beach, marsh, desert, canyon, dusk, indoor)"
                 ));
             }
         };
         maps.push((
             id.clone(),
             format!(
-                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop}, resets_league: {resets_league}, respawn: __RESPAWN__ }}",
+                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop}, resets_league: {resets_league}, respawn: __RESPAWN__, arrival: __ARRIVAL__ }}",
                 rust_str(get_str(m, "name", &what)?),
                 tiles.iter().map(|t| t.parse::<u8>().unwrap()).collect::<Vec<_>>(),
                 collision.join(", "),
@@ -1094,19 +1102,52 @@ fn gen_maps(
             healer,
         ));
     }
-    let mut respawn_code = Vec::new();
-    for (i, (named, own)) in respawns.iter().enumerate() {
-        let id = &names.maps[i];
-        let spot = match named {
-            Some(name) => {
-                let j = lookup(&names.maps, name, "map", &format!("maps/{id}.json respawn"))?;
-                let (x, y) = respawns[j].1.ok_or(format!(
-                    "maps/{id}.json: respawn names {name}, which has no healer"
-                ))?;
-                Some((j, x, y))
+    // A map's healer, else the healer the map named by "respawn" leads to (a route names
+    // its town, and a town the building its healer is in), else game.json's heal spot.
+    let resolve = |start: usize| -> Res<Option<(usize, i64, i64)>> {
+        let mut at = start;
+        for _ in 0..names.maps.len() {
+            if let Some((x, y)) = respawns[at].1 {
+                return Ok(Some((at, x, y)));
             }
-            None => own.map(|(x, y)| (i, x, y)),
+            match &respawns[at].0 {
+                None => return Ok(None),
+                Some(name) => {
+                    let id = &names.maps[at];
+                    at = lookup(&names.maps, name, "map", &format!("maps/{id}.json respawn"))?;
+                }
+            }
+        }
+        Err(format!(
+            "maps/{}.json: its respawns go round in a circle",
+            names.maps[start]
+        ))
+    };
+    let mut respawn_code = Vec::new();
+    let mut arrival_code = Vec::new();
+    for i in 0..respawns.len() {
+        let spot = resolve(i)?;
+        // Flying lands in front of the healer, or outside the door that leads to it.
+        let arrival = match spot {
+            Some((j, x, y)) if j == i => (x, y),
+            Some((j, ..)) => maps[i]
+                .2
+                .as_ref()
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .find(|w| {
+                    lookup(&names.maps, w["to"].as_str().unwrap_or(""), "map", "").ok() == Some(j)
+                })
+                .map_or((-1, -1), |w| {
+                    (
+                        w["x"].as_i64().unwrap_or(-1),
+                        w["y"].as_i64().unwrap_or(-2) + 1,
+                    )
+                }),
+            None => (-1, -1),
         };
+        arrival_code.push(format!("({}, {})", arrival.0, arrival.1));
         respawn_code.push(match spot {
             Some((j, x, y)) => {
                 let (w, walk) = (maps[j].3 as i64, &maps[j].5);
@@ -1121,8 +1162,10 @@ fn gen_maps(
             None => "(START_HEAL.0, START_HEAL.1, START_HEAL.2)".to_owned(),
         });
     }
-    for (m, code) in maps.iter_mut().zip(respawn_code) {
-        m.1 = m.1.replace("__RESPAWN__", &code);
+    for ((m, code), arrival) in maps.iter_mut().zip(respawn_code).zip(arrival_code) {
+        m.1 =
+            m.1.replace("__RESPAWN__", &code)
+                .replace("__ARRIVAL__", &arrival);
     }
 
     // Check every warp lands on a walkable tile of its target map.
@@ -1229,7 +1272,7 @@ fn gen_start(out: &mut String, names: &Names, json: &Value) -> Res<()> {
     .unwrap();
     writeln!(
         out,
-        "/// game.json's heal spot, where losing on a map with no nearer healer sends the player.\nconst START_HEAL: (u16, i32, i32) = ({heal_map}, {}, {});",
+        "/// game.json's heal spot, where losing on a map with no nearer healer sends the player.\n#[allow(dead_code)]\nconst START_HEAL: (u16, i32, i32) = ({heal_map}, {}, {});",
         get_u64(g, "heal_x", what)?,
         get_u64(g, "heal_y", what)?,
     )

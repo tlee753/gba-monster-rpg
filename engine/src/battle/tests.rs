@@ -731,6 +731,41 @@ fn evolution_is_ready_from_its_level_and_keeps_the_monster() {
 }
 
 #[test]
+fn version_6_saves_load_unplaced_with_their_maps_visited() {
+    let mut player = crate::save::Player::default();
+    player.visited.insert(3);
+    player.visited.insert(40);
+    let save = SaveData {
+        map: 2,
+        x: 5,
+        y: 6,
+        facing: Facing::Down,
+        party: vec![mon(EMBERPUP, 12)],
+        bag: Bag::default(),
+        flags: Flags::default(),
+        player,
+        storage: Default::default(),
+    };
+    let bytes = save.to_bytes();
+    // A version 6 save: the same, with only the first two words of the visited set.
+    let mut old = bytes[..bytes.len() - 2].to_vec();
+    old[4] = 6;
+    // seen and caught (8 words each) and visited (8) end just before the storage boxes,
+    // which are 1 byte for the count and 1 per (empty) box.
+    let boxes = 1 + crate::storage::BOX_COUNT;
+    let visited_end = old.len() - boxes;
+    old.drain(visited_end - 6 * 4..visited_end);
+    let loaded = SaveData::from_bytes(&with_checksum(old), &DATA).unwrap();
+    assert_eq!(loaded.map, 2);
+    assert_eq!(
+        (loaded.x, loaded.y),
+        (crate::save::UNPLACED, crate::save::UNPLACED)
+    );
+    assert!(loaded.player.visited.contains(3) && loaded.player.visited.contains(40));
+    assert_eq!(loaded.party, save.party);
+}
+
+#[test]
 fn saves_from_before_version_6_start_a_new_game() {
     let save = SaveData {
         map: 0,

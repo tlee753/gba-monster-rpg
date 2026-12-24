@@ -73,9 +73,8 @@ fn every_map_is_connected_from_the_start() {
         }
         for (dx, dy) in [(0, 1), (0, -1), (1, 0), (-1, 0)] {
             let (nx, ny) = (x + dx, y + dy);
-            if map.can_walk(nx, ny)
-                || map.warp_at(nx, ny).is_some() && map.collision(nx, ny) != Collision::Block
-            {
+            // Doors are warps on blocking tiles, which the player can still step onto.
+            if map.can_walk(nx, ny) || map.warp_at(nx, ny).is_some() {
                 stack.push((m, nx, ny));
             }
         }
@@ -334,9 +333,7 @@ fn gates_and_the_league_follow_the_story() {
         }
     }
     assert!(
-        MAPS.iter()
-            .flat_map(|m| m.warps)
-            .any(|w| w.badges == 8),
+        MAPS.iter().flat_map(|m| m.warps).any(|w| w.badges == 8),
         "the League's doors need eight badges"
     );
 }
@@ -375,10 +372,17 @@ fn every_map_is_on_the_region_map_and_towns_can_be_flown_to() {
     }
     for pin in REGION_PINS.iter().filter(|p| p.town) {
         let map = &MAPS[pin.map as usize];
-        let (to, x, y) = map.respawn;
-        // Flying lands in front of the town's own healer.
-        assert_eq!(to, pin.map, "{} has no healer to fly to", map.name);
+        // Flying lands outside the door of the town's Healing Centre (or in front of a
+        // healer standing outdoors).
+        let (x, y) = map.arrival;
         assert!(map.can_walk(x, y), "{}: can't land at ({x}, {y})", map.name);
+        let (to, ..) = map.respawn;
+        let door = map.warp_at(x, y - 1).is_some_and(|w| w.to_map == to);
+        assert!(
+            to == pin.map || door,
+            "{}: flying doesn't land by its healer",
+            map.name
+        );
     }
 }
 
@@ -468,6 +472,10 @@ fn there_is_a_choice_of_starters_with_three_stages_each() {
     assert_eq!(START.starters.len(), 3);
     for &s in START.starters {
         let mid = GAME.species(s).evolves.expect("starters evolve").into;
-        assert!(GAME.species(mid).evolves.is_some(), "{} has a third stage", GAME.species(s).name);
+        assert!(
+            GAME.species(mid).evolves.is_some(),
+            "{} has a third stage",
+            GAME.species(s).name
+        );
     }
 }

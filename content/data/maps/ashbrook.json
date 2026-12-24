@@ -1,46 +1,181 @@
 {
   "name": "Ashbrook",
   "border": "T",
+  "backdrop": "grass",
+  "respawn": "ashbrook_center",
   "layout": [
-    "TTTTTTTTT==TTTTTTTTT",
-    "T........==........T",
-    "T.^^^^^..==..^^^^^.T",
-    "T.#####..==..#####.T",
-    "T.##D##..==..##D##.T",
-    "T..S=....==....=.P.T",
-    "T...============...T",
-    "T.ff....S==.....ff.T",
-    "T.ff.....==.....ff.T",
-    "T........==........T",
-    "T..FFFF..==..~~~~..T",
-    "T..FffF..==..~~~~..T",
-    "T..FFFF..==........T",
-    "T........==........T",
-    "TTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTT==TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTT==TTTTTTTTTTTTTT",
+    "TTTTTTTTffT..T==TTfTT.TTT.T.TT",
+    "TTTTT..T.ÀÀÀÀÀ==.f.T.T.TT...TT",
+    "TT......TÁÁÁÁÁ==S...F...ā..TTT",
+    "TT.....ÿāÂÃÂÃÂ==.....f.fffTTTT",
+    "TTTā.fă..ÂÃÄÃÂ==......f~~..TTT",
+    "TTTf...f...=..==....āf~~~~f.TT",
+    "TTT.ą.ą.......==.ÿ...f~~~~..TT",
+    "TTTT....f..ÿ..==...Ą...~~.fTTT",
+    "TT..Ą.....ă...==.........fTTTT",
+    "TTT.f...ÿ.....==........ā...TT",
+    "TTT......óóóóó==ă..ÀÀÀÀÀT...TT",
+    "TTTÀÀÀÀ..óóôóó==...ÀÀÀÀÀ.Fÿ.TT",
+    "TTTÁÁÁÁ..ÂÃÂÃÂ==ā..ÁÁÁÁÁ....TT",
+    "TT.ÂÃÃÂ.fÂÃÄÃÂ==...ÂÃÂÃÂ..TTTT",
+    "TTTÂÂÄÂf...=.T==.āfÂÃÄÃÂ...TTT",
+    "TT.========================.TT",
+    "TT.========================TTT",
+    "TTāT.......ÿ.T==.....S....TTTT",
+    "TT...ÿ....T...==...T.T..f...TT",
+    "TT......T.T.f..T...T.T..TT..TT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "npcs": [
-    { "character": "nurse", "x": 14, "y": 5, "facing": "down", "kind": "healer",
-      "lines": ["Nurse Pell: You look worn out!", "Let me patch up your team..."] },
-    { "character": "rival", "x": 11, "y": 2, "facing": "left", "kind": "trainer",
-      "name": "Rival Wren", "team": [{ "species": "Puddlit", "level": 5 }],
-      "lines": ["Wren: Heading out to Mossy Trail?", "Not before you beat me!"],
-      "defeated_lines": ["Wren: Fine, fine. The trail's all yours.", "Nurse Pell can heal your team."] },
-    { "character": "villager", "x": 6, "y": 9, "facing": "right", "kind": "give_item",
-      "item": "Capture Orb", "count": 5,
-      "lines": ["Oda: Off to catch monsters? Take these!", "Throw an orb at a weakened wild monster."],
-      "after_lines": ["Oda: Weaken them first, and they're easier to catch."] },
-    { "character": "camper", "x": 12, "y": 8, "facing": "down", "kind": "give_item",
-      "items": [["Capture Orb", 10], ["Dev Orb", 5], ["Dev Candy", 100]], "repeat": true,
-      "lines": ["Tester Juno: Dev build perks!", "Orbs, a few that never miss, and candy."] },
-    { "character": "clerk", "x": 14, "y": 8, "facing": "down", "kind": "complete_dex",
-      "lines": ["Tester Ren: Another dev perk!", "Let me fill in your Dex for you."] }
+    {
+      "character": "rival",
+      "x": 16,
+      "y": 3,
+      "facing": "left",
+      "kind": "trainer",
+      "name": "Rival Wren",
+      "team": [
+        {
+          "species": "Puddlit",
+          "level": 5
+        }
+      ],
+      "lines": [
+        "Wren: Heading out to Mossy Trail?",
+        "Not before you beat me!"
+      ],
+      "defeated_lines": [
+        "Wren: Fine, fine. The trail's all yours.",
+        "Nurse Pell can heal your team."
+      ]
+    },
+    {
+      "character": "villager",
+      "x": 23,
+      "y": 19,
+      "facing": "up",
+      "kind": "give_item",
+      "item": "Capture Orb",
+      "count": 5,
+      "lines": [
+        "Oda: Off to catch monsters? Take these!",
+        "Throw an orb at a weakened wild monster."
+      ],
+      "after_lines": [
+        "Oda: Weaken them first, and they're easier to catch."
+      ]
+    },
+    {
+      "character": "camper",
+      "x": 20,
+      "y": 19,
+      "facing": "up",
+      "kind": "give_item",
+      "items": [
+        [
+          "Capture Orb",
+          10
+        ],
+        [
+          "Dev Orb",
+          5
+        ],
+        [
+          "Dev Candy",
+          100
+        ]
+      ],
+      "repeat": true,
+      "lines": [
+        "Tester Juno: Dev build perks!",
+        "Orbs, a few that never miss, and candy."
+      ]
+    },
+    {
+      "character": "clerk",
+      "x": 18,
+      "y": 16,
+      "facing": "down",
+      "kind": "complete_dex",
+      "lines": [
+        "Tester Ren: Another dev perk!",
+        "Let me fill in your Dex for you."
+      ]
+    },
+    {
+      "character": "kid",
+      "lines": [
+        "Mossy Trail is to the north.",
+        "The tall grass there is full of monsters!"
+      ],
+      "facing": "right",
+      "kind": "talk",
+      "x": 13,
+      "y": 7
+    }
   ],
   "signs": [
-    { "x": 8, "y": 7, "lines": ["ASHBROOK", "Where every journey starts."] },
-    { "x": 3, "y": 5, "lines": ["Your home.", "Everyone's out, and the door is locked."] }
+    {
+      "x": 16,
+      "y": 4,
+      "lines": [
+        "ASHBROOK",
+        "Where every journey starts."
+      ]
+    },
+    {
+      "x": 21,
+      "y": 19,
+      "lines": [
+        "Your home."
+      ]
+    }
   ],
   "warps": [
-    { "x": 9, "y": 0, "to": "mossy_trail", "to_x": 9, "to_y": 16 },
-    { "x": 10, "y": 0, "to": "mossy_trail", "to_x": 10, "to_y": 16 }
+    {
+      "x": 14,
+      "y": 0,
+      "to": "mossy_trail",
+      "to_x": 12,
+      "to_y": 38
+    },
+    {
+      "x": 15,
+      "y": 0,
+      "to": "mossy_trail",
+      "to_x": 13,
+      "to_y": 38
+    },
+    {
+      "x": 11,
+      "y": 15,
+      "to": "ashbrook_center",
+      "to_x": 6,
+      "to_y": 7
+    },
+    {
+      "x": 21,
+      "y": 16,
+      "to": "ashbrook_home",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 5,
+      "y": 16,
+      "to": "ashbrook_wren",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "to": "ashbrook_house",
+      "to_x": 4,
+      "to_y": 5
+    }
   ]
 }

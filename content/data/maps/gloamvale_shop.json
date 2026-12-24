@@ -1,0 +1,41 @@
+{
+  "name": "Gloamvale Shop",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "gloamvale",
+  "layout": [
+    "ĮĮİĮĮĮĮĮĮĮĮ",
+    "įįįįįįįįįįį",
+    "ĸĸĸĸŔŔŔŔŔŔĸ",
+    "ĸŒĸŒĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸŔŔŔĸĸ",
+    "ĸŕĸĸĸĸĸĸĸŕĸ",
+    "ĸĸĸĸĸŘĸĸĸĸĸ"
+  ],
+  "npcs": [
+    {
+      "character": "clerk",
+      "x": 2,
+      "y": 3,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "gloamvale",
+      "to_x": 13,
+      "to_y": 15
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Gloamvale House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "gloamvale",
+  "layout": [
+    "ıĳııııĳıııı",
+    "ĲĲĲĲĲĲĲĲĲĲĲ",
+    "ĹņĹŉĹĹŉĹŋĹĹ",
+    "ĹŇĹĹĹōĹĹĹĹĹ",
+    "ĹĹĹĹĹĹĹňĹĹĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹŊĹĹĹĹĹĹĹĹĹ",
+    "ĹĹĹĹĹŏĹĹĹĹĹ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 4,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The lanterns here burn green.",
+        "Some say the Wispurr light them when no one is looking."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "gloamvale",
+      "to_x": 25,
+      "to_y": 12
+    }
+  ]
+}

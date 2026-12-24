@@ -1,52 +1,41 @@
 {
   "name": "Tidewater",
   "border": "p",
+  "backdrop": "beach",
+  "respawn": "tidewater_center",
   "layout": [
-    "pppppppppppppppppppppppp",
-    "p~~~~~~~~~~~~~~~~~~~~~~p",
-    "pwwwwwwwwwwwwwwwwwwwwwwp",
-    "pssssssssssssssssssssssp",
-    "pssssssssssssssssssssssp",
-    "ps^^^^^svvvvvssgggggggsp",
-    "ps#####s#####ss#######sp",
-    "ps##D##s##D##ss###O###sp",
-    "psssssPsssssssqsss=ssssp",
-    "psss=sssss=sssssss=ssssp",
-    "===================ssssp",
-    "===================ssssp",
-    "pssssssssss==ssssssssssp",
-    "pff^^^^^sss==ss^^^^^ffsp",
-    "pff#####sss==ss#####ffsp",
-    "pff##D##sss==qs##D##sssp",
-    "pssssssssss==ssssssssssp",
-    "ppppppppppp==ppppppppppp"
+    "ppppppppppppppppppppppppppw~~~~~",
+    "ppppppppppppppppppppppppppw~~~~~",
+    "ppppspspsssspppspppssppsppw~~~~~",
+    "ppssssspspspsspüüssssČssssw~~~~~",
+    "ppspssssssČpĎssüüĎssssssssw~~~~~",
+    "ppspssspssspĎssüüÊÊÊÊsssssw~~~~~",
+    "pppssssssssssssüüÊÊÊÊsssssw~~~~~",
+    "pppsČsĎsssĎssssüüËËËËsssssw~~~~~",
+    "pppÊÊÊÊpgggggggüüÌÍÍÌsssssw~~~~~",
+    "pppËËËËsgggögggüüÌÌÎÌsssssw~~~~~",
+    "pppÌÍÍÌsÌÍÌÍÌÍÌüüssüsssssČw~~~~~",
+    "pppÌÌÎÌsÌÍÌÎÌÍÌüüssssssČČsw~~~~~",
+    "üüüüüüüüüüüüüüüüüsssssssspw~~~~~",
+    "üüüüüüüüüüüüüüüüüssĎpssĎssw~~~~~",
+    "pppsssssóóóóóqsüüsvvvvpsssw~~~~~",
+    "pppsssssóóôóóssüüsvvõvssssw~~~~~",
+    "ppsppsssÌÍÌÍÌssüüsÌÍÍÌssspw~~~~~",
+    "ppssssssÌÍÎÍÌssüüsÌÌÎÌssssw~~~~~",
+    "ppsüüüüüüüüüüüüüüüüüüüüüüüýýý~~~",
+    "ppsüüüüüüüüüüüüüüüüüüüüüüüýýý~~~",
+    "ppppČssssssssssüüsssssssssw~~~~~",
+    "ppssspsssssssssüüssĎssssssw~~~~~",
+    "pppsppspsspsspsüüspspsppssw~~~~~",
+    "pppsppssspspssqüüppssppppsw~~~~~",
+    "pppppppppppppppüüpppppppppw~~~~~",
+    "pppppppppppppppüüpppppppppw~~~~~"
   ],
   "npcs": [
     {
-      "character": "nurse",
-      "x": 4,
-      "y": 8,
-      "facing": "down",
-      "kind": "healer"
-    },
-    {
-      "character": "clerk",
-      "x": 10,
-      "y": 8,
-      "facing": "down",
-      "kind": "shop",
-      "items": [
-        "Potion",
-        "Super Potion",
-        "Remedy",
-        "Capture Orb",
-        "Great Orb"
-      ]
-    },
-    {
       "character": "swimmer",
-      "x": 7,
-      "y": 3,
+      "x": 5,
+      "y": 14,
       "facing": "up",
       "kind": "talk",
       "lines": [
@@ -56,9 +45,9 @@
     },
     {
       "character": "lass",
-      "x": 20,
-      "y": 9,
-      "facing": "left",
+      "x": 2,
+      "y": 18,
+      "facing": "right",
       "kind": "give_item",
       "lines": [
         "You came all the way over the mountains? Take these!"
@@ -75,28 +64,39 @@
     },
     {
       "character": "villager",
-      "x": 8,
-      "y": 13,
-      "facing": "down",
+      "x": 17,
+      "y": 11,
+      "facing": "left",
       "kind": "talk",
       "lines": [
         "Kelpup love the cascades west of town.",
         "Their kelp ears flop when they shake off water."
       ]
+    },
+    {
+      "character": "fisher",
+      "lines": [
+        "Fancy a trip round the bay?",
+        "Sorry, the boat's not for hire today."
+      ],
+      "facing": "right",
+      "kind": "talk",
+      "x": 14,
+      "y": 15
     }
   ],
   "signs": [
     {
-      "x": 13,
-      "y": 15,
+      "x": 14,
+      "y": 23,
       "lines": [
         "TIDEWATER",
         "Where the mountain streams meet the sea."
       ]
     },
     {
-      "x": 14,
-      "y": 8,
+      "x": 13,
+      "y": 14,
       "lines": [
         "TIDEWATER GYM",
         "Leader: Marina, the unbreakable wave."
@@ -105,39 +105,67 @@
   ],
   "warps": [
     {
-      "x": 18,
-      "y": 7,
-      "to": "tidewater_gym",
-      "to_x": 5,
-      "to_y": 10
+      "x": 0,
+      "y": 12,
+      "to": "cascade_path",
+      "to_x": 32,
+      "to_y": 21
     },
     {
       "x": 0,
-      "y": 10,
+      "y": 13,
       "to": "cascade_path",
-      "to_x": 18,
-      "to_y": 8
+      "to_x": 32,
+      "to_y": 22
     },
     {
-      "x": 0,
-      "y": 11,
-      "to": "cascade_path",
-      "to_x": 18,
-      "to_y": 9
+      "x": 15,
+      "y": 25,
+      "to": "bloom_road",
+      "to_x": 12,
+      "to_y": 1
+    },
+    {
+      "x": 16,
+      "y": 25,
+      "to": "bloom_road",
+      "to_x": 13,
+      "to_y": 1
     },
     {
       "x": 11,
-      "y": 17,
-      "to": "bloom_road",
+      "y": 11,
+      "to": "tidewater_gym",
       "to_x": 7,
-      "to_y": 1
+      "to_y": 15
     },
     {
-      "x": 12,
+      "x": 10,
       "y": 17,
-      "to": "bloom_road",
-      "to_x": 8,
-      "to_y": 1
+      "to": "tidewater_center",
+      "to_x": 6,
+      "to_y": 7
+    },
+    {
+      "x": 20,
+      "y": 17,
+      "to": "tidewater_shop",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 5,
+      "y": 11,
+      "to": "tidewater_house1",
+      "to_x": 4,
+      "to_y": 5
+    },
+    {
+      "x": 19,
+      "y": 9,
+      "to": "tidewater_house2",
+      "to_x": 4,
+      "to_y": 5
     }
   ]
 }

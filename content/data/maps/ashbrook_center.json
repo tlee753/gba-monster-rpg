@@ -1,0 +1,38 @@
+{
+  "name": "Ashbrook Healing Centre",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "layout": [
+    "ĮĮİĮĮĮĮĮĮĮİĮĮ",
+    "įįįįįįįįįįįįį",
+    "ĸŕŗĸĸĸĸĸĸĸĸPĸ",
+    "ĸĸĸŒŒŒĸŒœŒĸĸĸ",
+    "ĸĸĸĸĸĸřĸĸĸĸĸĸ",
+    "ĸĸŖĸĸĸřĸĸĸŖĸĸ",
+    "ĸĸĸĸĸĸřĸĸĸĸĸĸ",
+    "ĸŕĸĸĸĸřĸĸĸĸŕĸ",
+    "ĸĸĸĸĸĸŘĸĸĸĸĸĸ"
+  ],
+  "npcs": [
+    {
+      "character": "nurse",
+      "x": 6,
+      "y": 3,
+      "facing": "down",
+      "kind": "healer",
+      "lines": [
+        "Nurse Pell: You look worn out!",
+        "Let me patch up your team..."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 8,
+      "to": "ashbrook",
+      "to_x": 11,
+      "to_y": 16
+    }
+  ]
+}

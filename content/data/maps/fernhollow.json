@@ -1,54 +1,42 @@
 {
   "name": "Fernhollow",
   "border": "T",
+  "backdrop": "grass",
+  "respawn": "fernhollow_center",
   "layout": [
-    "TTTTTTTTTTT==TTTTTTTTTTT",
-    "Tfff.......==fffff.....T",
-    "T..........==fffff.....T",
-    "T.^^^^^....==..vvvvv...T",
-    "T.#####fff.==..#####...T",
-    "T.##D##fff.==..##D##...T",
-    "T.....Pfff.==..........T",
-    "T...=......==....=..ff.T",
-    "T======================T",
-    "T======================T",
-    "T.........S....=.......T",
-    "T.......ggggggg=.^^^^^.T",
-    "T.^^^^^.#######=.#####.T",
-    "T.#####.###O###=.##D##.T",
-    "T.##D##....=====.......T",
-    "T..........==...S..ffffT",
-    "T..........==......ffffT",
-    "TTTTTTTTTTT==TTTTTTTTTTT"
+    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
+    "TTTT..T....T...==TTT..TTTTT.TTTT",
+    "TTTT.ă...TTT.T.==........TāĂ.TTT",
+    "TTT.....ggggggg==óóóóó.ā....TTTT",
+    "TTTT....gggöggg==óóôóó.Āă.T.T.TT",
+    "TTTā..ā.ÑÒÑÒÑÒÑ==ÑÒÑÒÑ......ĀTTT",
+    "TT.T.ă.āÑÒÑÓÑÒÑ==ÑÒÓÒÑ.ÏÏÏÏÏ..TT",
+    "TTTTT...S==============ÐÐÐÐÐ..TT",
+    "TT.Ă.....==============ÑÒÑÒÑT.TT",
+    "TTT...ā..==vvvv==....==ÑÒÓÒÑă.TT",
+    "TT.......==vvõv==....==..=...fTT",
+    "TT.ăT....==ÑÒÒÑ==ÏÏÏÏ==.....TTTT",
+    "TTT......==ÑÑÓÑ==ÐÐÐÐ==.....TTTT",
+    "TT.T.....==..=.==ÑÒÒÑ==..ā..T.TT",
+    "TT.......==ă...==ÑÑÓÑ==..ă..T.TT",
+    "TTTTă....==============.ă..ă.TTT",
+    "TT...ÿ...==============....Ā.TTT",
+    "TTTT.fff..f..T.==Ă.........ă..TT",
+    "TT.TT..~~~~ff.Ā==.Ā...........TT",
+    "TTT.Tf~~~~~~...==...........TTTT",
+    "TTT....~~~~.ā..==.ā.....TT.T.āTT",
+    "TT.T.T.fffT.fT.==.T.T...TT.T.TTT",
+    "TTT.T..T.TTTT.T==STT.T.T.TTfT.TT",
+    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT"
   ],
   "npcs": [
     {
-      "character": "nurse",
-      "x": 4,
-      "y": 6,
-      "facing": "down",
-      "kind": "healer"
-    },
-    {
-      "character": "clerk",
-      "x": 17,
-      "y": 6,
-      "facing": "down",
-      "kind": "shop",
-      "items": [
-        "Potion",
-        "Super Potion",
-        "Remedy",
-        "Capture Orb",
-        "Great Orb",
-        "Hyper Potion"
-      ]
-    },
-    {
       "character": "villager",
-      "x": 19,
-      "y": 10,
-      "facing": "left",
+      "x": 20,
+      "y": 11,
+      "facing": "right",
       "kind": "talk",
       "lines": [
         "Sprigle sprout in the tall grass along Bloom Road.",
@@ -57,27 +45,38 @@
     },
     {
       "character": "sorrel",
-      "x": 6,
-      "y": 9,
-      "facing": "right",
+      "x": 9,
+      "y": 18,
+      "facing": "up",
       "kind": "talk",
       "lines": [
         "Oh, that's my cousin in the gym. Same green thumb!"
       ]
+    },
+    {
+      "character": "lass",
+      "lines": [
+        "Sorrel's gardens bloom all year round.",
+        "Nobody knows the secret."
+      ],
+      "facing": "right",
+      "kind": "talk",
+      "x": 14,
+      "y": 3
     }
   ],
   "signs": [
     {
-      "x": 10,
-      "y": 10,
+      "x": 17,
+      "y": 23,
       "lines": [
         "FERNHOLLOW",
         "The garden town, where everything grows."
       ]
     },
     {
-      "x": 16,
-      "y": 15,
+      "x": 8,
+      "y": 8,
       "lines": [
         "FERNHOLLOW GYM",
         "Leader: Sorrel, the patient gardener."
@@ -86,39 +85,67 @@
   ],
   "warps": [
     {
+      "x": 15,
+      "y": 0,
+      "to": "bloom_road",
+      "to_x": 12,
+      "to_y": 50
+    },
+    {
+      "x": 16,
+      "y": 0,
+      "to": "bloom_road",
+      "to_x": 13,
+      "to_y": 50
+    },
+    {
+      "x": 15,
+      "y": 25,
+      "to": "static_moor",
+      "to_x": 13,
+      "to_y": 1
+    },
+    {
+      "x": 16,
+      "y": 25,
+      "to": "static_moor",
+      "to_x": 14,
+      "to_y": 1
+    },
+    {
       "x": 11,
-      "y": 13,
+      "y": 7,
       "to": "fernhollow_gym",
-      "to_x": 5,
-      "to_y": 10
-    },
-    {
-      "x": 11,
-      "y": 0,
-      "to": "bloom_road",
       "to_x": 7,
-      "to_y": 42
+      "to_y": 15
     },
     {
-      "x": 12,
-      "y": 0,
-      "to": "bloom_road",
-      "to_x": 8,
-      "to_y": 42
+      "x": 19,
+      "y": 7,
+      "to": "fernhollow_center",
+      "to_x": 6,
+      "to_y": 7
     },
     {
-      "x": 11,
-      "y": 17,
-      "to": "static_moor",
-      "to_x": 9,
-      "to_y": 1
+      "x": 13,
+      "y": 13,
+      "to": "fernhollow_shop",
+      "to_x": 5,
+      "to_y": 6
     },
     {
-      "x": 12,
-      "y": 17,
-      "to": "static_moor",
-      "to_x": 10,
-      "to_y": 1
+      "x": 25,
+      "y": 10,
+      "to": "fernhollow_house1",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 19,
+      "y": 15,
+      "to": "fernhollow_house2",
+      "to_x": 5,
+      "to_y": 6
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "name": "Crownhaven House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "league",
+  "layout": [
+    "ĴĴĴĴĶĶĴĴĴĴĴ",
+    "ĵĵĵĵĵĵĵĵĵĵĵ",
+    "ķĻķŁľķķķŀľķ",
+    "ķļķķķķķķķķķ",
+    "ķķķĽķķķķķķķ",
+    "ķķķķķķķķķķķ",
+    "ķķĿķķķķŃķķķ",
+    "ķķķķķŅķķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 2,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I watched Wren march into the League hall.",
+        "Didn't even stop to say hello."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "league",
+      "to_x": 7,
+      "to_y": 8
+    }
+  ]
+}

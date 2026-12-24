@@ -2,68 +2,72 @@
   "name": "Crownhaven",
   "border": "M",
   "backdrop": "mountain",
+  "respawn": "league_center",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMM",
-    "M;;;:GGGGGGGGGG:;;;M",
-    "M;;::##########::;;M",
-    "M::::####OO####::::M",
-    "M::::::Z:==:::::::;M",
-    "M::^^^^^:==:vvvvv::M",
-    "M::#####:==:#####::M",
-    "M::##D##:==:##D##::M",
-    "M::::::P============",
-    "M:::::::============",
-    "M::Z::::::::::::B::M",
-    "M;;;::::::::::::;;;M",
-    "M;;;;::B:::::::;;;;M",
-    "MMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MM...M.M.MMM.MMM..M.M........MM.MM",
+    "MMMÿ.M.M...MGGGGGGGGMĀ..Ā.M.....MM",
+    "MM...îîîîîāÿGGGGGGGGĀóóóóó.ā..M.MM",
+    "MMM..ïïïïïĀ.GGGGGGGG.óóôóóĀ.f...MM",
+    "MMMM.ðñðñð.āðñððñðñðĀðñðñð.....MMM",
+    "MMM..ðñòñð.āðññòòññðfðñòñðf...ÿMMM",
+    "MM.MĀ..ù.ùùùùùùùùùùùùùùùù.....TMMM",
+    "MM.Ā.....ùùùùùùùùùùùùùùùù.vvvvĀāMM",
+    "MMMMîîîîîùù..ùùSùùùùù..ùù.vvõv.āMM",
+    "MMMMïïïïïùù..ùĦùùùùĩù.fùù.ðññðfMMM",
+    "MM.Mðñðñðùù.ĀùùùùùùùùfāùùāððòðMSMM",
+    "MMM.ðñòñðùù..ùùùġĢùùùùùùùùùùùùùùùù",
+    "MM....ù..ùù..ùùùģĤùùùùùùùùùùùùùùùù",
+    "MMM.ā...fùù..ùùùùùùùù..ùù......MMM",
+    "MMMM.....ùù.āùĥùùùùĥù.Āùù...ÿ.M.MM",
+    "MM.......ùù.Āùùùùùùùù..ùùā...ĀfMMM",
+    "MMMÿ.Ā..āùùùùùùùùùùùùùùùù.....M.MM",
+    "MM.M.ÿ...ùùùùùùùùùùùùùùùù....ÿ.MMM",
+    "MMMĀ..āĀ...ā............f...ĀTMMMM",
+    "MMM..........Ā...T..ÿ....ā....Ā.MM",
+    "MM.........Ā...........f.ÿ....MMMM",
+    "MMM..................Āf.......ĀMMM",
+    "MM...āāM.Mÿf.MM...M...M...ā.M...MM",
+    "MM..M.M.Mā...MMMMMfMMMMMM.M.M.MMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
-      "character": "nurse",
-      "x": 5,
-      "y": 8,
-      "facing": "right",
-      "kind": "healer"
-    },
-    {
-      "character": "clerk",
-      "x": 14,
-      "y": 8,
-      "facing": "left",
-      "kind": "shop",
-      "items": [
-        "Super Potion",
-        "Hyper Potion",
-        "Remedy",
-        "Great Orb",
-        "Ultra Orb"
-      ]
-    },
-    {
       "character": "guard",
-      "x": 12,
-      "y": 4,
-      "facing": "down",
+      "x": 19,
+      "y": 10,
+      "facing": "up",
       "kind": "talk",
       "lines": [
         "Beyond this door wait the four Elites, then the Champion.",
         "Lose once, and you start again from the first."
       ]
+    },
+    {
+      "character": "noble",
+      "lines": [
+        "The fountain's water comes from the peaks above Champion's Climb."
+      ],
+      "facing": "left",
+      "kind": "talk",
+      "x": 25,
+      "y": 9
     }
   ],
   "signs": [
     {
-      "x": 7,
-      "y": 4,
+      "x": 15,
+      "y": 10,
       "lines": [
         "CREST LEAGUE",
         "Only the best may call themselves Champion."
       ]
     },
     {
-      "x": 3,
-      "y": 10,
+      "x": 31,
+      "y": 12,
       "lines": [
         "CROWNHAVEN",
         "The city at the top of the climb."
@@ -72,34 +76,62 @@
   ],
   "warps": [
     {
-      "x": 9,
-      "y": 3,
-      "to": "league_brigid",
-      "to_x": 5,
-      "to_y": 10,
-      "badges": 8
+      "x": 33,
+      "y": 13,
+      "to": "victory_road",
+      "to_x": 1,
+      "to_y": 16
     },
     {
-      "x": 10,
-      "y": 3,
+      "x": 33,
+      "y": 14,
+      "to": "victory_road",
+      "to_x": 1,
+      "to_y": 17
+    },
+    {
+      "x": 23,
+      "y": 7,
+      "to": "league_center",
+      "to_x": 6,
+      "to_y": 7
+    },
+    {
+      "x": 28,
+      "y": 12,
+      "to": "league_shop",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 6,
+      "y": 13,
+      "to": "league_house1",
+      "to_x": 5,
+      "to_y": 5
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "to": "league_house2",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 15,
+      "y": 7,
       "to": "league_brigid",
       "to_x": 6,
-      "to_y": 10,
+      "to_y": 11,
       "badges": 8
     },
     {
-      "x": 19,
-      "y": 8,
-      "to": "victory_road",
-      "to_x": 1,
-      "to_y": 13
-    },
-    {
-      "x": 19,
-      "y": 9,
-      "to": "victory_road",
-      "to_x": 1,
-      "to_y": 14
+      "x": 16,
+      "y": 7,
+      "to": "league_brigid",
+      "to_x": 6,
+      "to_y": 11,
+      "badges": 8
     }
   ]
 }

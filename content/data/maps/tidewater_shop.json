@@ -1,0 +1,41 @@
+{
+  "name": "Tidewater Shop",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "tidewater",
+  "layout": [
+    "ĮĮİĮĮĮĮĮĮĮĮ",
+    "įįįįįįįįįįį",
+    "ĸĸĸĸŔŔŔŔŔŔĸ",
+    "ĸŒĸŒĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸŔŔŔĸĸ",
+    "ĸŕĸĸĸĸĸĸĸŕĸ",
+    "ĸĸĸĸĸŘĸĸĸĸĸ"
+  ],
+  "npcs": [
+    {
+      "character": "clerk",
+      "x": 2,
+      "y": 3,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Potion",
+        "Super Potion",
+        "Remedy",
+        "Capture Orb",
+        "Great Orb"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "tidewater",
+      "to_x": 20,
+      "to_y": 18
+    }
+  ]
+}

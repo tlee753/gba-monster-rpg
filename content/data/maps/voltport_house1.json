@@ -1,0 +1,37 @@
+{
+  "name": "Worker's House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "voltport",
+  "layout": [
+    "ĮĮİĮĮĮĮİĮĮĮ",
+    "įįįįįįįįįįį",
+    "ķľķŀŁķľķķĻķ",
+    "ķķķķķķķķķļķ",
+    "ķķķķķķķķķķķ",
+    "ķĿķķķķķķķķķ",
+    "ķķķķķķĽĿķķķ",
+    "ķķķķķŅķķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "worker",
+      "x": 7,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The power plant lights every lamp from here to the moor."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "voltport",
+      "to_x": 19,
+      "to_y": 18
+    }
+  ]
+}

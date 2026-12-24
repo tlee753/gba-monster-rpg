@@ -1,0 +1,36 @@
+{
+  "name": "Pinecrest House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "pinecrest",
+  "layout": [
+    "ııııııĳıĳı",
+    "ĲĲĲĲĲĲĲĲĲĲ",
+    "ķĻķŁŀķķľľķ",
+    "ķļķķķķķķķķ",
+    "ķķķķķķķĿĿķ",
+    "ķķķķĽķķķķķ",
+    "ķķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 6,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Garrick's gym is built from stone out of our mine!"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 6,
+      "to": "pinecrest",
+      "to_x": 13,
+      "to_y": 21
+    }
+  ]
+}

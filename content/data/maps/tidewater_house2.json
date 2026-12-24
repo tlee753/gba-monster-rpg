@@ -1,0 +1,36 @@
+{
+  "name": "Tidewater House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "tidewater",
+  "layout": [
+    "ĮĮİĮĮİĮĮĮ",
+    "įįįįįįįįį",
+    "ķĻķľŀŁķľķ",
+    "ķļķķķķĿķķ",
+    "ķķķķķķķķķ",
+    "ķķĽĿķķķķķ",
+    "ķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "lass",
+      "x": 2,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Marina swims out past the reef every morning, rain or shine."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 4,
+      "y": 6,
+      "to": "tidewater",
+      "to_x": 19,
+      "to_y": 10
+    }
+  ]
+}

@@ -20,10 +20,7 @@ use engine::{
 };
 
 use crate::{
-    gfx::{
-        self, BATTLE_BG, BATTLE_BG_MOUNTAIN, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu,
-        Pick, Rect, TextLayer,
-    },
+    gfx::{self, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu, Pick, Rect, TextLayer},
     menus,
 };
 
@@ -539,10 +536,7 @@ pub fn run(
     bag: &mut Bag,
 ) -> BattleResult {
     ctx.clear_screen();
-    let scenery = match backdrop {
-        Backdrop::Grass => &BATTLE_BG,
-        Backdrop::Mountain => &BATTLE_BG_MOUNTAIN,
-    };
+    let scenery = gfx::backdrop(backdrop);
     let mut bg = RegularBackground::new(
         Priority::P3,
         RegularBackgroundSize::Background32x32,

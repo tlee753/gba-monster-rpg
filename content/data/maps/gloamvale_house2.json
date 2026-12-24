@@ -1,0 +1,37 @@
+{
+  "name": "Lantern House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "gloamvale",
+  "layout": [
+    "ııııĳıĳıııı",
+    "ĲĲĲĲĲĲĲĲĲĲĲ",
+    "ĹŉĹĹŉĹŋĹĹņĹ",
+    "ĹĹĹĹĹĹĹĹŎŇĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹŊĹĹĹĹĹĹĹĹĹ",
+    "ĹĹĹĹĹĹĹĹňĹĹ",
+    "ĹĹĹĹĹŏĹĹĹĹĹ"
+  ],
+  "npcs": [
+    {
+      "character": "noble",
+      "x": 6,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Gloamvale never sees a sunrise. We like it that way."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "gloamvale",
+      "to_x": 7,
+      "to_y": 14
+    }
+  ]
+}

@@ -93,7 +93,13 @@ fn main(mut gba: agb::Gba) -> ! {
     let saved = saves.load();
     let state = if title(&mut ctx, saved.is_some()) {
         // Saves from older builds don't load (see engine::save), so they start a new game.
-        saved.unwrap()
+        let mut state = saved.unwrap();
+        // A save from before the maps were redrawn wakes up at its map's respawn spot.
+        if state.x == engine::save::UNPLACED {
+            (state.map, state.x, state.y) = content::MAPS[state.map as usize].respawn;
+            state.facing = engine::world::Facing::Down;
+        }
+        state
     } else {
         let name = naming::enter_name(&mut ctx, "Your name?", Name::EMPTY, &mut |_| {});
         let mut state = new_game(starter::choose(&mut ctx));

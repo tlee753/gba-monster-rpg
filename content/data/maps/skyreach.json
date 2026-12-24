@@ -1,54 +1,42 @@
 {
   "name": "Skyreach",
   "border": "M",
-  "backdrop": "mountain",
+  "backdrop": "desert",
+  "respawn": "skyreach_center",
   "layout": [
-    "MMMMMMMMMMM==MMMMMMMMMMM",
-    "M::::::B:::==::::::::::M",
-    "M::::::::::==::::::::B:M",
-    "M:vvvvv::::==::^^^^^:::M",
-    "M:#####::::==::#####:::M",
-    "M:##D##::::==::##D##:::M",
-    "M::::::::::==::::::P:::M",
-    "M:::=::::::==::::=:::::M",
-    "===================::::M",
-    "====::::::=========::::M",
-    "M:::::::::=::::::::Z:::M",
-    "M::ggggggg=:::::^^^^^::M",
-    "M::#######=::;;:#####::M",
-    "M::###O###=::;;:##D##::M",
-    "M:::::=====::::::::::::M",
-    "M::::::::::Z::B::::::::M",
-    "M:::::::::::::::::::B::M",
-    "MMMMMMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM",
+    "MM:::MM:::MM:MM==M:M:::MM:MMM:MM",
+    "MMMMM::ĝ::::M:Z==MB::::B:M:::MMM",
+    "MM:M:::::::::Ĝ:==::::Ğ:::::ĞMMMM",
+    "MM::::::Ĝ::::::==::::::::::Ĝ:MMM",
+    "MM:::::::::::::==:::::::::Ğ:MMMM",
+    "MMM::ĝ:::::::::==::::::::::::MMM",
+    "MMMääää:óóóóó::==:ggggggg:Ĝ::MMM",
+    "MM:åååå:óóôóó::==:gggöggg:::M:MM",
+    "MMMæççæ:æçæçæ::==:æçæçæçæĜ::M:MM",
+    "MM:ææèæĝæçèçæ::==:æçæèæçæ:::::MM",
+    "=============================:MM",
+    "=============================:MM",
+    "MM::::::Ĝ::vvvv==::::Z:::::::MMM",
+    "MMM:ĝĜ::ĜĜ:vvõv==::::Ğ:::::::MMM",
+    "MM:::::::::æççæ==::::B::::::::MM",
+    "MM:B::::::Bææèæ==:ĝ:::ĝ:::::Ğ:MM",
+    "MM:M::Ĝ::::::=:==ääää:::B:::::MM",
+    "MM::ĝ:ĝ::::::::==åååå:::Ĝ::::MMM",
+    "MMM::::::Ğ:Ğ:Ğ:==æççæĞ::::::::MM",
+    "MM:M:Ĝ:::::::::==ææèæ:::::::B:MM",
+    "MM:M:ĝ::M:MMM::==::=:M:ĝ:MM:::MM",
+    "MMM:MM:M:M:::M:M:::M::M:M:MMM:MM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
-      "character": "nurse",
-      "x": 17,
-      "y": 6,
-      "facing": "down",
-      "kind": "healer"
-    },
-    {
-      "character": "clerk",
-      "x": 4,
-      "y": 6,
-      "facing": "down",
-      "kind": "shop",
-      "items": [
-        "Super Potion",
-        "Hyper Potion",
-        "Remedy",
-        "Great Orb",
-        "Ultra Orb"
-      ]
-    },
-    {
       "character": "villager",
-      "x": 13,
+      "x": 14,
       "y": 10,
-      "facing": "up",
+      "facing": "right",
       "kind": "talk",
       "lines": [
         "The Dragon's Spine is a hard climb.",
@@ -57,28 +45,39 @@
     },
     {
       "character": "swimmer",
-      "x": 21,
-      "y": 15,
+      "x": 27,
+      "y": 14,
       "facing": "up",
       "kind": "talk",
       "lines": [
         "I came for the view. Can you see the sea from here?",
         "That's Tidewater, way down there!"
       ]
+    },
+    {
+      "character": "kid",
+      "lines": [
+        "Hold on to your hat!",
+        "The wind up here never stops."
+      ],
+      "facing": "up",
+      "kind": "talk",
+      "x": 9,
+      "y": 14
     }
   ],
   "signs": [
     {
-      "x": 19,
-      "y": 10,
+      "x": 14,
+      "y": 3,
       "lines": [
         "SKYREACH",
         "The town above the clouds."
       ]
     },
     {
-      "x": 11,
-      "y": 15,
+      "x": 21,
+      "y": 14,
       "lines": [
         "SKYREACH GYM",
         "Leader: Kestrel, rider of the gale."
@@ -87,39 +86,67 @@
   ],
   "warps": [
     {
-      "x": 6,
+      "x": 0,
+      "y": 12,
+      "to": "windward_cliffs",
+      "to_x": 56,
+      "to_y": 12
+    },
+    {
+      "x": 0,
       "y": 13,
+      "to": "windward_cliffs",
+      "to_x": 56,
+      "to_y": 13
+    },
+    {
+      "x": 15,
+      "y": 0,
+      "to": "dragons_spine",
+      "to_x": 13,
+      "to_y": 48
+    },
+    {
+      "x": 16,
+      "y": 0,
+      "to": "dragons_spine",
+      "to_x": 14,
+      "to_y": 48
+    },
+    {
+      "x": 21,
+      "y": 11,
       "to": "skyreach_gym",
+      "to_x": 7,
+      "to_y": 15
+    },
+    {
+      "x": 10,
+      "y": 11,
+      "to": "skyreach_center",
+      "to_x": 6,
+      "to_y": 7
+    },
+    {
+      "x": 13,
+      "y": 17,
+      "to": "skyreach_shop",
       "to_x": 5,
-      "to_y": 10
+      "to_y": 6
     },
     {
-      "x": 11,
-      "y": 0,
-      "to": "dragons_spine",
-      "to_x": 9,
-      "to_y": 38
+      "x": 5,
+      "y": 11,
+      "to": "skyreach_house1",
+      "to_x": 4,
+      "to_y": 6
     },
     {
-      "x": 12,
-      "y": 0,
-      "to": "dragons_spine",
-      "to_x": 10,
-      "to_y": 38
-    },
-    {
-      "x": 0,
-      "y": 8,
-      "to": "windward_cliffs",
-      "to_x": 42,
-      "to_y": 8
-    },
-    {
-      "x": 0,
-      "y": 9,
-      "to": "windward_cliffs",
-      "to_x": 42,
-      "to_y": 9
+      "x": 19,
+      "y": 21,
+      "to": "skyreach_house2",
+      "to_x": 5,
+      "to_y": 6
     }
   ]
 }

@@ -142,6 +142,14 @@ pub enum Backdrop {
     #[default]
     Grass,
     Mountain,
+    Snow,
+    Beach,
+    Marsh,
+    Desert,
+    Canyon,
+    Dusk,
+    /// Inside a building: gyms and the League.
+    Indoor,
 }
 
 #[derive(Debug)]
@@ -166,6 +174,9 @@ pub struct MapData {
     pub resets_league: bool,
     /// Where the player wakes up after losing a battle here: in front of the nearest healer.
     pub respawn: (u16, i32, i32),
+    /// Where flying here lands: in front of the healer, or outside the door of the building
+    /// the healer is in. `(-1, -1)` if neither is on this map.
+    pub arrival: (i32, i32),
 }
 
 impl MapData {
@@ -255,17 +266,17 @@ impl SpeciesSet {
     }
 }
 
-/// A set of maps, by id (at most 64): the places the player has been.
+/// A set of maps, by id (at most 256): the places the player has been.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct MapSet(pub [u32; 2]);
+pub struct MapSet(pub [u32; 8]);
 
 impl MapSet {
     pub fn contains(&self, map: u16) -> bool {
-        map < 64 && self.0[(map / 32) as usize] & (1 << (map % 32)) != 0
+        map < 256 && self.0[(map / 32) as usize] & (1 << (map % 32)) != 0
     }
 
     pub fn insert(&mut self, map: u16) {
-        if map < 64 {
+        if map < 256 {
             self.0[(map / 32) as usize] |= 1 << (map % 32);
         }
     }

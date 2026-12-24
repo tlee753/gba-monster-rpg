@@ -1,0 +1,41 @@
+{
+  "name": "Crestholm Shop",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "crestholm",
+  "layout": [
+    "ĮĮİĮĮĮĮĮĮĮĮ",
+    "įįįįįįįįįįį",
+    "ĸĸĸĸŔŔŔŔŔŔĸ",
+    "ĸŒĸŒĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸŔŔŔĸĸ",
+    "ĸŕĸĸĸĸĸĸĸŕĸ",
+    "ĸĸĸĸĸŘĸĸĸĸĸ"
+  ],
+  "npcs": [
+    {
+      "character": "clerk",
+      "x": 2,
+      "y": 3,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Super Potion",
+        "Hyper Potion",
+        "Remedy",
+        "Great Orb",
+        "Ultra Orb"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "crestholm",
+      "to_x": 11,
+      "to_y": 12
+    }
+  ]
+}

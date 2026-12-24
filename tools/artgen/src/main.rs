@@ -24,6 +24,9 @@ use image::{
     codecs::gif::{GifEncoder, Repeat},
 };
 
+mod backdrops;
+mod town;
+
 type C = [u8; 4];
 
 const CLEAR: C = [0, 0, 0, 0];
@@ -979,6 +982,7 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             mud_base(c, oy, seed);
             sign(c, oy, MUD_DARK);
         }
+        other if town::draw(c, oy, other) => {}
         _ => {
             // Unknown tile: a checker so it's obvious in game.
             for y in 0..16 {
@@ -3739,7 +3743,13 @@ fn monster(name: &str, face: bool) -> Canvas {
                 wing,
             );
             c.poly(
-                &[(40.0, 48.0), (56.0, 46.0), (61.0, 36.0), (60.0, 52.0), (44.0, 57.0)],
+                &[
+                    (40.0, 48.0),
+                    (56.0, 46.0),
+                    (61.0, 36.0),
+                    (60.0, 52.0),
+                    (44.0, 57.0),
+                ],
                 shade(body, -20),
             );
             c.ellipse(61.0, 32.0, 3.0, 6.0, flame);
@@ -3780,8 +3790,14 @@ fn monster(name: &str, face: bool) -> Canvas {
             c.ellipse(22.0, 36.0, 4.0, 10.0, belly);
             c.ball(20.0, 14.0, 13.0, 10.0, body);
             for (x, y, h) in [(22.0, 6.0, 7.0), (30.0, 7.0, 8.0), (38.0, 12.0, 7.0)] {
-                c.poly(&[(x - 3.0, y + 3.0), (x + 2.0, y - h), (x + 4.0, y + 3.0)], ice);
-                c.poly(&[(x + 1.0, y + 3.0), (x + 2.0, y - h), (x + 4.0, y + 3.0)], WHITE);
+                c.poly(
+                    &[(x - 3.0, y + 3.0), (x + 2.0, y - h), (x + 4.0, y + 3.0)],
+                    ice,
+                );
+                c.poly(
+                    &[(x + 1.0, y + 3.0), (x + 2.0, y - h), (x + 4.0, y + 3.0)],
+                    WHITE,
+                );
             }
             c.poly(&[(34.0, 24.0), (44.0, 20.0), (38.0, 32.0)], ice);
             if face {
@@ -3800,7 +3816,14 @@ fn monster(name: &str, face: bool) -> Canvas {
             c.ball(46.0, 58.0, 9.0, 6.0, shade(rock, -30));
             c.poly(&[(18.0, 28.0), (40.0, 1.0), (62.0, 30.0)], shade(rock, -20));
             c.poly(
-                &[(33.0, 10.0), (40.0, 1.0), (47.0, 10.0), (43.0, 8.0), (40.0, 11.0), (37.0, 8.0)],
+                &[
+                    (33.0, 10.0),
+                    (40.0, 1.0),
+                    (47.0, 10.0),
+                    (43.0, 8.0),
+                    (40.0, 11.0),
+                    (37.0, 8.0),
+                ],
                 snow,
             );
             c.ball(32.0, 39.0, 23.0, 19.0, rock);
@@ -3833,7 +3856,12 @@ fn monster(name: &str, face: bool) -> Canvas {
             }
             c.ball(34.0, 44.0, 27.0, 14.0, shell);
             c.ellipse(34.0, 50.0, 22.0, 5.0, shade(shell, -25));
-            for (x, top, r) in [(18.0, 10.0, 8.0), (32.0, 2.0, 9.0), (46.0, 8.0, 8.0), (56.0, 18.0, 6.0)] {
+            for (x, top, r) in [
+                (18.0, 10.0, 8.0),
+                (32.0, 2.0, 9.0),
+                (46.0, 8.0, 8.0),
+                (56.0, 18.0, 6.0),
+            ] {
                 c.ball(x, top + 6.0, r, r, leaf);
             }
             c.ball(8.0, 40.0, 9.0, 8.0, skin);
@@ -3849,28 +3877,61 @@ fn monster(name: &str, face: bool) -> Canvas {
             let wing = rgb(48, 64, 144);
             let bolt = rgb(248, 248, 168);
             c.poly(
-                &[(34.0, 28.0), (62.0, 0.0), (58.0, 14.0), (64.0, 16.0), (56.0, 26.0), (62.0, 30.0), (40.0, 40.0)],
+                &[
+                    (34.0, 28.0),
+                    (62.0, 0.0),
+                    (58.0, 14.0),
+                    (64.0, 16.0),
+                    (56.0, 26.0),
+                    (62.0, 30.0),
+                    (40.0, 40.0),
+                ],
                 shade(wing, -20),
             );
             c.poly(
-                &[(36.0, 46.0), (54.0, 63.0), (44.0, 56.0), (36.0, 63.0), (30.0, 50.0)],
+                &[
+                    (36.0, 46.0),
+                    (54.0, 63.0),
+                    (44.0, 56.0),
+                    (36.0, 63.0),
+                    (30.0, 50.0),
+                ],
                 wing,
             );
             c.ball(32.0, 38.0, 13.0, 16.0, body);
             c.ellipse(30.0, 42.0, 6.0, 9.0, bolt);
             c.ball(24.0, 18.0, 10.0, 9.0, body);
             c.poly(
-                &[(28.0, 11.0), (22.0, 0.0), (28.0, 3.0), (34.0, 0.0), (32.0, 6.0), (38.0, 4.0), (32.0, 12.0)],
+                &[
+                    (28.0, 11.0),
+                    (22.0, 0.0),
+                    (28.0, 3.0),
+                    (34.0, 0.0),
+                    (32.0, 6.0),
+                    (38.0, 4.0),
+                    (32.0, 12.0),
+                ],
                 bolt,
             );
             c.poly(
-                &[(30.0, 32.0), (2.0, 14.0), (10.0, 28.0), (0.0, 32.0), (8.0, 38.0), (2.0, 44.0), (26.0, 46.0)],
+                &[
+                    (30.0, 32.0),
+                    (2.0, 14.0),
+                    (10.0, 28.0),
+                    (0.0, 32.0),
+                    (8.0, 38.0),
+                    (2.0, 44.0),
+                    (26.0, 46.0),
+                ],
                 wing,
             );
             c.poly(&[(12.0, 26.0), (22.0, 32.0), (10.0, 34.0)], body);
             if face {
                 eye(&mut c, 20.0, 17.0, 3.0);
-                c.poly(&[(15.0, 19.0), (5.0, 21.0), (15.0, 24.0)], rgb(232, 136, 48));
+                c.poly(
+                    &[(15.0, 19.0), (5.0, 21.0), (15.0, 24.0)],
+                    rgb(232, 136, 48),
+                );
             }
         }
         "Drakonarch" => {
@@ -3880,23 +3941,46 @@ fn monster(name: &str, face: bool) -> Canvas {
             let belly = rgb(240, 216, 120);
             let wing = rgb(120, 72, 176);
             c.poly(
-                &[(28.0, 26.0), (60.0, 0.0), (64.0, 18.0), (58.0, 20.0), (63.0, 32.0), (44.0, 40.0)],
+                &[
+                    (28.0, 26.0),
+                    (60.0, 0.0),
+                    (64.0, 18.0),
+                    (58.0, 20.0),
+                    (63.0, 32.0),
+                    (44.0, 40.0),
+                ],
                 shade(wing, -30),
             );
-            c.poly(&[(40.0, 46.0), (62.0, 44.0), (62.0, 54.0), (40.0, 56.0)], scale);
-            c.poly(&[(58.0, 38.0), (64.0, 40.0), (63.0, 50.0)], rgb(232, 120, 72));
+            c.poly(
+                &[(40.0, 46.0), (62.0, 44.0), (62.0, 54.0), (40.0, 56.0)],
+                scale,
+            );
+            c.poly(
+                &[(58.0, 38.0), (64.0, 40.0), (63.0, 50.0)],
+                rgb(232, 120, 72),
+            );
             c.ball(22.0, 58.0, 6.0, 5.0, shade(scale, -30));
             c.ball(42.0, 58.0, 6.0, 5.0, shade(scale, -30));
             c.ball(32.0, 42.0, 17.0, 16.0, scale);
             c.ellipse(29.0, 46.0, 9.0, 11.0, belly);
-            c.poly(&[(16.0, 34.0), (12.0, 18.0), (24.0, 16.0), (30.0, 32.0)], scale);
+            c.poly(
+                &[(16.0, 34.0), (12.0, 18.0), (24.0, 16.0), (30.0, 32.0)],
+                scale,
+            );
             c.ball(17.0, 14.0, 11.0, 8.0, scale);
             c.ball(7.0, 17.0, 6.0, 4.0, scale);
             for (bx, tx, ty) in [(12.0, 10.0, 0.0), (18.0, 20.0, 0.0), (24.0, 32.0, 2.0)] {
                 c.poly(&[(bx - 3.0, 9.0), (tx, ty), (bx + 3.0, 9.0)], belly);
             }
             c.poly(
-                &[(34.0, 32.0), (56.0, 8.0), (58.0, 22.0), (52.0, 24.0), (55.0, 36.0), (40.0, 42.0)],
+                &[
+                    (34.0, 32.0),
+                    (56.0, 8.0),
+                    (58.0, 22.0),
+                    (52.0, 24.0),
+                    (55.0, 36.0),
+                    (40.0, 42.0),
+                ],
                 wing,
             );
             if face {
@@ -3915,9 +3999,19 @@ fn monster(name: &str, face: bool) -> Canvas {
             c.poly(&[(34.0, 30.0), (64.0, 4.0), (58.0, 40.0)], wing);
             c.poly(&[(28.0, 26.0), (20.0, 2.0), (36.0, 22.0)], shade(wing, -20));
             c.poly(&[(36.0, 26.0), (44.0, 2.0), (28.0, 22.0)], shade(wing, -20));
-            c.poly(&[(26.0, 48.0), (32.0, 63.0), (38.0, 48.0)], shade(body, -30));
+            c.poly(
+                &[(26.0, 48.0), (32.0, 63.0), (38.0, 48.0)],
+                shade(body, -30),
+            );
             c.ball(32.0, 34.0, 18.0, 18.0, body);
-            for (x, y) in [(8.0, 46.0), (16.0, 56.0), (32.0, 60.0), (48.0, 56.0), (56.0, 46.0), (32.0, 8.0)] {
+            for (x, y) in [
+                (8.0, 46.0),
+                (16.0, 56.0),
+                (32.0, 60.0),
+                (48.0, 56.0),
+                (56.0, 46.0),
+                (32.0, 8.0),
+            ] {
                 c.ball(x, y, 3.5, 3.5, gem);
             }
             if face {
@@ -3935,11 +4029,23 @@ fn monster(name: &str, face: bool) -> Canvas {
             let shadow = rgb(136, 176, 208);
             let ice = rgb(112, 192, 228);
             let steel = rgb(176, 184, 200);
-            for (x, h) in [(24.0, 16.0), (32.0, 22.0), (40.0, 26.0), (48.0, 20.0), (55.0, 14.0)] {
+            for (x, h) in [
+                (24.0, 16.0),
+                (32.0, 22.0),
+                (40.0, 26.0),
+                (48.0, 20.0),
+                (55.0, 14.0),
+            ] {
                 c.poly(&[(x - 5.0, 28.0), (x, 28.0 - h), (x + 5.0, 28.0)], ice);
-                c.poly(&[(x, 28.0), (x, 28.0 - h), (x + 5.0, 28.0)], shade(ice, -30));
+                c.poly(
+                    &[(x, 28.0), (x, 28.0 - h), (x + 5.0, 28.0)],
+                    shade(ice, -30),
+                );
             }
-            c.poly(&[(46.0, 44.0), (63.0, 36.0), (63.0, 54.0), (46.0, 56.0)], shadow);
+            c.poly(
+                &[(46.0, 44.0), (63.0, 36.0), (63.0, 54.0), (46.0, 56.0)],
+                shadow,
+            );
             c.ball(34.0, 42.0, 26.0, 17.0, fur);
             c.ball(15.0, 32.0, 14.0, 12.0, fur);
             c.ellipse(20.0, 58.0, 8.0, 3.0, shadow);
@@ -3959,10 +4065,27 @@ fn monster(name: &str, face: bool) -> Canvas {
             let light = rgb(96, 84, 128);
             let beak = rgb(232, 184, 72);
             c.poly(
-                &[(34.0, 28.0), (64.0, 8.0), (58.0, 22.0), (64.0, 28.0), (56.0, 36.0), (62.0, 42.0), (40.0, 50.0)],
+                &[
+                    (34.0, 28.0),
+                    (64.0, 8.0),
+                    (58.0, 22.0),
+                    (64.0, 28.0),
+                    (56.0, 36.0),
+                    (62.0, 42.0),
+                    (40.0, 50.0),
+                ],
                 shade(feather, -20),
             );
-            c.poly(&[(32.0, 50.0), (52.0, 63.0), (40.0, 60.0), (30.0, 63.0), (24.0, 56.0)], feather);
+            c.poly(
+                &[
+                    (32.0, 50.0),
+                    (52.0, 63.0),
+                    (40.0, 60.0),
+                    (30.0, 63.0),
+                    (24.0, 56.0),
+                ],
+                feather,
+            );
             c.ball(32.0, 40.0, 15.0, 16.0, feather);
             c.ellipse(28.0, 44.0, 7.0, 9.0, light);
             c.ball(24.0, 20.0, 11.0, 10.0, feather);
@@ -3985,8 +4108,14 @@ fn monster(name: &str, face: bool) -> Canvas {
             let body = rgb(112, 152, 56);
             let blade = rgb(220, 228, 240);
             let stripe = rgb(56, 64, 88);
-            c.poly(&[(30.0, 26.0), (50.0, 0.0), (54.0, 6.0), (36.0, 30.0)], blade);
-            c.poly(&[(36.0, 28.0), (62.0, 10.0), (63.0, 16.0), (40.0, 32.0)], shade(blade, -30));
+            c.poly(
+                &[(30.0, 26.0), (50.0, 0.0), (54.0, 6.0), (36.0, 30.0)],
+                blade,
+            );
+            c.poly(
+                &[(36.0, 28.0), (62.0, 10.0), (63.0, 16.0), (40.0, 32.0)],
+                shade(blade, -30),
+            );
             c.poly(&[(52.0, 48.0), (63.0, 56.0), (50.0, 54.0)], stripe);
             c.ball(42.0, 44.0, 14.0, 10.0, shell);
             for x in [38, 44, 50] {
@@ -3999,8 +4128,14 @@ fn monster(name: &str, face: bool) -> Canvas {
             c.ball(14.0, 28.0, 9.0, 8.0, body);
             c.poly(&[(12.0, 21.0), (6.0, 10.0), (14.0, 20.0)], body);
             c.poly(&[(18.0, 21.0), (20.0, 8.0), (21.0, 21.0)], body);
-            c.poly(&[(6.0, 44.0), (0.0, 20.0), (4.0, 19.0), (10.0, 42.0)], blade);
-            c.poly(&[(20.0, 46.0), (14.0, 22.0), (18.0, 21.0), (24.0, 44.0)], blade);
+            c.poly(
+                &[(6.0, 44.0), (0.0, 20.0), (4.0, 19.0), (10.0, 42.0)],
+                blade,
+            );
+            c.poly(
+                &[(20.0, 46.0), (14.0, 22.0), (18.0, 21.0), (24.0, 44.0)],
+                blade,
+            );
             if face {
                 eye(&mut c, 10.0, 27.0, 2.5);
                 eye(&mut c, 17.0, 27.0, 2.5);
@@ -4013,10 +4148,16 @@ fn monster(name: &str, face: bool) -> Canvas {
             let kelp = rgb(48, 104, 72);
             let belly = rgb(152, 192, 224);
             let glow = rgb(120, 232, 216);
-            c.poly(&[(46.0, 36.0), (64.0, 20.0), (62.0, 46.0), (48.0, 50.0)], shade(fur, -20));
+            c.poly(
+                &[(46.0, 36.0), (64.0, 20.0), (62.0, 46.0), (48.0, 50.0)],
+                shade(fur, -20),
+            );
             c.rect(16, 46, 6, 13, shade(fur, -25));
             c.rect(42, 46, 6, 13, shade(fur, -25));
-            c.poly(&[(28.0, 32.0), (40.0, 8.0), (46.0, 32.0)], rgb(96, 160, 216));
+            c.poly(
+                &[(28.0, 32.0), (40.0, 8.0), (46.0, 32.0)],
+                rgb(96, 160, 216),
+            );
             c.ball(34.0, 40.0, 20.0, 12.0, fur);
             c.ellipse(32.0, 47.0, 11.0, 4.0, belly);
             for (x, y) in [(36.0, 36.0), (44.0, 40.0), (28.0, 38.0)] {
@@ -4292,15 +4433,103 @@ fn region_map(root: &Path) {
 
 /// The background art shares one 256-colour palette, of which the game keeps the top three
 /// banks for text (see game/src/gfx.rs), so the images may use 208 colours between them.
+/// The background images, which share one 256-colour palette in the game.
+const BACKGROUNDS: [&str; 12] = [
+    "tileset",
+    "ui",
+    "battle_bg",
+    "battle_bg_mountain",
+    "battle_bg_snow",
+    "battle_bg_beach",
+    "battle_bg_marsh",
+    "battle_bg_desert",
+    "battle_bg_canyon",
+    "battle_bg_dusk",
+    "battle_bg_indoor",
+    "region_map",
+];
+
+/// Merges colours across the background images until they fit the palette (fewer than 208;
+/// the top banks are the text's). Each step folds the colour that costs least to lose (its
+/// pixel count times its distance from the nearest other colour) into that nearest colour.
+/// The UI's colours are kept exactly. This lets the art use any colours it likes.
+fn reduce_background_colours(root: &Path) {
+    use std::collections::HashMap;
+    let mut images: Vec<(PathBuf, RgbaImage)> = BACKGROUNDS
+        .iter()
+        .map(|name| {
+            let path = root.join(format!("assets/{name}.png"));
+            let img = image::open(&path).unwrap().to_rgba8();
+            (path, img)
+        })
+        .collect();
+    let mut counts: HashMap<C, u64> = HashMap::new();
+    for (_, img) in &images {
+        for p in img.pixels().filter(|p| p.0[3] == 255) {
+            *counts.entry(p.0).or_default() += 1;
+        }
+    }
+    let pinned: std::collections::HashSet<C> = images[1]
+        .1
+        .pixels()
+        .filter(|p| p.0[3] == 255)
+        .map(|p| p.0)
+        .collect();
+    let before = counts.len();
+    let dist = |a: C, b: C| -> u64 {
+        let d = |i: usize| (a[i] as i64 - b[i] as i64).pow(2) as u64;
+        2 * d(0) + 4 * d(1) + 3 * d(2)
+    };
+    let mut colours: Vec<C> = counts.keys().copied().collect();
+    let mut into: HashMap<C, C> = HashMap::new();
+    while colours.len() > 207 {
+        let mut best: Option<(u64, usize, usize)> = None;
+        for (i, &a) in colours.iter().enumerate() {
+            if pinned.contains(&a) {
+                continue;
+            }
+            let (j, d) = colours
+                .iter()
+                .enumerate()
+                .filter(|&(j, _)| j != i)
+                .map(|(j, &b)| (j, dist(a, b)))
+                .min_by_key(|&(_, d)| d)
+                .unwrap();
+            let cost = counts[&a] * d;
+            if best.is_none_or(|(c, ..)| cost < c) {
+                best = Some((cost, i, j));
+            }
+        }
+        let (_, i, j) = best.expect("only pinned colours are left");
+        let (a, b) = (colours[i], colours[j]);
+        *counts.get_mut(&b).unwrap() += counts[&a];
+        into.insert(a, b);
+        colours.swap_remove(i);
+    }
+    if into.is_empty() {
+        return;
+    }
+    let resolve = |mut c: C| {
+        while let Some(&n) = into.get(&c) {
+            c = n;
+        }
+        c
+    };
+    for (path, img) in &mut images {
+        for p in img.pixels_mut().filter(|p| p.0[3] == 255) {
+            p.0 = resolve(p.0);
+        }
+        img.save(&*path).unwrap();
+    }
+    println!(
+        "background art: merged {before} colours into {}",
+        colours.len()
+    );
+}
+
 fn check_background_colours(root: &Path) {
     let mut all = std::collections::HashSet::new();
-    for name in [
-        "tileset",
-        "ui",
-        "battle_bg",
-        "battle_bg_mountain",
-        "region_map",
-    ] {
+    for name in BACKGROUNDS {
         let img = image::open(root.join(format!("assets/{name}.png")))
             .unwrap()
             .to_rgba8();
@@ -4309,7 +4538,10 @@ fn check_background_colours(root: &Path) {
     println!("background art: {} colours (at most 208)", all.len());
     // Video memory holds 512 256-colour tiles, shared by the backdrop, the overworld map, the
     // UI and the text, so a battle backdrop must repeat itself.
-    for name in ["battle_bg", "battle_bg_mountain", "region_map"] {
+    for name in BACKGROUNDS
+        .iter()
+        .filter(|n| n.starts_with("battle_bg") || **n == "region_map")
+    {
         let img = image::open(root.join(format!("assets/{name}.png")))
             .unwrap()
             .to_rgba8();
@@ -4346,7 +4578,9 @@ fn main() {
     ui(&root);
     battle_bg(&root);
     battle_bg_mountain(&root);
+    backdrops::all(&root);
     region_map(&root);
+    reduce_background_colours(&root);
     check_background_colours(&root);
     characters(&root);
     monsters(&root);

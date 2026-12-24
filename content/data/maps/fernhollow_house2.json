@@ -1,0 +1,37 @@
+{
+  "name": "Mossy Cottage",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "fernhollow",
+  "layout": [
+    "īīĭīīĭīīīīī",
+    "ĬĬĬĬĬĬĬĬĬĬĬ",
+    "ķķŀľľŁķķķĻķ",
+    "ķķķķķķķķķļķ",
+    "ķńķķķķĿķķķķ",
+    "ķķķķķķķķķķķ",
+    "ķĽķķķķķķķķķ",
+    "ķķķķķŅķķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 2,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I found a mushroom as big as my head behind the gym!"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "fernhollow",
+      "to_x": 19,
+      "to_y": 16
+    }
+  ]
+}

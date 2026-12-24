@@ -1,0 +1,37 @@
+{
+  "name": "Skyreach House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "skyreach",
+  "layout": [
+    "ĮĮİĮĮĮĮİĮĮĮ",
+    "įįįįįįįįįįį",
+    "ĹŉĹŋĹĹŉĹĹņĹ",
+    "ĹĹĹĹĹĹĹĹĹŇĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹŊĹĹĹĹĹĹĹĹĹ",
+    "ĹĹĹĹĹĹňŊĹĹĹ",
+    "ĹĹĹĹĹŏĹĹĹĹĹ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 7,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Kestrel reads the wind like you or I read a book."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "skyreach",
+      "to_x": 19,
+      "to_y": 22
+    }
+  ]
+}

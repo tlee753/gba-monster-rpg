@@ -1,54 +1,42 @@
 {
   "name": "Crestholm",
   "border": "K",
-  "backdrop": "mountain",
+  "backdrop": "canyon",
+  "respawn": "crestholm_center",
   "layout": [
-    "KKKKKKKKKKKKKKKKKKKKKKKK",
-    "KKKKrrrrrrrrrrrrrrrrKKKK",
-    "KKKKrrrrrrrrrrrrrrrrKKKK",
-    "KrrrrrrrrrrrrrrrrrrrrrrK",
-    "Kr^^^^^rrrrrrrrvvvvvrrrK",
-    "Kr#####rrrrrrrr#####rrrK",
-    "Kr##D##rrrrrrrr##D##rrrK",
-    "KrrrrrPrrrrrrrrrrrrrrrrK",
-    "Krrr=rrrrrrrrrrrr=rrrrrK",
-    "===================rrrrK",
-    "===================rrrrK",
-    "Krrgggggggr==rrrrrrrrrrK",
-    "Krr#######r==rrr^^^^^rrK",
-    "Krr###O###r==rrr#####rrK",
-    "Krrrrr=======rrr##D##rrK",
-    "Krrrrrrrrrz==rrrrrrrrrrK",
-    "Krrrrrrrrrr==zrrrrrkkkrK",
-    "KKKKKKKKKKK==KKKKKKKKKKK"
+    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKkKrKKKrKrrKKKrrKkKrKrrKKKKKKKK",
+    "KKkrrrrrrrrĠrĠr==rKKrrKrKrrrrKKK",
+    "KKrĠrrrrrrrrrrr==rĠrrrrrkrrrrrKK",
+    "KKrrrrrrrrrrrrr==KrrrrrrrĠrrrKKK",
+    "KKKrrrrrrrrrrrr==rĠrrrĠrrrrrkrKK",
+    "KKKréééérrrrrrr==rrkrrrrrrkrrrKK",
+    "KKKréééérvvvvrr==rrrrrrrrrrrKKKK",
+    "KKKrêêêêrvvõvĠğ==rğrkrrkrrrrrkKK",
+    "KKKrëììërëììërr==rrrrrĠKkrrkKKKK",
+    "KKKzëëíëkëëíëkr==rrĠrkrğrrKğkKKK",
+    "=================rrrkrrğrrrrKKKK",
+    "=================ğrrrrrrKrğrrKKK",
+    "KKKréééérróóóóó==rrgggggggrrrKKK",
+    "KKKrêêêêrróóôóó==rrgggögggrrrKKK",
+    "KKKrëììëĠrëìëìë==rkëìëìëìërrkkKK",
+    "KKrKëëíëkkëìíìë==ğkëìëíëìëkrrKKK",
+    "KKK==========================KKK",
+    "KKr==========================KKK",
+    "KKKKğrkkrrrrrrr==rrrrrzrrrrrrrKK",
+    "KKrrĠrrrrrrĠrrğ==rrğrrrrrrrrrKKK",
+    "KKKrĠkrrrrKKrrK==KrrKrrKrrkğğrKK",
+    "KKKrrKrKrrrKKrr==rKkKKKrrKrKKKKK",
+    "KKKKKKKKKKKKKKK==KKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKK==KKKKKKKKKKKKKKK"
   ],
   "npcs": [
     {
-      "character": "nurse",
-      "x": 4,
-      "y": 7,
-      "facing": "down",
-      "kind": "healer"
-    },
-    {
-      "character": "clerk",
-      "x": 17,
-      "y": 7,
-      "facing": "down",
-      "kind": "shop",
-      "items": [
-        "Super Potion",
-        "Hyper Potion",
-        "Remedy",
-        "Great Orb",
-        "Ultra Orb"
-      ]
-    },
-    {
       "character": "guard",
-      "x": 13,
-      "y": 2,
-      "facing": "down",
+      "x": 17,
+      "y": 9,
+      "facing": "left",
       "kind": "talk",
       "lines": [
         "Champion's Climb lies west.",
@@ -57,28 +45,39 @@
     },
     {
       "character": "villager",
-      "x": 19,
-      "y": 11,
-      "facing": "down",
+      "x": 26,
+      "y": 20,
+      "facing": "up",
       "kind": "talk",
       "lines": [
         "The League has four Elites and a Champion.",
         "Once you go in, there's no stopping until you win or fall."
       ]
+    },
+    {
+      "character": "worker",
+      "lines": [
+        "Champion's Climb is west of here.",
+        "Only the strongest make it to Crownhaven."
+      ],
+      "facing": "up",
+      "kind": "talk",
+      "x": 12,
+      "y": 20
     }
   ],
   "signs": [
     {
-      "x": 13,
-      "y": 16,
+      "x": 3,
+      "y": 11,
       "lines": [
         "CRESTHOLM",
         "The city of dragons."
       ]
     },
     {
-      "x": 10,
-      "y": 15,
+      "x": 22,
+      "y": 20,
       "lines": [
         "CRESTHOLM GYM",
         "Leader: Sable, the dragon's crest."
@@ -87,39 +86,67 @@
   ],
   "warps": [
     {
-      "x": 6,
-      "y": 13,
-      "to": "crestholm_gym",
-      "to_x": 5,
-      "to_y": 10
+      "x": 15,
+      "y": 25,
+      "to": "dragons_spine",
+      "to_x": 13,
+      "to_y": 1
     },
     {
-      "x": 11,
-      "y": 17,
+      "x": 16,
+      "y": 25,
       "to": "dragons_spine",
-      "to_x": 9,
+      "to_x": 14,
       "to_y": 1
+    },
+    {
+      "x": 0,
+      "y": 12,
+      "to": "victory_road",
+      "to_x": 50,
+      "to_y": 16
+    },
+    {
+      "x": 0,
+      "y": 13,
+      "to": "victory_road",
+      "to_x": 50,
+      "to_y": 17
+    },
+    {
+      "x": 22,
+      "y": 17,
+      "to": "crestholm_gym",
+      "to_x": 7,
+      "to_y": 15
     },
     {
       "x": 12,
       "y": 17,
-      "to": "dragons_spine",
-      "to_x": 10,
-      "to_y": 1
+      "to": "crestholm_center",
+      "to_x": 6,
+      "to_y": 7
     },
     {
-      "x": 0,
-      "y": 9,
-      "to": "victory_road",
-      "to_x": 38,
-      "to_y": 13
+      "x": 11,
+      "y": 11,
+      "to": "crestholm_shop",
+      "to_x": 5,
+      "to_y": 6
     },
     {
-      "x": 0,
-      "y": 10,
-      "to": "victory_road",
-      "to_x": 38,
-      "to_y": 14
+      "x": 6,
+      "y": 17,
+      "to": "crestholm_house1",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "to": "crestholm_house2",
+      "to_x": 5,
+      "to_y": 6
     }
   ]
 }

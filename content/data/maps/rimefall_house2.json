@@ -1,0 +1,37 @@
+{
+  "name": "Rimefall House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "rimefall",
+  "layout": [
+    "īīĭīīīīĭī",
+    "ĬĬĬĬĬĬĬĬĬ",
+    "ķłŀľŁľķĻķ",
+    "ķķķķķķķļķ",
+    "ķńķķķķķķķ",
+    "ķĽķķķķĿķķ",
+    "ķķķķķķķķķ",
+    "ķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 2,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I built a snowman, and a Shiverling sat on its head!"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 4,
+      "y": 7,
+      "to": "rimefall",
+      "to_x": 7,
+      "to_y": 18
+    }
+  ]
+}

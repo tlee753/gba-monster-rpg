@@ -1,0 +1,38 @@
+{
+  "name": "Wren's House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "ashbrook",
+  "layout": [
+    "īīīīīĭīĭīī",
+    "ĬĬĬĬĬĬĬĬĬĬ",
+    "ķķŁľľŀķķĻķ",
+    "ķķķķķķķĿļķ",
+    "ķķķķķķķķķķ",
+    "ķķķķķķķķķķ",
+    "ķķĽķĿķķķķķ",
+    "ķķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 3,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Wren left for Mossy Trail in a hurry.",
+        "Always racing someone, that's Wren!"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "ashbrook",
+      "to_x": 5,
+      "to_y": 17
+    }
+  ]
+}

@@ -24,12 +24,32 @@ include_background_gfx!(mod bg,
     ui => 256 deduplicate "../assets/ui.png",
     battle_bg => 256 deduplicate "../assets/battle_bg.png",
     battle_bg_mountain => 256 deduplicate "../assets/battle_bg_mountain.png",
+    battle_bg_snow => 256 deduplicate "../assets/battle_bg_snow.png",
+    battle_bg_beach => 256 deduplicate "../assets/battle_bg_beach.png",
+    battle_bg_marsh => 256 deduplicate "../assets/battle_bg_marsh.png",
+    battle_bg_desert => 256 deduplicate "../assets/battle_bg_desert.png",
+    battle_bg_canyon => 256 deduplicate "../assets/battle_bg_canyon.png",
+    battle_bg_dusk => 256 deduplicate "../assets/battle_bg_dusk.png",
+    battle_bg_indoor => 256 deduplicate "../assets/battle_bg_indoor.png",
     region_map => 256 deduplicate "../assets/region_map.png",
 );
-pub use bg::{
-    battle_bg as BATTLE_BG, battle_bg_mountain as BATTLE_BG_MOUNTAIN, region_map as REGION_MAP,
-    tileset as TILESET, ui as UI,
-};
+pub use bg::{region_map as REGION_MAP, tileset as TILESET, ui as UI};
+
+/// The battle backdrop for a map's scenery.
+pub fn backdrop(b: engine::world::Backdrop) -> &'static agb::display::tile_data::TileData {
+    use engine::world::Backdrop;
+    match b {
+        Backdrop::Grass => &bg::battle_bg,
+        Backdrop::Mountain => &bg::battle_bg_mountain,
+        Backdrop::Snow => &bg::battle_bg_snow,
+        Backdrop::Beach => &bg::battle_bg_beach,
+        Backdrop::Marsh => &bg::battle_bg_marsh,
+        Backdrop::Desert => &bg::battle_bg_desert,
+        Backdrop::Canyon => &bg::battle_bg_canyon,
+        Backdrop::Dusk => &bg::battle_bg_dusk,
+        Backdrop::Indoor => &bg::battle_bg_indoor,
+    }
+}
 
 include!(concat!(env!("OUT_DIR"), "/sprites.rs"));
 

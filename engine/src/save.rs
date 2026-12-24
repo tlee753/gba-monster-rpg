@@ -13,8 +13,13 @@ const MAGIC: &[u8; 4] = b"MRPG";
 /// Version 2 added nicknames, version 3 the player record, version 4 the storage boxes and
 /// version 5 the maps visited. Version 6 renumbered the species (each evolution now follows
 /// the species it evolves from) and reshaped the routes, so older saves no longer load and
-/// the game starts anew.
-const VERSION: u8 = 6;
+/// the game starts anew. Version 7 has room for 256 maps visited (version 6 had 64); a
+/// version 6 save still loads, but the maps were redrawn, so its position is [`UNPLACED`].
+const VERSION: u8 = 7;
+
+/// `SaveData::x` and `y` of a save from before the maps were redrawn: the game puts the
+/// player at the map's respawn spot instead.
+pub const UNPLACED: i32 = -1;
 
 /// The player's own details, for the player card and the dex.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -139,7 +144,7 @@ impl SaveData {
             return Err(LoadError::NotASave);
         }
         let version = bytes[4];
-        if version != VERSION {
+        if version != VERSION && version != 6 {
             return Err(LoadError::WrongVersion);
         }
         let mut r = Reader { bytes, pos: 5 };
@@ -181,12 +186,18 @@ impl SaveData {
             badges: r.u8()?,
             ..Player::default()
         };
+        // Version 6 kept 64 maps visited.
+        let visited_words = if version == 6 {
+            2
+        } else {
+            player.visited.0.len()
+        };
         for word in player
             .seen
             .0
             .iter_mut()
             .chain(&mut player.caught.0)
-            .chain(&mut player.visited.0)
+            .chain(player.visited.0.iter_mut().take(visited_words))
         {
             *word = r.u32()?;
         }
@@ -212,6 +223,11 @@ impl SaveData {
         if checksum != expected {
             return Err(LoadError::Corrupt);
         }
+        let (x, y) = if version == 6 {
+            (UNPLACED, UNPLACED)
+        } else {
+            (x, y)
+        };
         Ok(Self {
             map,
             x,

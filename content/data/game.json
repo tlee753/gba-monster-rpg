@@ -1,45 +1,251 @@
 {
-  "start_map": "ashbrook",
-  "start_x": 9,
-  "start_y": 9,
+  "start_map": "ashbrook_home",
+  "start_x": 1,
+  "start_y": 4,
   "start_facing": "down",
-  "starters": ["Cindrake", "Puddlit", "Mossback"],
+  "starters": [
+    "Cindrake",
+    "Puddlit",
+    "Mossback"
+  ],
   "starter_level": 6,
-  "starting_bag": [["Potion", 3], ["Capture Orb", 5], ["Dev Orb", 99], ["Dev Candy", 99]],
-  "badges": ["Stone Badge", "Tide Badge", "Bloom Badge", "Spark Badge",
-             "Frost Badge", "Shade Badge", "Gale Badge", "Crest Badge"],
+  "starting_bag": [
+    [
+      "Potion",
+      3
+    ],
+    [
+      "Capture Orb",
+      5
+    ],
+    [
+      "Dev Orb",
+      99
+    ],
+    [
+      "Dev Candy",
+      99
+    ]
+  ],
+  "badges": [
+    "Stone Badge",
+    "Tide Badge",
+    "Bloom Badge",
+    "Spark Badge",
+    "Frost Badge",
+    "Shade Badge",
+    "Gale Badge",
+    "Crest Badge"
+  ],
   "maps": [
-    "ashbrook", "mossy_trail", "pinecrest", "pinecrest_gym", "summit_pass", "cascade_path",
-    "tidewater", "tidewater_gym", "bloom_road", "fernhollow", "fernhollow_gym", "static_moor",
-    "voltport", "voltport_gym", "frostline_trail", "rimefall", "rimefall_gym", "duskwood",
-    "gloamvale", "gloamvale_gym", "windward_cliffs", "skyreach", "skyreach_gym",
-    "dragons_spine", "crestholm", "crestholm_gym", "victory_road", "league", "league_brigid",
-    "league_corvin", "league_seraphine", "league_torvald", "league_champion",
-    "league_trophies"
+    "ashbrook",
+    "mossy_trail",
+    "pinecrest",
+    "pinecrest_gym",
+    "summit_pass",
+    "cascade_path",
+    "tidewater",
+    "tidewater_gym",
+    "bloom_road",
+    "fernhollow",
+    "fernhollow_gym",
+    "static_moor",
+    "voltport",
+    "voltport_gym",
+    "frostline_trail",
+    "rimefall",
+    "rimefall_gym",
+    "duskwood",
+    "gloamvale",
+    "gloamvale_gym",
+    "windward_cliffs",
+    "skyreach",
+    "skyreach_gym",
+    "dragons_spine",
+    "crestholm",
+    "crestholm_gym",
+    "victory_road",
+    "league",
+    "league_brigid",
+    "league_corvin",
+    "league_seraphine",
+    "league_torvald",
+    "league_champion",
+    "league_trophies",
+    "ashbrook_center",
+    "ashbrook_home",
+    "ashbrook_wren",
+    "ashbrook_house",
+    "pinecrest_center",
+    "pinecrest_shop",
+    "pinecrest_house1",
+    "pinecrest_house2",
+    "tidewater_center",
+    "tidewater_shop",
+    "tidewater_house1",
+    "tidewater_house2",
+    "fernhollow_center",
+    "fernhollow_shop",
+    "fernhollow_house1",
+    "fernhollow_house2",
+    "voltport_center",
+    "voltport_shop",
+    "voltport_house1",
+    "voltport_house2",
+    "rimefall_center",
+    "rimefall_shop",
+    "rimefall_house1",
+    "rimefall_house2",
+    "gloamvale_center",
+    "gloamvale_shop",
+    "gloamvale_house1",
+    "gloamvale_house2",
+    "skyreach_center",
+    "skyreach_shop",
+    "skyreach_house1",
+    "skyreach_house2",
+    "crestholm_center",
+    "crestholm_shop",
+    "crestholm_house1",
+    "crestholm_house2",
+    "league_center",
+    "league_shop",
+    "league_house1",
+    "league_house2"
   ],
   "region_map": [
-    { "map": "ashbrook", "x": 3, "y": 14, "biome": "grass", "town": true },
-    { "map": "mossy_trail", "x": 3, "y": 11, "biome": "grass" },
-    { "map": "pinecrest", "x": 3, "y": 8, "biome": "mountain", "town": true },
-    { "map": "summit_pass", "x": 3, "y": 5, "biome": "mountain" },
-    { "map": "cascade_path", "x": 3, "y": 2, "biome": "beach" },
-    { "map": "tidewater", "x": 8, "y": 2, "biome": "beach", "town": true },
-    { "map": "bloom_road", "x": 8, "y": 5, "biome": "grass" },
-    { "map": "fernhollow", "x": 8, "y": 8, "biome": "grass", "town": true },
-    { "map": "static_moor", "x": 8, "y": 11, "biome": "marsh" },
-    { "map": "voltport", "x": 8, "y": 14, "biome": "grass", "town": true },
-    { "map": "frostline_trail", "x": 13, "y": 14, "biome": "snow" },
-    { "map": "rimefall", "x": 18, "y": 14, "biome": "snow", "town": true },
-    { "map": "duskwood", "x": 18, "y": 11, "biome": "forest" },
-    { "map": "gloamvale", "x": 18, "y": 8, "biome": "forest", "town": true },
-    { "map": "windward_cliffs", "x": 22, "y": 8, "biome": "desert" },
-    { "map": "skyreach", "x": 26, "y": 8, "biome": "desert", "town": true },
-    { "map": "dragons_spine", "x": 26, "y": 5, "biome": "red" },
-    { "map": "crestholm", "x": 26, "y": 2, "biome": "red", "town": true },
-    { "map": "victory_road", "x": 22, "y": 2, "biome": "mountain" },
-    { "map": "league", "x": 18, "y": 2, "biome": "mountain", "town": true }
+    {
+      "map": "ashbrook",
+      "x": 3,
+      "y": 14,
+      "biome": "grass",
+      "town": true
+    },
+    {
+      "map": "mossy_trail",
+      "x": 3,
+      "y": 11,
+      "biome": "grass"
+    },
+    {
+      "map": "pinecrest",
+      "x": 3,
+      "y": 8,
+      "biome": "mountain",
+      "town": true
+    },
+    {
+      "map": "summit_pass",
+      "x": 3,
+      "y": 5,
+      "biome": "mountain"
+    },
+    {
+      "map": "cascade_path",
+      "x": 3,
+      "y": 2,
+      "biome": "beach"
+    },
+    {
+      "map": "tidewater",
+      "x": 8,
+      "y": 2,
+      "biome": "beach",
+      "town": true
+    },
+    {
+      "map": "bloom_road",
+      "x": 8,
+      "y": 5,
+      "biome": "grass"
+    },
+    {
+      "map": "fernhollow",
+      "x": 8,
+      "y": 8,
+      "biome": "grass",
+      "town": true
+    },
+    {
+      "map": "static_moor",
+      "x": 8,
+      "y": 11,
+      "biome": "marsh"
+    },
+    {
+      "map": "voltport",
+      "x": 8,
+      "y": 14,
+      "biome": "grass",
+      "town": true
+    },
+    {
+      "map": "frostline_trail",
+      "x": 13,
+      "y": 14,
+      "biome": "snow"
+    },
+    {
+      "map": "rimefall",
+      "x": 18,
+      "y": 14,
+      "biome": "snow",
+      "town": true
+    },
+    {
+      "map": "duskwood",
+      "x": 18,
+      "y": 11,
+      "biome": "forest"
+    },
+    {
+      "map": "gloamvale",
+      "x": 18,
+      "y": 8,
+      "biome": "forest",
+      "town": true
+    },
+    {
+      "map": "windward_cliffs",
+      "x": 22,
+      "y": 8,
+      "biome": "desert"
+    },
+    {
+      "map": "skyreach",
+      "x": 26,
+      "y": 8,
+      "biome": "desert",
+      "town": true
+    },
+    {
+      "map": "dragons_spine",
+      "x": 26,
+      "y": 5,
+      "biome": "red"
+    },
+    {
+      "map": "crestholm",
+      "x": 26,
+      "y": 2,
+      "biome": "red",
+      "town": true
+    },
+    {
+      "map": "victory_road",
+      "x": 22,
+      "y": 2,
+      "biome": "mountain"
+    },
+    {
+      "map": "league",
+      "x": 18,
+      "y": 2,
+      "biome": "mountain",
+      "town": true
+    }
   ],
-  "heal_map": "ashbrook",
-  "heal_x": 9,
-  "heal_y": 9
+  "heal_map": "ashbrook_center",
+  "heal_x": 6,
+  "heal_y": 4
 }

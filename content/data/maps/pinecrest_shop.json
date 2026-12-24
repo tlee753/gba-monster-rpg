@@ -1,0 +1,44 @@
+{
+  "name": "Pinecrest Shop",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "pinecrest",
+  "layout": [
+    "ĮĮİĮĮĮĮĮĮĮĮ",
+    "įįįįįįįįįįį",
+    "ĸĸĸĸŔŔŔŔŔŔĸ",
+    "ĸŒĸŒĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸŔŔŔĸĸ",
+    "ĸŕĸĸĸĸĸĸĸŕĸ",
+    "ĸĸĸĸĸŘĸĸĸĸĸ"
+  ],
+  "npcs": [
+    {
+      "character": "clerk",
+      "x": 2,
+      "y": 3,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Potion",
+        "Super Potion",
+        "Remedy",
+        "Capture Orb",
+        "Great Orb"
+      ],
+      "lines": [
+        "Welcome to the Pinecrest Shop!"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "pinecrest",
+      "to_x": 7,
+      "to_y": 12
+    }
+  ]
+}

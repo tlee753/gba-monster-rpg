@@ -1,0 +1,37 @@
+{
+  "name": "Windmill House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "skyreach",
+  "layout": [
+    "ĮİĮĮĮİĮĮĮ",
+    "įįįįįįįįį",
+    "ĹņĹŋĹŉĹŉĹ",
+    "ĹŇŊĹĹĹĹĹĹ",
+    "ĹĹĹĹĹĹĹĹĹ",
+    "ĹĹĹĹĹĹĹňĹ",
+    "ĹōĹĹĹĹĹĹĹ",
+    "ĹĹĹĹŏĹĹĹĹ"
+  ],
+  "npcs": [
+    {
+      "character": "worker",
+      "x": 2,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The windmills grind grain for the whole clifftop."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 4,
+      "y": 7,
+      "to": "skyreach",
+      "to_x": 5,
+      "to_y": 12
+    }
+  ]
+}

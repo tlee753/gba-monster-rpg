@@ -526,7 +526,9 @@ fn start_menu(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, saves: &mu
                 world.unload(ctx);
                 let fly = region::show(ctx, state);
                 if let Some(map) = fly {
-                    (state.map, state.x, state.y) = MAPS[map as usize].respawn;
+                    // Outside the healer's building (or in front of the healer).
+                    state.map = map;
+                    (state.x, state.y) = MAPS[map as usize].arrival;
                     state.facing = Facing::Down;
                     *world = World::new(state.map);
                 }

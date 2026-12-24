@@ -1,26 +1,28 @@
 {
   "name": "Elite Seraphine's Hall",
-  "border": "T",
+  "border": "Ī",
+  "backdrop": "indoor",
   "respawn": "league",
   "layout": [
-    "TTTTTTTTTTTT",
-    "T====OO====T",
-    "T==========T",
-    "T=f======f=T",
-    "T==========T",
-    "T==========T",
-    "T=f======f=T",
-    "T==========T",
-    "T==========T",
-    "T=f======f=T",
-    "T==========T",
-    "TTTTTTTTTTTT"
+    "ĴĴĶĴĴĴĴĴĴĴĶĴĴ",
+    "ĵĵĵĵĵĵòĵĵĵĵĵĵ",
+    "ĺŞĺĺĺĺŢĺĺĺĺŞĺ",
+    "ĺĺţĺĺĺŢĺĺĺţĺĺ",
+    "ĺĺĺĺĺĺŢĺĺĺĺĺĺ",
+    "ĺĺĺĺĺĺŢĺĺĺĺĺĺ",
+    "ĺĺţĺĺĺŢĺĺĺţĺĺ",
+    "ĺĺĺĺĺĺŢĺĺĺĺĺĺ",
+    "ĺĺĺĺĺĺŢĺĺĺĺĺĺ",
+    "ĺĺţĺĺĺŢĺĺĺţĺĺ",
+    "ĺĺĺĺĺĺŢĺĺĺĺĺĺ",
+    "ĺŞĺĺĺĺŢĺĺĺĺŞĺ",
+    "ĺĺĺĺĺĺŢĺĺĺĺĺĺ"
   ],
   "npcs": [
     {
       "character": "seraphine",
-      "x": 5,
-      "y": 3,
+      "x": 6,
+      "y": 4,
       "facing": "down",
       "kind": "trainer",
       "name": "Elite Seraphine",
@@ -54,22 +56,11 @@
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 1,
-      "to": "league_torvald",
-      "to_x": 5,
-      "to_y": 10,
-      "after": "Elite Seraphine",
-      "locked": [
-        "The door won't open until Elite Seraphine is beaten."
-      ]
-    },
-    {
       "x": 6,
       "y": 1,
       "to": "league_torvald",
       "to_x": 6,
-      "to_y": 10,
+      "to_y": 11,
       "after": "Elite Seraphine",
       "locked": [
         "The door won't open until Elite Seraphine is beaten."

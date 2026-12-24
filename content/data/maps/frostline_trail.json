@@ -1,33 +1,41 @@
 {
   "name": "Frostline Trail",
-  "border": "N",
-  "backdrop": "mountain",
+  "border": "Y",
+  "backdrop": "snow",
   "respawn": "voltport",
   "layout": [
-    "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
-    "NNNNN****Y**********%%%%%%%%%****%%%%%%%%%*N",
-    "NNNNN***************%%%%%%%%%****%%%%%%%%Y*N",
-    "NNNNN**IIIIIIIIIIIII%%%%%%%%%****%%%%%%%%%*N",
-    "NNNNN**IIIIIIIIIIIII%%%%%%%%%****%%%%%%%%%*N",
-    "N******II******Y**II%%%%%%%%%****%%%%%%%%%*N",
-    "N******II*%%%%%%%*II***********************N",
-    "N*Y****II*%%%%%%%*II****NNN***********N****N",
-    "IIIIIIIII*%%%%%%%*II****NNN***IIIIIIIIIIIIII",
-    "IIIIIIII**%%%%%%%*II****NNN***IIIIIIIIIIIIII",
-    "N****j****%%%%%%%*II**********II***********N",
-    "N%%%%%****%%%%%%%*II**********II*%%Y%%%%%%*N",
-    "N%%%%%************IIIIIIIIIIIIII*%%%%%%%%%*N",
-    "N%%%%%****NNNNNN**IIIIIIIIIIIII**%%%%%%%%%*N",
-    "N%%%%%****NNNNNN*****%%%%%Y%%****%%%%%%%%%*N",
-    "N%%%%%****NNNNNN*****%%%%%%%%****%%%%%%%%%*N",
-    "N******************************************N",
-    "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YY***Y**IYYY*YYYYYY**Y*Y*I*Y**I*Y**YY**Y**Y**YY*****Y**YYY",
+    "YYY*************%%%%%%%********N*******YYY*************YYY",
+    "YY********I****%%%%%%%%%*****NNNI***%%YYYYI************YYY",
+    "YYY****I*******%%%%%%%%*****==============**************YY",
+    "YYY************%%%%%%%%*****==============*************YYY",
+    "YY************I*%%%%%%%%*I*I==%%%YYY%%%%==*******%%****YYY",
+    "YYY**Y************%%%%%%%***==%YYYYY****==NN****%%%%****YY",
+    "YY***YYY******I***%N%%%%%***==%YYYYY*Y**==%%%***%%%%***YYY",
+    "YYY****N**********NNN%%%****==%%%%%**YYY%%%%%%**%%%%%%**YY",
+    "YY*****N******I**NNNN*******==*****Y*%YY%%%%%**%%Y%%j%%YYY",
+    "==================*NNN*****I==****YY*%YY%%%%%=============",
+    "==================*N*N%%%%**==*N*YYY%%%Y%%%%%=============",
+    "YY*Y*****NN*****==*NNNNN%%%*==NNN%%%%*%%%%%%****%%%%%%*YYY",
+    "YYYY*****NN*****==*%NNNNN%%*==NNN%%YY**********I********YY",
+    "YYYYYY*********I==============NNN*%%Y******************YYY",
+    "YYYNN***********==============*N**Y***********I*********YY",
+    "YYNN****I*****%%%%%I*II***********YYY*********IYI%%%%Y*YYY",
+    "YYYNNN*******%%%%%%%***********NNNYYNNNN******YY%%%%%YYYYY",
+    "YY***********%%%%%%%****YY*****NNN*INNN******YYY%%%%%YYYYY",
+    "YYY***********%%%%%******YY****NNNYY**********Y*%%%%YYYYYY",
+    "YYY*NN**YY**************YYY*****NNYY*************%%%%*I*YY",
+    "YYYYNNY**YY***Y**I*YIYYIYYY*YYYYYYYYYY*Y**YY***Y***Y**YYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
   ],
   "npcs": [
     {
       "character": "hiker",
-      "x": 10,
-      "y": 4,
+      "x": 12,
+      "y": 11,
       "facing": "down",
       "kind": "trainer",
       "name": "Hiker Grum",
@@ -54,9 +62,9 @@
     },
     {
       "character": "neve",
-      "x": 20,
-      "y": 10,
-      "facing": "left",
+      "x": 23,
+      "y": 18,
+      "facing": "up",
       "kind": "trainer",
       "name": "Skier Ilse",
       "team": [
@@ -78,9 +86,9 @@
     },
     {
       "character": "mystic",
-      "x": 28,
-      "y": 11,
-      "facing": "down",
+      "x": 27,
+      "y": 5,
+      "facing": "right",
       "kind": "trainer",
       "name": "Mystic Vale",
       "team": [
@@ -106,9 +114,9 @@
     },
     {
       "character": "ace",
-      "x": 37,
-      "y": 10,
-      "facing": "up",
+      "x": 39,
+      "y": 9,
+      "facing": "right",
       "kind": "trainer",
       "name": "Ace Hale",
       "team": [
@@ -131,8 +139,8 @@
   ],
   "signs": [
     {
-      "x": 5,
-      "y": 10,
+      "x": 52,
+      "y": 11,
       "lines": [
         "FROSTLINE TRAIL",
         "EAST: RIMEFALL, above the snowline."
@@ -142,31 +150,31 @@
   "warps": [
     {
       "x": 0,
-      "y": 8,
+      "y": 12,
       "to": "voltport",
-      "to_x": 22,
-      "to_y": 8
+      "to_x": 30,
+      "to_y": 12
     },
     {
       "x": 0,
-      "y": 9,
+      "y": 13,
       "to": "voltport",
-      "to_x": 22,
-      "to_y": 9
+      "to_x": 30,
+      "to_y": 13
     },
     {
-      "x": 43,
-      "y": 8,
+      "x": 57,
+      "y": 12,
       "to": "rimefall",
       "to_x": 1,
-      "to_y": 8
+      "to_y": 12
     },
     {
-      "x": 43,
-      "y": 9,
+      "x": 57,
+      "y": 13,
       "to": "rimefall",
       "to_x": 1,
-      "to_y": 9
+      "to_y": 13
     }
   ],
   "encounters": {

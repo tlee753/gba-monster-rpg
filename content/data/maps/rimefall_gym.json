@@ -1,27 +1,32 @@
 {
   "name": "Rimefall Gym",
-  "border": "N",
-  "backdrop": "mountain",
+  "border": "Ī",
+  "backdrop": "indoor",
   "respawn": "rimefall",
   "layout": [
-    "NNNNNNNNNNNN",
-    "N**********N",
-    "N****II****N",
-    "N*Y**II**Y*N",
-    "N****II****N",
-    "N*Y**II**Y*N",
-    "N****II****N",
-    "N*Y**II**Y*N",
-    "N****II****N",
-    "N****II****N",
-    "N****II****N",
-    "NNNNNIINNNNN"
+    "īīĭīīīīīīīīīĭīī",
+    "ĬĬĬĬĬĬĬĬĬĬĬĬĬĬĬ",
+    "ķķķķķķķķķķķķķķķ",
+    "ķķ*IIIIIIIII*ķķ",
+    "Ŀķ*IIYIIIIIIēķĿ",
+    "ķķēēIIIIIIIĕ*ķķ",
+    "ķķ*IIĕIYYIIēĕķķ",
+    "Ŀķ*YIIIIYĕIĕYķĿ",
+    "ķķ*IIIIYIIII*ķķ",
+    "ķķ*ēIIIēYIII*ķķ",
+    "Ŀķ*IIIIIIIIĕYķĿ",
+    "ķķ*IYIIIēēII*ķķ",
+    "ķķēIIYēĕIIYY*ķķ",
+    "ĿķēIIIĕYYēĕI*ķĿ",
+    "ķķYIIIIIēĕIēYķķ",
+    "ķķķķķķķķķķķķķķķ",
+    "ķķķķķķķŅķķķķķķķ"
   ],
   "npcs": [
     {
       "character": "neve",
-      "x": 5,
-      "y": 2,
+      "x": 7,
+      "y": 3,
       "facing": "down",
       "kind": "trainer",
       "name": "Leader Neve",
@@ -51,9 +56,9 @@
     },
     {
       "character": "neve",
-      "x": 8,
-      "y": 6,
-      "facing": "left",
+      "x": 6,
+      "y": 11,
+      "facing": "up",
       "kind": "trainer",
       "name": "Skier Sol",
       "team": [
@@ -76,18 +81,11 @@
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 11,
+      "x": 7,
+      "y": 16,
       "to": "rimefall",
-      "to_x": 11,
-      "to_y": 14
-    },
-    {
-      "x": 6,
-      "y": 11,
-      "to": "rimefall",
-      "to_x": 11,
-      "to_y": 14
+      "to_x": 7,
+      "to_y": 12
     }
   ]
 }

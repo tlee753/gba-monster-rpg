@@ -1,0 +1,36 @@
+{
+  "name": "Crownhaven Manor",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "league",
+  "layout": [
+    "ĴĴĴĴĴĶĴĶĴĴĴ",
+    "ĵĵĵĵĵĵĵĵĵĵĵ",
+    "ķŀľľķķķŁķĻķ",
+    "ķķķķĿķķķĽļķ",
+    "ķķķķķķķķķķķ",
+    "ķķķŃķķķķķķķ",
+    "ķķķķķŅķķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "noble",
+      "x": 6,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Welcome to Crownhaven, city of champions."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 6,
+      "to": "league",
+      "to_x": 6,
+      "to_y": 14
+    }
+  ]
+}

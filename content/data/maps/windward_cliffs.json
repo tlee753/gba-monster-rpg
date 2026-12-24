@@ -1,34 +1,42 @@
 {
   "name": "Windward Cliffs",
   "border": "M",
-  "backdrop": "mountain",
+  "backdrop": "desert",
   "respawn": "gloamvale",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MxxxxxxxxsssssssMMMMMMssssssMMMMMMssssxxxxxM",
-    "MxxxxxxxxsssssCsMMMMMMssssssMMMMMMssssxxxxxM",
-    "MxxxxxxxxsssssssssssssssssssMMMMMMssssxxxxxM",
-    "Mxxxxxxxxs================ssssssssssssxxxxxM",
-    "Mxxxxxxxxs================ssssssssssssxxxxxM",
-    "Mxxxxxxxxs==ssssssssssss==sxxxxxxxxsssxxxxxM",
-    "Msssssssss==sxxxxxxxCxxs==sxxxxxxxxssssssssM",
-    "============sxxxxxxxxxxs==sxxxxxxxxs========",
-    "===========ssxxxxxxxxxxs==sxxxxxxxxs========",
-    "MssMsssssssssxxxxxxxxxxs==sxxxxxxxxs==sssqsM",
-    "Mxxxxxxxxssssxxxxxxxxxxs==sxxxxxxxxs==ssCssM",
-    "Mxxxxxxxxsssssssssssssss==ssssssssss==MMMMsM",
-    "MxxxxxCxxsssxxxxxxxxxxxs==============MMMMsM",
-    "Mxxxxxxxxsssxxxxxxxxxxxs=============sMMMMsM",
-    "MxxxxxxxxsssxxxxxxxxxxxssssssssssCssssMMMMsM",
-    "MssssssssssssssssssssssssssssssssssssssssssM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMsssMsssMMMsMMMMMMssMsMsssMssssMssMMssMssMssMMsssssMssMMM",
+    "MMMsssssssssssssxxxxxxxssssssssMsssssssCCCsssssssssssssMMM",
+    "MMsssssssssssssxxxxxxxxxsssssMMMssssxxCCCCsssssssssssssMMM",
+    "MMMssssssssssssxxxxxxxxsssss==============ssssssssssssssMM",
+    "MMMssssssssssssxxxxxxxxsssss==============sssssssssssssMMM",
+    "MMssssssssssssssxxxxxxxxssss==xxxCCCxxxx==sssssssxxssssMMM",
+    "MMMssCssssssssssssxxxxxxxsss==xCCCCCssss==MMssssxxxxssssMM",
+    "MMsssCCCssssssssssxMxxxxxsss==xCCCCCsCss==xxxsssxxxxsssMMM",
+    "MMMssssMssssssssssMMMxxxssss==xxxxxssCCCxxxxxxssxxxxxxssMM",
+    "MMsssssMsssssssssMMMMsssssss==sssssCsxCCxxxxxssxxCxxqxxMMM",
+    "==================sMMMssssss==ssssCCsxCCxxxxx=============",
+    "==================sMsMxxxxss==sMsCCCxxxCxxxxx=============",
+    "MMsCsssssMMsssss==sMMMMMxxxs==MMMxxxxsxxxxxxssssxxxxxxsMMM",
+    "MMCCsssssMMsssss==sxMMMMMxxs==MMMxxCCsssssssssssssssssssMM",
+    "MMCCCCssssssssss==============MMMsxxCssssssssssssssssssMMM",
+    "MMMMMsssssssssss==============sMssCsssssssssssssssssssssMM",
+    "MMMMssssssssssxxxxxsssssssssssssssCCCssssssssssCsxxxxCsMMM",
+    "MMMMMMsssssssxxxxxxxsssssssssssMMMCCMMMMssssssCCxxxxxCCCMM",
+    "MMsssssssssssxxxxxxxssssCCsssssMMMssMMMssssssCCCxxxxxCCMMM",
+    "MMMsssssssssssxxxxxssssssCCssssMMMCCssssssssssCsxxxxCCCMMM",
+    "MMMsMMssCCssssssssssssssCCCsssssMMCCsssssssssssssxxxxsssMM",
+    "MMMMMMMssMMsssMssssMsMMsCCMsMMMMMCMMMMsMssMMsssMsssMssMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "hiker",
-      "x": 34,
-      "y": 10,
-      "facing": "right",
+      "x": 12,
+      "y": 11,
+      "facing": "down",
       "kind": "trainer",
       "name": "Hiker Tor",
       "team": [
@@ -54,9 +62,9 @@
     },
     {
       "character": "kestrel",
-      "x": 26,
-      "y": 10,
-      "facing": "left",
+      "x": 24,
+      "y": 18,
+      "facing": "up",
       "kind": "trainer",
       "name": "Pilot Skye",
       "team": [
@@ -78,9 +86,9 @@
     },
     {
       "character": "ace",
-      "x": 16,
-      "y": 6,
-      "facing": "down",
+      "x": 27,
+      "y": 5,
+      "facing": "right",
       "kind": "trainer",
       "name": "Ace Vera",
       "team": [
@@ -106,9 +114,9 @@
     },
     {
       "character": "mystic",
-      "x": 5,
-      "y": 7,
-      "facing": "down",
+      "x": 39,
+      "y": 9,
+      "facing": "right",
       "kind": "trainer",
       "name": "Mystic Ione",
       "team": [
@@ -131,8 +139,8 @@
   ],
   "signs": [
     {
-      "x": 41,
-      "y": 10,
+      "x": 52,
+      "y": 11,
       "lines": [
         "WINDWARD CLIFFS",
         "EAST: SKYREACH, above the clouds."
@@ -142,31 +150,31 @@
   "warps": [
     {
       "x": 0,
-      "y": 8,
+      "y": 12,
       "to": "gloamvale",
-      "to_x": 22,
-      "to_y": 8
+      "to_x": 30,
+      "to_y": 12
     },
     {
       "x": 0,
-      "y": 9,
+      "y": 13,
       "to": "gloamvale",
-      "to_x": 22,
-      "to_y": 9
+      "to_x": 30,
+      "to_y": 13
     },
     {
-      "x": 43,
-      "y": 8,
+      "x": 57,
+      "y": 12,
       "to": "skyreach",
       "to_x": 1,
-      "to_y": 8
+      "to_y": 12
     },
     {
-      "x": 43,
-      "y": 9,
+      "x": 57,
+      "y": 13,
       "to": "skyreach",
       "to_x": 1,
-      "to_y": 9
+      "to_y": 13
     }
   ],
   "encounters": {

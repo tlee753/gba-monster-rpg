@@ -1,0 +1,42 @@
+{
+  "name": "Voltport Shop",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "voltport",
+  "layout": [
+    "ĮĮİĮĮĮĮĮĮĮĮ",
+    "įįįįįįįįįįį",
+    "ĸĸĸĸŔŔŔŔŔŔĸ",
+    "ĸŒĸŒĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸĸĸĸĸĸ",
+    "ĸĸĸĸĸĸŔŔŔĸĸ",
+    "ĸŕĸĸĸĸĸĸĸŕĸ",
+    "ĸĸĸĸĸŘĸĸĸĸĸ"
+  ],
+  "npcs": [
+    {
+      "character": "clerk",
+      "x": 2,
+      "y": 3,
+      "facing": "down",
+      "kind": "shop",
+      "items": [
+        "Potion",
+        "Super Potion",
+        "Remedy",
+        "Capture Orb",
+        "Great Orb",
+        "Hyper Potion"
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "voltport",
+      "to_x": 6,
+      "to_y": 12
+    }
+  ]
+}

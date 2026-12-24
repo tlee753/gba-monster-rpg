@@ -1,0 +1,37 @@
+{
+  "name": "Ashbrook House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "ashbrook",
+  "layout": [
+    "īīīīīīĭĭī",
+    "ĬĬĬĬĬĬĬĬĬ",
+    "ķŀľķľŁķĻķ",
+    "ķķķķķķķļķ",
+    "ķĽķĿķķķķķ",
+    "ķķķķķķĿķķ",
+    "ķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 4,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Ashbrook's well hasn't run dry in eighty years.",
+        "Good water grows good monsters, I always say."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 4,
+      "y": 6,
+      "to": "ashbrook",
+      "to_x": 11,
+      "to_y": 7
+    }
+  ]
+}

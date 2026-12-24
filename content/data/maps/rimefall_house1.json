@@ -1,0 +1,38 @@
+{
+  "name": "Rimefall Lodge",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "rimefall",
+  "layout": [
+    "īīĭīīĭīīīīī",
+    "ĬĬĬĬĬĬĬĬĬĬĬ",
+    "ķĻķķŁľŀķłľķ",
+    "ķļĽķķķķķķķķ",
+    "ķķķķķķķķķĿķ",
+    "ķķķķķķķķķķķ",
+    "ķķĿķķķķķķķķ",
+    "ķķķķķŅķķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 7,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Sit by the fire a while.",
+        "The Frostline wind cuts right to the bone."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "rimefall",
+      "to_x": 20,
+      "to_y": 22
+    }
+  ]
+}

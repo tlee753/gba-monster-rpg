@@ -2,54 +2,63 @@
   "name": "Summit Pass",
   "border": "M",
   "backdrop": "mountain",
+  "respawn": "pinecrest",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMMMMMM::MMMMMMMMMMMMMM",
-    "M;;;;;;:::::::::::Z:::::::::::::;;;;;;;M",
-    "M;;;;;:::::::::::::::::::::::::::;;;;;;M",
-    "M;;;;::::~~~~~::::::B::::::~~~~:::;;;;;M",
-    "M;;;:::~~~~~~~~::::::::::~~~~~~~:::;;;;M",
-    "MM;::::~~~~~~~::::;;;;:::::~~~~:::::;;MM",
-    "MMM:::::~~~~:::::;;;;;;::::::::::B:::MMM",
-    "MMMM::::::::::::;;;;;;;;:::::::::::MMMMM",
-    "MMMMMMMMMMMMMMM:::MMMMMMMMMMMMMMMMMMMMMM",
-    "M;;;;;:::::B::::::::::::::MMM;;;;;;;;;;M",
-    "M;;;;;::::::::::::;;;;:::::MM;;;;;;;;;;M",
-    "M;;;;::::MMMMM::::;;;;;:::::::;;;;;;;;;M",
-    "M::::::::MMMMM:::;;;;;;;::::::::::;;;;;M",
-    "M:::B:::::::::::::;;;;;;::::B:::::::::;M",
-    "M::::::;;;;;:::::::::::::::::::::MMMMMMM",
-    "MMM:::;;;;;;;::::Z::::::::::::::::::::MM",
-    "MMM::::;;;;;:::::::::::MMMMMM:::::;;;;;M",
-    "M;;;:::::::::::::::::::MMMMMM::::;;;;;;M",
-    "M;;;;::::::B:::::::::::::::::::::;;;;;;M",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM:::MMMMMMM",
-    "M::::::::::;;;;;;::::::::::::::::::::::M",
-    "M:::;;;;:::;;;;;;::::B:::::;;;;;;::::::M",
-    "M:::;;;;:::;;;;;;:::::::::;;;;;;;;:::::M",
-    "M:::;;;;::::::::::MMMMM:::;;;;;;;;:::B:M",
-    "M::::::::::::::::MMMMMMM::::;;;;:::::::M",
-    "MMMM:::::B::::::::MMMMM::::::::::::::::M",
-    "M;;;;:::::::::::::::::::::::::MMMMM::::M",
-    "M;;;;;;:::::;;;;;;;:::::::::::MMMMM::::M",
-    "M;;;;;;:::::;;;;;;;:::::B::::::::::::::M",
-    "M;;;;:::::::;;;;;;;:::::::::::::::;;;;;M",
-    "M:::::::::::::::::::::::::::::::::;;;;;M",
-    "MMMMMMM:::MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "M;;;;;:::::::::::::::::::::::::::::;;;;M",
-    "M;;;;;::::::;;;;;:::::::::;;;;;;:::;;;;M",
-    "M;;;::::B:::;;;;;::::::::::;;;;;;::::::M",
-    "M::::::::::::;;;:::::::::::::;;;;::B:::M",
-    "M:::;;;;;:::::::::::Z::::::::::::::::::M",
-    "M::;;;;;;;:::::::::::::::::::::::;;;;;;M",
-    "M::::::::::::::::::::::::::::::::;;;;;;M",
-    "MMMMMMMMMMMMMMMMMMM::MMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMM",
+    "MMMM:MMMM::BBM::MMM:M==:::::M::M:::MMMMM::MM",
+    "MMM:::::::::B:B::::::==::::::::::::::::::MMM",
+    "MMM:B::::::BBBBBB;BB:==;;;;;::::::::::::::MM",
+    "MMM:BB::::::;;BBB;BBZ==Z;;;;;::::::::::::MMM",
+    "MMM:BB::::::;;;B;;;B:==;;;;;;:::::::::::::MM",
+    "MMMMM::::;;;;;;;;;:::==;;;;;;::::::::::::MMM",
+    "MMMMMMM:;;;;;;;::::::==;;;;;:::::::::::::MMM",
+    "MM:MMM:::;;;;;:::::::==:::::::::::::::::::MM",
+    "MM::MM:::::::::::::::==::::::::::::::::::MMM",
+    "MMM::::::::::::::::::==:::::::::::::::::::MM",
+    "MM:::::::::::::::::::==:::::::::::::::::::MM",
+    "MMM:B:::::::::::::=====:::BB::::::::::::::MM",
+    "MMM:B:::::::::::::=====::BBBBB::::::::::::MM",
+    "MM::BB::::::::::::::==::::BBB::;;;;;:::::MMM",
+    "MM:::B:::::::::::MMM==:::;;;::;;;;;;;::::MMM",
+    "MMM::::::::::::::MMM==::;;;;;:;;;;;;;::::MMM",
+    "MM::::::;;;;;::::MM:;;;:;;;;;:;;;;;;;:::::MM",
+    "MMM::::;;;B;;;::::;;;;;;:;;;:::;;;B;::::::MM",
+    "MMM:::::;BBB;::::;;;;;;;::::::;;::M::::::MMM",
+    "MM:::::;;;;BBBB::;;;;;;;:::::;;MMMMBBB:::MMM",
+    "MM:::MMMMMBBB;;:::;;;;;:::::;;;;;:::::::::MM",
+    "MMM:::MMM:B;B;;:::::=======;;;;;;::::::::MMM",
+    "MM:::::::::;;;::::::=======;;;;;::::::::::MM",
+    "MMM::::::::::::::::::::B::::;;;:::::::::::MM",
+    "MMM::::::::::MBBBB:::BBB::B::==:MB::::::::MM",
+    "MMM::::::::MMMMBBB::::::::BB:==:MMM::::::MMM",
+    "MMM:::::::MM:MM:BB::::::::B:;;;;BMMB:::::MMM",
+    "MM::::::::MM::::B::::::::BBBB;;;;BMM::BMBMMM",
+    "MMM:::::::::::BBB::::::::BBB;;;;:::MM:BM:MMM",
+    "MMMBBBBBB::::BBB;;;;;:::::B::==::::::BBM::MM",
+    "MM::BBB:::::::;;;;;;;;:::::::==;;;;:::BMMMMM",
+    "MMMM:B::::::::;;;;;;;B:::B::;==;;;;;::MMM:MM",
+    "MMMMBBB:::::::;;;BB;;B::BB:;;;;;;;;;:BMMMMMM",
+    "MMM:M::::::::::;;B;;;BBBBB;;;;;;;;;;::B:BMMM",
+    "MMMBB;;;;:::::;BBBB::MB:BB:;;;;;;BB::::::MMM",
+    "MMBBB;;;;;:::;;BBBB;MM:::::::==::BB:::::::MM",
+    "MMMBB;;;;;::::BBBB;MMMM::::::==B:B::::::::MM",
+    "MMM:;;B;;;::::BBB::::::BB:::B==B:B:::::::MMM",
+    "MM:BBBB;;::::::B:::::::B:::::==::::;;;;;:MMM",
+    "MM::BBB:::::::::::::::::::::M==MM;;;;;;;;MMM",
+    "MM::B::::::::::::::::Z:::::::==M;;;;;;;;;MMM",
+    "MM:::::::::::::::::::==========:;;;;;;;;;MMM",
+    "MMM::::::::::::::::::==========::;;;;;;;:MMM",
+    "MM::M:M::M:M::M::MMMM==:::MMM:MM:M::::MMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "hiker",
-      "x": 24,
-      "y": 21,
-      "facing": "left",
+      "x": 29,
+      "y": 45,
+      "facing": "up",
       "kind": "trainer",
       "name": "Hiker Una",
       "team": [
@@ -71,8 +80,8 @@
     },
     {
       "character": "camper",
-      "x": 6,
-      "y": 35,
+      "x": 28,
+      "y": 32,
       "facing": "right",
       "kind": "trainer",
       "name": "Camper Lio",
@@ -95,9 +104,9 @@
     },
     {
       "character": "hiker",
-      "x": 12,
-      "y": 13,
-      "facing": "down",
+      "x": 25,
+      "y": 25,
+      "facing": "up",
       "kind": "trainer",
       "name": "Climber Ryn",
       "team": [
@@ -123,9 +132,9 @@
     },
     {
       "character": "camper",
-      "x": 20,
-      "y": 5,
-      "facing": "down",
+      "x": 18,
+      "y": 15,
+      "facing": "up",
       "kind": "trainer",
       "name": "Ace Tova",
       "team": [
@@ -153,23 +162,23 @@
   "signs": [
     {
       "x": 20,
-      "y": 36,
+      "y": 5,
       "lines": [
         "SUMMIT PASS",
         "Mind your step. Wild monsters roam the rocky grass."
       ]
     },
     {
-      "x": 17,
-      "y": 15,
+      "x": 21,
+      "y": 42,
       "lines": [
         "UPPER TERRACE",
         "The summit is through the gap in the cliffs to the north."
       ]
     },
     {
-      "x": 18,
-      "y": 1,
+      "x": 23,
+      "y": 5,
       "lines": [
         "SUMMIT",
         "The trail goes on north, down to the sea at Tidewater."
@@ -178,32 +187,32 @@
   ],
   "warps": [
     {
-      "x": 19,
-      "y": 39,
+      "x": 21,
+      "y": 47,
       "to": "pinecrest",
-      "to_x": 8,
+      "to_x": 15,
       "to_y": 1
     },
     {
-      "x": 20,
-      "y": 39,
+      "x": 22,
+      "y": 47,
       "to": "pinecrest",
-      "to_x": 9,
+      "to_x": 16,
       "to_y": 1
     },
     {
-      "x": 24,
+      "x": 21,
       "y": 0,
       "to": "cascade_path",
-      "to_x": 9,
-      "to_y": 32
+      "to_x": 16,
+      "to_y": 42
     },
     {
-      "x": 25,
+      "x": 22,
       "y": 0,
       "to": "cascade_path",
-      "to_x": 10,
-      "to_y": 32
+      "to_x": 17,
+      "to_y": 42
     }
   ],
   "encounters": {
@@ -270,6 +279,5 @@
         "weight": 2
       }
     ]
-  },
-  "respawn": "pinecrest"
+  }
 }

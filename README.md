@@ -45,7 +45,11 @@ What works out of the box:
   lines have three stages, including all three starters), and 88 moves, with a strong
   never-missing attack for every type. A new game offers a choice of starter: Cindrake
   (Fire), Puddlit (Water) or Mossback (Grass/Ground). Eight
-  towns, each with a healer, a shop and a gym, joined by routes from Ashbrook through Summit
+  towns, each in its own building style (Pinecrest's slate and stone, Tidewater's whitewash
+  and piers, Rimefall's snowy log cabins, Gloamvale's purple slate and lanterns, and so on),
+  with houses you can walk into, a Healing Centre, a shop and a gym themed after its type.
+  They are joined by large routes in their biomes, each with a battle backdrop to match:
+  from Ashbrook through Summit
   Pass, the coast, a moor, the snowline, a dark wood and the cliffs to Crestholm. Then
   Champion's Climb leads to Crownhaven and the Crest League: four Elites and the Champion, fought one after
   another (losing to any of them starts the League again).
@@ -72,7 +76,7 @@ What works out of the box:
 | `engine/`       | The rules: monsters, battles, maps, save format. `no_std`, no graphics, tested on your computer. |
 | `content/`      | Your game's data as JSON in `content/data/`. `build.rs` checks it and compiles it into static tables. |
 | `game/`         | The GBA program: drawing, input and screens. It talks to the engine and draws its events. |
-| `assets/`       | Art: map tiles, UI, battle backdrop, character and monster sprites, and the font. |
+| `assets/`       | Art: map tiles, UI, battle backdrops, character and monster sprites, and the font. |
 | `tools/artgen/` | Draws the placeholder art in `assets/`.                                     |
 | `tools/emu/`    | Runs the ROM headless in mGBA from an input script and saves screenshots.   |
 
@@ -120,8 +124,11 @@ onto a wall, a learnset out of order) fails the build with a message naming the 
   - Item effect kinds: `heal_hp`, `cure_status`, `capture`.
 - `maps/*.json`: each map is an ASCII layout using the characters in `tileset.json`, plus NPCs,
   signs, warps and an encounter table. The file name is the map's id in warps. A warp can
-  need `"badges"` or a beaten trainer (`"after"`), and `"respawn"` names the town whose healer
-  you wake up at after losing there.
+  need `"badges"` or a beaten trainer (`"after"`), and `"respawn"` names the map whose healer
+  you wake up at after losing there (followed in a chain: a route names its town, a town its
+  Healing Centre). A door is a warp on a door tile; doors block, but the player can still
+  step onto a warp. `"backdrop"` picks the battle background: `grass`, `mountain`, `snow`,
+  `beach`, `marsh`, `desert`, `canyon`, `dusk` or `indoor`.
 - `tileset.json`: the 16×16 map tiles, in the same order as in `assets/tileset.png`, with the
   character each one uses in layouts and its collision (`walk`, `block`, `grass`).
 - `characters.json`: overworld sprite names. The first one is the player.

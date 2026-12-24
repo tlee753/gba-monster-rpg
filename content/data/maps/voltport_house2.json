@@ -1,0 +1,37 @@
+{
+  "name": "Voltport House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "voltport",
+  "layout": [
+    "ĮĮĮĮĮİİĮĮĮ",
+    "įįįįįįįįįį",
+    "ķŀľľķŁķķĻķ",
+    "ķķķķĿķķķļķ",
+    "ķĽķķķķķķķķ",
+    "ķķķķķķķķķķ",
+    "ķķķĿķķķķķķ",
+    "ķķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 6,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "When storms roll in off the moor, the pylons hum like a song."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "voltport",
+      "to_x": 13,
+      "to_y": 18
+    }
+  ]
+}

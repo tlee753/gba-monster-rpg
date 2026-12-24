@@ -1,27 +1,28 @@
 {
   "name": "Elite Torvald's Hall",
-  "border": "M",
-  "backdrop": "mountain",
+  "border": "Ī",
+  "backdrop": "indoor",
   "respawn": "league",
   "layout": [
-    "MMMMMMMMMMMM",
-    "M::::OO::::M",
-    "M::::==::::M",
-    "M:R::==::R:M",
-    "M::::==::::M",
-    "M::::==::::M",
-    "M:R::==::R:M",
-    "M::::==::::M",
-    "M::::==::::M",
-    "M:R::==::R:M",
-    "M::::==::::M",
-    "MMMMMMMMMMMM"
+    "ııĳıııııııĳıı",
+    "ĲĲĲĲĲĲòĲĲĲĲĲĲ",
+    "ĹŐĹĹĹĹĹĹĹĹĹŐĹ",
+    "ĹĹőĹĹĹĹĹĹĹőĹĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹĹőĹĹĹĹĹĹĹőĹĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹĹőĹĹĹĹĹĹĹőĹĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹĹĹ",
+    "ĹŐĹĹĹĹĹĹĹĹĹŐĹ",
+    "ĹĹĹĹĹĹĹĹĹĹĹĹĹ"
   ],
   "npcs": [
     {
       "character": "torvald",
-      "x": 5,
-      "y": 3,
+      "x": 6,
+      "y": 4,
       "facing": "down",
       "kind": "trainer",
       "name": "Elite Torvald",
@@ -59,22 +60,11 @@
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 1,
-      "to": "league_champion",
-      "to_x": 5,
-      "to_y": 10,
-      "after": "Elite Torvald",
-      "locked": [
-        "The door won't open until Elite Torvald is beaten."
-      ]
-    },
-    {
       "x": 6,
       "y": 1,
       "to": "league_champion",
       "to_x": 6,
-      "to_y": 10,
+      "to_y": 11,
       "after": "Elite Torvald",
       "locked": [
         "The door won't open until Elite Torvald is beaten."

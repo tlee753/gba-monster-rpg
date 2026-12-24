@@ -1,53 +1,42 @@
 {
   "name": "Gloamvale",
-  "border": "T",
+  "border": "ę",
+  "backdrop": "dusk",
+  "respawn": "gloamvale_center",
   "layout": [
-    "TTTTTTTTTTTTTTTTTTTTTTTT",
-    "T...................TTTT",
-    "T.^^^^^..vvvvv.gggggggTT",
-    "T.#####..#####.#######TT",
-    "T.##D##..##D##.###O###.T",
-    "T.....P...........=....T",
-    "T...=......=..S...=....T",
-    "T...=......=......=....T",
-    "T=======================",
-    "T=======================",
-    "T..........==..........T",
-    "T.^^^^^....==..........T",
-    "T.#####....==...^^^^^..T",
-    "T.##D##TT..==...#####..T",
-    "T......TT..==...##D##..T",
-    "TTTT...TT..==STT.......T",
-    "TTTT.......==.TT.......T",
-    "TTTTTTTTTTT==TTTTTTTTTTT"
+    "ęęęęęęęęęęęęęęęęęęęęęęęęęęęęęęęę",
+    "ęęęęęęęęęęęęęęęęęęęęęęęęęęęęęęęę",
+    "ęęúęúęúęęúĚúęęęęúúúúúęĚúúęęęęúęę",
+    "ęęúúúĚęúęúúęęúęúúęúúúúęúĘúęęúęęę",
+    "ęęęúĘúúúgggggggúóóóóóúúúúúėúúęęę",
+    "ęęúúúúĚúgggögggúóóôóóúĚúúúúúęęęę",
+    "ęęęúúėúúáâáâáâáúáâáâáúėėúúúúúęęę",
+    "ęęęúúúúĚáâáãáâáĚáâãâáĚúßßßßßęúęę",
+    "ęęęėúĘęúĚ::::::::::::::ßßßßßĘęęę",
+    "ęęúúúúúúú::::::::::::::àààààęęęę",
+    "ęęęúĚßßßß::ěúėúúúúúúú::áâáâáúúęę",
+    "ęęęęúàààà::vvvvúėúúúĚ::áâãâáěęęę",
+    "ęęęúúáââá::vvõv:::::::::::::::::",
+    "ęęúúĚááãá::áââá:::::::::::::::::",
+    "ęęęęúúú:ú::ááãá::úúúú::úúúúĚúęęę",
+    "ęęĚęúúúúú::úú:ú::úĘúú::ĚúúúĚęęęę",
+    "ęęúėúúúúú::::::::::::::úúúúúúúęę",
+    "ęęúúęúúúú::::::::::::::úúúúėęęęę",
+    "ęęęęúúúúúúúúúúú::úúĚúúėúúĘúúúęęę",
+    "ęęúúúúúúúúúúúúú::úúúúúúúúúúúúęęę",
+    "ęęęúúúúúúúúúúúú::úúúúúĘĚúúúęúúęę",
+    "ęęęúúúúúúĚúúúúú::úĚúúúúėĘúúúúęęę",
+    "ęęęúúúęėęúúúęęú::ęúĘĘęęúúúúúúĚęę",
+    "ęęęúúĚúúúúęęęúĚ::ęęúęęęúúúúúęęęę",
+    "ęęęęęęęęęęęęęęę::ęęęęęęęęęęęęęęę",
+    "ęęęęęęęęęęęęęęę::ęęęęęęęęęęęęęęę"
   ],
   "npcs": [
     {
-      "character": "nurse",
-      "x": 4,
-      "y": 5,
-      "facing": "down",
-      "kind": "healer"
-    },
-    {
-      "character": "clerk",
-      "x": 11,
-      "y": 5,
-      "facing": "down",
-      "kind": "shop",
-      "items": [
-        "Super Potion",
-        "Hyper Potion",
-        "Remedy",
-        "Great Orb",
-        "Ultra Orb"
-      ]
-    },
-    {
       "character": "mystic",
       "x": 20,
-      "y": 7,
-      "facing": "left",
+      "y": 10,
+      "facing": "up",
       "kind": "talk",
       "lines": [
         "Past the western cliffs is Skyreach, high above the clouds.",
@@ -57,8 +46,8 @@
     {
       "character": "villager",
       "x": 9,
-      "y": 11,
-      "facing": "right",
+      "y": 18,
+      "facing": "up",
       "kind": "give_item",
       "lines": [
         "You look tired. Here, these helped me through Duskwood."
@@ -72,20 +61,31 @@
       "after_lines": [
         "Ultra Orbs are the best orbs money can buy."
       ]
+    },
+    {
+      "character": "kid",
+      "lines": [
+        "Don't wander the graveyard at night.",
+        "...It's always night here, isn't it?"
+      ],
+      "facing": "up",
+      "kind": "talk",
+      "x": 18,
+      "y": 14
     }
   ],
   "signs": [
     {
-      "x": 13,
-      "y": 15,
+      "x": 28,
+      "y": 11,
       "lines": [
         "GLOAMVALE",
         "The town of long shadows."
       ]
     },
     {
-      "x": 14,
-      "y": 6,
+      "x": 11,
+      "y": 10,
       "lines": [
         "GLOAMVALE GYM",
         "Leader: Morrow, keeper of shadows."
@@ -94,39 +94,67 @@
   ],
   "warps": [
     {
-      "x": 18,
-      "y": 4,
-      "to": "gloamvale_gym",
-      "to_x": 5,
-      "to_y": 10
+      "x": 15,
+      "y": 25,
+      "to": "duskwood",
+      "to_x": 14,
+      "to_y": 1
+    },
+    {
+      "x": 16,
+      "y": 25,
+      "to": "duskwood",
+      "to_x": 15,
+      "to_y": 1
+    },
+    {
+      "x": 31,
+      "y": 12,
+      "to": "windward_cliffs",
+      "to_x": 1,
+      "to_y": 12
+    },
+    {
+      "x": 31,
+      "y": 13,
+      "to": "windward_cliffs",
+      "to_x": 1,
+      "to_y": 13
     },
     {
       "x": 11,
-      "y": 17,
-      "to": "duskwood",
-      "to_x": 11,
-      "to_y": 1
+      "y": 7,
+      "to": "gloamvale_gym",
+      "to_x": 7,
+      "to_y": 15
     },
     {
-      "x": 12,
-      "y": 17,
-      "to": "duskwood",
-      "to_x": 12,
-      "to_y": 1
+      "x": 18,
+      "y": 7,
+      "to": "gloamvale_center",
+      "to_x": 6,
+      "to_y": 7
     },
     {
-      "x": 23,
-      "y": 8,
-      "to": "windward_cliffs",
-      "to_x": 1,
-      "to_y": 8
+      "x": 13,
+      "y": 14,
+      "to": "gloamvale_shop",
+      "to_x": 5,
+      "to_y": 6
     },
     {
-      "x": 23,
-      "y": 9,
-      "to": "windward_cliffs",
-      "to_x": 1,
-      "to_y": 9
+      "x": 25,
+      "y": 11,
+      "to": "gloamvale_house1",
+      "to_x": 5,
+      "to_y": 6
+    },
+    {
+      "x": 7,
+      "y": 13,
+      "to": "gloamvale_house2",
+      "to_x": 5,
+      "to_y": 6
     }
   ]
 }

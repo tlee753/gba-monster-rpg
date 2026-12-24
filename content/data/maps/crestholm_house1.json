@@ -1,0 +1,37 @@
+{
+  "name": "Crestholm House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "crestholm",
+  "layout": [
+    "ıııııĳĳııı",
+    "ĲĲĲĲĲĲĲĲĲĲ",
+    "ĹĹĹĹŋŉŉĹņĹ",
+    "ĹĹĹĹĹĹĹĹŇĹ",
+    "ĹĹĹĹĹĹŊĹĹĹ",
+    "ĹĹŊĹňĹĹĹĹĹ",
+    "ĹĹĹĹĹĹĹĹĹĹ",
+    "ĹĹĹĹĹŏĹĹĹĹ"
+  ],
+  "npcs": [
+    {
+      "character": "noble",
+      "x": 4,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Our ancestors carved the dragon statues from the canyon walls."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "crestholm",
+      "to_x": 6,
+      "to_y": 18
+    }
+  ]
+}

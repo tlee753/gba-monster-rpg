@@ -1,0 +1,38 @@
+{
+  "name": "Fernhollow House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "fernhollow",
+  "layout": [
+    "īīīīĭīĭīīī",
+    "ĬĬĬĬĬĬĬĬĬĬ",
+    "ķķķľľŀŁķĻķ",
+    "ķķĿķķķķķļķ",
+    "ķĽķķķķķķķķ",
+    "ķķķķķķķķķķ",
+    "ķķķķĿķķķķķ",
+    "ķķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 7,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Every roof in Fernhollow is grown, not built.",
+        "The moss keeps the rain out better than any slate."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 5,
+      "y": 7,
+      "to": "fernhollow",
+      "to_x": 25,
+      "to_y": 11
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Miner's House",
+  "border": "Ī",
+  "backdrop": "indoor",
+  "respawn": "pinecrest",
+  "layout": [
+    "ııĳııĳııı",
+    "ĲĲĲĲĲĲĲĲĲ",
+    "ķĻķľŀŁķľķ",
+    "ķļķķķķĿķķ",
+    "ķķķķķķķķķ",
+    "ķķĽĿķķķķķ",
+    "ķķķķŅķķķķ"
+  ],
+  "npcs": [
+    {
+      "character": "miner",
+      "x": 2,
+      "y": 2,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The mines under Pinecrest run deeper than the mountain is tall.",
+        "Pebblit love the old tunnels."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 4,
+      "y": 6,
+      "to": "pinecrest",
+      "to_x": 19,
+      "to_y": 20
+    }
+  ]
+}
