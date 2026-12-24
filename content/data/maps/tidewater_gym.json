@@ -44,7 +44,7 @@
       ],
       "defeated_lines": [
         "Marina: You rode the wave instead of fighting it. Well done.",
-        "The Tide Badge is yours. The road south to Fernhollow is open."
+        "The Tide Badge is yours. The road south leads to Fernhollow."
       ],
       "badge": "Tide Badge"
     },
@@ -61,7 +61,7 @@
           "level": 18
         },
         {
-          "species": "Puddlit",
+          "species": "Tidalisk",
           "level": 18
         }
       ],

@@ -52,11 +52,11 @@
       "name": "Mystic Nell",
       "team": [
         {
-          "species": "Wispurr",
+          "species": "Shadepaw",
           "level": 35
         },
         {
-          "species": "Glimmeye",
+          "species": "Oracleye",
           "level": 35
         },
         {
@@ -108,11 +108,11 @@
           "level": 36
         },
         {
-          "species": "Mossback",
+          "species": "Forestudo",
           "level": 36
         },
         {
-          "species": "Snatchet",
+          "species": "Nightrook",
           "level": 35
         }
       ],

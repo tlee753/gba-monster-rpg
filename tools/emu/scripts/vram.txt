@@ -6,6 +6,11 @@ press A
 wait 60
 press START
 wait 60
+# Take the first starter (Cindrake) and confirm.
+press A
+wait 40
+press A
+wait 60
 press B
 wait 40
 hold LEFT 40

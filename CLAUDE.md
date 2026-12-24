@@ -21,7 +21,7 @@ feature list and BUILDING.md for setup.
     (scrolling two-column list used by the bag, shop and PC), type badges, message box
   - `battle.rs`: draws engine events
   - `overworld.rs`, `menus.rs` (party, bag with pockets, team, yes/no, quantity), `summary.rs`,
-    `naming.rs`, `save.rs`, `shop.rs`, `pc.rs` (deposit, box browser)
+    `naming.rs`, `save.rs`, `shop.rs`, `pc.rs` (deposit, box browser), `starter.rs` (new game starter choice), `tutor.rs` (Move Tutor)
   - `dex.rs` (scrolling species list), `card.rs` (player card), `region.rs` (the start
     menu's Map: region map, fly to visited towns)
   - `build.rs`: generates the sprite includes from `species.json` and `characters.json`
@@ -54,7 +54,10 @@ cd game && cargo clippy && cargo fmt
 - Scripts are in `tools/emu/scripts/`: `tour`, `trainer`, `catch`, `save` (uses `restart`),
   `hello`, `map` (the region map on a new game, then the player from behind), `vram` (Summit Pass battles with menus open; start there to run it), `devitems` (move swap, Dev Candy, then Dev Orb in a wild battle), `team` (nickname
   the starter, the candy NPC, summary pages, move swap, rename), `candy` (use 13 Dev Candy at
-  once, the move prompts, evolving into Infernewt, then the summary), `dexcard` (the Dex, scrolled, then the Player Card).
+  once, the move prompts, evolving into Infernewt, then the summary), `dexcard` (the Dex, scrolled, then the Player Card), `dexentry` (A on the starter in
+  the Dex: its Info, Stats and Moves pages, the learnset scrolled; then the player from three
+  sides), `devdex` (Tester Ren fills the Dex, then species pages stepped through with DOWN),
+  `starter` (the starter picker on each option, Mossback taken, its summary).
   - The start menu is Team, Bag, Dex, Map, Card, Save, Close.
   - `catch`, `devitems` and `candy` were written before the bag had pockets (Medicine, then
     Orbs; LEFT/RIGHT switch), so their bag presses may need updating.
@@ -63,8 +66,10 @@ cd game && cargo clippy && cargo fmt
     or "Go, ...!" at the start, so older scripts that counted those presses also drift.
   - To test a far-off map, temporarily set `start_map`/`start_x`/`start_y` in `game.json`
     (and put it back).
-  - A new game asks for the player's name, then whether to nickname the starter: scripts answer
-    `press START` (empty name, which becomes "Robin") then `press B` (No).
+  - A new game asks for the player's name, then which starter (game.json's `"starters"`,
+    at `"starter_level"`; `game/src/starter.rs`), then whether to nickname it: scripts answer
+    `press START` (empty name, which becomes "Robin"), `press A` twice (Cindrake, Yes),
+    then `press B` (No).
   - Timing-dependent scripts drift. Spamming `press B` is a safe way to advance messages,
     because B does nothing on the battle action menu. In the overworld, though, B toggles
     running, which halves the frames per step (8 to 4) and so changes how far a `hold` goes.
@@ -111,7 +116,9 @@ cd game && cargo clippy && cargo fmt
   `types.json` (build.rs requires one per type). After the types come the summary's stat
   bars: `STAT_TIERS` (6) colours from red to green, 18 tiles each: a 4 px band over a grey
   track in the top half of a tile, then the bottom half (`STAT_TIERS` in artgen). Then 18
-  tiles of the blue exp bar, laid out like the HP bar.
+  tiles of the blue exp bar, laid out like the HP bar, then three move category badges
+  (physical, special, status; six tiles each, `CATEGORY_COLOURS` in artgen,
+  `Ctx::category_badge`), shown on the summary's Moves page.
 - **Box margins.** Box edge tiles have a 2px transparent margin (where the border used to be),
   so boxes keep a gap from the screen edge and from each other.
 - **agb text quirks** (worked around in `TextLayer`):
@@ -167,12 +174,17 @@ cd game && cargo clippy && cargo fmt
   name grid do.
 - **OBJ priority quirk.** A sprite earlier in OAM wins over a later one whatever its priority,
   which lets map sprites show through boxes. The summary screen doesn't draw the map.
-- **Sprites.** Characters are 16×16 GIFs with 8 frames, layered from grids in artgen: a
+- **Sprites.** Characters are 16×16 GIFs with 10 frames, layered from grids in artgen: a
   shared round `face` (the same 12 px head from every side, two-pixel eyes, blush), then a
   `Hair` style, a three-row `Outfit` and stubby `legs`, coloured by role letters from
   `look()` (a new character name gets short hair and a shirt in colours from its name).
-  Robin is `look("player")` (`Hair::Spiky`, `Outfit::Bomber`: black jacket, white tee, jeans, black shoes; `portrait.png` is that sprite
-  at 4×). Characters and monsters (64×64 PNGs) are each their own `include_aseprite!`, since
+  Robin is `look("player")` (`Hair::Spiky`: black, brushed to one side, a shade lighter than
+  the outline with highlighted tips; `Outfit::Bomber`: black jacket, white tee, jeans, black
+  shoes; `portrait.png` is that sprite at 4×). Heads are round from every side: hair is
+  clipped at the old square corners (`HEAD_CORNERS_*`; Spiky is drawn to fit, and long hair
+  and buns keep their bottom corners). Each GIF has 10 frames: the 8 in characters.json's
+  comment order, then the down and up steps on the other foot (only the legs mirrored), which
+  the player alternates with; mirroring the whole sprite flipped Robin's swept hair. Characters and monsters (64×64 PNGs) are each their own `include_aseprite!`, since
   one include for all of them runs out of the 16 sprite palettes. agb names each sprite tag
   after the uppercased file stem.
 - **InfiniteScrolledMap** needs several frames (about 20) after a warp. `World::draw` uses
@@ -192,18 +204,26 @@ cd game && cargo clippy && cargo fmt
   Tidewater (Tide, Marina) → Bloom Road → Fernhollow (Bloom, Sorrel) → Static Moor → Voltport
   (Spark, Pike) → Frostline Trail → Rimefall (Frost, Neve) → Duskwood → Gloamvale (Shade,
   Morrow) → Windward Cliffs → Skyreach (Gale, Kestrel) → Dragon's Spine → Crestholm (Crest,
-  Sable) → Champion's Climb → Crest League (Elites Brigid, Corvin, Seraphine, Torvald, then
-  Champion Wren). Gyms are `<town>_gym`.
+  Sable) → Champion's Climb → Crownhaven (map id `league`, a town you can fly to, with the
+  Crest League hall) → the League (Elites Brigid, Corvin, Seraphine, Torvald, then Champion
+  Wren). Gyms are `<town>_gym`, and their buildings have the orange `gym_roof` (`g`); the
+  League hall in Crownhaven has the `gold_roof` (`G`).
 - Directions: north from Ashbrook to Cascade Path, east to Tidewater, south through
   Fernhollow to Voltport, east to Rimefall, north to Gloamvale, east to Skyreach, north to
-  Crestholm, then west along Champion's Climb into the League plaza's east side.
+  Crestholm, then west along Champion's Climb into Crownhaven's east side.
+- Town ground follows the biome: Pinecrest and Crownhaven are gravel and cliffs, Crestholm
+  red rock (`r`, `K`, `k`, `z`).
 - **Warps** can be gated: `"badges": n` and `"after": "<trainer on this map>"`, with optional
-  `"locked"` lines (otherwise "You need n badges..."). Each town's exit onward needs the
-  badges won so far.
+  `"locked"` lines (otherwise "You need n badges..."). The routes are open; the only
+  badge check is all eight at the League hall's doors in Crownhaven (content_test checks).
 - **Losing** sends the player to `MapData::respawn`: in front of the map's own healer, or
   the healer of the map named by `"respawn"`, or game.json's heal spot.
 - **The League**: trainers with `"league": true`. Each room's exit opens `"after"` its trainer
-  and rooms have no way back; losing on a League map clears every League flag.
+  and rooms have no way back; losing on a League map clears every League flag. The
+  Champion's door opens into the Trophy Room (`league_trophies`, trophies are readable
+  `trophy_sign` tiles, `U`), whose `"resets_league": true` (`MapData::resets_league`) clears
+  every League flag on entering, so the Elites and the Champion can be fought again; its
+  door leads back out to Crownhaven.
 - The new maps were generated by a throwaway script; the JSON is now the source.
 
 ## Known gaps / next steps
@@ -218,12 +238,19 @@ cd game && cargo clippy && cargo fmt
 - Only single battles: no doubles, held items or weather.
 - Dev items (`Dev Orb`: capture `bonus` 255 always catches; `Dev Candy`: `level_up`) are in the
   starting bag, and Tester Juno in Ashbrook gives 10 Capture Orb, 5 Dev Orb and 100 Dev Candy every time (`"repeat": true`
-  gives without a story flag). Remove them before a real release.
+  gives without a story flag). Tester Ren beside Juno (`"kind": "complete_dex"`,
+  `NpcKind::CompleteDex`) marks every species seen and caught. Remove them before a real release.
+- The Move Tutor in Voltport is `"kind": "move_relearner"` (`NpcKind::MoveRelearner`,
+  `game/src/tutor.rs`): it offers `GameData::line_moves`, every move in the learnsets of the
+  species and its earlier forms, at any level, that the monster doesn't know now.
 - Save format v2 added nicknames, v3 added `Player` (name, money, badges, dex seen and
   caught sets), v4 the storage boxes and v5 `Player::visited` (a bit per map, so build.rs
-  caps maps at 64). v6 reordered species.json so each evolution follows its base form (the
-  dex order, checked by content_test; the dex marks evolutions with an arrow) and reshaped
-  the routes, so saves before v6 are rejected and the game starts anew. The dex stores a bit
+  caps maps at 64). v6 reordered species.json and reshaped the routes, so saves before v6
+  are rejected and the game starts anew. The dex doesn't use ids for its order:
+  `GameData::dex_order` lists each base form followed by its whole line (content_test
+  checks it), so a new stage such as Salamagma or Forestudo (the third stages of the Cindrake
+  and Mossback lines) is appended to species.json without renumbering
+  saves. The dex marks evolutions with an arrow. The dex stores a bit
   per species, so build.rs caps species at 256. Adding a flagged NPC or trainer before
   existing ones renumbers story flags, which breaks old saves. Maps are numbered in the
   order of game.json's `"maps"` list (ids and flags follow it; build.rs rejects a map file

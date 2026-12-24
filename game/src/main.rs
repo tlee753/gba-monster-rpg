@@ -20,7 +20,9 @@ mod pc;
 mod region;
 mod save;
 mod shop;
+mod starter;
 mod summary;
+mod tutor;
 
 use alloc::{string::String, vec::Vec};
 
@@ -36,16 +38,13 @@ use gfx::{Ctx, Menu, Rect, TextLayer};
 /// The player's name if they leave it empty (and on the card for saves from before names).
 pub const DEFAULT_PLAYER_NAME: &str = "Robin";
 
-fn new_game() -> SaveData {
+/// A new game with `starter` as the only member of the party.
+fn new_game(starter: engine::data::SpeciesId) -> SaveData {
     let mut bag = Bag::default();
     for (item, count) in START.bag {
         bag.add(*item, *count);
     }
-    let party: Vec<Mon> = START
-        .party
-        .iter()
-        .map(|t| Mon::new(&GAME, t.species, t.level))
-        .collect();
+    let party: Vec<Mon> = alloc::vec![Mon::new(&GAME, starter, START.starter_level)];
     SaveData {
         map: START.map,
         x: START.x,
@@ -96,8 +95,8 @@ fn main(mut gba: agb::Gba) -> ! {
         // Saves from older builds don't load (see engine::save), so they start a new game.
         saved.unwrap()
     } else {
-        let mut state = new_game();
         let name = naming::enter_name(&mut ctx, "Your name?", Name::EMPTY, &mut |_| {});
+        let mut state = new_game(starter::choose(&mut ctx));
         state.player.name = if name.is_empty() {
             Name::new(DEFAULT_PLAYER_NAME)
         } else {

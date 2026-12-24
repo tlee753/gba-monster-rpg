@@ -14,7 +14,9 @@ pub struct StartConfig {
     pub x: i32,
     pub y: i32,
     pub facing: Facing,
-    pub party: &'static [TeamMember],
+    /// The monsters offered at the start of a new game; the player takes one.
+    pub starters: &'static [SpeciesId],
+    pub starter_level: u8,
     pub bag: &'static [(ItemId, u8)],
     /// Where the player wakes up after losing every battle-ready monster.
     pub heal_map: u16,

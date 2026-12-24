@@ -41,18 +41,25 @@ What works out of the box:
     effective (light green at 4x), red for not very effective (magenta at 1/4x), cyan for a
     same-type move (when neutral)
   - evolution at a level, offered with a yes/no after a battle or Dev Candy
-- **Content:** 39 original monsters, at least one of each type, 16 of which evolve. Eight
+- **Content:** 50 original monsters, at least one of each type, 29 of which evolve (eleven
+  lines have three stages, including all three starters), and 88 moves, with a strong
+  never-missing attack for every type. A new game offers a choice of starter: Cindrake
+  (Fire), Puddlit (Water) or Mossback (Grass/Ground). Eight
   towns, each with a healer, a shop and a gym, joined by routes from Ashbrook through Summit
   Pass, the coast, a moor, the snowline, a dark wood and the cliffs to Crestholm. Then
-  Champion's Climb leads to the Crest League: four Elites and the Champion, fought one after
+  Champion's Climb leads to Crownhaven and the Crest League: four Elites and the Champion, fought one after
   another (losing to any of them starts the League again).
 - **Menus:** team (summary with Info/Stats/Moves tabs, rename, reorder), bag (use items;
   level-up items can be used several at once, offering each move reached on the way), a dex of every species marking the ones seen and
-  caught (each evolution listed right after the species it evolves from, with an arrow), a player card (portrait, name, money, badges out of 8), a region map that flies
+  caught (each evolution listed right after the species it evolves from, with an arrow; A
+  opens a seen species' page with its ability, evolution, base stats and every move it
+  learns), a player card (portrait, name, money, badges out of 8), a region map that flies
   you to any town already visited (the world is laid out as the map shows it: each road
-  leaves a map by the edge facing the next one), save.
+  leaves a map by the edge facing the next one), save. Voltport's Move Tutor teaches a party
+  member any move it or its earlier forms learn by level.
 - **Progress:** trainers pay prize money (20 per level of their team), and gym leaders give
-  badges.
+  badges. The routes are open from the start; the League lets in only trainers with all
+  eight.
 - **Saving:** battery save (SRAM) with a versioned, checksummed format, and Continue on the
   title screen.
 - **Tests and tools:** host-side tests for the rules and the content, a headless emulator runner

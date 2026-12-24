@@ -4,7 +4,7 @@
   "layout": [
     "TTTTTTTTTTTTTTTTTTTTTTTT",
     "T...................TTTT",
-    "T.^^^^^..vvvvv.^^^^^^^TT",
+    "T.^^^^^..vvvvv.gggggggTT",
     "T.#####..#####.#######TT",
     "T.##D##..##D##.###O###.T",
     "T.....P...........=....T",
@@ -119,16 +119,14 @@
       "y": 8,
       "to": "windward_cliffs",
       "to_x": 1,
-      "to_y": 8,
-      "badges": 6
+      "to_y": 8
     },
     {
       "x": 23,
       "y": 9,
       "to": "windward_cliffs",
       "to_x": 1,
-      "to_y": 9,
-      "badges": 6
+      "to_y": 9
     }
   ]
 }

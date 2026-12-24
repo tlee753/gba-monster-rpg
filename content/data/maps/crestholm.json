@@ -1,26 +1,26 @@
 {
   "name": "Crestholm",
-  "border": "T",
+  "border": "K",
   "backdrop": "mountain",
   "layout": [
-    "TTTTTTTTTTTTTTTTTTTTTTTT",
-    "TRRR................RRRT",
-    "TRRR................RRRT",
-    "T......................T",
-    "T.^^^^^........vvvvv...T",
-    "T.#####........#####...T",
-    "T.##D##........##D##...T",
-    "T.....P................T",
-    "T...=............=.....T",
-    "===================....T",
-    "===================....T",
-    "T..^^^^^^^.==..........T",
-    "T..#######.==...^^^^^..T",
-    "T..###O###.==...#####..T",
-    "T.....=======...##D##..T",
-    "T.........S==..........T",
-    "T..........==S.....fff.T",
-    "TTTTTTTTTTT==TTTTTTTTTTT"
+    "KKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKrrrrrrrrrrrrrrrrKKKK",
+    "KKKKrrrrrrrrrrrrrrrrKKKK",
+    "KrrrrrrrrrrrrrrrrrrrrrrK",
+    "Kr^^^^^rrrrrrrrvvvvvrrrK",
+    "Kr#####rrrrrrrr#####rrrK",
+    "Kr##D##rrrrrrrr##D##rrrK",
+    "KrrrrrPrrrrrrrrrrrrrrrrK",
+    "Krrr=rrrrrrrrrrrr=rrrrrK",
+    "===================rrrrK",
+    "===================rrrrK",
+    "Krrgggggggr==rrrrrrrrrrK",
+    "Krr#######r==rrr^^^^^rrK",
+    "Krr###O###r==rrr#####rrK",
+    "Krrrrr=======rrr##D##rrK",
+    "Krrrrrrrrrz==rrrrrrrrrrK",
+    "Krrrrrrrrrr==zrrrrrkkkrK",
+    "KKKKKKKKKKK==KKKKKKKKKKK"
   ],
   "npcs": [
     {
@@ -52,7 +52,7 @@
       "kind": "talk",
       "lines": [
         "Champion's Climb lies west.",
-        "Only trainers with all eight badges may pass."
+        "The League in Crownhaven only lets in trainers with all eight badges."
       ]
     },
     {
@@ -112,16 +112,14 @@
       "y": 9,
       "to": "victory_road",
       "to_x": 38,
-      "to_y": 13,
-      "badges": 8
+      "to_y": 13
     },
     {
       "x": 0,
       "y": 10,
       "to": "victory_road",
       "to_x": 38,
-      "to_y": 14,
-      "badges": 8
+      "to_y": 14
     }
   ]
 }

@@ -811,6 +811,8 @@ fn gen_maps(
             let lines = str_list(n.get("lines").unwrap_or(&Value::Array(vec![])), &what)?;
             let kind = match get_str(n, "kind", &what)? {
                 "talk" => "NpcKind::Talk".to_owned(),
+                "complete_dex" => "NpcKind::CompleteDex".to_owned(),
+                "move_relearner" => "NpcKind::MoveRelearner".to_owned(),
                 "healer" => {
                     healer.get_or_insert((x, y + 1));
                     "NpcKind::Healer".to_owned()
@@ -1054,6 +1056,10 @@ fn gen_maps(
         };
 
         // The scenery behind battles here: "grass" (the default) or "mountain".
+        let resets_league = m
+            .get("resets_league")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
         let backdrop = match m.get("backdrop").and_then(Value::as_str).unwrap_or("grass") {
             "grass" => "Backdrop::Grass",
             "mountain" => "Backdrop::Mountain",
@@ -1066,7 +1072,7 @@ fn gen_maps(
         maps.push((
             id.clone(),
             format!(
-                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop}, respawn: __RESPAWN__ }}",
+                "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop}, resets_league: {resets_league}, respawn: __RESPAWN__ }}",
                 rust_str(get_str(m, "name", &what)?),
                 tiles.iter().map(|t| t.parse::<u8>().unwrap()).collect::<Vec<_>>(),
                 collision.join(", "),
@@ -1176,25 +1182,21 @@ fn gen_start(out: &mut String, names: &Names, json: &Value) -> Res<()> {
     let g = obj(json, what)?;
     let map = lookup(&names.maps, get_str(g, "start_map", what)?, "map", what)?;
     let heal_map = lookup(&names.maps, get_str(g, "heal_map", what)?, "map", what)?;
-    let mut party = Vec::new();
-    for member in get(g, "starting_party", what)?
+    // The starters to choose from, and the level they start at.
+    let mut starters = Vec::new();
+    for s in get(g, "starters", what)?
         .as_array()
-        .ok_or("game.json: starting_party must be a list")?
+        .ok_or("game.json: starters must be a list of species")?
     {
-        let member = obj(member, what)?;
-        party.push(format!(
-            "TeamMember {{ species: {}, level: {} }}",
-            lookup(
-                &names.species,
-                get_str(member, "species", what)?,
-                "species",
-                what
-            )?,
-            get_u64(member, "level", what)?
-        ));
+        let name = s.as_str().ok_or("game.json: starters are species names")?;
+        starters.push(lookup(&names.species, name, "species", what)?.to_string());
     }
-    if party.is_empty() || party.len() > 6 {
-        return Err("game.json: starting_party needs 1 to 6 members".into());
+    if starters.is_empty() || starters.len() > 4 {
+        return Err("game.json: starters needs 1 to 4 species".into());
+    }
+    let starter_level = get_u64(g, "starter_level", what)?;
+    if !(1..=100).contains(&starter_level) {
+        return Err("game.json: starter_level must be 1 to 100".into());
     }
     let mut bag = Vec::new();
     for entry in get(g, "starting_bag", what)?
@@ -1215,11 +1217,11 @@ fn gen_start(out: &mut String, names: &Names, json: &Value) -> Res<()> {
     }
     writeln!(
         out,
-        "pub static START: StartConfig = StartConfig {{ map: {map}, x: {}, y: {}, facing: {}, party: &[{}], bag: &[{}], heal_map: {heal_map}, heal_x: {}, heal_y: {} }};",
+        "pub static START: StartConfig = StartConfig {{ map: {map}, x: {}, y: {}, facing: {}, starters: &[{}], starter_level: {starter_level}, bag: &[{}], heal_map: {heal_map}, heal_x: {}, heal_y: {} }};",
         get_u64(g, "start_x", what)?,
         get_u64(g, "start_y", what)?,
         facing(get_str(g, "start_facing", what)?, what)?,
-        party.join(", "),
+        starters.join(", "),
         bag.join(", "),
         get_u64(g, "heal_x", what)?,
         get_u64(g, "heal_y", what)?,

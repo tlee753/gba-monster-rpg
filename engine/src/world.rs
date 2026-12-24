@@ -81,6 +81,11 @@ pub enum NpcKind {
     Shop {
         items: &'static [ItemId],
     },
+    /// A dev helper: marks every species seen and caught in the dex.
+    CompleteDex,
+    /// Teaches a party member any move it or its earlier forms learn by level
+    /// ([`GameData::line_moves`](crate::data::GameData::line_moves)).
+    MoveRelearner,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -156,6 +161,9 @@ pub struct MapData {
     pub encounter_rate: u8,
     pub encounters: &'static [EncounterSlot],
     pub backdrop: Backdrop,
+    /// Entering this map clears every League trainer's flag, so the Elites and the Champion
+    /// can be challenged again (the trophy room after the Champion).
+    pub resets_league: bool,
     /// Where the player wakes up after losing a battle here: in front of the nearest healer.
     pub respawn: (u16, i32, i32),
 }

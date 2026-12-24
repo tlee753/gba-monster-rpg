@@ -30,7 +30,7 @@
           "level": 25
         },
         {
-          "species": "Mossback",
+          "species": "Groveshell",
           "level": 25
         },
         {
@@ -44,7 +44,7 @@
       ],
       "defeated_lines": [
         "Sorrel: What a bloom! You've tended your team well.",
-        "Take the Bloom Badge. The moor to the south is yours to cross."
+        "Take the Bloom Badge. The moor lies to the south."
       ],
       "badge": "Bloom Badge"
     },

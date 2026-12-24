@@ -41,6 +41,9 @@
     { "char": "|", "name": "reeds", "collision": "grass" },
     { "char": "W", "name": "bog", "collision": "block" },
     { "char": "L", "name": "dead_tree", "collision": "block" },
-    { "char": "n", "name": "mud_sign", "collision": "block" }
+    { "char": "n", "name": "mud_sign", "collision": "block" },
+    { "char": "g", "name": "gym_roof", "collision": "block" },
+    { "char": "G", "name": "gold_roof", "collision": "block" },
+    { "char": "U", "name": "trophy_sign", "collision": "block" }
   ]
 }

@@ -7,7 +7,7 @@
     "pwwwwwwwwwwwwwwwwwwwwwwp",
     "pssssssssssssssssssssssp",
     "pssssssssssssssssssssssp",
-    "ps^^^^^svvvvvss^^^^^^^sp",
+    "ps^^^^^svvvvvssgggggggsp",
     "ps#####s#####ss#######sp",
     "ps##D##s##D##ss###O###sp",
     "psssssPsssssssqsss=ssssp",
@@ -130,16 +130,14 @@
       "y": 17,
       "to": "bloom_road",
       "to_x": 7,
-      "to_y": 1,
-      "badges": 2
+      "to_y": 1
     },
     {
       "x": 12,
       "y": 17,
       "to": "bloom_road",
       "to_x": 8,
-      "to_y": 1,
-      "badges": 2
+      "to_y": 1
     }
   ]
 }

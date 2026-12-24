@@ -31,19 +31,19 @@
           "level": 58
         },
         {
-          "species": "Stormkite",
+          "species": "Galvanox",
           "level": 58
         },
         {
-          "species": "Glacirn",
+          "species": "Rimecrown",
           "level": 59
         },
         {
-          "species": "Drakoryn",
+          "species": "Drakonarch",
           "level": 60
         },
         {
-          "species": "Tidalisk",
+          "species": "Tempestide",
           "level": 62
         }
       ],
@@ -64,9 +64,9 @@
     {
       "x": 5,
       "y": 1,
-      "to": "league",
-      "to_x": 7,
-      "to_y": 11,
+      "to": "league_trophies",
+      "to_x": 5,
+      "to_y": 8,
       "after": "Champion Wren",
       "locked": [
         "The Champion stands in the way."
@@ -75,9 +75,9 @@
     {
       "x": 6,
       "y": 1,
-      "to": "league",
-      "to_x": 7,
-      "to_y": 11,
+      "to": "league_trophies",
+      "to_x": 6,
+      "to_y": 8,
       "after": "Champion Wren",
       "locked": [
         "The Champion stands in the way."

@@ -1,0 +1,59 @@
+# New game, then the Dex: A on the starter opens its page. Info, Stats, then Moves (the
+# whole learnset, scrolled with the selected move's details at the top). Then the player
+# from each side.
+wait 60
+press A
+wait 60
+# Keep the default player name.
+press START
+wait 60
+# Take the first starter (Cindrake) and confirm.
+press A
+wait 40
+press A
+wait 60
+# No nickname for the starter.
+press B
+wait 40
+press START
+wait 20
+press DOWN
+wait 5
+press DOWN
+wait 5
+press A
+wait 30
+press A
+wait 30
+shot 01_info
+press RIGHT
+wait 20
+shot 02_stats
+press RIGHT
+wait 20
+shot 03_moves
+press DOWN
+wait 5
+press DOWN
+wait 5
+press DOWN
+wait 5
+press DOWN
+wait 10
+shot 04_moves_scrolled
+press B
+wait 20
+shot 05_back_to_dex
+press B
+wait 20
+press B
+wait 20
+hold LEFT 2
+wait 20
+shot 06_left
+hold UP 2
+wait 20
+shot 07_up
+hold DOWN 2
+wait 20
+shot 08_down

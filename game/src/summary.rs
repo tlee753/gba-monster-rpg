@@ -3,6 +3,9 @@
 //! A row of tabs along the top shows the page. LEFT/RIGHT change page; L/R (and UP/DOWN
 //! outside the moves page) change monster; B leaves.
 //! On the moves page, SELECT marks a move and A on another swaps them.
+//!
+//! The dex's species page ([`show_species`]) uses the same layout for a species: its ability
+//! and evolution, base stats, and every move it learns in a scrolling list.
 
 use alloc::{format, string::String, vec::Vec};
 
@@ -12,13 +15,15 @@ use agb::{
 };
 use content::GAME;
 use engine::{
-    data::Category,
+    data::{MoveId, SpeciesId},
     mon::{MAX_LEVEL, Mon, exp_for_level},
+    save::Player,
     text,
 };
 
 use crate::gfx::{
-    BADGE_W, Ctx, MONSTER_FRONT, Menu, Pick, Rect, SELECTED_PALETTE, TEXT_PALETTE, TextLayer,
+    BADGE_W, Ctx, MONSTER_FRONT, Menu, Pick, Rect, SELECTED_PALETTE, ScrollArea, TEXT_PALETTE,
+    TextLayer, ui_tile,
 };
 
 const TOP: Rect = Rect::new(0, 0, 30, 10);
@@ -183,15 +188,15 @@ fn draw_info(ctx: &mut Ctx, m: &Mon) {
 
 fn draw_stats(ctx: &mut Ctx, m: &Mon) {
     let s = m.stats(&GAME);
-    let b = GAME.species(m.species).base;
-    let rows = [
-        ("HP", s.hp, b.hp),
-        ("Atk", s.atk, b.atk),
-        ("Def", s.def, b.def),
-        ("SpA", s.spa, b.spa),
-        ("SpD", s.spd, b.spd),
-        ("Spe", s.spe, b.spe),
-    ];
+    let values = [s.hp, s.atk, s.def, s.spa, s.spd, s.spe];
+    draw_stat_rows(ctx, values, GAME.species(m.species).base);
+}
+
+/// The six stats as rows: each one's name, `values`, and its base stat as a bar.
+fn draw_stat_rows(ctx: &mut Ctx, values: [u16; 6], b: engine::data::BaseStats) {
+    let bases = [b.hp, b.atk, b.def, b.spa, b.spd, b.spe];
+    let names = ["HP", "Atk", "Def", "SpA", "SpD", "Spe"];
+    let rows: Vec<(&str, u16, u8)> = (0..6).map(|k| (names[k], values[k], bases[k])).collect();
     // Six rows STAT_PITCH apart: the names, then the values, each column one piece of text
     // (rows this close share tile rows). On the right, each base stat as a bar out of
     // STAT_MAX, red when low to green when high, over a grey track.
@@ -227,15 +232,27 @@ fn draw_moves(ctx: &mut Ctx, m: &Mon) {
 
 /// Details of the move in `slot`, beside the sprite.
 fn draw_move_details(ctx: &mut Ctx, m: &Mon, slot: usize) {
-    let Some(s) = m.moves[slot] else {
-        return;
-    };
-    let data = GAME.move_data(s.id);
-    let category = match data.category {
-        Category::Physical => "Physical",
-        Category::Special => "Special",
-        Category::Status => "Status",
-    };
+    if let Some(s) = m.moves[slot] {
+        draw_move_info(ctx, s.id, false);
+    }
+}
+
+/// A move's category badge (after its type badge, if `with_type`), power and accuracy,
+/// beside the sprite.
+fn draw_move_info(ctx: &mut Ctx, id: MoveId, with_type: bool) {
+    let data = GAME.move_data(id);
+    let mut x = INFO_X / 8;
+    // Wipe the last move's details back to the plain box.
+    for ty in 5..8 {
+        for tx in x..TOP.w - 1 {
+            ctx.ui.set(tx, ty, ui_tile::FILL);
+        }
+    }
+    ctx.text.clear(Rect::new(x, 5, TOP.w - 1 - x, 3));
+    if with_type && let Some(t) = data.typ {
+        ctx.type_badge_raised(x, 5, t, 1);
+        x += BADGE_W + 1;
+    }
     let power = if data.power > 0 {
         format!("Power {}", data.power)
     } else {
@@ -246,7 +263,7 @@ fn draw_move_details(ctx: &mut Ctx, m: &Mon, slot: usize) {
     } else {
         String::from("Never misses")
     };
-    ctx.text.print(INFO_X, 40, 96, 12, category);
+    ctx.category_badge(x, 5, data.category);
     ctx.text
         .print(INFO_X, 56, 150, 12, &format!("{power}   {accuracy}"));
 }
@@ -346,4 +363,186 @@ pub fn show(ctx: &mut Ctx, party: &mut [Mon], mut index: usize) -> usize {
     }
     ctx.clear_screen();
     index
+}
+
+/// The species page's moves list: every move learned, with the level.
+const LEARNSET: ScrollArea = ScrollArea {
+    x: 1,
+    y: BOTTOM.y + 1,
+    w: 27,
+    rows: 4,
+    right_w: 6,
+};
+
+/// The dex's page for `species` (which the player has seen): Info (ability, evolution),
+/// Stats (base stats) and Moves (every move it learns, in a list to scroll through, with the
+/// selected one's details at the top). LEFT/RIGHT change page; L/R (and UP/DOWN outside the
+/// moves page, as in the party summary) change species, stepping over ones not yet seen. Returns the species last shown, for the dex's cursor.
+pub fn show_species(ctx: &mut Ctx, player: &Player, mut species: SpeciesId) -> SpeciesId {
+    let mut page = 0;
+    let mut move_cursor = 0;
+    loop {
+        let sp = GAME.species(species);
+        let sprite = MONSTER_FRONT[sp.sprite as usize].sprite(0);
+        let mut scene = |f: &mut GraphicsFrame| {
+            Object::new(sprite)
+                .set_pos((8, 8))
+                .set_priority(Priority::P1)
+                .show(f);
+        };
+        draw_species_header(ctx, species, PAGES[page]);
+        let nav = match PAGES[page] {
+            Page::Info | Page::Stats => {
+                if PAGES[page] == Page::Info {
+                    draw_species_info(ctx, species, player);
+                } else {
+                    draw_stat_rows(ctx, base_values(sp.base), sp.base);
+                }
+                loop {
+                    ctx.present(&mut scene);
+                    if ctx.pressed(Button::B) {
+                        break Nav::Exit;
+                    }
+                    let pressed = [
+                        Button::Left,
+                        Button::Right,
+                        Button::L,
+                        Button::R,
+                        Button::Up,
+                        Button::Down,
+                    ]
+                    .into_iter()
+                    .find(|&b| ctx.pressed(b));
+                    if let Some(b) = pressed {
+                        break nav_for(b);
+                    }
+                }
+            }
+            Page::Moves => {
+                let options: Vec<(String, String)> = sp
+                    .learnset
+                    .iter()
+                    .map(|&(level, id)| {
+                        (String::from(GAME.move_data(id).name), format!("Lv {level}"))
+                    })
+                    .collect();
+                let pick = ctx.scroll_list(
+                    LEARNSET,
+                    &options,
+                    "No moves",
+                    move_cursor,
+                    &[Button::Left, Button::Right, Button::L, Button::R],
+                    &mut scene,
+                    &mut |ctx, i| draw_move_info(ctx, sp.learnset[i].1, true),
+                );
+                match pick {
+                    Pick::Cancelled => Nav::Exit,
+                    Pick::Chosen(i) => {
+                        move_cursor = i;
+                        Nav::Stay
+                    }
+                    Pick::Button(b, i) => {
+                        move_cursor = i;
+                        nav_for(b)
+                    }
+                    Pick::Swap(..) => Nav::Stay,
+                }
+            }
+        };
+        match nav {
+            Nav::Exit => break,
+            Nav::Page(d) => page = (page as i32 + d).rem_euclid(PAGES.len() as i32) as usize,
+            Nav::Mon(d) => {
+                species = next_seen(player, species, d);
+                move_cursor = 0;
+            }
+            Nav::Stay => {}
+        }
+    }
+    ctx.clear_screen();
+    species
+}
+
+/// The next species the player has seen from `from` in dex order, one way or the other
+/// (wrapping).
+fn next_seen(player: &Player, from: SpeciesId, step: i32) -> SpeciesId {
+    let order = GAME.dex_order();
+    let n = order.len() as i32;
+    let mut at = order.iter().position(|&s| s == from).unwrap_or(0) as i32;
+    for _ in 0..n {
+        at = (at + step).rem_euclid(n);
+        if player.seen.contains(order[at as usize]) {
+            return order[at as usize];
+        }
+    }
+    from
+}
+
+/// `species`' number in the dex (from 1, in dex order).
+fn dex_number(species: SpeciesId) -> usize {
+    GAME.dex_order()
+        .iter()
+        .position(|&s| s == species)
+        .unwrap_or(0)
+        + 1
+}
+
+fn base_values(b: engine::data::BaseStats) -> [u16; 6] {
+    [b.hp, b.atk, b.def, b.spa, b.spd, b.spe].map(u16::from)
+}
+
+/// The tabs, then the species' name with its dex number at the right, and on the Info and
+/// Stats pages its types (the Moves page puts the selected move there instead).
+fn draw_species_header(ctx: &mut Ctx, species: SpeciesId, page: Page) {
+    ctx.clear_screen();
+    ctx.ui.draw_box(TOP);
+    ctx.ui.draw_box(BOTTOM);
+    draw_tabs(ctx, page);
+    let sp = GAME.species(species);
+    let number = format!("No. {:03}", dex_number(species));
+    let number_w = TextLayer::width(&number);
+    let number_x = (INFO_RIGHT - number_w) & !7;
+    ctx.text
+        .print(INFO_X, 24, number_x - 8 - INFO_X, 12, sp.name);
+    ctx.text.print(number_x, 24, number_w + 2, 12, &number);
+    if page == Page::Moves {
+        return;
+    }
+    for (k, &t) in sp.types.iter().enumerate() {
+        ctx.type_badge_raised(10 + k as i32 * (BADGE_W + 1), 5, t, 1);
+    }
+    if page == Page::Stats {
+        let b = sp.base;
+        let total: u32 = base_values(b).iter().map(|&v| v as u32).sum();
+        ctx.text
+            .print(INFO_X, 56, 150, 12, &format!("Base stat total {total}"));
+    }
+}
+
+/// The species' ability, then what it evolves from or into.
+fn draw_species_info(ctx: &mut Ctx, species: SpeciesId, player: &Player) {
+    let sp = GAME.species(species);
+    let ability = GAME.ability(sp.ability);
+    ctx.text
+        .print(10, LINES[0], 210, 12, &format!("Ability: {}", ability.name));
+    ctx.text.print(10, LINES[1], 210, 28, ability.description);
+    // A species not yet seen shows as "?" here too.
+    let name = |id: SpeciesId| {
+        if player.seen.contains(id) {
+            GAME.species(id).name
+        } else {
+            "?"
+        }
+    };
+    let from = GAME.species.iter().enumerate().find_map(|(id, s)| {
+        s.evolves
+            .filter(|e| e.into == species)
+            .map(|e| (id as SpeciesId, e.level))
+    });
+    let line = match (from, sp.evolves) {
+        (_, Some(e)) => format!("Evolves into {} at level {}", name(e.into), e.level),
+        (Some((id, level)), None) => format!("Evolves from {} at level {level}", name(id)),
+        (None, None) => String::from("Doesn't evolve"),
+    };
+    ctx.text.print(10, LINES[3], 210, 12, &line);
 }

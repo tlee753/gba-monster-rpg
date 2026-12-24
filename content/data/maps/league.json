@@ -1,34 +1,35 @@
 {
-  "name": "Crest League",
-  "border": "#",
+  "name": "Crownhaven",
+  "border": "M",
+  "backdrop": "mountain",
   "layout": [
-    "################",
-    "################",
-    "#######OO#######",
-    "#==============#",
-    "#=====S========#",
-    "#ff==========ff#",
-    "#ff==========ff#",
-    "#===============",
-    "#===============",
-    "#=P============#",
-    "#==============#",
-    "#==============#",
-    "#==============#",
-    "################"
+    "MMMMMMMMMMMMMMMMMMMM",
+    "M;;;:GGGGGGGGGG:;;;M",
+    "M;;::##########::;;M",
+    "M::::####OO####::::M",
+    "M::::::Z:==:::::::;M",
+    "M::^^^^^:==:vvvvv::M",
+    "M::#####:==:#####::M",
+    "M::##D##:==:##D##::M",
+    "M::::::P============",
+    "M:::::::============",
+    "M::Z::::::::::::B::M",
+    "M;;;::::::::::::;;;M",
+    "M;;;;::B:::::::;;;;M",
+    "MMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "nurse",
-      "x": 3,
-      "y": 9,
+      "x": 5,
+      "y": 8,
       "facing": "right",
       "kind": "healer"
     },
     {
       "character": "clerk",
-      "x": 12,
-      "y": 9,
+      "x": 14,
+      "y": 8,
       "facing": "left",
       "kind": "shop",
       "items": [
@@ -41,7 +42,7 @@
     },
     {
       "character": "guard",
-      "x": 9,
+      "x": 12,
       "y": 4,
       "facing": "down",
       "kind": "talk",
@@ -53,41 +54,49 @@
   ],
   "signs": [
     {
-      "x": 6,
+      "x": 7,
       "y": 4,
       "lines": [
         "CREST LEAGUE",
         "Only the best may call themselves Champion."
       ]
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "lines": [
+        "CROWNHAVEN",
+        "The city at the top of the climb."
+      ]
     }
   ],
   "warps": [
     {
-      "x": 7,
-      "y": 2,
+      "x": 9,
+      "y": 3,
       "to": "league_brigid",
       "to_x": 5,
       "to_y": 10,
       "badges": 8
     },
     {
-      "x": 8,
-      "y": 2,
+      "x": 10,
+      "y": 3,
       "to": "league_brigid",
       "to_x": 6,
       "to_y": 10,
       "badges": 8
     },
     {
-      "x": 15,
-      "y": 7,
+      "x": 19,
+      "y": 8,
       "to": "victory_road",
       "to_x": 1,
       "to_y": 13
     },
     {
-      "x": 15,
-      "y": 8,
+      "x": 19,
+      "y": 9,
       "to": "victory_road",
       "to_x": 1,
       "to_y": 14

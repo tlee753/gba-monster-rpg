@@ -1,8 +1,11 @@
-//! The dex: every species, with the ones seen and caught marked. Species are numbered so
-//! each evolution comes straight after the one it evolves from, and is marked with an arrow.
+//! The dex: every species, with the ones seen and caught marked. It lists them in
+//! `GameData::dex_order`, so each evolution comes straight after the one it evolves from (and
+//! is marked with an arrow), and numbers them in that order.
 //!
 //! A scrolling list on the right (UP/DOWN, held to scroll; L/R or LEFT/RIGHT a page), and the
-//! selected species' sprite and types on the left once it has been seen. B leaves.
+//! selected species' sprite and types on the left once it has been seen. A on a seen species
+//! opens its page (base stats, ability, every move it learns: `summary::show_species`). B
+//! leaves.
 
 use alloc::format;
 
@@ -11,11 +14,14 @@ use agb::{
     input::Button,
 };
 use content::GAME;
-use engine::save::Player;
+use engine::{data::SpeciesId, save::Player};
 
-use crate::gfx::{
-    self, Ctx, MONSTER_FRONT, REPEAT_DELAY, REPEAT_EVERY, Rect, SELECTED_PALETTE, TEXT_PALETTE,
-    TextLayer,
+use crate::{
+    gfx::{
+        self, Ctx, MONSTER_FRONT, REPEAT_DELAY, REPEAT_EVERY, Rect, SELECTED_PALETTE, TEXT_PALETTE,
+        TextLayer,
+    },
+    summary,
 };
 
 const LEFT: Rect = Rect::new(0, 0, 11, 20);
@@ -31,18 +37,19 @@ const NAME_X: i32 = 18;
 const MARK_X: i32 = 27;
 
 /// Whether some species evolves into `species` (it isn't a base form).
-fn is_evolution(species: engine::data::SpeciesId) -> bool {
+fn is_evolution(species: SpeciesId) -> bool {
     GAME.species
         .iter()
         .any(|s| s.evolves.is_some_and(|e| e.into == species))
 }
 
-fn draw(ctx: &mut Ctx, player: &Player, top: usize, cursor: usize) {
+/// `order` is the dex's order (`GameData::dex_order`); `top` and `cursor` index into it.
+fn draw(ctx: &mut Ctx, player: &Player, order: &[SpeciesId], top: usize, cursor: usize) {
     ctx.clear_screen();
     ctx.ui.draw_box(LEFT);
     ctx.ui.draw_box(RIGHT);
     let header = format!(
-        "Dex    Seen {}   Caught {}",
+        "Seen {}    Caught {}",
         player.seen.len(),
         player.caught.len()
     );
@@ -52,7 +59,7 @@ fn draw(ctx: &mut Ctx, player: &Player, top: usize, cursor: usize) {
     let count = GAME.species.len();
     for row in 0..ROWS.min(count - top) {
         let id = top + row;
-        let species = id as engine::data::SpeciesId;
+        let species = order[id];
         let ty = LIST_Y + 2 * row as i32;
         let selected = id == cursor;
         ctx.highlight(ROW_X, ty, ROW_W, selected);
@@ -91,7 +98,7 @@ fn draw(ctx: &mut Ctx, player: &Player, top: usize, cursor: usize) {
     }
 
     // The selected species, if it has been seen.
-    let species = cursor as engine::data::SpeciesId;
+    let species = order[cursor];
     if player.seen.contains(species) {
         for (k, &t) in GAME.species(species).types.iter().enumerate() {
             ctx.type_badge(2, 11 + 2 * k as i32, t);
@@ -112,13 +119,14 @@ fn draw(ctx: &mut Ctx, player: &Player, top: usize, cursor: usize) {
 
 /// Shows the dex until B is pressed.
 pub fn show(ctx: &mut Ctx, player: &Player) {
-    let count = GAME.species.len();
+    let order = GAME.dex_order();
+    let count = order.len();
     let mut cursor = 0usize;
     let mut top = 0usize;
     let mut held = 0u32;
     loop {
-        draw(ctx, player, top, cursor);
-        let species = cursor as engine::data::SpeciesId;
+        draw(ctx, player, &order, top, cursor);
+        let species = order[cursor];
         let sprite = player
             .seen
             .contains(species)
@@ -136,6 +144,12 @@ pub fn show(ctx: &mut Ctx, player: &Player) {
             if ctx.pressed(Button::B) {
                 ctx.clear_screen();
                 return;
+            }
+            // A opens a seen species' page; the cursor follows it if L/R moved there.
+            if ctx.pressed(Button::A) && player.seen.contains(species) {
+                let shown = summary::show_species(ctx, player, species);
+                let at = order.iter().position(|&s| s == shown).unwrap_or(cursor);
+                break at as isize - cursor as isize;
             }
             let page = ROWS as isize;
             if ctx.pressed(Button::L) || ctx.pressed(Button::Left) {
@@ -161,9 +175,6 @@ pub fn show(ctx: &mut Ctx, player: &Player) {
             }
         };
         let next = (cursor as isize + step).clamp(0, count as isize - 1) as usize;
-        if next == cursor {
-            continue;
-        }
         cursor = next;
         if cursor < top {
             top = cursor;

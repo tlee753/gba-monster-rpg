@@ -31,7 +31,9 @@
       "after_lines": ["Oda: Weaken them first, and they're easier to catch."] },
     { "character": "camper", "x": 12, "y": 8, "facing": "down", "kind": "give_item",
       "items": [["Capture Orb", 10], ["Dev Orb", 5], ["Dev Candy", 100]], "repeat": true,
-      "lines": ["Tester Juno: Dev build perks!", "Orbs, a few that never miss, and candy."] }
+      "lines": ["Tester Juno: Dev build perks!", "Orbs, a few that never miss, and candy."] },
+    { "character": "clerk", "x": 14, "y": 8, "facing": "down", "kind": "complete_dex",
+      "lines": ["Tester Ren: Another dev perk!", "Let me fill in your Dex for you."] }
   ],
   "signs": [
     { "x": 8, "y": 7, "lines": ["ASHBROOK", "Where every journey starts."] },

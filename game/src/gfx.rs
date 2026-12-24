@@ -98,7 +98,8 @@ pub mod ui_tile {
     /// After the type tiles (whose count depends on the game's types), the summary's stat
     /// bars: this many colours from red to bright green, each a 4 px band filled 0..=8 px in
     /// the top half of a tile (9 tiles), then the bottom half (9). Then the summary's blue exp
-    /// bar, 18 tiles laid out like `BIG_HP`.
+    /// bar, 18 tiles laid out like `BIG_HP`. Then the move category badges, six tiles each
+    /// (see `Ctx::category_badge`).
     pub const STAT_TIERS: usize = 6;
     pub const TYPE_STRIDE: usize = 10;
     pub const TYPE_ICON: usize = TYPE_BADGE + 6;
@@ -871,6 +872,25 @@ impl<'g> Ctx<'g> {
     /// [`Ctx::type_badge`] with its name `raise` pixels higher.
     pub fn type_badge_raised(&mut self, tx: i32, ty: i32, t: engine::data::TypeId, raise: i32) {
         let base = ui_tile::TYPE_BADGE + ui_tile::TYPE_STRIDE * t as usize;
+        self.badge(tx, ty, base, content::GAME.types[t as usize].name, raise);
+    }
+
+    /// A move category badge like a type badge: red-orange for physical, dark blue for
+    /// special, light green for status. Its name is raised 1 px, as on the summary.
+    pub fn category_badge(&mut self, tx: i32, ty: i32, category: engine::data::Category) {
+        use engine::data::Category;
+        let (k, name) = match category {
+            Category::Physical => (0, "Physical"),
+            Category::Special => (1, "Special"),
+            Category::Status => (2, "Status"),
+        };
+        // After the stat bars (18 tiles a tier) and the 18 tiles of the exp bar.
+        let base = UiLayer::stat_bar_tiles() + 18 * ui_tile::STAT_TIERS + 18 + 6 * k;
+        self.badge(tx, ty, base, name, 1);
+    }
+
+    /// A badge from the six tiles at `base`, with `name` centred on it.
+    fn badge(&mut self, tx: i32, ty: i32, base: usize, name: &str, raise: i32) {
         for dx in 0..BADGE_W {
             let col = if dx == 0 {
                 0
@@ -882,7 +902,6 @@ impl<'g> Ctx<'g> {
             self.ui.set(tx + dx, ty, base + col);
             self.ui.set(tx + dx, ty + 1, base + 3 + col);
         }
-        let name = content::GAME.types[t as usize].name;
         let w = TextLayer::width(name);
         let inset = ((BADGE_W * 8 - w) / 2).max(0);
         let area = Rect::new(tx, ty, BADGE_W, 2);

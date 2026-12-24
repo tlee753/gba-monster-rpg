@@ -3,6 +3,8 @@
 //! Content is authored as JSON in the `content` crate and compiled into `'static` tables of
 //! these structs at build time, so nothing is parsed on the GBA.
 
+use alloc::vec::Vec;
+
 pub type TypeId = u8;
 pub type SpeciesId = u16;
 pub type MoveId = u16;
@@ -55,6 +57,51 @@ impl GameData {
         defender_types.iter().fold(4, |acc, &def| {
             acc * self.type_chart[attack as usize * n + def as usize] as u32 / 4
         })
+    }
+
+    /// The dex's order: each species that doesn't evolve from another (in id order), followed
+    /// straight away by everything it evolves into, stage by stage. Species are numbered by
+    /// file order, so a new evolution can be appended without renumbering old saves.
+    pub fn dex_order(&self) -> Vec<SpeciesId> {
+        let n = self.species.len();
+        let mut evolves_from = alloc::vec![false; n];
+        for s in self.species.iter() {
+            if let Some(e) = s.evolves {
+                evolves_from[e.into as usize] = true;
+            }
+        }
+        let mut order = Vec::with_capacity(n);
+        for id in (0..n).filter(|&i| !evolves_from[i]) {
+            let mut at = Some(id as SpeciesId);
+            // A chain never revisits a species (content_test checks), but stop at n anyway.
+            while let Some(s) = at.filter(|_| order.len() < n) {
+                order.push(s);
+                at = self.species(s).evolves.map(|e| e.into);
+            }
+        }
+        order
+    }
+
+    /// Every move `species` or anything it evolved from learns by level, at any level, in
+    /// learnset order (earlier stages first), each once. The move relearner offers these.
+    pub fn line_moves(&self, species: SpeciesId) -> Vec<MoveId> {
+        // The chain back to the base form, then walked forwards.
+        let mut line = alloc::vec![species];
+        while let Some(prev) = (0..self.species.len() as SpeciesId)
+            .find(|&s| self.species(s).evolves.is_some_and(|e| e.into == line[0]))
+            .filter(|p| !line.contains(p))
+        {
+            line.insert(0, prev);
+        }
+        let mut moves = Vec::new();
+        for s in line {
+            for &(_, m) in self.species(s).learnset {
+                if !moves.contains(&m) {
+                    moves.push(m);
+                }
+            }
+        }
+        moves
     }
 
     pub fn find_species(&self, name: &str) -> Option<SpeciesId> {

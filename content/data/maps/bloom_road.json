@@ -110,15 +110,15 @@
       "name": "Camper Fen",
       "team": [
         {
-          "species": "Mossback",
+          "species": "Groveshell",
           "level": 21
         },
         {
-          "species": "Thimbug",
+          "species": "Thimblade",
           "level": 21
         },
         {
-          "species": "Hootlet",
+          "species": "Hootstorm",
           "level": 21
         }
       ],
@@ -142,7 +142,7 @@
           "level": 22
         },
         {
-          "species": "Pebblit",
+          "species": "Bouldrum",
           "level": 22
         }
       ],

@@ -37,8 +37,16 @@
         "Last Stand"
       ],
       [
+        14,
+        "Ember Haze"
+      ],
+      [
         16,
         "Flare Burst"
+      ],
+      [
+        30,
+        "Searing Fang"
       ]
     ],
     "evolves": {
@@ -84,6 +92,10 @@
         "Last Stand"
       ],
       [
+        14,
+        "Ember Haze"
+      ],
+      [
         16,
         "Flare Burst"
       ],
@@ -100,6 +112,10 @@
         "Quake Stomp"
       ],
       [
+        34,
+        "Searing Fang"
+      ],
+      [
         36,
         "Inferno Roar"
       ],
@@ -107,7 +123,11 @@
         44,
         "Wyrmfire"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 36,
+      "into": "Salamagma"
+    }
   },
   "Puddlit": {
     "types": [
@@ -143,12 +163,20 @@
         "Rest Up"
       ],
       [
+        11,
+        "Splash Dash"
+      ],
+      [
         12,
         "Last Stand"
       ],
       [
         16,
         "Tide Crash"
+      ],
+      [
+        30,
+        "Aqua Lance"
       ]
     ],
     "evolves": {
@@ -190,6 +218,10 @@
         "Rest Up"
       ],
       [
+        11,
+        "Splash Dash"
+      ],
+      [
         12,
         "Last Stand"
       ],
@@ -210,6 +242,10 @@
         "Riptide"
       ],
       [
+        34,
+        "Aqua Lance"
+      ],
+      [
         36,
         "Hail Spear"
       ],
@@ -217,7 +253,11 @@
         44,
         "Hydro Surge"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 36,
+      "into": "Tempestide"
+    }
   },
   "Mossback": {
     "types": [
@@ -254,16 +294,28 @@
         "Thorn Volley"
       ],
       [
+        12,
+        "Sun Soak"
+      ],
+      [
         13,
         "Spore Cloud"
       ],
       [
         17,
         "Quake Stomp"
+      ],
+      [
+        30,
+        "Vine Lash"
+      ],
+      [
+        30,
+        "Earth Pulse"
       ]
     ],
     "evolves": {
-      "level": 32,
+      "level": 16,
       "into": "Groveshell"
     }
   },
@@ -294,8 +346,20 @@
         "Mud Shell"
       ],
       [
+        12,
+        "Sun Soak"
+      ],
+      [
         32,
         "Quake Stomp"
+      ],
+      [
+        34,
+        "Vine Lash"
+      ],
+      [
+        34,
+        "Earth Pulse"
       ],
       [
         40,
@@ -305,7 +369,11 @@
         48,
         "Rift Quake"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 36,
+      "into": "Forestudo"
+    }
   },
   "Voltwing": {
     "types": [
@@ -342,12 +410,24 @@
         "Battle Cry"
       ],
       [
+        12,
+        "Jolt Wave"
+      ],
+      [
         15,
         "Storm Lance"
       ],
       [
         18,
         "Sky Dive"
+      ],
+      [
+        34,
+        "Volt Fang"
+      ],
+      [
+        34,
+        "Gale Strike"
       ]
     ],
     "evolves": {
@@ -382,6 +462,10 @@
         "Gust Snap"
       ],
       [
+        12,
+        "Jolt Wave"
+      ],
+      [
         28,
         "Storm Lance"
       ],
@@ -390,10 +474,22 @@
         "Tempest Wing"
       ],
       [
+        34,
+        "Volt Fang"
+      ],
+      [
+        34,
+        "Gale Strike"
+      ],
+      [
         42,
         "Thunderclap"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 42,
+      "into": "Galvanox"
+    }
   },
   "Pebblit": {
     "types": [
@@ -427,6 +523,10 @@
       [
         12,
         "Quake Stomp"
+      ],
+      [
+        30,
+        "Crag Smash"
       ]
     ],
     "evolves": {
@@ -481,6 +581,14 @@
         "Boulder Rain"
       ],
       [
+        34,
+        "Crag Smash"
+      ],
+      [
+        34,
+        "Earth Pulse"
+      ],
+      [
         36,
         "Rift Quake"
       ],
@@ -488,7 +596,11 @@
         44,
         "Iron Crash"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 38,
+      "into": "Montolith"
+    }
   },
   "Hootlet": {
     "types": [
@@ -525,8 +637,20 @@
         "Quick Jab"
       ],
       [
+        14,
+        "Tailwind Dash"
+      ],
+      [
         16,
         "Sky Dive"
+      ],
+      [
+        30,
+        "Body Check"
+      ],
+      [
+        30,
+        "Gale Strike"
       ]
     ],
     "evolves": {
@@ -569,6 +693,10 @@
         "Quick Jab"
       ],
       [
+        14,
+        "Tailwind Dash"
+      ],
+      [
         16,
         "Sky Dive"
       ],
@@ -583,6 +711,14 @@
       [
         28,
         "Mega Slam"
+      ],
+      [
+        30,
+        "Body Check"
+      ],
+      [
+        30,
+        "Gale Strike"
       ],
       [
         36,
@@ -628,8 +764,16 @@
         "Last Stand"
       ],
       [
+        16,
+        "Hone Edge"
+      ],
+      [
         17,
         "Brawl Rush"
+      ],
+      [
+        34,
+        "Thrust Kick"
       ]
     ],
     "evolves": {
@@ -663,8 +807,16 @@
         "Battle Cry"
       ],
       [
+        16,
+        "Hone Edge"
+      ],
+      [
         28,
         "Brawl Rush"
+      ],
+      [
+        30,
+        "Thrust Kick"
       ],
       [
         36,
@@ -706,12 +858,20 @@
         "Glare"
       ],
       [
+        10,
+        "Toxic Mist"
+      ],
+      [
         11,
         "Rest Up"
       ],
       [
         15,
         "Venom Fang"
+      ],
+      [
+        36,
+        "Toxic Lash"
       ]
     ],
     "evolves": {
@@ -746,8 +906,20 @@
         "Bubble Shot"
       ],
       [
+        10,
+        "Toxic Mist"
+      ],
+      [
         30,
         "Venom Fang"
+      ],
+      [
+        30,
+        "Toxic Lash"
+      ],
+      [
+        30,
+        "Aqua Lance"
       ],
       [
         36,
@@ -795,6 +967,10 @@
       [
         14,
         "Last Stand"
+      ],
+      [
+        30,
+        "Swarm Beam"
       ]
     ],
     "evolves": {
@@ -837,10 +1013,22 @@
         "Hive Lance"
       ],
       [
+        34,
+        "Swarm Beam"
+      ],
+      [
+        34,
+        "Alloy Blast"
+      ],
+      [
         38,
         "Iron Crash"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 38,
+      "into": "Bladewasp"
+    }
   },
   "Wispurr": {
     "types": [
@@ -878,6 +1066,10 @@
       [
         16,
         "Wraith Wail"
+      ],
+      [
+        36,
+        "Spirit Orb"
       ]
     ],
     "evolves": {
@@ -914,6 +1106,14 @@
       [
         30,
         "Wraith Wail"
+      ],
+      [
+        30,
+        "Spirit Orb"
+      ],
+      [
+        30,
+        "Night Claw"
       ],
       [
         34,
@@ -959,8 +1159,16 @@
         "Battle Cry"
       ],
       [
+        10,
+        "Bullet Jab"
+      ],
+      [
         15,
         "Quake Stomp"
+      ],
+      [
+        38,
+        "Alloy Blast"
       ]
     ],
     "evolves": {
@@ -993,6 +1201,18 @@
       [
         1,
         "Gear Guard"
+      ],
+      [
+        10,
+        "Bullet Jab"
+      ],
+      [
+        30,
+        "Alloy Blast"
+      ],
+      [
+        30,
+        "Earth Pulse"
       ],
       [
         32,
@@ -1042,8 +1262,16 @@
         "Glimmer"
       ],
       [
+        14,
+        "Focus Mind"
+      ],
+      [
         17,
         "Psi Lance"
+      ],
+      [
+        38,
+        "Mind Blade"
       ]
     ],
     "evolves": {
@@ -1078,8 +1306,20 @@
         "Glimmer"
       ],
       [
+        14,
+        "Focus Mind"
+      ],
+      [
         32,
         "Psi Lance"
+      ],
+      [
+        34,
+        "Mind Blade"
+      ],
+      [
+        34,
+        "Pixie Strike"
       ],
       [
         38,
@@ -1089,7 +1329,11 @@
         46,
         "Psystorm"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 44,
+      "into": "Panoptis"
+    }
   },
   "Shiverling": {
     "types": [
@@ -1127,6 +1371,10 @@
       [
         16,
         "Hail Spear"
+      ],
+      [
+        36,
+        "Frost Beam"
       ]
     ],
     "evolves": {
@@ -1164,6 +1412,10 @@
         "Glacier Fall"
       ],
       [
+        34,
+        "Frost Beam"
+      ],
+      [
         36,
         "Rime Gale"
       ],
@@ -1171,7 +1423,11 @@
         42,
         "Tide Crash"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 42,
+      "into": "Rimecrown"
+    }
   },
   "Wyrmlet": {
     "types": [
@@ -1213,6 +1469,14 @@
       [
         18,
         "Sky Dive"
+      ],
+      [
+        18,
+        "Body Check"
+      ],
+      [
+        38,
+        "Drake Pulse"
       ]
     ],
     "evolves": {
@@ -1251,8 +1515,20 @@
         "Wyrm Dance"
       ],
       [
+        18,
+        "Body Check"
+      ],
+      [
         32,
         "Tempest Wing"
+      ],
+      [
+        34,
+        "Drake Pulse"
+      ],
+      [
+        34,
+        "Gale Strike"
       ],
       [
         38,
@@ -1262,7 +1538,11 @@
         46,
         "Rift Quake"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 50,
+      "into": "Drakonarch"
+    }
   },
   "Snatchet": {
     "types": [
@@ -1294,12 +1574,20 @@
         "Sneak Bite"
       ],
       [
+        6,
+        "Scowl"
+      ],
+      [
         10,
         "Glare"
       ],
       [
         15,
         "Last Stand"
+      ],
+      [
+        34,
+        "Night Claw"
       ]
     ],
     "evolves": {
@@ -1334,8 +1622,20 @@
         "Gust Snap"
       ],
       [
+        6,
+        "Scowl"
+      ],
+      [
         28,
         "Sky Dive"
+      ],
+      [
+        34,
+        "Night Claw"
+      ],
+      [
+        34,
+        "Gale Strike"
       ],
       [
         36,
@@ -1345,7 +1645,11 @@
         44,
         "Tempest Wing"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 40,
+      "into": "Umbravyn"
+    }
   },
   "Fluffae": {
     "types": [
@@ -1383,6 +1687,10 @@
       [
         16,
         "Moon Kiss"
+      ],
+      [
+        34,
+        "Pixie Strike"
       ]
     ],
     "evolves": {
@@ -1418,6 +1726,10 @@
       [
         28,
         "Moon Kiss"
+      ],
+      [
+        30,
+        "Pixie Strike"
       ],
       [
         36,
@@ -1459,12 +1771,20 @@
         "Sneak Bite"
       ],
       [
+        12,
+        "Splash Dash"
+      ],
+      [
         14,
         "Tide Crash"
       ],
       [
         22,
         "Jeer"
+      ],
+      [
+        32,
+        "Aqua Lance"
       ]
     ],
     "evolves": {
@@ -1499,18 +1819,38 @@
         "Sneak Bite"
       ],
       [
+        12,
+        "Splash Dash"
+      ],
+      [
         26,
         "Riptide"
+      ],
+      [
+        28,
+        "Scowl"
       ],
       [
         34,
         "Dread Pulse"
       ],
       [
+        34,
+        "Aqua Lance"
+      ],
+      [
+        34,
+        "Night Claw"
+      ],
+      [
         44,
         "Hydro Surge"
       ]
-    ]
+    ],
+    "evolves": {
+      "level": 40,
+      "into": "Abyssound"
+    }
   },
   "Sprigle": {
     "types": [
@@ -1546,8 +1886,16 @@
         "Spore Cloud"
       ],
       [
+        14,
+        "Sun Soak"
+      ],
+      [
         20,
         "Thorn Volley"
+      ],
+      [
+        32,
+        "Vine Lash"
       ]
     ],
     "evolves": {
@@ -1582,8 +1930,20 @@
         "Moon Kiss"
       ],
       [
+        14,
+        "Sun Soak"
+      ],
+      [
         26,
         "Bloom Burst"
+      ],
+      [
+        30,
+        "Vine Lash"
+      ],
+      [
+        30,
+        "Pixie Strike"
       ],
       [
         34,
@@ -1630,6 +1990,14 @@
         "Mega Slam"
       ],
       [
+        30,
+        "Frost Beam"
+      ],
+      [
+        30,
+        "Body Check"
+      ],
+      [
         38,
         "Glacier Fall"
       ]
@@ -1662,8 +2030,20 @@
         "Spark Dive"
       ],
       [
+        18,
+        "Jolt Wave"
+      ],
+      [
         24,
         "Storm Lance"
+      ],
+      [
+        30,
+        "Volt Fang"
+      ],
+      [
+        30,
+        "Aqua Lance"
       ],
       [
         32,
@@ -1702,8 +2082,20 @@
         "Quake Stomp"
       ],
       [
+        20,
+        "Ember Haze"
+      ],
+      [
         30,
         "Flare Burst"
+      ],
+      [
+        30,
+        "Searing Fang"
+      ],
+      [
+        30,
+        "Earth Pulse"
       ],
       [
         38,
@@ -1712,6 +2104,694 @@
       [
         46,
         "Inferno Roar"
+      ]
+    ]
+  },
+  "Salamagma": {
+    "types": [
+      "Fire",
+      "Dragon"
+    ],
+    "ability": "Kindling",
+    "catch_rate": 45,
+    "exp_yield": 236,
+    "growth": "medium",
+    "base": {
+      "hp": 78,
+      "atk": 98,
+      "def": 76,
+      "spa": 112,
+      "spd": 82,
+      "spe": 100
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glare"
+      ],
+      [
+        4,
+        "Ember Lash"
+      ],
+      [
+        9,
+        "Quick Jab"
+      ],
+      [
+        12,
+        "Last Stand"
+      ],
+      [
+        14,
+        "Ember Haze"
+      ],
+      [
+        16,
+        "Flare Burst"
+      ],
+      [
+        22,
+        "Drake Claw"
+      ],
+      [
+        28,
+        "Brawl Rush"
+      ],
+      [
+        28,
+        "Quake Stomp"
+      ],
+      [
+        30,
+        "Searing Fang"
+      ],
+      [
+        30,
+        "Drake Pulse"
+      ],
+      [
+        36,
+        "Inferno Roar"
+      ],
+      [
+        36,
+        "Wyrm Dance"
+      ],
+      [
+        44,
+        "Wyrmfire"
+      ],
+      [
+        52,
+        "Rift Quake"
+      ]
+    ]
+  },
+  "Tempestide": {
+    "types": [
+      "Water",
+      "Ice"
+    ],
+    "ability": "Torrent Heart",
+    "catch_rate": 45,
+    "exp_yield": 236,
+    "growth": "medium",
+    "base": {
+      "hp": 92,
+      "atk": 82,
+      "def": 98,
+      "spa": 102,
+      "spd": 95,
+      "spe": 70
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glare"
+      ],
+      [
+        4,
+        "Bubble Shot"
+      ],
+      [
+        9,
+        "Rest Up"
+      ],
+      [
+        11,
+        "Splash Dash"
+      ],
+      [
+        12,
+        "Last Stand"
+      ],
+      [
+        16,
+        "Tide Crash"
+      ],
+      [
+        22,
+        "Hail Spear"
+      ],
+      [
+        28,
+        "Mind Pulse"
+      ],
+      [
+        28,
+        "Riptide"
+      ],
+      [
+        30,
+        "Aqua Lance"
+      ],
+      [
+        30,
+        "Frost Beam"
+      ],
+      [
+        36,
+        "Hail Spear"
+      ],
+      [
+        36,
+        "Glacier Fall"
+      ],
+      [
+        44,
+        "Hydro Surge"
+      ],
+      [
+        48,
+        "Rime Gale"
+      ]
+    ]
+  },
+  "Montolith": {
+    "types": [
+      "Rock",
+      "Ground"
+    ],
+    "ability": "Thick Shell",
+    "catch_rate": 45,
+    "exp_yield": 220,
+    "growth": "medium",
+    "base": {
+      "hp": 100,
+      "atk": 130,
+      "def": 145,
+      "spa": 45,
+      "spd": 65,
+      "spe": 30
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        3,
+        "Battle Cry"
+      ],
+      [
+        6,
+        "Pebble Toss"
+      ],
+      [
+        12,
+        "Quake Stomp"
+      ],
+      [
+        18,
+        "Mud Shell"
+      ],
+      [
+        24,
+        "Iron Ram"
+      ],
+      [
+        28,
+        "Boulder Rain"
+      ],
+      [
+        30,
+        "Crag Smash"
+      ],
+      [
+        30,
+        "Earth Pulse"
+      ],
+      [
+        36,
+        "Rift Quake"
+      ],
+      [
+        38,
+        "Mega Slam"
+      ],
+      [
+        44,
+        "Iron Crash"
+      ],
+      [
+        50,
+        "Titan Fist"
+      ]
+    ]
+  },
+  "Forestudo": {
+    "types": [
+      "Grass",
+      "Ground"
+    ],
+    "ability": "Rootbound",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "slow",
+    "base": {
+      "hp": 95,
+      "atk": 109,
+      "def": 105,
+      "spa": 75,
+      "spd": 85,
+      "spe": 56
+    },
+    "learnset": [
+      [
+        1,
+        "Sap Leech"
+      ],
+      [
+        1,
+        "Mud Shell"
+      ],
+      [
+        12,
+        "Sun Soak"
+      ],
+      [
+        30,
+        "Earth Pulse"
+      ],
+      [
+        32,
+        "Quake Stomp"
+      ],
+      [
+        36,
+        "Vine Lash"
+      ],
+      [
+        40,
+        "Bloom Burst"
+      ],
+      [
+        48,
+        "Rift Quake"
+      ],
+      [
+        50,
+        "Rift Quake"
+      ]
+    ]
+  },
+  "Galvanox": {
+    "types": [
+      "Electric",
+      "Flying"
+    ],
+    "ability": "Static",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "fast",
+    "base": {
+      "hp": 78,
+      "atk": 88,
+      "def": 72,
+      "spa": 112,
+      "spd": 82,
+      "spe": 108
+    },
+    "learnset": [
+      [
+        1,
+        "Spark Dive"
+      ],
+      [
+        1,
+        "Gust Snap"
+      ],
+      [
+        12,
+        "Jolt Wave"
+      ],
+      [
+        28,
+        "Storm Lance"
+      ],
+      [
+        30,
+        "Volt Fang"
+      ],
+      [
+        30,
+        "Gale Strike"
+      ],
+      [
+        34,
+        "Tempest Wing"
+      ],
+      [
+        42,
+        "Thunderclap"
+      ],
+      [
+        42,
+        "Tailwind Dash"
+      ],
+      [
+        50,
+        "Thunderclap"
+      ]
+    ]
+  },
+  "Drakonarch": {
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "ability": "Drake Heart",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "slow",
+    "base": {
+      "hp": 100,
+      "atk": 130,
+      "def": 95,
+      "spa": 100,
+      "spd": 95,
+      "spe": 95
+    },
+    "learnset": [
+      [
+        1,
+        "Drake Claw"
+      ],
+      [
+        1,
+        "Sky Dive"
+      ],
+      [
+        1,
+        "Wyrm Dance"
+      ],
+      [
+        18,
+        "Body Check"
+      ],
+      [
+        32,
+        "Tempest Wing"
+      ],
+      [
+        38,
+        "Wyrmfire"
+      ],
+      [
+        46,
+        "Rift Quake"
+      ],
+      [
+        50,
+        "Drake Pulse"
+      ],
+      [
+        58,
+        "Gale Strike"
+      ]
+    ]
+  },
+  "Panoptis": {
+    "types": [
+      "Psychic",
+      "Fairy"
+    ],
+    "ability": "Meditate",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "medium",
+    "base": {
+      "hp": 80,
+      "atk": 60,
+      "def": 85,
+      "spa": 120,
+      "spd": 110,
+      "spe": 95
+    },
+    "learnset": [
+      [
+        1,
+        "Mind Pulse"
+      ],
+      [
+        1,
+        "Glimmer"
+      ],
+      [
+        30,
+        "Mind Blade"
+      ],
+      [
+        30,
+        "Pixie Strike"
+      ],
+      [
+        32,
+        "Psi Lance"
+      ],
+      [
+        38,
+        "Moon Kiss"
+      ],
+      [
+        44,
+        "Focus Mind"
+      ],
+      [
+        46,
+        "Psystorm"
+      ],
+      [
+        52,
+        "Psystorm"
+      ]
+    ]
+  },
+  "Rimecrown": {
+    "types": [
+      "Ice",
+      "Steel"
+    ],
+    "ability": "Frost Heart",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "medium",
+    "base": {
+      "hp": 90,
+      "atk": 85,
+      "def": 105,
+      "spa": 105,
+      "spd": 100,
+      "spe": 60
+    },
+    "learnset": [
+      [
+        1,
+        "Frost Nip"
+      ],
+      [
+        1,
+        "Hail Spear"
+      ],
+      [
+        30,
+        "Glacier Fall"
+      ],
+      [
+        36,
+        "Rime Gale"
+      ],
+      [
+        42,
+        "Tide Crash"
+      ],
+      [
+        42,
+        "Alloy Blast"
+      ],
+      [
+        50,
+        "Frost Beam"
+      ]
+    ]
+  },
+  "Umbravyn": {
+    "types": [
+      "Dark",
+      "Flying"
+    ],
+    "ability": "Night Owl",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "fast",
+    "base": {
+      "hp": 85,
+      "atk": 110,
+      "def": 70,
+      "spa": 90,
+      "spd": 70,
+      "spe": 115
+    },
+    "learnset": [
+      [
+        1,
+        "Sneak Bite"
+      ],
+      [
+        1,
+        "Gust Snap"
+      ],
+      [
+        6,
+        "Scowl"
+      ],
+      [
+        28,
+        "Sky Dive"
+      ],
+      [
+        30,
+        "Gale Strike"
+      ],
+      [
+        36,
+        "Dread Pulse"
+      ],
+      [
+        40,
+        "Night Claw"
+      ],
+      [
+        44,
+        "Tempest Wing"
+      ],
+      [
+        50,
+        "Tempest Wing"
+      ]
+    ]
+  },
+  "Bladewasp": {
+    "types": [
+      "Bug",
+      "Steel"
+    ],
+    "ability": "Swarm",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "fast",
+    "base": {
+      "hp": 70,
+      "atk": 120,
+      "def": 100,
+      "spa": 55,
+      "spd": 80,
+      "spe": 105
+    },
+    "learnset": [
+      [
+        1,
+        "Swarm Bite"
+      ],
+      [
+        1,
+        "Silk Snare"
+      ],
+      [
+        20,
+        "Iron Ram"
+      ],
+      [
+        28,
+        "Hive Lance"
+      ],
+      [
+        30,
+        "Swarm Beam"
+      ],
+      [
+        30,
+        "Alloy Blast"
+      ],
+      [
+        38,
+        "Iron Crash"
+      ],
+      [
+        38,
+        "Hone Edge"
+      ],
+      [
+        46,
+        "Iron Crash"
+      ]
+    ]
+  },
+  "Abyssound": {
+    "types": [
+      "Water",
+      "Dark"
+    ],
+    "ability": "Torrent Heart",
+    "catch_rate": 45,
+    "exp_yield": 240,
+    "growth": "medium",
+    "base": {
+      "hp": 95,
+      "atk": 115,
+      "def": 85,
+      "spa": 80,
+      "spd": 85,
+      "spe": 90
+    },
+    "learnset": [
+      [
+        1,
+        "Tide Crash"
+      ],
+      [
+        1,
+        "Sneak Bite"
+      ],
+      [
+        12,
+        "Splash Dash"
+      ],
+      [
+        26,
+        "Riptide"
+      ],
+      [
+        28,
+        "Scowl"
+      ],
+      [
+        30,
+        "Aqua Lance"
+      ],
+      [
+        34,
+        "Dread Pulse"
+      ],
+      [
+        40,
+        "Night Claw"
+      ],
+      [
+        44,
+        "Hydro Surge"
+      ],
+      [
+        48,
+        "Riptide"
       ]
     ]
   }

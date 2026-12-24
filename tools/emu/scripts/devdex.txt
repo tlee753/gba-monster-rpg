@@ -1,0 +1,67 @@
+# New game, then Tester Ren (east of the start) fills in the Dex. Then the Dex: A on the
+# starter's page and DOWN through the next species' pages, then the player from the side.
+wait 60
+press A
+wait 60
+# Keep the default player name.
+press START
+wait 60
+# Take the first starter (Cindrake) and confirm.
+press A
+wait 40
+press A
+wait 60
+# No nickname for the starter.
+press B
+wait 40
+hold RIGHT 40
+wait 20
+hold UP 2
+wait 20
+press A
+wait 30
+press A
+wait 30
+press A
+wait 30
+shot 01_ren
+press B
+wait 30
+press B
+wait 30
+press B
+wait 30
+press B
+wait 30
+press START
+wait 20
+press DOWN
+wait 5
+press DOWN
+wait 5
+press A
+wait 30
+shot 02_dex_full
+press A
+wait 30
+shot 03_page_cindrake
+press DOWN
+wait 20
+shot 04_page_infernewt
+press DOWN
+wait 20
+shot 05_page_salamagma
+press RIGHT
+wait 20
+press UP
+wait 20
+shot 06_stats_infernewt
+press B
+wait 20
+press B
+wait 20
+press B
+wait 20
+hold LEFT 2
+wait 20
+shot 07_left

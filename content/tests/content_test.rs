@@ -130,17 +130,19 @@ fn play(mut b: Battle) -> (Outcome, Vec<Mon>) {
     panic!("battle did not finish");
 }
 
+fn starter_party(starter: engine::data::SpeciesId) -> Vec<Mon> {
+    vec![Mon::new(&GAME, starter, START.starter_level)]
+}
+
 #[test]
 fn every_trainer_battle_finishes() {
     for map in &MAPS {
         for npc in map.npcs {
             if let NpcKind::Trainer { team, name, .. } = npc.kind {
                 for seed in 1..20 {
-                    let party = START
-                        .party
-                        .iter()
-                        .map(|t| Mon::new(&GAME, t.species, t.level))
-                        .collect();
+                    // Each starter in turn.
+                    let starter = START.starters[seed as usize % START.starters.len()];
+                    let party = starter_party(starter);
                     let foes = team
                         .iter()
                         .map(|t| Mon::new(&GAME, t.species, t.level))
@@ -230,21 +232,35 @@ fn evolutions_lead_to_stronger_species_without_loops() {
     }
 }
 
-/// The dex lists species by id, so each evolution must come straight after the species it
-/// evolves from.
+/// The dex lists every species once, each evolution straight after the species it evolves
+/// from (so a three-stage line reads base, middle, final).
 #[test]
-fn evolutions_follow_the_species_they_evolve_from() {
-    for (id, s) in GAME.species.iter().enumerate() {
-        if let Some(e) = s.evolves {
+fn dex_order_keeps_evolutions_together() {
+    let order = GAME.dex_order();
+    let mut sorted = order.clone();
+    sorted.sort();
+    assert_eq!(sorted, (0..GAME.species.len() as u16).collect::<Vec<_>>());
+    for (k, &id) in order.iter().enumerate() {
+        if let Some(e) = GAME.species(id).evolves {
             assert_eq!(
-                e.into as usize,
-                id + 1,
+                order.get(k + 1),
+                Some(&e.into),
                 "{} should come right after {}",
                 GAME.species(e.into).name,
-                s.name
+                GAME.species(id).name
             );
         }
     }
+    // At least a couple of lines have three stages.
+    let three = order
+        .iter()
+        .filter(|&&id| {
+            GAME.species(id)
+                .evolves
+                .is_some_and(|e| GAME.species(e.into).evolves.is_some())
+        })
+        .count();
+    assert!(three >= 2);
 }
 
 /// Saves store map ids and story flags, so the maps and trainers that existed before the
@@ -288,8 +304,8 @@ fn each_badge_is_won_from_exactly_one_leader() {
     assert_eq!(given, [1; 8]);
 }
 
-/// Gates ask for badges in the order the gyms are met, and the League's rooms each open after
-/// their own trainer, ending with the Champion.
+/// Only the League's doors ask for badges (all eight), and its rooms each open after their own
+/// trainer, ending with the Champion.
 #[test]
 fn gates_and_the_league_follow_the_story() {
     let mut league = Vec::new();
@@ -310,15 +326,19 @@ fn gates_and_the_league_follow_the_story() {
     }
     league.dedup();
     assert_eq!(league.len(), 5, "four Elites and the Champion: {league:?}");
-    // Every badge count from 1 to 8 guards some way forward.
-    for badges in 1..=8 {
-        assert!(
-            MAPS.iter()
-                .flat_map(|m| m.warps)
-                .any(|w| w.badges == badges),
-            "no gate needs {badges} badges"
-        );
+    // The only badge check is all eight, at the League's doors in Crownhaven.
+    for map in &MAPS {
+        for w in map.warps.iter().filter(|w| w.badges > 0) {
+            assert_eq!(w.badges, 8, "{}: only the League checks badges", map.name);
+            assert_eq!(map.name, "Crownhaven", "only the League checks badges");
+        }
     }
+    assert!(
+        MAPS.iter()
+            .flat_map(|m| m.warps)
+            .any(|w| w.badges == 8),
+        "the League's doors need eight badges"
+    );
 }
 
 #[test]
@@ -401,5 +421,53 @@ fn region_map_matches_where_the_roads_leave_each_map() {
             (-dir.0, -dir.1),
             "{names:?}: entering the second"
         );
+    }
+}
+
+/// Beating the Champion opens the way into a map that resets the League (the trophy room),
+/// so the Elites and the Champion can be fought again, and that map leads back out.
+#[test]
+fn the_champions_door_leads_to_a_league_reset() {
+    let champion_room = MAPS
+        .iter()
+        .find(|m| {
+            m.npcs.iter().any(|n| {
+                matches!(n.kind, NpcKind::Trainer { name, league: true, .. } if name.starts_with("Champion"))
+            })
+        })
+        .expect("a Champion");
+    for w in champion_room.warps {
+        let next = &MAPS[w.to_map as usize];
+        assert!(next.resets_league, "{} doesn't reset the League", next.name);
+        assert!(!next.warps.is_empty(), "{} has no way out", next.name);
+    }
+}
+
+#[test]
+fn a_final_stage_can_relearn_every_move_of_its_line() {
+    let find = |n| GAME.find_species(n).unwrap();
+    let moves = GAME.line_moves(find("Salamagma"));
+    for name in ["Cindrake", "Infernewt", "Salamagma"] {
+        for &(_, m) in GAME.species(find(name)).learnset {
+            assert!(moves.contains(&m), "{name}'s {}", GAME.move_data(m).name);
+        }
+    }
+    let mut unique = moves.clone();
+    unique.sort();
+    unique.dedup();
+    assert_eq!(unique.len(), moves.len(), "each move once");
+    // A base form only gets its own moves.
+    assert_eq!(
+        GAME.line_moves(find("Cindrake")).len(),
+        GAME.species(find("Cindrake")).learnset.len()
+    );
+}
+
+#[test]
+fn there_is_a_choice_of_starters_with_three_stages_each() {
+    assert_eq!(START.starters.len(), 3);
+    for &s in START.starters {
+        let mid = GAME.species(s).evolves.expect("starters evolve").into;
+        assert!(GAME.species(mid).evolves.is_some(), "{} has a third stage", GAME.species(s).name);
     }
 }

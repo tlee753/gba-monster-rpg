@@ -28,7 +28,7 @@ use crate::{
     gfx::{CHARACTERS, Ctx, Menu, Rect, TILESET},
     menus, naming, pc, region,
     save::Saves,
-    shop,
+    shop, tutor,
 };
 
 /// Where the player is drawn on screen (the camera follows them).
@@ -130,14 +130,19 @@ impl World {
                     .show(frame);
             }
         }
-        // Mid-step shows the stepping frame; facing up or down, alternate steps mirror it so
-        // the feet alternate.
+        // Mid-step shows the stepping frame; facing up or down, alternate steps use the frames
+        // on the other foot (8 and 9) so the feet alternate.
         let mid_step = (5..=12).contains(&self.walk);
-        let vertical = matches!(state.facing, Facing::Up | Facing::Down);
-        let sprite = CHARACTERS[0].sprite(facing_frame(state.facing) + mid_step as usize);
+        let other_foot = match state.facing {
+            Facing::Down => Some(8),
+            Facing::Up => Some(9),
+            _ => None,
+        }
+        .filter(|_| mid_step && self.stride);
+        let index = other_foot.unwrap_or(facing_frame(state.facing) + mid_step as usize);
+        let sprite = CHARACTERS[0].sprite(index);
         Object::new(sprite)
             .set_pos((PLAYER_SCREEN.0, PLAYER_SCREEN.1 - 2))
-            .set_hflip(mid_step && vertical && self.stride)
             .set_priority(Priority::P2)
             .show(frame);
     }
@@ -272,14 +277,7 @@ fn after_battle(
             .iter()
             .any(|n| matches!(n.kind, NpcKind::Trainer { league: true, .. }));
         if league_lost {
-            for npc in MAPS.iter().flat_map(|m| m.npcs) {
-                if let NpcKind::Trainer {
-                    league: true, flag, ..
-                } = npc.kind
-                {
-                    state.flags.clear(flag);
-                }
-            }
+            reset_league(state);
         }
         (state.map, state.x, state.y) = world.map.respawn;
         state.facing = Facing::Down;
@@ -295,6 +293,19 @@ fn after_battle(
     } else {
         // Levels gained in battle can make a monster ready to evolve.
         offer_evolutions(ctx, world, state);
+    }
+}
+
+/// Clears every League trainer's flag: the Elites and the Champion fight again, and their
+/// doors lock until each is beaten.
+fn reset_league(state: &mut SaveData) {
+    for npc in MAPS.iter().flat_map(|m| m.npcs) {
+        if let NpcKind::Trainer {
+            league: true, flag, ..
+        } = npc.kind
+        {
+            state.flags.clear(flag);
+        }
     }
 }
 
@@ -333,6 +344,27 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
                 };
                 say(ctx, world, state, &[&format!("You received {list}!")]);
             }
+        }
+        NpcKind::CompleteDex => {
+            say(ctx, world, state, npc.lines);
+            for s in 0..GAME.species.len() as engine::data::SpeciesId {
+                state.player.seen.insert(s);
+                state.player.caught.insert(s);
+            }
+            say(ctx, world, state, &["Every species is in your Dex!"]);
+        }
+        NpcKind::MoveRelearner => {
+            say(ctx, world, state, npc.lines);
+            // As with the shop, the scene only needs the player's position.
+            let mut party = core::mem::take(&mut state.party);
+            tutor::run(ctx, &mut party, &mut |f| world.draw(state, f));
+            state.party = party;
+            say(
+                ctx,
+                world,
+                state,
+                &["Come back whenever one needs reminding."],
+            );
         }
         NpcKind::Shop { items } => {
             say(ctx, world, state, npc.lines);
@@ -562,6 +594,10 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
                 state.x = warp.to_x;
                 state.y = warp.to_y;
                 world = World::new(state.map);
+                // The trophy room after the Champion: the League is ready for a rematch.
+                if world.map.resets_league {
+                    reset_league(&mut state);
+                }
                 continue;
             }
             if let Some((species, level)) = world.map.roll_encounter(state.x, state.y, &mut rng) {

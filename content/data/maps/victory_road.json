@@ -47,11 +47,11 @@
           "level": 50
         },
         {
-          "species": "Kelphound",
+          "species": "Abyssound",
           "level": 50
         },
         {
-          "species": "Stormkite",
+          "species": "Galvanox",
           "level": 51
         }
       ],
@@ -71,7 +71,7 @@
       "name": "Mystic Odette",
       "team": [
         {
-          "species": "Oracleye",
+          "species": "Panoptis",
           "level": 51
         },
         {
@@ -99,7 +99,7 @@
       "name": "Hiker Magnus",
       "team": [
         {
-          "species": "Bouldrum",
+          "species": "Montolith",
           "level": 51
         },
         {
@@ -107,7 +107,7 @@
           "level": 51
         },
         {
-          "species": "Groveshell",
+          "species": "Forestudo",
           "level": 52
         }
       ],
@@ -127,11 +127,11 @@
       "name": "Ace Kira",
       "team": [
         {
-          "species": "Drakoryn",
+          "species": "Drakonarch",
           "level": 52
         },
         {
-          "species": "Glacirn",
+          "species": "Rimecrown",
           "level": 52
         },
         {
@@ -180,15 +180,15 @@
       "x": 0,
       "y": 13,
       "to": "league",
-      "to_x": 14,
-      "to_y": 7
+      "to_x": 18,
+      "to_y": 8
     },
     {
       "x": 0,
       "y": 14,
       "to": "league",
-      "to_x": 14,
-      "to_y": 8
+      "to_x": 18,
+      "to_y": 9
     }
   ],
   "encounters": {

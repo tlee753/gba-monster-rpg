@@ -27,7 +27,7 @@
       "name": "Leader Sable",
       "team": [
         {
-          "species": "Drakoryn",
+          "species": "Drakonarch",
           "level": 50
         },
         {
@@ -35,11 +35,11 @@
           "level": 50
         },
         {
-          "species": "Glacirn",
+          "species": "Rimecrown",
           "level": 50
         },
         {
-          "species": "Drakoryn",
+          "species": "Drakonarch",
           "level": 52
         }
       ],
@@ -49,7 +49,7 @@
       ],
       "defeated_lines": [
         "Sable: ...You never looked away. Not once.",
-        "The Crest Badge completes your eight. Champion's Climb is open to you."
+        "The Crest Badge completes your eight. The League in Crownhaven will let you in now."
       ],
       "badge": "Crest Badge"
     },
@@ -66,7 +66,7 @@
           "level": 48
         },
         {
-          "species": "Wyrmlet",
+          "species": "Drakoryn",
           "level": 48
         }
       ],

@@ -619,6 +619,10 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
         "roof" => roof(c, oy, ROOF, ROOF_DARK),
         // The shop's roof is blue.
         "shop_roof" => roof(c, oy, rgb(72, 128, 216), rgb(40, 80, 160)),
+        // Gyms' roofs are orange.
+        "gym_roof" => roof(c, oy, rgb(236, 132, 40), rgb(176, 76, 24)),
+        // The League hall's roof is gold.
+        "gold_roof" => roof(c, oy, rgb(232, 188, 48), rgb(164, 116, 24)),
         "door" => {
             c.rect(0, oy, 16, 16, WALL);
             for y in [0, 4, 8, 12] {
@@ -656,6 +660,28 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
         "sign" => {
             grass_base(c, oy, seed);
             sign(c, oy, GRASS_DARK);
+        }
+        // A trophy on a stone plinth, on the path floor of the League's trophy room. Its name
+        // ends in "sign" so it can be read like one.
+        "trophy_sign" => {
+            draw_metatile(c, oy, "path");
+            let gold = rgb(232, 188, 48);
+            let gold_dark = rgb(164, 116, 24);
+            c.rect(3, oy + 11, 10, 5, STONE);
+            c.rect(3, oy + 11, 10, 1, ROCK_LIGHT);
+            c.rect(3, oy + 15, 10, 1, ROCK_DARK);
+            c.rect(12, oy + 12, 1, 3, ROCK_DARK);
+            c.rect(5, oy + 10, 6, 1, gold_dark);
+            c.rect(7, oy + 8, 2, 2, gold_dark);
+            c.ellipse(8.0, oy as f32 + 4.0, 4.5, 4.5, gold_dark);
+            c.ellipse(7.5, oy as f32 + 3.5, 3.5, 3.8, gold);
+            c.rect(4, oy + 1, 8, 1, YELLOW);
+            c.rect(2, oy + 3, 2, 1, gold_dark);
+            c.rect(2, oy + 3, 1, 3, gold_dark);
+            c.rect(12, oy + 3, 2, 1, gold_dark);
+            c.rect(13, oy + 3, 1, 3, gold_dark);
+            c.set(6, oy + 3, WHITE);
+            c.set(6, oy + 4, YELLOW);
         }
         "gravel_sign" => {
             gravel_base(c, oy, seed);
@@ -1019,6 +1045,10 @@ const STAT_TIERS: [C; 6] = [
     rgb(96, 200, 80),
     rgb(48, 232, 112),
 ];
+/// The move category badges in ui.png after the summary's exp bar: physical (red-orange),
+/// special (dark blue), then status (light green). `Ctx::category_badge` in the game reads
+/// them in this order.
+const CATEGORY_COLOURS: [C; 3] = [rgb(216, 84, 48), rgb(40, 64, 160), rgb(120, 192, 104)];
 
 /// Type names from content/data/types.json, in type order.
 fn type_names(root: &Path) -> Vec<String> {
@@ -1138,7 +1168,9 @@ fn ui(root: &Path) {
     let stat_bars = 130 + 10 * types;
     // After the stat bars: the summary's exp bar, like the HP bar but blue.
     let big_exp = stat_bars + 18 * STAT_TIERS.len() as i32;
-    let rows = (big_exp + 18 + 9) / 10;
+    // Then the move category badges (physical, special, status), six tiles each like a type's.
+    let categories = big_exp + 18;
+    let rows = (categories + 6 * CATEGORY_COLOURS.len() as i32 + 9) / 10;
     let mut c = Canvas::new(80, rows as u32 * 8);
     let tile = |c: &mut Canvas, i: i32, f: &dyn Fn(i32, i32) -> C| {
         let (tx, ty) = ((i % 10) * 8, (i / 10) * 8);
@@ -1368,8 +1400,20 @@ fn ui(root: &Path) {
         }
     }
     // 130 + 10 * type: a type badge in that type's colour, two tiles tall like the pill:
-    // top-left, top, top-right, bottom-left, bottom, bottom-right.
-    for (t, colour) in type_colours(root).into_iter().enumerate() {
+    // top-left, top, top-right, bottom-left, bottom, bottom-right. The move category badges
+    // after the exp bar are drawn the same way.
+    let badges = type_colours(root)
+        .into_iter()
+        .enumerate()
+        .map(|(t, colour)| (130 + 10 * t as i32, colour))
+        .chain(
+            CATEGORY_COLOURS
+                .into_iter()
+                .enumerate()
+                .map(|(k, colour)| (categories + 6 * k as i32, colour)),
+        )
+        .collect::<Vec<_>>();
+    for (base, colour) in badges {
         let badge = |x: i32, y: i32, left: bool, right: bool, top: bool| -> C {
             let cx = if left {
                 x
@@ -1390,7 +1434,6 @@ fn ui(root: &Path) {
                 colour
             }
         };
-        let base = 130 + 10 * t as i32;
         tile(&mut c, base, &|x, y| badge(x, y, true, false, true));
         tile(&mut c, base + 1, &|x, y| badge(x, y, false, false, true));
         tile(&mut c, base + 2, &|x, y| badge(x, y, false, true, true));
@@ -1722,13 +1765,14 @@ fn look(name: &str) -> Look {
             ]);
             (Hair::Cap, Outfit::Apron, false)
         }
-        // Robin: soft red spikes, an open blue jacket over a white tee with a yellow satchel
-        // strap, dark trousers and red shoes.
+        // Robin: black spiky hair brushed to one side (a shade lighter than the outline, with
+        // blue-grey highlights on the spikes so they read), a black bomber jacket over a
+        // white tee, jeans and black shoes.
         "player" => {
             add(&[
-                ('H', rgb(216, 64, 56)),
-                ('h', rgb(248, 136, 96)),
-                ('d', rgb(136, 32, 40)),
+                ('H', rgb(62, 64, 84)),
+                ('h', rgb(120, 128, 164)),
+                ('d', rgb(30, 30, 42)),
                 ('s', skin),
                 ('J', rgb(60, 60, 72)),
                 ('j', rgb(36, 36, 46)),
@@ -2001,15 +2045,15 @@ enum Dir {
 }
 
 /// The face every character shares, rows 0 to 9: facing down, away (no eyes), or left.
-/// The head is the same round shape from every side (6, then 10, then 12 pixels wide), with
-/// eyes two pixels tall and a little blush under them.
+/// The head is the same round shape from every side (6, 8, 10, then 12 pixels wide for four
+/// rows, then 10 and 8), with eyes two pixels tall and a little blush under them.
 fn face(dir: Dir) -> [&'static str; 10] {
     const E: &str = "................";
     const TOP: [&str; 6] = [
         E,
         ".....ssssss.....",
+        "....ssssssss....",
         "...ssssssssss...",
-        "..ssssssssssss..",
         "..ssssssssssss..",
         "..ssssssssssss..",
     ];
@@ -2017,20 +2061,21 @@ fn face(dir: Dir) -> [&'static str; 10] {
         Dir::Down => [
             "..sssessssesss..",
             "..sssessssesss..",
-            "..ssrssssssrss..",
-            "...kssssssssk...",
+            "...srssssssrs...",
+            "....kssssssk....",
         ],
         Dir::Up => [
             "..ssssssssssss..",
             "..ssssssssssss..",
-            "..ssssssssssss..",
-            "...kssssssssk...",
+            "...ssssssssss...",
+            "....kssssssk....",
         ],
+        // The same round head as from the front.
         Dir::Side => [
             "..ssesssssssss..",
             "..ssesssssssss..",
-            "..srssssssssss..",
-            "...ssssssssssk..",
+            "...rsssssssss...",
+            "....ssssssss....",
         ],
     };
     [
@@ -2186,43 +2231,45 @@ fn hair(style: Hair, dir: Dir) -> [&'static str; 10] {
             ".......HHHHHHH..",
             ".......dHHHHHd..",
         ],
-        // Three little spikes poke up from a cap of hair that covers the whole crown.
+        // Spikes brushed over to one side (the wearer's left): two tips lean that way, the
+        // mass sweeps past the head there with jagged ends, and the fringe falls across the
+        // brow from the other side. Drawn to fit the round head, so it isn't clipped.
         (Hair::Spiky, Dir::Down) => [
-            ".....H..H..H....",
-            "....HHHHHHHH....",
-            "...HHhHHHHhHH...",
-            "..HHhHHHHHHhHH..",
-            ".HHHHHHHHHHHHHH.",
-            "..HH.HHHHHH.HH..",
+            ".......h...h....",
+            ".....HHhHHHhH...",
+            "....HhHHHhHHHhh.",
+            "...HhHHHhHHHHH..",
+            "..HHHHHHHHHHHhh.",
+            "..HH..dHHHHHHd..",
             "..d..........d..",
             E,
             E,
             E,
         ],
         (Hair::Spiky, Dir::Up) => [
-            ".....H..H..H....",
-            "....HHHHHHHH....",
-            "...HHhHHHHhHH...",
-            "..HHhHHHHHHhHH..",
-            ".HHHHHHHHHHHHHH.",
+            "....h...h.......",
+            "...HhHHHhHH.....",
+            ".hhHHHhHHHhH....",
+            "..HHHHHhHHHhH...",
+            ".hhHHHHHHHHHHH..",
             "..HHHHHHHHHHHH..",
             "..HHHHHHHHHHHH..",
             "..HHHHHHHHHHHH..",
-            "..dHHHHHHHHHHd..",
-            "...dHdHHdHHdd...",
+            "...dHHHHHHHHd...",
+            "....dHdHHdHd....",
         ],
-        // Facing left: a short fringe, then the face open from the eyebrows down, with the
-        // hair only over the back of the head (kept inside the head's outline, not swept).
+        // Facing left: the fringe in front, the face open, and the spikes swept back over the
+        // round back of the head.
         (Hair::Spiky, Dir::Side) => [
-            "......H..H.H....",
-            "....HHHHHHHH....",
-            "...HHhHHHHHHH...",
-            "..HHhHHHHHHHHH..",
-            "..H.HHHHHHHHHH..",
+            ".......h...h....",
+            ".....HHhHHHhH...",
+            "....HhHHHhHHHhh.",
+            "...HhHHHhHHHHH..",
+            "..H.HHHHHHHHHhh.",
             "........HHHHHH..",
             ".........HHHHH..",
             "..........HHHH..",
-            "..........dHHd..",
+            "..........dHd...",
             E,
         ],
         (Hair::Cap, Dir::Down) => [
@@ -2427,23 +2474,47 @@ fn legs(skirt: bool, dir: Dir, step: bool) -> [&'static str; 2] {
     }
 }
 
-/// One 16x16 frame facing down, up, or left (right is the mirror).
-fn character_frame(l: &Look, dir: Dir, step: bool) -> Canvas {
+/// Pixels just outside the round head that a squarer head used to fill: hair there is
+/// left out so the head stays round.
+const HEAD_CORNERS_TOP: [(usize, usize); 4] = [(3, 2), (12, 2), (2, 3), (13, 3)];
+const HEAD_CORNERS_BOTTOM: [(usize, usize); 4] = [(2, 8), (13, 8), (3, 9), (12, 9)];
+
+/// One 16x16 frame facing down, up, or left (right is the mirror). `other_foot` mirrors just
+/// the legs, for the step with the other foot (mirroring the whole frame would flip
+/// lopsided hair from side to side).
+fn character_frame(l: &Look, dir: Dir, step: bool, other_foot: bool) -> Canvas {
     let mut c = Canvas::new(16, 16);
-    let mut paint = |rows: &[&str], top: usize| {
+    // Long hair and buns hang past the face on purpose, so only their top corners go.
+    // Spiky hair is drawn to fit the round head already.
+    let hangs = matches!(l.hair, Hair::Long | Hair::Bun);
+    let corners = l.hair != Hair::Spiky;
+    let mut paint = |rows: &[&str], top: usize, clip: bool| {
         for (y, row) in rows.iter().enumerate() {
             assert_eq!(row.len(), 16, "character row {}: {row:?}", top + y);
             for (x, ch) in row.chars().enumerate() {
+                let at = (x, top + y);
+                let cornered = corners
+                    && (HEAD_CORNERS_TOP.contains(&at)
+                        || (!hangs && HEAD_CORNERS_BOTTOM.contains(&at)));
+                if clip && cornered {
+                    continue;
+                }
                 if let Some(&(_, col)) = l.palette.iter().find(|(k, _)| *k == ch) {
                     c.set(x as i32, (top + y) as i32, col);
                 }
             }
         }
     };
-    paint(&face(dir), 0);
-    paint(&hair(l.hair, dir), 0);
-    paint(&outfit(l.outfit, dir), 10);
-    paint(&legs(l.skirt, dir, step), 13);
+    paint(&face(dir), 0, false);
+    paint(&hair(l.hair, dir), 0, true);
+    paint(&outfit(l.outfit, dir), 10, false);
+    let legs = legs(l.skirt, dir, step);
+    let mirrored: [String; 2] = legs.map(|row| row.chars().rev().collect());
+    if other_foot {
+        paint(&[mirrored[0].as_str(), mirrored[1].as_str()], 13, false);
+    } else {
+        paint(&legs, 13, false);
+    }
     c.outline();
     c
 }
@@ -2453,7 +2524,7 @@ fn characters(root: &Path) {
     for name in json["characters"].as_array().unwrap() {
         let name = name.as_str().unwrap();
         let l = look(name);
-        let frame = |dir: Dir, step: bool| character_frame(&l, dir, step);
+        let frame = |dir: Dir, step: bool| character_frame(&l, dir, step, false);
         let mut frames = Vec::new();
         for dir in [Dir::Down, Dir::Up] {
             frames.push(frame(dir, false));
@@ -2463,6 +2534,9 @@ fn characters(root: &Path) {
         let right = [left[0].flipped(), left[1].flipped()];
         frames.extend(left);
         frames.extend(right);
+        // Then the down and up steps on the other foot.
+        frames.push(character_frame(&l, Dir::Down, true, true));
+        frames.push(character_frame(&l, Dir::Up, true, true));
         write_gif(&root.join(format!("assets/characters/{name}.gif")), &frames);
     }
 }
@@ -2882,8 +2956,8 @@ fn monster(name: &str, face: bool) -> Canvas {
                 c.set(7, 38, BLACK);
             }
         }
-        "Fluffae" => {
-            // A floating cotton puff with tiny butterfly wings and a star tip.
+        "Lumifluff" => {
+            // Fluffae grown: a floating cotton puff with butterfly wings and a star on a stalk.
             let puff = rgb(248, 224, 240);
             c.poly(
                 &[(30.0, 30.0), (6.0, 12.0), (10.0, 34.0)],
@@ -3401,8 +3475,8 @@ fn monster(name: &str, face: bool) -> Canvas {
                 c.rect(18, 16, 8, 1, BLACK);
             }
         }
-        "Lumifluff" => {
-            // Fluffae grown into a drifting puff of glowing down, with a star on its brow.
+        "Fluffae" => {
+            // A drifting puff of soft down, with a little star on its brow.
             let fluff = rgb(248, 232, 240);
             let pink = rgb(240, 176, 208);
             for (x, y, r) in [
@@ -3645,6 +3719,322 @@ fn monster(name: &str, face: bool) -> Canvas {
                 c.set(7, 39, BLACK);
             }
         }
+        "Salamagma" => {
+            // Infernewt fully grown: a great fire drake-newt rearing up on its hind legs, with
+            // leathery wings, horns, a blazing tail tip and magma glowing through its hide.
+            let body = rgb(152, 48, 44);
+            let belly = rgb(240, 176, 120);
+            let flame = rgb(248, 152, 48);
+            let wing = rgb(96, 40, 56);
+            c.poly(
+                &[
+                    (36.0, 24.0),
+                    (60.0, 6.0),
+                    (57.0, 18.0),
+                    (63.0, 24.0),
+                    (53.0, 29.0),
+                    (57.0, 35.0),
+                    (42.0, 38.0),
+                ],
+                wing,
+            );
+            c.poly(
+                &[(40.0, 48.0), (56.0, 46.0), (61.0, 36.0), (60.0, 52.0), (44.0, 57.0)],
+                shade(body, -20),
+            );
+            c.ellipse(61.0, 32.0, 3.0, 6.0, flame);
+            c.ellipse(61.0, 33.0, 1.5, 3.5, YELLOW);
+            c.ball(24.0, 56.0, 7.0, 6.0, shade(body, -30));
+            c.ball(42.0, 56.0, 7.0, 6.0, shade(body, -30));
+            c.ball(32.0, 40.0, 15.0, 17.0, body);
+            c.ellipse(28.0, 44.0, 8.0, 11.0, belly);
+            c.ball(19.0, 44.0, 4.0, 6.0, body);
+            c.ball(18.0, 18.0, 12.0, 10.0, body);
+            c.poly(&[(20.0, 10.0), (30.0, 0.0), (26.0, 12.0)], belly);
+            c.poly(&[(11.0, 10.0), (15.0, 1.0), (18.0, 11.0)], belly);
+            for (x, y, r) in [
+                (41.0, 30.0, 2.5),
+                (44.0, 41.0, 2.0),
+                (38.0, 51.0, 2.0),
+                (26.0, 22.0, 2.0),
+            ] {
+                c.ellipse(x, y, r, r * 0.8, flame);
+                c.ellipse(x - 0.5, y - 0.5, r * 0.45, r * 0.4, YELLOW);
+            }
+            if face {
+                eye(&mut c, 13.0, 17.0, 3.0);
+                c.rect(6, 24, 9, 1, shade(body, -80));
+            }
+        }
+        "Tempestide" => {
+            // Tidalisk fully grown: a great sea serpent in heavy coils, crowned with ice
+            // crystals, with an icy tail fin and a frosted belly.
+            let body = rgb(48, 104, 192);
+            let belly = rgb(200, 232, 248);
+            let ice = rgb(152, 216, 240);
+            c.ball(38.0, 52.0, 24.0, 10.0, shade(body, -10));
+            c.ellipse(38.0, 56.0, 18.0, 3.0, belly);
+            c.ball(45.0, 40.0, 14.0, 9.0, body);
+            c.poly(&[(56.0, 46.0), (63.0, 26.0), (60.0, 50.0)], ice);
+            c.ball(26.0, 32.0, 10.0, 15.0, body);
+            c.ellipse(22.0, 36.0, 4.0, 10.0, belly);
+            c.ball(20.0, 14.0, 13.0, 10.0, body);
+            for (x, y, h) in [(22.0, 6.0, 7.0), (30.0, 7.0, 8.0), (38.0, 12.0, 7.0)] {
+                c.poly(&[(x - 3.0, y + 3.0), (x + 2.0, y - h), (x + 4.0, y + 3.0)], ice);
+                c.poly(&[(x + 1.0, y + 3.0), (x + 2.0, y - h), (x + 4.0, y + 3.0)], WHITE);
+            }
+            c.poly(&[(34.0, 24.0), (44.0, 20.0), (38.0, 32.0)], ice);
+            if face {
+                eye(&mut c, 14.0, 13.0, 3.5);
+                eye(&mut c, 25.0, 13.0, 3.0);
+                c.rect(9, 20, 8, 1, shade(body, -80));
+            }
+        }
+        "Montolith" => {
+            // Bouldrum fully grown: a walking mountain, a snow-capped peak rising from its
+            // back, moss in its cracks and fists like boulders.
+            let rock = rgb(120, 112, 108);
+            let moss = rgb(96, 136, 72);
+            let snow = rgb(232, 240, 248);
+            c.ball(18.0, 58.0, 9.0, 6.0, shade(rock, -30));
+            c.ball(46.0, 58.0, 9.0, 6.0, shade(rock, -30));
+            c.poly(&[(18.0, 28.0), (40.0, 1.0), (62.0, 30.0)], shade(rock, -20));
+            c.poly(
+                &[(33.0, 10.0), (40.0, 1.0), (47.0, 10.0), (43.0, 8.0), (40.0, 11.0), (37.0, 8.0)],
+                snow,
+            );
+            c.ball(32.0, 39.0, 23.0, 19.0, rock);
+            c.ellipse(46.0, 30.0, 5.0, 2.5, moss);
+            c.ellipse(22.0, 50.0, 5.0, 2.0, moss);
+            c.ball(7.0, 46.0, 7.0, 9.0, shade(rock, 10));
+            c.ball(57.0, 46.0, 7.0, 9.0, shade(rock, 10));
+            c.poly(
+                &[(44.0, 36.0), (50.0, 46.0), (48.0, 47.0), (42.0, 37.0)],
+                shade(rock, -50),
+            );
+            if face {
+                eye(&mut c, 25.0, 36.0, 3.0);
+                eye(&mut c, 37.0, 36.0, 3.0);
+                c.rect(20, 30, 8, 2, BLACK);
+                c.rect(34, 30, 8, 2, BLACK);
+                c.rect(26, 44, 10, 1, BLACK);
+            }
+        }
+        "Forestudo" => {
+            // Groveshell fully grown: a tortoise as big as a hill, a forest of three trees on
+            // its shell and rocky plates on its legs.
+            let shell = rgb(112, 88, 60);
+            let skin = rgb(136, 160, 92);
+            let leaf = rgb(64, 140, 68);
+            c.ball(14.0, 57.0, 7.0, 6.0, skin);
+            c.ball(48.0, 57.0, 7.0, 6.0, skin);
+            for (x, top) in [(18, 10), (32, 2), (46, 8), (56, 18)] {
+                c.rect(x - 1, top + 8, 3, 34 - (top + 8), WOOD_DARK);
+            }
+            c.ball(34.0, 44.0, 27.0, 14.0, shell);
+            c.ellipse(34.0, 50.0, 22.0, 5.0, shade(shell, -25));
+            for (x, top, r) in [(18.0, 10.0, 8.0), (32.0, 2.0, 9.0), (46.0, 8.0, 8.0), (56.0, 18.0, 6.0)] {
+                c.ball(x, top + 6.0, r, r, leaf);
+            }
+            c.ball(8.0, 40.0, 9.0, 8.0, skin);
+            if face {
+                eye(&mut c, 5.0, 38.0, 2.5);
+                c.rect(0, 44, 6, 1, shade(skin, -70));
+            }
+        }
+        "Galvanox" => {
+            // Stormkite fully grown: a thunderbird with wide jagged wings, a crest of
+            // lightning and a long forked tail.
+            let body = rgb(248, 216, 64);
+            let wing = rgb(48, 64, 144);
+            let bolt = rgb(248, 248, 168);
+            c.poly(
+                &[(34.0, 28.0), (62.0, 0.0), (58.0, 14.0), (64.0, 16.0), (56.0, 26.0), (62.0, 30.0), (40.0, 40.0)],
+                shade(wing, -20),
+            );
+            c.poly(
+                &[(36.0, 46.0), (54.0, 63.0), (44.0, 56.0), (36.0, 63.0), (30.0, 50.0)],
+                wing,
+            );
+            c.ball(32.0, 38.0, 13.0, 16.0, body);
+            c.ellipse(30.0, 42.0, 6.0, 9.0, bolt);
+            c.ball(24.0, 18.0, 10.0, 9.0, body);
+            c.poly(
+                &[(28.0, 11.0), (22.0, 0.0), (28.0, 3.0), (34.0, 0.0), (32.0, 6.0), (38.0, 4.0), (32.0, 12.0)],
+                bolt,
+            );
+            c.poly(
+                &[(30.0, 32.0), (2.0, 14.0), (10.0, 28.0), (0.0, 32.0), (8.0, 38.0), (2.0, 44.0), (26.0, 46.0)],
+                wing,
+            );
+            c.poly(&[(12.0, 26.0), (22.0, 32.0), (10.0, 34.0)], body);
+            if face {
+                eye(&mut c, 20.0, 17.0, 3.0);
+                c.poly(&[(15.0, 19.0), (5.0, 21.0), (15.0, 24.0)], rgb(232, 136, 48));
+            }
+        }
+        "Drakonarch" => {
+            // Drakoryn fully grown: a dragon king with vast wings, a crown of horns, a long
+            // tail ending in a flame and a golden chest.
+            let scale = rgb(64, 72, 184);
+            let belly = rgb(240, 216, 120);
+            let wing = rgb(120, 72, 176);
+            c.poly(
+                &[(28.0, 26.0), (60.0, 0.0), (64.0, 18.0), (58.0, 20.0), (63.0, 32.0), (44.0, 40.0)],
+                shade(wing, -30),
+            );
+            c.poly(&[(40.0, 46.0), (62.0, 44.0), (62.0, 54.0), (40.0, 56.0)], scale);
+            c.poly(&[(58.0, 38.0), (64.0, 40.0), (63.0, 50.0)], rgb(232, 120, 72));
+            c.ball(22.0, 58.0, 6.0, 5.0, shade(scale, -30));
+            c.ball(42.0, 58.0, 6.0, 5.0, shade(scale, -30));
+            c.ball(32.0, 42.0, 17.0, 16.0, scale);
+            c.ellipse(29.0, 46.0, 9.0, 11.0, belly);
+            c.poly(&[(16.0, 34.0), (12.0, 18.0), (24.0, 16.0), (30.0, 32.0)], scale);
+            c.ball(17.0, 14.0, 11.0, 8.0, scale);
+            c.ball(7.0, 17.0, 6.0, 4.0, scale);
+            for (bx, tx, ty) in [(12.0, 10.0, 0.0), (18.0, 20.0, 0.0), (24.0, 32.0, 2.0)] {
+                c.poly(&[(bx - 3.0, 9.0), (tx, ty), (bx + 3.0, 9.0)], belly);
+            }
+            c.poly(
+                &[(34.0, 32.0), (56.0, 8.0), (58.0, 22.0), (52.0, 24.0), (55.0, 36.0), (40.0, 42.0)],
+                wing,
+            );
+            if face {
+                eye(&mut c, 14.0, 13.0, 2.5);
+                c.set(3, 16, BLACK);
+                c.rect(2, 20, 9, 1, shade(scale, -80));
+            }
+        }
+        "Panoptis" => {
+            // Oracleye fully grown: a great eye in a crown of petal-wings, with six crystals
+            // circling it.
+            let body = rgb(216, 120, 176);
+            let wing = rgb(248, 216, 240);
+            let gem = rgb(152, 112, 232);
+            c.poly(&[(30.0, 30.0), (0.0, 4.0), (6.0, 40.0)], wing);
+            c.poly(&[(34.0, 30.0), (64.0, 4.0), (58.0, 40.0)], wing);
+            c.poly(&[(28.0, 26.0), (20.0, 2.0), (36.0, 22.0)], shade(wing, -20));
+            c.poly(&[(36.0, 26.0), (44.0, 2.0), (28.0, 22.0)], shade(wing, -20));
+            c.poly(&[(26.0, 48.0), (32.0, 63.0), (38.0, 48.0)], shade(body, -30));
+            c.ball(32.0, 34.0, 18.0, 18.0, body);
+            for (x, y) in [(8.0, 46.0), (16.0, 56.0), (32.0, 60.0), (48.0, 56.0), (56.0, 46.0), (32.0, 8.0)] {
+                c.ball(x, y, 3.5, 3.5, gem);
+            }
+            if face {
+                c.ellipse(32.0, 34.0, 11.0, 10.0, WHITE);
+                c.ellipse(33.0, 35.0, 6.5, 7.0, rgb(112, 56, 168));
+                c.ellipse(33.0, 35.0, 3.0, 3.5, BLACK);
+                c.set(30, 31, WHITE);
+                c.set(31, 31, WHITE);
+            }
+        }
+        "Rimecrown" => {
+            // Glacirn fully grown: a walrus-like ice king with steel-plated tusks and a crown
+            // of glacier spikes.
+            let fur = rgb(200, 220, 240);
+            let shadow = rgb(136, 176, 208);
+            let ice = rgb(112, 192, 228);
+            let steel = rgb(176, 184, 200);
+            for (x, h) in [(24.0, 16.0), (32.0, 22.0), (40.0, 26.0), (48.0, 20.0), (55.0, 14.0)] {
+                c.poly(&[(x - 5.0, 28.0), (x, 28.0 - h), (x + 5.0, 28.0)], ice);
+                c.poly(&[(x, 28.0), (x, 28.0 - h), (x + 5.0, 28.0)], shade(ice, -30));
+            }
+            c.poly(&[(46.0, 44.0), (63.0, 36.0), (63.0, 54.0), (46.0, 56.0)], shadow);
+            c.ball(34.0, 42.0, 26.0, 17.0, fur);
+            c.ball(15.0, 32.0, 14.0, 12.0, fur);
+            c.ellipse(20.0, 58.0, 8.0, 3.0, shadow);
+            c.ellipse(44.0, 58.0, 8.0, 3.0, shadow);
+            if face {
+                c.poly(&[(7.0, 38.0), (11.0, 38.0), (9.0, 54.0)], steel);
+                c.poly(&[(18.0, 38.0), (22.0, 38.0), (20.0, 54.0)], steel);
+                eye(&mut c, 9.0, 29.0, 3.0);
+                eye(&mut c, 20.0, 29.0, 3.0);
+                c.ellipse(14.5, 36.0, 3.0, 2.0, BLACK);
+            }
+        }
+        "Umbravyn" => {
+            // Nightrook fully grown: a great raven of the dark with a crown of plumes, a long
+            // tattered cape and red eyes.
+            let feather = rgb(52, 44, 76);
+            let light = rgb(96, 84, 128);
+            let beak = rgb(232, 184, 72);
+            c.poly(
+                &[(34.0, 28.0), (64.0, 8.0), (58.0, 22.0), (64.0, 28.0), (56.0, 36.0), (62.0, 42.0), (40.0, 50.0)],
+                shade(feather, -20),
+            );
+            c.poly(&[(32.0, 50.0), (52.0, 63.0), (40.0, 60.0), (30.0, 63.0), (24.0, 56.0)], feather);
+            c.ball(32.0, 40.0, 15.0, 16.0, feather);
+            c.ellipse(28.0, 44.0, 7.0, 9.0, light);
+            c.ball(24.0, 20.0, 11.0, 10.0, feather);
+            for (bx, tx, ty) in [(22.0, 24.0, 0.0), (28.0, 34.0, 2.0), (32.0, 42.0, 8.0)] {
+                c.poly(&[(bx - 3.0, 14.0), (tx, ty), (bx + 3.0, 14.0)], feather);
+            }
+            c.ball(26.0, 59.0, 3.0, 2.0, beak);
+            c.ball(36.0, 59.0, 3.0, 2.0, beak);
+            if face {
+                c.poly(&[(15.0, 20.0), (2.0, 24.0), (15.0, 27.0)], beak);
+                c.ellipse(20.0, 18.0, 3.0, 2.5, rgb(232, 64, 64));
+                c.set(19, 18, BLACK);
+                c.rect(15, 14, 9, 1, BLACK);
+            }
+        }
+        "Bladewasp" => {
+            // Thimblade fully grown: a steel-armoured hornet with four blade wings, sabre
+            // forelegs and a stinger.
+            let shell = rgb(160, 168, 192);
+            let body = rgb(112, 152, 56);
+            let blade = rgb(220, 228, 240);
+            let stripe = rgb(56, 64, 88);
+            c.poly(&[(30.0, 26.0), (50.0, 0.0), (54.0, 6.0), (36.0, 30.0)], blade);
+            c.poly(&[(36.0, 28.0), (62.0, 10.0), (63.0, 16.0), (40.0, 32.0)], shade(blade, -30));
+            c.poly(&[(52.0, 48.0), (63.0, 56.0), (50.0, 54.0)], stripe);
+            c.ball(42.0, 44.0, 14.0, 10.0, shell);
+            for x in [38, 44, 50] {
+                c.rect(x, 36, 2, 17, stripe);
+            }
+            c.ball(26.0, 38.0, 9.0, 10.0, shell);
+            for x in [20, 28, 36] {
+                c.rect(x, 48, 2, 12, shade(body, -30));
+            }
+            c.ball(14.0, 28.0, 9.0, 8.0, body);
+            c.poly(&[(12.0, 21.0), (6.0, 10.0), (14.0, 20.0)], body);
+            c.poly(&[(18.0, 21.0), (20.0, 8.0), (21.0, 21.0)], body);
+            c.poly(&[(6.0, 44.0), (0.0, 20.0), (4.0, 19.0), (10.0, 42.0)], blade);
+            c.poly(&[(20.0, 46.0), (14.0, 22.0), (18.0, 21.0), (24.0, 44.0)], blade);
+            if face {
+                eye(&mut c, 10.0, 27.0, 2.5);
+                eye(&mut c, 17.0, 27.0, 2.5);
+            }
+        }
+        "Abyssound" => {
+            // Kelphound fully grown: a great hound of the deep, with a mane of dark kelp, a
+            // tall fin, a fish tail and glowing marks.
+            let fur = rgb(36, 64, 128);
+            let kelp = rgb(48, 104, 72);
+            let belly = rgb(152, 192, 224);
+            let glow = rgb(120, 232, 216);
+            c.poly(&[(46.0, 36.0), (64.0, 20.0), (62.0, 46.0), (48.0, 50.0)], shade(fur, -20));
+            c.rect(16, 46, 6, 13, shade(fur, -25));
+            c.rect(42, 46, 6, 13, shade(fur, -25));
+            c.poly(&[(28.0, 32.0), (40.0, 8.0), (46.0, 32.0)], rgb(96, 160, 216));
+            c.ball(34.0, 40.0, 20.0, 12.0, fur);
+            c.ellipse(32.0, 47.0, 11.0, 4.0, belly);
+            for (x, y) in [(36.0, 36.0), (44.0, 40.0), (28.0, 38.0)] {
+                c.ellipse(x, y, 2.0, 1.5, glow);
+            }
+            c.ball(14.0, 26.0, 12.0, 10.0, fur);
+            c.ball(4.0, 30.0, 6.0, 4.0, fur);
+            for (x, y) in [(20.0, 14.0), (24.0, 21.0), (26.0, 28.0), (22.0, 35.0)] {
+                c.poly(&[(x, y), (x + 12.0, y + 4.0), (x + 2.0, y + 7.0)], kelp);
+            }
+            if face {
+                eye(&mut c, 12.0, 24.0, 2.8);
+                c.set(0, 29, BLACK);
+                c.rect(1, 33, 9, 1, shade(fur, -70));
+                c.set(4, 34, WHITE);
+                c.set(7, 34, WHITE);
+            }
+        }
         other => {
             // Generic blob in colours picked from the name.
             let s = name_seed(other);
@@ -3677,7 +4067,7 @@ fn monsters(root: &Path) {
 
 /// The player on the player card: the overworld sprite facing down, four times the size.
 fn portrait(root: &Path) {
-    let sprite = character_frame(&look("player"), Dir::Down, false);
+    let sprite = character_frame(&look("player"), Dir::Down, false, false);
     let mut c = Canvas::new(64, 64);
     for y in 0..64 {
         for x in 0..64 {

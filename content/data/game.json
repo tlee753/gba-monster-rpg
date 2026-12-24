@@ -3,7 +3,8 @@
   "start_x": 9,
   "start_y": 9,
   "start_facing": "down",
-  "starting_party": [{ "species": "Cindrake", "level": 6 }],
+  "starters": ["Cindrake", "Puddlit", "Mossback"],
+  "starter_level": 6,
   "starting_bag": [["Potion", 3], ["Capture Orb", 5], ["Dev Orb", 99], ["Dev Candy", 99]],
   "badges": ["Stone Badge", "Tide Badge", "Bloom Badge", "Spark Badge",
              "Frost Badge", "Shade Badge", "Gale Badge", "Crest Badge"],
@@ -13,7 +14,8 @@
     "voltport", "voltport_gym", "frostline_trail", "rimefall", "rimefall_gym", "duskwood",
     "gloamvale", "gloamvale_gym", "windward_cliffs", "skyreach", "skyreach_gym",
     "dragons_spine", "crestholm", "crestholm_gym", "victory_road", "league", "league_brigid",
-    "league_corvin", "league_seraphine", "league_torvald", "league_champion"
+    "league_corvin", "league_seraphine", "league_torvald", "league_champion",
+    "league_trophies"
   ],
   "region_map": [
     { "map": "ashbrook", "x": 3, "y": 14, "biome": "grass", "town": true },
@@ -35,7 +37,7 @@
     { "map": "dragons_spine", "x": 26, "y": 5, "biome": "red" },
     { "map": "crestholm", "x": 26, "y": 2, "biome": "red", "town": true },
     { "map": "victory_road", "x": 22, "y": 2, "biome": "mountain" },
-    { "map": "league", "x": 18, "y": 2, "biome": "mountain" }
+    { "map": "league", "x": 18, "y": 2, "biome": "mountain", "town": true }
   ],
   "heal_map": "ashbrook",
   "heal_x": 9,
