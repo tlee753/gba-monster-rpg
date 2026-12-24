@@ -22,4 +22,13 @@ pub struct StartConfig {
     pub heal_y: i32,
 }
 
+/// A place on the region map, in tiles. Towns can be flown to once visited.
+#[derive(Debug)]
+pub struct RegionPin {
+    pub map: u16,
+    pub x: u8,
+    pub y: u8,
+    pub town: bool,
+}
+
 include!(concat!(env!("OUT_DIR"), "/content.rs"));

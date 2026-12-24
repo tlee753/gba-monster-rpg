@@ -3,7 +3,7 @@
   "border": "T",
   "respawn": "pinecrest",
   "layout": [
-    "TTTTTTTTT==TTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTT",
     "T........==........T",
     "T,,,,,,,.==,,,,~~~.T",
     "T,,,,,,,.==,,,,~~~.T",
@@ -11,8 +11,8 @@
     "T,,,,,,,.==,,,,,,,.T",
     "T,,,,,,,.==,,,,,,,.T",
     "T........==........T",
-    "T........======....T",
-    "T........======....T",
+    "T........===========",
+    "T........===========",
     "T.....TTTTTT.==,,,,T",
     "T.....TTTTTT.==,,,,T",
     "TTT...TTTTTT.==,,,,T",
@@ -20,23 +20,23 @@
     "TTT..........==,,,,T",
     "TTT..........==,,,,T",
     "T............==,,,,T",
-    "T...===========,,,,T",
-    "T...==========.,,,,T",
-    "T...==,,,,,,...,,,,T",
-    "T,,,==,,,,,,.......T",
-    "T,,,==,,,,,,.......T",
-    "T,,,==,,,,,,...TTTTT",
-    "T,,,==,,,,,,...TTTTT",
-    "T,,,==,,,,,,...TTTTT",
-    "T,,,==.............T",
-    "T,,,=======........T",
-    "T,,,=======,,,,,,,.T",
-    "T,,,..~~.==,,,,,,,.T",
-    "T.....~~.==,,,,,,,.T",
-    "TTTTTT~~.==,,,,,,,.T",
-    "TTTTTTT..==S,,,,,,.T",
-    "T........==........T",
-    "TTTTTTTTT==TTTTTTTTT"
+    "psss===========,,,,p",
+    "psss==========s,,,,p",
+    "psss==,,,,,,sss,,,,p",
+    "p,,,==,,,,,,sssssssp",
+    "p,,,==,,,,,,sssssssp",
+    "p,,,==,,,,,,sssppppp",
+    "p,,,==,,,,,,sssppppp",
+    "p,,,==,,,,,,sssppppp",
+    "p,,,==sssssssssssssp",
+    "p,,,=======ssssssssp",
+    "p,,,=======,,,,,,,sp",
+    "p,,,sswws==,,,,,,,sp",
+    "pssssswws==,,,,,,,sp",
+    "ppppppwws==,,,,,,,sp",
+    "pppppppss==q,,,,,,sp",
+    "pssssssss==ssssssssp",
+    "ppppppppp==ppppppppp"
   ],
   "npcs": [
     {
@@ -122,25 +122,11 @@
       "y": 31,
       "lines": [
         "CASCADE PATH",
-        "NORTH: TIDEWATER, by the sea."
+        "NORTH, then EAST: TIDEWATER, by the sea."
       ]
     }
   ],
   "warps": [
-    {
-      "x": 9,
-      "y": 0,
-      "to": "tidewater",
-      "to_x": 11,
-      "to_y": 16
-    },
-    {
-      "x": 10,
-      "y": 0,
-      "to": "tidewater",
-      "to_x": 12,
-      "to_y": 16
-    },
     {
       "x": 9,
       "y": 33,
@@ -154,6 +140,20 @@
       "to": "summit_pass",
       "to_x": 25,
       "to_y": 1
+    },
+    {
+      "x": 19,
+      "y": 8,
+      "to": "tidewater",
+      "to_x": 1,
+      "to_y": 10
+    },
+    {
+      "x": 19,
+      "y": 9,
+      "to": "tidewater",
+      "to_x": 1,
+      "to_y": 11
     }
   ],
   "encounters": {

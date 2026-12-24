@@ -6,11 +6,11 @@
     "RRRRRRRRRRRR",
     "RssssssssssR",
     "Rssss==ssssR",
-    "Rs~ss==ss~sR",
+    "Rswss==sswsR",
     "Rssss==ssssR",
-    "Rs~ss==ss~sR",
+    "Rswss==sswsR",
     "Rssss==ssssR",
-    "Rs~ss==ss~sR",
+    "Rswss==sswsR",
     "Rssss==ssssR",
     "Rssss==ssssR",
     "Rssss==ssssR",
@@ -44,7 +44,7 @@
       ],
       "defeated_lines": [
         "Marina: You rode the wave instead of fighting it. Well done.",
-        "The Tide Badge is yours. The road east to Fernhollow is open."
+        "The Tide Badge is yours. The road south to Fernhollow is open."
       ],
       "badge": "Tide Badge"
     },

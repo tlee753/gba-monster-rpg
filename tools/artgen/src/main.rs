@@ -234,6 +234,16 @@ const ROCK_LIGHT: C = rgb(204, 204, 212);
 const GRAVEL_LIGHT: C = rgb(224, 212, 188);
 /// One set of wood colours for trunks, doors, window frames, fences and signs.
 const WOOD_DARK: C = rgb(88, 56, 36);
+// Biomes: snow and ice, red rock, and marsh. Everything else reuses the colours above.
+const SNOW: C = rgb(224, 232, 244);
+const SNOW_SHADE: C = rgb(184, 200, 228);
+const RED_ROCK: C = rgb(200, 108, 72);
+const RED_ROCK_DARK: C = rgb(144, 68, 52);
+const RED_ROCK_LIGHT: C = rgb(232, 156, 108);
+const MUD: C = rgb(116, 108, 76);
+const MUD_DARK: C = rgb(84, 76, 56);
+const BOG: C = rgb(68, 100, 88);
+const BOG_LIGHT: C = rgb(104, 140, 120);
 const WOOD_MID: C = rgb(152, 108, 72);
 const WOOD_LIGHT: C = rgb(192, 148, 104);
 
@@ -311,8 +321,21 @@ fn roof(c: &mut Canvas, oy: i32, colour: C, dark: C) {
 /// shaded on those that fall away, with dark crevices between them. Each row's ends meet at
 /// the same height, so tiles side by side join without a seam.
 fn crag(c: &mut Canvas, oy: i32) {
-    let darkest = rgb(80, 64, 56);
-    let shadow = shade(CLIFF, -22);
+    crag_in(
+        c,
+        oy,
+        [
+            rgb(80, 64, 56),
+            CLIFF_DARK,
+            shade(CLIFF, -22),
+            CLIFF,
+            CLIFF_LIGHT,
+        ],
+    );
+}
+
+/// `crag` in other colours: darkest (crevices), dark, shadow, mid, light.
+fn crag_in(c: &mut Canvas, oy: i32, [darkest, dark, shadow, mid, light]: [C; 5]) {
     const ROWS: [&[(f32, f32)]; 3] = [
         &[
             (0.0, 3.0),
@@ -348,7 +371,7 @@ fn crag(c: &mut Canvas, oy: i32) {
             (8.5, 16.0),
         ],
     ];
-    c.rect(0, oy, 16, 16, CLIFF_DARK);
+    c.rect(0, oy, 16, 16, dark);
     for points in ROWS {
         let mut mask = Canvas::new(16, 16);
         mask.poly(points, WHITE);
@@ -366,9 +389,9 @@ fn crag(c: &mut Canvas, oy: i32) {
                 }
                 let rising = top(x + 2) + top(x + 1) < top(x - 1) + top(x - 2);
                 let col = if !inside(x, y - 1) {
-                    if rising { CLIFF_LIGHT } else { CLIFF }
+                    if rising { light } else { mid }
                 } else if rising {
-                    if y - top(x) < 4 { CLIFF_LIGHT } else { CLIFF }
+                    if y - top(x) < 4 { light } else { mid }
                 } else {
                     shadow
                 };
@@ -379,7 +402,80 @@ fn crag(c: &mut Canvas, oy: i32) {
     // A few chips in the rock.
     for (x, y) in [(5, 6), (12, 3), (2, 13), (13, 13)] {
         c.set(x, oy + y, darkest);
-        c.set(x + 1, oy + y, CLIFF_LIGHT);
+        c.set(x + 1, oy + y, light);
+    }
+}
+
+/// A plain ground: one colour speckled with a darker and a lighter one.
+fn speckle(c: &mut Canvas, oy: i32, seed: u32, base: C, dark: C, light: C, every: u32) {
+    c.rect(0, oy, 16, 16, base);
+    for y in 0..16 {
+        for x in 0..16 {
+            match hash(x, y, seed) % every {
+                0 => c.set(x, oy + y, dark),
+                1 => c.set(x, oy + y, light),
+                _ => {}
+            }
+        }
+    }
+}
+
+fn snow_base(c: &mut Canvas, oy: i32, seed: u32) {
+    speckle(c, oy, seed, SNOW, SNOW_SHADE, WHITE, 23);
+    // Soft drifts: a shaded lower edge under a bright top.
+    for (x, y, w) in [(2, 4, 4), (10, 2, 3), (7, 10, 5), (1, 13, 3), (12, 12, 3)] {
+        c.rect(x, oy + y, w, 1, WHITE);
+        c.rect(x + 1, oy + y + 1, w, 1, SNOW_SHADE);
+    }
+}
+
+fn red_base(c: &mut Canvas, oy: i32, seed: u32) {
+    speckle(c, oy, seed, RED_ROCK_LIGHT, RED_ROCK, PATH_LIGHT, 19);
+    for (x, y) in [(3, 3), (11, 5), (6, 11), (13, 13), (1, 8)] {
+        c.rect(x, oy + y, 2, 1, PATH_LIGHT);
+        c.rect(x, oy + y + 1, 2, 1, RED_ROCK);
+    }
+}
+
+fn mud_base(c: &mut Canvas, oy: i32, seed: u32) {
+    speckle(c, oy, seed, MUD, MUD_DARK, GRAVEL_DARK, 17);
+    // Puddles.
+    for (x, y) in [(3.0, 4.0), (11.5, 11.0)] {
+        c.ellipse(x, oy as f32 + y, 2.2, 1.0, BOG);
+        c.set(x as i32 - 1, oy + y as i32, BOG_LIGHT);
+    }
+}
+
+fn sand_base(c: &mut Canvas, oy: i32, seed: u32) {
+    c.rect(0, oy, 16, 16, SAND);
+    // Wind ripples, repeating every 16 pixels, and grains.
+    for y in 0..16 {
+        for x in 0..16 {
+            let t = (x as f32 / 16.0 * std::f32::consts::TAU).sin();
+            let band = (y as f32 + t * 2.0).rem_euclid(5.0);
+            if band < 1.0 {
+                c.set(x, oy + y, PATH);
+            } else if hash(x, y, seed) % 17 == 0 {
+                c.set(x, oy + y, PATH_DARK);
+            }
+        }
+    }
+}
+
+/// Two rows of tall blades over a ground, like tall grass.
+fn tall_tufts(c: &mut Canvas, oy: i32, back: C, front: C, tip: C, h: i32) {
+    for (row, base) in [(0, 8), (1, 15)] {
+        for k in 0..4 {
+            let x = k * 4 + if row == 0 { 1 } else { 3 };
+            tuft(
+                c,
+                x % 16,
+                oy + base,
+                h,
+                if row == 0 { back } else { front },
+                tip,
+            );
+        }
     }
 }
 
@@ -556,21 +652,7 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
                 c.set(x + 1, oy + 1, wood);
             }
         }
-        "sand" => {
-            c.rect(0, oy, 16, 16, SAND);
-            // Wind ripples, repeating every 16 pixels, and grains.
-            for y in 0..16 {
-                for x in 0..16 {
-                    let t = (x as f32 / 16.0 * std::f32::consts::TAU).sin();
-                    let band = (y as f32 + t * 2.0).rem_euclid(5.0);
-                    if band < 1.0 {
-                        c.set(x, oy + y, PATH);
-                    } else if hash(x, y, seed) % 17 == 0 {
-                        c.set(x, oy + y, PATH_DARK);
-                    }
-                }
-            }
-        }
+        "sand" => sand_base(c, oy, seed),
         "sign" => {
             grass_base(c, oy, seed);
             sign(c, oy, GRASS_DARK);
@@ -621,10 +703,15 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             stone(c, oy, GRAVEL_DARK, CLIFF_DARK, CLIFF, CLIFF_LIGHT);
         }
         "pc" => {
-            // A PC terminal: a grey cabinet with a glowing screen and a keyboard ledge.
-            grass_base(c, oy, seed);
+            // A PC terminal on a stone slab (it stands on any ground): a grey cabinet with a
+            // glowing screen and a keyboard ledge.
+            c.rect(0, oy, 16, 16, STONE);
+            c.rect(0, oy, 16, 1, ROCK_LIGHT);
+            c.rect(0, oy + 15, 16, 1, ROCK_DARK);
+            c.rect(0, oy, 1, 16, ROCK_LIGHT);
+            c.rect(15, oy, 1, 16, ROCK_DARK);
             let (case, case_dark) = (ROCK_LIGHT, ROCK_DARK);
-            c.ellipse(8.5, oy as f32 + 14.5, 7.0, 1.5, GRASS_DARK);
+            c.ellipse(8.5, oy as f32 + 14.5, 7.0, 1.5, ROCK_DARK);
             c.rect(2, oy + 1, 12, 14, case_dark);
             c.rect(3, oy + 2, 10, 11, case);
             c.rect(3, oy + 2, 10, 1, WHITE);
@@ -638,6 +725,233 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             }
             c.set(4, oy + 13, GRASS_LIGHT);
             c.set(6, oy + 13, RED);
+        }
+        "snow" => snow_base(c, oy, seed),
+        "snow_grass" => {
+            // Frosted tall grass poking through the snow.
+            snow_base(c, oy, seed);
+            tall_tufts(c, oy, DEEP_GREEN, GRASS_DARK, WHITE, 7);
+        }
+        "ice" => {
+            // Smooth ice: pale blue with long diagonal glints and a crack.
+            c.rect(0, oy, 16, 16, WATER_LIGHT);
+            for k in 0..16 {
+                c.set(k, oy + (k + 5) % 16, WINDOW_LIGHT);
+                c.set((k + 9) % 16, oy + k, WINDOW_LIGHT);
+            }
+            for (x, y) in [(3, 11), (4, 12), (5, 12), (6, 13), (12, 3), (13, 4)] {
+                c.set(x, oy + y, WINDOW);
+            }
+            c.set(11, oy + 8, WHITE);
+            c.set(2, oy + 4, WHITE);
+        }
+        "snow_tree" => {
+            // A pine, three tiers of needles with snow on each.
+            snow_base(c, oy, seed);
+            c.ellipse(8.5, oy as f32 + 14.5, 6.0, 1.5, SNOW_SHADE);
+            c.rect(7, oy + 12, 2, 4, TRUNK);
+            for (top, half, bottom) in [(0, 3, 5), (3, 5, 9), (6, 7, 13)] {
+                let pts = [
+                    (8.0, (oy + top) as f32),
+                    (8.0 + half as f32 + 0.5, (oy + bottom) as f32),
+                    (7.5 - half as f32, (oy + bottom) as f32),
+                ];
+                c.poly(&pts, LEAF_EDGE);
+                let inner = [
+                    (8.0, (oy + top + 1) as f32),
+                    (8.0 + half as f32 - 0.5, (oy + bottom - 1) as f32),
+                    (8.5 - half as f32, (oy + bottom - 1) as f32),
+                ];
+                c.poly(&inner, DEEP_GREEN);
+                c.rect(8 - half + 1, oy + bottom - 1, half, 1, WHITE);
+                c.rect(8 - half + 1, oy + bottom, half - 1, 1, SNOW_SHADE);
+            }
+            c.set(8, oy, WHITE);
+        }
+        "snow_cliff" => crag_in(c, oy, [rgb(72, 76, 100), ROCK_DARK, ROCK, SNOW_SHADE, SNOW]),
+        "snow_sign" => {
+            snow_base(c, oy, seed);
+            sign(c, oy, SNOW_SHADE);
+        }
+        "dry_grass" => {
+            // Dry desert scrub on sand.
+            sand_base(c, oy, seed);
+            tall_tufts(c, oy, WOOD_MID, WOOD_LIGHT, PATH_LIGHT, 6);
+        }
+        "cactus" => {
+            sand_base(c, oy, seed);
+            c.ellipse(8.5, oy as f32 + 14.5, 5.0, 1.3, PATH_DARK);
+            // A trunk and two arms, ribbed, lit on the left.
+            for (x, y, w, h) in [
+                (6, 2, 4, 13),
+                (2, 6, 3, 5),
+                (11, 4, 3, 5),
+                (4, 9, 2, 2),
+                (10, 7, 2, 2),
+            ] {
+                c.rect(x, oy + y, w, h, GRASS_DARK);
+                c.rect(x, oy + y, 1, h, GRASS);
+                c.rect(x + w - 1, oy + y, 1, h, DEEP_GREEN);
+            }
+            for (x, y) in [(7, 1), (8, 1), (3, 5), (12, 3)] {
+                c.set(x, oy + y, GRASS_DARK);
+            }
+            for (x, y) in [(8, 4), (7, 8), (8, 12), (3, 8), (12, 6)] {
+                c.set(x, oy + y, GRASS_LIGHT);
+            }
+            c.set(8, oy + 1, RED);
+        }
+        "sand_sign" => {
+            sand_base(c, oy, seed);
+            sign(c, oy, PATH_DARK);
+        }
+        "palm" => {
+            sand_base(c, oy, seed);
+            c.ellipse(8.5, oy as f32 + 14.5, 6.0, 1.3, PATH_DARK);
+            // A curved, ringed trunk, fronds fanning out from the top, and coconuts.
+            for y in 3..15 {
+                let x = 7 + (15 - y) / 5;
+                c.rect(
+                    x,
+                    oy + y,
+                    2,
+                    1,
+                    if y % 2 == 0 { WOOD_MID } else { WOOD_LIGHT },
+                );
+                c.set(x + 2, oy + y, WOOD_DARK);
+            }
+            for (dx, dy) in [
+                (-7.0f32, 2.0f32),
+                (7.0, 2.5),
+                (-5.0, -3.0),
+                (5.0, -3.5),
+                (0.0, -4.5),
+                (-7.5, 5.5),
+                (7.5, 6.0),
+            ] {
+                let (x0, y0) = (9.0f32, 3.0f32);
+                for k in 0..=8 {
+                    let t = k as f32 / 8.0;
+                    let x = x0 + dx * t;
+                    let y = y0 + dy * t + 2.5 * t * t;
+                    c.set(
+                        x.round() as i32,
+                        oy + y.round() as i32,
+                        if k < 3 { GRASS_DARK } else { GRASS },
+                    );
+                    c.set(x.round() as i32, oy + y.round() as i32 + 1, DEEP_GREEN);
+                }
+            }
+            c.set(9, oy + 2, GRASS_LIGHT);
+            for (x, y) in [(8, 4), (10, 4)] {
+                c.set(x, oy + y, WOOD_DARK);
+            }
+        }
+        "shallows" => {
+            // Clear shallow water over sand, with foam lines.
+            c.rect(0, oy, 16, 16, WATER_LIGHT);
+            for y in 0..16 {
+                for x in 0..16 {
+                    let t = (x as f32 / 16.0 * std::f32::consts::TAU).sin();
+                    let band = (y as f32 + t * 1.5).rem_euclid(8.0);
+                    if band < 1.0 {
+                        c.set(x, oy + y, WINDOW_LIGHT);
+                    } else if (4.0..5.0).contains(&band) && hash(x / 2, y, seed) % 3 == 0 {
+                        c.set(x, oy + y, WATER);
+                    }
+                }
+            }
+            c.set(5, oy + 9, WHITE);
+            c.set(13, oy + 3, WHITE);
+        }
+        "red_ground" => red_base(c, oy, seed),
+        "red_grass" => {
+            // Sage brush on red earth.
+            red_base(c, oy, seed);
+            tall_tufts(
+                c,
+                oy,
+                rgb(88, 120, 56),
+                rgb(136, 168, 80),
+                rgb(184, 200, 112),
+                6,
+            );
+        }
+        "red_cliff" => crag_in(
+            c,
+            oy,
+            [
+                rgb(96, 44, 40),
+                RED_ROCK_DARK,
+                shade(RED_ROCK, -22),
+                RED_ROCK,
+                RED_ROCK_LIGHT,
+            ],
+        ),
+        "red_sign" => {
+            red_base(c, oy, seed);
+            sign(c, oy, RED_ROCK);
+        }
+        "mud" => mud_base(c, oy, seed),
+        "reeds" => {
+            // Reeds and cattails in the mud.
+            mud_base(c, oy, seed);
+            tall_tufts(c, oy, DEEP_GREEN, GRASS_DARK, GRASS, 8);
+            for (x, y) in [(5, 1), (13, 8), (9, 3)] {
+                c.rect(x, oy + y, 1, 3, WOOD_DARK);
+                c.set(x, oy + y + 3, DEEP_GREEN);
+            }
+        }
+        "bog" => {
+            // Still, murky water with lily pads.
+            c.rect(0, oy, 16, 16, BOG);
+            for y in 0..16 {
+                for x in 0..16 {
+                    if hash(x / 3, y, seed) % 11 == 0 && y % 4 == 1 {
+                        c.set(x, oy + y, BOG_LIGHT);
+                    }
+                }
+            }
+            for (x, y) in [(4.0, 4.0), (11.0, 11.0)] {
+                c.ellipse(x, oy as f32 + y, 2.2, 1.5, GRASS_DARK);
+                c.set(x as i32, oy + y as i32, BOG);
+                c.set(x as i32 - 1, oy + y as i32 - 1, GRASS);
+            }
+        }
+        "dead_tree" => {
+            // A bare, crooked swamp tree.
+            mud_base(c, oy, seed);
+            c.ellipse(8.5, oy as f32 + 14.5, 6.0, 1.5, MUD_DARK);
+            c.rect(6, oy + 6, 4, 9, WOOD_DARK);
+            c.rect(7, oy + 6, 1, 9, WOOD_MID);
+            for (x, y) in [
+                (5, 5),
+                (4, 4),
+                (3, 3),
+                (3, 2),
+                (10, 5),
+                (11, 4),
+                (12, 3),
+                (12, 2),
+                (13, 1),
+                (7, 5),
+                (8, 4),
+                (8, 3),
+                (8, 2),
+                (9, 1),
+                (5, 2),
+                (11, 1),
+            ] {
+                c.set(x, oy + y, WOOD_DARK);
+            }
+            // Hanging moss.
+            for (x, y) in [(3, 4), (3, 5), (12, 4), (12, 5), (12, 6), (8, 5)] {
+                c.set(x, oy + y, GRASS_DARK);
+            }
+        }
+        "mud_sign" => {
+            mud_base(c, oy, seed);
+            sign(c, oy, MUD_DARK);
         }
         _ => {
             // Unknown tile: a checker so it's obvious in game.
@@ -1084,6 +1398,32 @@ fn ui(root: &Path) {
         tile(&mut c, base + 4, &|x, y| badge(x, y, false, false, false));
         tile(&mut c, base + 5, &|x, y| badge(x, y, false, true, false));
     }
+    // 124..=127: region map town markers, a rounded square: visited (red), not yet visited
+    // (grey), then the same two with a gold ring for the cursor.
+    for (k, (fill, ring)) in [
+        (RED, None),
+        (ROCK, None),
+        (YELLOW, Some(WHITE)),
+        (WHITE, Some(YELLOW)),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        tile(&mut c, 124 + k as i32, &|x, y| {
+            let (dx, dy) = ((x as f32 - 3.5).abs(), (y as f32 - 3.5).abs());
+            // Rounded square "radius" in a squarish norm.
+            let r = (dx.powi(4) + dy.powi(4)).powf(0.25);
+            let lit = ring.is_none() && x <= 3 && y <= 3 && x + y >= 3 && x + y <= 4;
+            match ring {
+                Some(edge) if r > 3.3 => edge,
+                Some(_) if r > 2.5 => BOX,
+                None if r > 3.3 => CLEAR,
+                None if r > 2.5 => BOX,
+                _ if lit => WHITE,
+                _ => fill,
+            }
+        });
+    }
     c.save(&root.join("assets/ui.png"));
 }
 
@@ -1265,6 +1605,8 @@ enum Outfit {
     Jacket,
     /// A long robe with a sash down the front.
     Robe,
+    /// An open jacket over a white tee, nothing slung across it (Robin).
+    Bomber,
 }
 
 fn look(name: &str) -> Look {
@@ -1388,14 +1730,14 @@ fn look(name: &str) -> Look {
                 ('h', rgb(248, 136, 96)),
                 ('d', rgb(136, 32, 40)),
                 ('s', skin),
-                ('J', rgb(56, 112, 200)),
-                ('j', rgb(32, 72, 144)),
+                ('J', rgb(60, 60, 72)),
+                ('j', rgb(36, 36, 46)),
                 ('w', WHITE),
-                ('b', rgb(240, 184, 64)),
-                ('P', rgb(56, 56, 80)),
-                ('S', rgb(136, 32, 40)),
+                ('b', rgb(92, 92, 108)),
+                ('P', rgb(72, 112, 192)),
+                ('S', rgb(28, 28, 34)),
             ]);
-            (Hair::Spiky, Outfit::Jacket, false)
+            (Hair::Spiky, Outfit::Bomber, false)
         }
         // Marina, the Tide leader: long teal hair, a navy dress with a white sash.
         "marina" => {
@@ -1844,9 +2186,10 @@ fn hair(style: Hair, dir: Dir) -> [&'static str; 10] {
             ".......HHHHHHH..",
             ".......dHHHHHd..",
         ],
+        // Three little spikes poke up from a cap of hair that covers the whole crown.
         (Hair::Spiky, Dir::Down) => [
-            E,
-            "....H..HH..H....",
+            ".....H..H..H....",
+            "....HHHHHHHH....",
             "...HHhHHHHhHH...",
             "..HHhHHHHHHhHH..",
             ".HHHHHHHHHHHHHH.",
@@ -1857,28 +2200,30 @@ fn hair(style: Hair, dir: Dir) -> [&'static str; 10] {
             E,
         ],
         (Hair::Spiky, Dir::Up) => [
-            E,
-            "....H..HH..H....",
+            ".....H..H..H....",
+            "....HHHHHHHH....",
             "...HHhHHHHhHH...",
             "..HHhHHHHHHhHH..",
             ".HHHHHHHHHHHHHH.",
             "..HHHHHHHHHHHH..",
             "..HHHHHHHHHHHH..",
+            "..HHHHHHHHHHHH..",
             "..dHHHHHHHHHHd..",
-            "...dHHHHHHHHd...",
-            E,
+            "...dHdHHdHHdd...",
         ],
+        // Facing left: a short fringe, then the face open from the eyebrows down, with the
+        // hair only over the back of the head (kept inside the head's outline, not swept).
         (Hair::Spiky, Dir::Side) => [
-            E,
-            "......H..HH.....",
-            "....HHhHHHHH.H..",
-            "..HHhHHHHHHHHHH.",
-            "..HHHHHHHHHHHHH.",
+            "......H..H.H....",
+            "....HHHHHHHH....",
+            "...HHhHHHHHHH...",
+            "..HHhHHHHHHHHH..",
             "..H.HHHHHHHHHH..",
-            "......HHHHHHHHH.",
-            ".......HHHHHHd..",
-            "........HHHHd...",
-            "..........d.....",
+            "........HHHHHH..",
+            ".........HHHHH..",
+            "..........HHHH..",
+            "..........dHHd..",
+            E,
         ],
         (Hair::Cap, Dir::Down) => [
             E,
@@ -2061,6 +2406,9 @@ fn outfit(o: Outfit, dir: Dir) -> [&'static str; 3] {
         (Outfit::Jacket, Dir::Side) => [".....jJJJJb.....", "....sJwJJJbb....", ".....jJJJJbb...."],
         (Outfit::Robe, Dir::Down) => ["....jJbwwbJj....", "...sJJJbbJJJs...", "...jJJJbbJJJj..."],
         (Outfit::Robe, Dir::Up) => ["....jJJJJJJj....", "...sJJJJJJJJs...", "...jJJJJJJJJj..."],
+        (Outfit::Bomber, Dir::Down) => ["....jJbwwbJj....", "...sJJbwwbJJs...", "....jJbwwbJj...."],
+        (Outfit::Bomber, Dir::Up) => ["....jJJJJJJj....", "...sJJJJJJJJs...", "....jJJJJJJj...."],
+        (Outfit::Bomber, Dir::Side) => [".....jJJJJj.....", "....sJwbJJj.....", ".....jJJJJj....."],
         (Outfit::Robe, Dir::Side) => [".....jJbJJj.....", "....sJJbJJj.....", "....jJJbJJJj...."],
     }
 }
@@ -3339,11 +3687,230 @@ fn portrait(root: &Path) {
     c.save(&root.join("assets/portrait.png"));
 }
 
+// ---------------------------------------------------------------- region map
+
+/// The region map behind the start menu's Map: land around game.json's `region_map` pins,
+/// coloured by each pin's biome, with roads joining the pins in order, all in the sea. It is
+/// built from whole 8x8 tiles that repeat, so it needs few distinct tiles. The game puts the
+/// town markers over it.
+fn region_map(root: &Path) {
+    let json = read_json(&root.join("content/data/game.json"));
+    let pins: Vec<(i32, i32, String)> = json["region_map"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| {
+            (
+                p["x"].as_i64().unwrap() as i32,
+                p["y"].as_i64().unwrap() as i32,
+                p["biome"].as_str().unwrap().to_owned(),
+            )
+        })
+        .collect();
+    const W: i32 = 30;
+    const H: i32 = 20;
+    // Road connections per tile: 1 up, 2 right, 4 down, 8 left.
+    let mut road = vec![0u8; (W * H) as usize];
+    let link = |road: &mut Vec<u8>, (x, y): (i32, i32), (nx, ny): (i32, i32)| {
+        let (a, b) = match (nx - x, ny - y) {
+            (0, -1) => (1, 4),
+            (1, 0) => (2, 8),
+            (0, 1) => (4, 1),
+            _ => (8, 2),
+        };
+        road[(y * W + x) as usize] |= a;
+        road[(ny * W + nx) as usize] |= b;
+    };
+    for pair in pins.windows(2) {
+        let (mut x, mut y) = (pair[0].0, pair[0].1);
+        let (bx, by) = (pair[1].0, pair[1].1);
+        // Across, then up or down.
+        while x != bx {
+            let nx = x + (bx - x).signum();
+            link(&mut road, (x, y), (nx, y));
+            x = nx;
+        }
+        while y != by {
+            let ny = y + (by - y).signum();
+            link(&mut road, (x, y), (x, ny));
+            y = ny;
+        }
+    }
+    // Each tile's biome: the nearest pin's, or the sea beyond a ragged coast.
+    let biome_at = |x: i32, y: i32| -> Option<&str> {
+        let (d, b) = pins
+            .iter()
+            .map(|(px, py, b)| {
+                let (dx, dy) = ((x - px) as f32, (y - py) as f32);
+                ((dx * dx + dy * dy).sqrt(), b.as_str())
+            })
+            .min_by(|a, b| a.0.total_cmp(&b.0))
+            .unwrap();
+        let reach = 2.4 + (hash(x, y, 7) % 4) as f32 * 0.35;
+        (y < 16 && (d <= reach || road[(y * W + x) as usize] != 0)).then_some(b)
+    };
+    let ground = |b: Option<&str>, x: i32, y: i32| -> C {
+        // Small repeating patterns, the same in every tile.
+        let dot = |pts: &[(i32, i32)]| pts.contains(&(x, y));
+        match b {
+            None => {
+                if dot(&[(1, 2), (2, 2), (5, 6), (6, 6)]) {
+                    WATER_LIGHT
+                } else {
+                    WATER
+                }
+            }
+            Some("forest") => {
+                if dot(&[
+                    (2, 1),
+                    (1, 2),
+                    (2, 2),
+                    (3, 2),
+                    (6, 5),
+                    (5, 6),
+                    (6, 6),
+                    (7, 6),
+                ]) {
+                    GRASS_DARK
+                } else if dot(&[(2, 3), (6, 7)]) {
+                    WOOD_DARK
+                } else {
+                    DEEP_GREEN
+                }
+            }
+            Some("mountain") => {
+                if dot(&[(3, 2), (2, 3), (6, 6)]) {
+                    CLIFF_LIGHT
+                } else if dot(&[(4, 3), (1, 4), (5, 4), (7, 7)]) {
+                    CLIFF_DARK
+                } else {
+                    CLIFF
+                }
+            }
+            Some("snow") => {
+                if dot(&[(2, 2), (6, 5)]) {
+                    SNOW_SHADE
+                } else if dot(&[(1, 1), (5, 4)]) {
+                    WHITE
+                } else {
+                    SNOW
+                }
+            }
+            Some("beach") => {
+                if dot(&[(2, 2), (6, 6)]) {
+                    PATH
+                } else {
+                    SAND
+                }
+            }
+            Some("marsh") => {
+                if dot(&[(1, 2), (2, 2), (3, 2), (5, 6), (6, 6)]) {
+                    BOG
+                } else if dot(&[(6, 1), (1, 5)]) {
+                    GRASS_DARK
+                } else {
+                    MUD
+                }
+            }
+            Some("desert") => {
+                if dot(&[
+                    (0, 3),
+                    (1, 2),
+                    (2, 2),
+                    (3, 3),
+                    (4, 7),
+                    (5, 6),
+                    (6, 6),
+                    (7, 7),
+                ]) {
+                    PATH
+                } else {
+                    PATH_LIGHT
+                }
+            }
+            Some("red") => {
+                if dot(&[(2, 2), (3, 2), (6, 6)]) {
+                    RED_ROCK
+                } else if dot(&[(2, 1)]) {
+                    PATH_LIGHT
+                } else {
+                    RED_ROCK_LIGHT
+                }
+            }
+            _ => {
+                if dot(&[(2, 1), (6, 5)]) {
+                    GRASS_DARK
+                } else if dot(&[(1, 5)]) {
+                    GRASS_LIGHT
+                } else {
+                    GRASS
+                }
+            }
+        }
+    };
+    let mut c = Canvas::new(W as u32 * 8, H as u32 * 8);
+    for ty in 0..H {
+        for tx in 0..W {
+            let b = biome_at(tx, ty);
+            let mask = road[(ty * W + tx) as usize];
+            // Sea next to land gets a line of surf along that side.
+            let land = |dx: i32, dy: i32| {
+                let (nx, ny) = (tx + dx, ty + dy);
+                (0..W).contains(&nx) && (0..H).contains(&ny) && biome_at(nx, ny).is_some()
+            };
+            let surf = [land(0, -1), land(1, 0), land(0, 1), land(-1, 0)];
+            for y in 0..8 {
+                for x in 0..8 {
+                    let mut col = ground(b, x, y);
+                    if b.is_none()
+                        && ((surf[0] && y == 0)
+                            || (surf[1] && x == 7)
+                            || (surf[2] && y == 7)
+                            || (surf[3] && x == 0))
+                    {
+                        col = WATER_LIGHT;
+                    }
+                    // A road two pixels wide with dark edges, from the middle out to each
+                    // connected side.
+                    let reach = |dir: u8| mask & dir != 0;
+                    let along_v = (2..=5).contains(&x)
+                        && ((y <= 4 && reach(1)) || (y >= 3 && reach(4)) || (3..=4).contains(&y));
+                    let along_h = (2..=5).contains(&y)
+                        && ((x >= 3 && reach(2)) || (x <= 4 && reach(8)) || (3..=4).contains(&x));
+                    if mask != 0 && (along_v || along_h) {
+                        let core_v = (3..=4).contains(&x)
+                            && ((y <= 4 && reach(1))
+                                || (y >= 3 && reach(4))
+                                || (3..=4).contains(&y));
+                        let core_h = (3..=4).contains(&y)
+                            && ((x >= 3 && reach(2))
+                                || (x <= 4 && reach(8))
+                                || (3..=4).contains(&x));
+                        col = if core_v || core_h {
+                            WALL_LIGHT
+                        } else {
+                            WOOD_MID
+                        };
+                    }
+                    c.set(tx * 8 + x, ty * 8 + y, col);
+                }
+            }
+        }
+    }
+    c.save(&root.join("assets/region_map.png"));
+}
+
 /// The background art shares one 256-colour palette, of which the game keeps the top three
 /// banks for text (see game/src/gfx.rs), so the images may use 208 colours between them.
 fn check_background_colours(root: &Path) {
     let mut all = std::collections::HashSet::new();
-    for name in ["tileset", "ui", "battle_bg", "battle_bg_mountain"] {
+    for name in [
+        "tileset",
+        "ui",
+        "battle_bg",
+        "battle_bg_mountain",
+        "region_map",
+    ] {
         let img = image::open(root.join(format!("assets/{name}.png")))
             .unwrap()
             .to_rgba8();
@@ -3352,7 +3919,7 @@ fn check_background_colours(root: &Path) {
     println!("background art: {} colours (at most 208)", all.len());
     // Video memory holds 512 256-colour tiles, shared by the backdrop, the overworld map, the
     // UI and the text, so a battle backdrop must repeat itself.
-    for name in ["battle_bg", "battle_bg_mountain"] {
+    for name in ["battle_bg", "battle_bg_mountain", "region_map"] {
         let img = image::open(root.join(format!("assets/{name}.png")))
             .unwrap()
             .to_rgba8();
@@ -3389,6 +3956,7 @@ fn main() {
     ui(&root);
     battle_bg(&root);
     battle_bg_mountain(&root);
+    region_map(&root);
     check_background_colours(&root);
     characters(&root);
     monsters(&root);

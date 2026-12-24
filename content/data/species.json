@@ -267,6 +267,46 @@
       "into": "Groveshell"
     }
   },
+  "Groveshell": {
+    "types": [
+      "Grass",
+      "Ground"
+    ],
+    "ability": "Rootbound",
+    "catch_rate": 60,
+    "exp_yield": 168,
+    "growth": "slow",
+    "base": {
+      "hp": 100,
+      "atk": 95,
+      "def": 115,
+      "spa": 60,
+      "spd": 85,
+      "spe": 30
+    },
+    "learnset": [
+      [
+        1,
+        "Sap Leech"
+      ],
+      [
+        1,
+        "Mud Shell"
+      ],
+      [
+        32,
+        "Quake Stomp"
+      ],
+      [
+        40,
+        "Bloom Burst"
+      ],
+      [
+        48,
+        "Rift Quake"
+      ]
+    ]
+  },
   "Voltwing": {
     "types": [
       "Electric",
@@ -314,6 +354,46 @@
       "level": 28,
       "into": "Stormkite"
     }
+  },
+  "Stormkite": {
+    "types": [
+      "Electric",
+      "Flying"
+    ],
+    "ability": "Static",
+    "catch_rate": 75,
+    "exp_yield": 158,
+    "growth": "fast",
+    "base": {
+      "hp": 70,
+      "atk": 75,
+      "def": 60,
+      "spa": 100,
+      "spd": 70,
+      "spe": 110
+    },
+    "learnset": [
+      [
+        1,
+        "Spark Dive"
+      ],
+      [
+        1,
+        "Gust Snap"
+      ],
+      [
+        28,
+        "Storm Lance"
+      ],
+      [
+        34,
+        "Tempest Wing"
+      ],
+      [
+        42,
+        "Thunderclap"
+      ]
+    ]
   },
   "Pebblit": {
     "types": [
@@ -557,6 +637,45 @@
       "into": "Crackernut"
     }
   },
+  "Crackernut": {
+    "types": [
+      "Fighting"
+    ],
+    "ability": "Grit",
+    "catch_rate": 75,
+    "exp_yield": 158,
+    "growth": "medium",
+    "base": {
+      "hp": 85,
+      "atk": 115,
+      "def": 85,
+      "spa": 40,
+      "spd": 65,
+      "spe": 70
+    },
+    "learnset": [
+      [
+        1,
+        "Palm Strike"
+      ],
+      [
+        1,
+        "Battle Cry"
+      ],
+      [
+        28,
+        "Brawl Rush"
+      ],
+      [
+        36,
+        "Quake Stomp"
+      ],
+      [
+        44,
+        "Titan Fist"
+      ]
+    ]
+  },
   "Mirebloat": {
     "types": [
       "Poison"
@@ -599,6 +718,46 @@
       "level": 30,
       "into": "Toxigulp"
     }
+  },
+  "Toxigulp": {
+    "types": [
+      "Poison",
+      "Water"
+    ],
+    "ability": "Toxic Skin",
+    "catch_rate": 75,
+    "exp_yield": 158,
+    "growth": "medium",
+    "base": {
+      "hp": 105,
+      "atk": 70,
+      "def": 85,
+      "spa": 85,
+      "spd": 85,
+      "spe": 40
+    },
+    "learnset": [
+      [
+        1,
+        "Toxic Spit"
+      ],
+      [
+        1,
+        "Bubble Shot"
+      ],
+      [
+        30,
+        "Venom Fang"
+      ],
+      [
+        36,
+        "Venom Surge"
+      ],
+      [
+        44,
+        "Riptide"
+      ]
+    ]
   },
   "Thimbug": {
     "types": [
@@ -643,6 +802,46 @@
       "into": "Thimblade"
     }
   },
+  "Thimblade": {
+    "types": [
+      "Bug",
+      "Steel"
+    ],
+    "ability": "Swarm",
+    "catch_rate": 90,
+    "exp_yield": 140,
+    "growth": "fast",
+    "base": {
+      "hp": 65,
+      "atk": 95,
+      "def": 100,
+      "spa": 40,
+      "spd": 65,
+      "spe": 55
+    },
+    "learnset": [
+      [
+        1,
+        "Swarm Bite"
+      ],
+      [
+        1,
+        "Silk Snare"
+      ],
+      [
+        20,
+        "Iron Ram"
+      ],
+      [
+        28,
+        "Hive Lance"
+      ],
+      [
+        38,
+        "Iron Crash"
+      ]
+    ]
+  },
   "Wispurr": {
     "types": [
       "Ghost"
@@ -685,6 +884,46 @@
       "level": 30,
       "into": "Shadepaw"
     }
+  },
+  "Shadepaw": {
+    "types": [
+      "Ghost",
+      "Dark"
+    ],
+    "ability": "Night Owl",
+    "catch_rate": 60,
+    "exp_yield": 162,
+    "growth": "medium",
+    "base": {
+      "hp": 65,
+      "atk": 85,
+      "def": 65,
+      "spa": 100,
+      "spd": 85,
+      "spe": 100
+    },
+    "learnset": [
+      [
+        1,
+        "Shade Touch"
+      ],
+      [
+        1,
+        "Sneak Bite"
+      ],
+      [
+        30,
+        "Wraith Wail"
+      ],
+      [
+        34,
+        "Phantom Rend"
+      ],
+      [
+        40,
+        "Dread Pulse"
+      ]
+    ]
   },
   "Rivetail": {
     "types": [
@@ -729,6 +968,46 @@
       "into": "Girderon"
     }
   },
+  "Girderon": {
+    "types": [
+      "Steel",
+      "Ground"
+    ],
+    "ability": "Thick Shell",
+    "catch_rate": 60,
+    "exp_yield": 170,
+    "growth": "slow",
+    "base": {
+      "hp": 80,
+      "atk": 100,
+      "def": 125,
+      "spa": 45,
+      "spd": 80,
+      "spe": 40
+    },
+    "learnset": [
+      [
+        1,
+        "Iron Ram"
+      ],
+      [
+        1,
+        "Gear Guard"
+      ],
+      [
+        32,
+        "Quake Stomp"
+      ],
+      [
+        40,
+        "Iron Crash"
+      ],
+      [
+        48,
+        "Rift Quake"
+      ]
+    ]
+  },
   "Glimmeye": {
     "types": [
       "Psychic"
@@ -772,6 +1051,46 @@
       "into": "Oracleye"
     }
   },
+  "Oracleye": {
+    "types": [
+      "Psychic",
+      "Fairy"
+    ],
+    "ability": "Meditate",
+    "catch_rate": 60,
+    "exp_yield": 170,
+    "growth": "medium",
+    "base": {
+      "hp": 75,
+      "atk": 45,
+      "def": 75,
+      "spa": 115,
+      "spd": 105,
+      "spe": 85
+    },
+    "learnset": [
+      [
+        1,
+        "Mind Pulse"
+      ],
+      [
+        1,
+        "Glimmer"
+      ],
+      [
+        32,
+        "Psi Lance"
+      ],
+      [
+        38,
+        "Moon Kiss"
+      ],
+      [
+        46,
+        "Psystorm"
+      ]
+    ]
+  },
   "Shiverling": {
     "types": [
       "Ice"
@@ -814,6 +1133,45 @@
       "level": 30,
       "into": "Glacirn"
     }
+  },
+  "Glacirn": {
+    "types": [
+      "Ice"
+    ],
+    "ability": "Frost Heart",
+    "catch_rate": 75,
+    "exp_yield": 160,
+    "growth": "medium",
+    "base": {
+      "hp": 95,
+      "atk": 85,
+      "def": 90,
+      "spa": 95,
+      "spd": 85,
+      "spe": 55
+    },
+    "learnset": [
+      [
+        1,
+        "Frost Nip"
+      ],
+      [
+        1,
+        "Hail Spear"
+      ],
+      [
+        30,
+        "Glacier Fall"
+      ],
+      [
+        36,
+        "Rime Gale"
+      ],
+      [
+        42,
+        "Tide Crash"
+      ]
+    ]
   },
   "Wyrmlet": {
     "types": [
@@ -862,92 +1220,6 @@
       "into": "Drakoryn"
     }
   },
-  "Snatchet": {
-    "types": [
-      "Dark"
-    ],
-    "ability": "Night Owl",
-    "catch_rate": 150,
-    "exp_yield": 56,
-    "growth": "fast",
-    "base": {
-      "hp": 45,
-      "atk": 65,
-      "def": 40,
-      "spa": 35,
-      "spd": 40,
-      "spe": 75
-    },
-    "learnset": [
-      [
-        1,
-        "Quick Jab"
-      ],
-      [
-        1,
-        "Jeer"
-      ],
-      [
-        5,
-        "Sneak Bite"
-      ],
-      [
-        10,
-        "Glare"
-      ],
-      [
-        15,
-        "Last Stand"
-      ]
-    ],
-    "evolves": {
-      "level": 28,
-      "into": "Nightrook"
-    }
-  },
-  "Fluffae": {
-    "types": [
-      "Fairy"
-    ],
-    "ability": "Drowsy Dust",
-    "catch_rate": 150,
-    "exp_yield": 56,
-    "growth": "fast",
-    "base": {
-      "hp": 60,
-      "atk": 30,
-      "def": 45,
-      "spa": 60,
-      "spd": 70,
-      "spe": 40
-    },
-    "learnset": [
-      [
-        1,
-        "Bash"
-      ],
-      [
-        1,
-        "Glimmer"
-      ],
-      [
-        6,
-        "Rest Up"
-      ],
-      [
-        11,
-        "Gust Snap"
-      ],
-      [
-        16,
-        "Moon Kiss"
-      ]
-    ],
-    "evolves": {
-      "level": 28,
-      "into": "Lumifluff"
-    }
-  },
   "Drakoryn": {
     "types": [
       "Dragon",
@@ -992,323 +1264,48 @@
       ]
     ]
   },
-  "Glacirn": {
+  "Snatchet": {
     "types": [
-      "Ice"
-    ],
-    "ability": "Frost Heart",
-    "catch_rate": 75,
-    "exp_yield": 160,
-    "growth": "medium",
-    "base": {
-      "hp": 95,
-      "atk": 85,
-      "def": 90,
-      "spa": 95,
-      "spd": 85,
-      "spe": 55
-    },
-    "learnset": [
-      [
-        1,
-        "Frost Nip"
-      ],
-      [
-        1,
-        "Hail Spear"
-      ],
-      [
-        30,
-        "Glacier Fall"
-      ],
-      [
-        36,
-        "Rime Gale"
-      ],
-      [
-        42,
-        "Tide Crash"
-      ]
-    ]
-  },
-  "Stormkite": {
-    "types": [
-      "Electric",
-      "Flying"
-    ],
-    "ability": "Static",
-    "catch_rate": 75,
-    "exp_yield": 158,
-    "growth": "fast",
-    "base": {
-      "hp": 70,
-      "atk": 75,
-      "def": 60,
-      "spa": 100,
-      "spd": 70,
-      "spe": 110
-    },
-    "learnset": [
-      [
-        1,
-        "Spark Dive"
-      ],
-      [
-        1,
-        "Gust Snap"
-      ],
-      [
-        28,
-        "Storm Lance"
-      ],
-      [
-        34,
-        "Tempest Wing"
-      ],
-      [
-        42,
-        "Thunderclap"
-      ]
-    ]
-  },
-  "Shadepaw": {
-    "types": [
-      "Ghost",
       "Dark"
     ],
     "ability": "Night Owl",
-    "catch_rate": 60,
-    "exp_yield": 162,
-    "growth": "medium",
+    "catch_rate": 150,
+    "exp_yield": 56,
+    "growth": "fast",
     "base": {
-      "hp": 65,
-      "atk": 85,
-      "def": 65,
-      "spa": 100,
-      "spd": 85,
-      "spe": 100
+      "hp": 45,
+      "atk": 65,
+      "def": 40,
+      "spa": 35,
+      "spd": 40,
+      "spe": 75
     },
     "learnset": [
       [
         1,
-        "Shade Touch"
+        "Quick Jab"
       ],
       [
         1,
+        "Jeer"
+      ],
+      [
+        5,
         "Sneak Bite"
       ],
       [
-        30,
-        "Wraith Wail"
+        10,
+        "Glare"
       ],
       [
-        34,
-        "Phantom Rend"
-      ],
-      [
-        40,
-        "Dread Pulse"
+        15,
+        "Last Stand"
       ]
-    ]
-  },
-  "Thimblade": {
-    "types": [
-      "Bug",
-      "Steel"
     ],
-    "ability": "Swarm",
-    "catch_rate": 90,
-    "exp_yield": 140,
-    "growth": "fast",
-    "base": {
-      "hp": 65,
-      "atk": 95,
-      "def": 100,
-      "spa": 40,
-      "spd": 65,
-      "spe": 55
-    },
-    "learnset": [
-      [
-        1,
-        "Swarm Bite"
-      ],
-      [
-        1,
-        "Silk Snare"
-      ],
-      [
-        20,
-        "Iron Ram"
-      ],
-      [
-        28,
-        "Hive Lance"
-      ],
-      [
-        38,
-        "Iron Crash"
-      ]
-    ]
-  },
-  "Toxigulp": {
-    "types": [
-      "Poison",
-      "Water"
-    ],
-    "ability": "Toxic Skin",
-    "catch_rate": 75,
-    "exp_yield": 158,
-    "growth": "medium",
-    "base": {
-      "hp": 105,
-      "atk": 70,
-      "def": 85,
-      "spa": 85,
-      "spd": 85,
-      "spe": 40
-    },
-    "learnset": [
-      [
-        1,
-        "Toxic Spit"
-      ],
-      [
-        1,
-        "Bubble Shot"
-      ],
-      [
-        30,
-        "Venom Fang"
-      ],
-      [
-        36,
-        "Venom Surge"
-      ],
-      [
-        44,
-        "Riptide"
-      ]
-    ]
-  },
-  "Crackernut": {
-    "types": [
-      "Fighting"
-    ],
-    "ability": "Grit",
-    "catch_rate": 75,
-    "exp_yield": 158,
-    "growth": "medium",
-    "base": {
-      "hp": 85,
-      "atk": 115,
-      "def": 85,
-      "spa": 40,
-      "spd": 65,
-      "spe": 70
-    },
-    "learnset": [
-      [
-        1,
-        "Palm Strike"
-      ],
-      [
-        1,
-        "Battle Cry"
-      ],
-      [
-        28,
-        "Brawl Rush"
-      ],
-      [
-        36,
-        "Quake Stomp"
-      ],
-      [
-        44,
-        "Titan Fist"
-      ]
-    ]
-  },
-  "Girderon": {
-    "types": [
-      "Steel",
-      "Ground"
-    ],
-    "ability": "Thick Shell",
-    "catch_rate": 60,
-    "exp_yield": 170,
-    "growth": "slow",
-    "base": {
-      "hp": 80,
-      "atk": 100,
-      "def": 125,
-      "spa": 45,
-      "spd": 80,
-      "spe": 40
-    },
-    "learnset": [
-      [
-        1,
-        "Iron Ram"
-      ],
-      [
-        1,
-        "Gear Guard"
-      ],
-      [
-        32,
-        "Quake Stomp"
-      ],
-      [
-        40,
-        "Iron Crash"
-      ],
-      [
-        48,
-        "Rift Quake"
-      ]
-    ]
-  },
-  "Oracleye": {
-    "types": [
-      "Psychic",
-      "Fairy"
-    ],
-    "ability": "Meditate",
-    "catch_rate": 60,
-    "exp_yield": 170,
-    "growth": "medium",
-    "base": {
-      "hp": 75,
-      "atk": 45,
-      "def": 75,
-      "spa": 115,
-      "spd": 105,
-      "spe": 85
-    },
-    "learnset": [
-      [
-        1,
-        "Mind Pulse"
-      ],
-      [
-        1,
-        "Glimmer"
-      ],
-      [
-        32,
-        "Psi Lance"
-      ],
-      [
-        38,
-        "Moon Kiss"
-      ],
-      [
-        46,
-        "Psystorm"
-      ]
-    ]
+    "evolves": {
+      "level": 28,
+      "into": "Nightrook"
+    }
   },
   "Nightrook": {
     "types": [
@@ -1350,6 +1347,49 @@
       ]
     ]
   },
+  "Fluffae": {
+    "types": [
+      "Fairy"
+    ],
+    "ability": "Drowsy Dust",
+    "catch_rate": 150,
+    "exp_yield": 56,
+    "growth": "fast",
+    "base": {
+      "hp": 60,
+      "atk": 30,
+      "def": 45,
+      "spa": 60,
+      "spd": 70,
+      "spe": 40
+    },
+    "learnset": [
+      [
+        1,
+        "Bash"
+      ],
+      [
+        1,
+        "Glimmer"
+      ],
+      [
+        6,
+        "Rest Up"
+      ],
+      [
+        11,
+        "Gust Snap"
+      ],
+      [
+        16,
+        "Moon Kiss"
+      ]
+    ],
+    "evolves": {
+      "level": 28,
+      "into": "Lumifluff"
+    }
+  },
   "Lumifluff": {
     "types": [
       "Fairy"
@@ -1386,46 +1426,6 @@
       [
         44,
         "Starfall"
-      ]
-    ]
-  },
-  "Groveshell": {
-    "types": [
-      "Grass",
-      "Ground"
-    ],
-    "ability": "Rootbound",
-    "catch_rate": 60,
-    "exp_yield": 168,
-    "growth": "slow",
-    "base": {
-      "hp": 100,
-      "atk": 95,
-      "def": 115,
-      "spa": 60,
-      "spd": 85,
-      "spe": 30
-    },
-    "learnset": [
-      [
-        1,
-        "Sap Leech"
-      ],
-      [
-        1,
-        "Mud Shell"
-      ],
-      [
-        32,
-        "Quake Stomp"
-      ],
-      [
-        40,
-        "Bloom Burst"
-      ],
-      [
-        48,
-        "Rift Quake"
       ]
     ]
   },

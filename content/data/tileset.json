@@ -21,6 +21,26 @@
     { "char": "B", "name": "boulder",      "collision": "block" },
     { "char": "Z", "name": "gravel_sign",  "collision": "block" },
     { "char": "v", "name": "shop_roof",    "collision": "block" },
-    { "char": "P", "name": "pc",           "collision": "block" }
+    { "char": "P", "name": "pc",           "collision": "block" },
+    { "char": "*", "name": "snow", "collision": "walk" },
+    { "char": "%", "name": "snow_grass", "collision": "grass" },
+    { "char": "I", "name": "ice", "collision": "walk" },
+    { "char": "Y", "name": "snow_tree", "collision": "block" },
+    { "char": "N", "name": "snow_cliff", "collision": "block" },
+    { "char": "j", "name": "snow_sign", "collision": "block" },
+    { "char": "x", "name": "dry_grass", "collision": "grass" },
+    { "char": "C", "name": "cactus", "collision": "block" },
+    { "char": "q", "name": "sand_sign", "collision": "block" },
+    { "char": "p", "name": "palm", "collision": "block" },
+    { "char": "w", "name": "shallows", "collision": "block" },
+    { "char": "r", "name": "red_ground", "collision": "walk" },
+    { "char": "k", "name": "red_grass", "collision": "grass" },
+    { "char": "K", "name": "red_cliff", "collision": "block" },
+    { "char": "z", "name": "red_sign", "collision": "block" },
+    { "char": "m", "name": "mud", "collision": "walk" },
+    { "char": "|", "name": "reeds", "collision": "grass" },
+    { "char": "W", "name": "bog", "collision": "block" },
+    { "char": "L", "name": "dead_tree", "collision": "block" },
+    { "char": "n", "name": "mud_sign", "collision": "block" }
   ]
 }

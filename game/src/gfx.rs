@@ -24,9 +24,11 @@ include_background_gfx!(mod bg,
     ui => 256 deduplicate "../assets/ui.png",
     battle_bg => 256 deduplicate "../assets/battle_bg.png",
     battle_bg_mountain => 256 deduplicate "../assets/battle_bg_mountain.png",
+    region_map => 256 deduplicate "../assets/region_map.png",
 );
 pub use bg::{
-    battle_bg as BATTLE_BG, battle_bg_mountain as BATTLE_BG_MOUNTAIN, tileset as TILESET, ui as UI,
+    battle_bg as BATTLE_BG, battle_bg_mountain as BATTLE_BG_MOUNTAIN, region_map as REGION_MAP,
+    tileset as TILESET, ui as UI,
 };
 
 include!(concat!(env!("OUT_DIR"), "/sprites.rs"));
@@ -55,6 +57,9 @@ pub const GOLD: char = ChangeColour::new(5).to_char();
 pub const DIM: char = ChangeColour::new(6).to_char();
 pub const ORANGE: char = ChangeColour::new(7).to_char();
 pub const CYAN: char = ChangeColour::new(8).to_char();
+/// Light green and magenta: 4x and 1/4x effectiveness.
+pub const LIME: char = ChangeColour::new(9).to_char();
+pub const MAGENTA: char = ChangeColour::new(10).to_char();
 
 /// ui.png tile indices (see tools/artgen).
 pub mod ui_tile {
@@ -87,6 +92,8 @@ pub mod ui_tile {
     pub const BIG_HP: usize = 70;
     /// Ten tiles per type: a badge (top-left, top, top-right, then the bottom row) and a
     /// battle icon two tiles square (top-left, top-right, bottom-left, bottom-right).
+    /// Region map town markers: visited, not visited, then both under the cursor.
+    pub const TOWN: usize = 124;
     pub const TYPE_BADGE: usize = 130;
     /// After the type tiles (whose count depends on the game's types), the summary's stat
     /// bars: this many colours from red to bright green, each a 4 px band filled 0..=8 px in
@@ -723,6 +730,8 @@ impl<'g> Ctx<'g> {
                     (88, 96, 120),
                     (248, 152, 56),
                     (96, 216, 232),
+                    (184, 255, 128),
+                    (240, 96, 232),
                 ],
             ),
             (
@@ -734,6 +743,8 @@ impl<'g> Ctx<'g> {
                     (128, 136, 160),
                     (200, 96, 0),
                     (0, 128, 160),
+                    (72, 176, 24),
+                    (176, 24, 168),
                 ],
             ),
         ];

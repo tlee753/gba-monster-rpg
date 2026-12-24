@@ -280,14 +280,16 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View, opening: boo
                 continue;
             }
             // Effectiveness shows as the colour of the move's name instead.
-            E::SuperEffective | E::NotVeryEffective => continue,
+            E::SuperEffective { .. } | E::NotVeryEffective { .. } => continue,
             E::MoveUsed { move_id, .. } => {
                 let colour = events[i + 1..]
                     .iter()
                     .take_while(|e| !matches!(e, E::MoveUsed { .. }))
                     .find_map(|e| match e {
-                        E::SuperEffective => Some(gfx::GREEN),
-                        E::NotVeryEffective => Some(gfx::RED),
+                        E::SuperEffective { doubly: false } => Some(gfx::GREEN),
+                        E::SuperEffective { doubly: true } => Some(gfx::LIME),
+                        E::NotVeryEffective { doubly: false } => Some(gfx::RED),
+                        E::NotVeryEffective { doubly: true } => Some(gfx::MAGENTA),
                         _ => None,
                     });
                 let mut message = text::describe(&GAME, &event).unwrap_or_default();
@@ -382,8 +384,9 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View, opening: boo
 }
 
 /// The colour of a damaging move's name in the move menu: orange if it can't affect the foe
-/// (its types, or an ability that blocks the move's type), green if super effective, red if
-/// not very effective, otherwise cyan if it gets the same-type bonus. Status moves stay plain.
+/// (its types, or an ability that blocks the move's type), green if super effective (light
+/// green if 4x), red if not very effective (magenta if 1/4x), otherwise cyan if it gets the
+/// same-type bonus. Status moves stay plain.
 fn move_colour(m: &MoveData, user: &SpeciesData, foe: &SpeciesData) -> Option<char> {
     if m.category == Category::Status {
         return None;
@@ -394,8 +397,12 @@ fn move_colour(m: &MoveData, user: &SpeciesData, foe: &SpeciesData) -> Option<ch
     let eff = GAME.effectiveness(Some(t), foe.types);
     if blocked || eff == 0 {
         Some(gfx::ORANGE)
+    } else if eff >= 16 {
+        Some(gfx::LIME)
     } else if eff > 4 {
         Some(gfx::GREEN)
+    } else if eff <= 1 {
+        Some(gfx::MAGENTA)
     } else if eff < 4 {
         Some(gfx::RED)
     } else if user.types.contains(&t) {

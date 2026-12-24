@@ -1,4 +1,5 @@
-//! The dex: every species, with the ones seen and caught marked.
+//! The dex: every species, with the ones seen and caught marked. Species are numbered so
+//! each evolution comes straight after the one it evolves from, and is marked with an arrow.
 //!
 //! A scrolling list on the right (UP/DOWN, held to scroll; L/R or LEFT/RIGHT a page), and the
 //! selected species' sprite and types on the left once it has been seen. B leaves.
@@ -24,8 +25,17 @@ const LIST_Y: i32 = 3;
 const ROWS: usize = 8;
 const ROW_X: i32 = 12;
 const ROW_W: i32 = 17;
+/// The tile column where names start.
+const NAME_X: i32 = 18;
 /// The tile column of the caught mark.
 const MARK_X: i32 = 27;
+
+/// Whether some species evolves into `species` (it isn't a base form).
+fn is_evolution(species: engine::data::SpeciesId) -> bool {
+    GAME.species
+        .iter()
+        .any(|s| s.evolves.is_some_and(|e| e.into == species))
+}
 
 fn draw(ctx: &mut Ctx, player: &Player, top: usize, cursor: usize) {
     ctx.clear_screen();
@@ -56,10 +66,23 @@ fn draw(ctx: &mut Ctx, player: &Player, top: usize, cursor: usize) {
         } else {
             "-----"
         };
-        let line = format!("{:03}  {name}", id + 1);
+        // The number (with an arrow for an evolution), then the name in a column of its own.
+        let number = if is_evolution(species) {
+            format!("{:03} {}↳", id + 1, gfx::DIM)
+        } else {
+            format!("{:03}", id + 1)
+        };
         let x = ROW_X * 8 + 6;
         ctx.text
-            .print_in(palette, x, ty * 8, (MARK_X - 1) * 8 - x, 12, &line);
+            .print_in(palette, x, ty * 8, NAME_X * 8 - x, 12, &number);
+        ctx.text.print_in(
+            palette,
+            NAME_X * 8,
+            ty * 8,
+            (MARK_X - 1 - NAME_X) * 8,
+            12,
+            name,
+        );
         if player.caught.contains(species) {
             let mark = format!("{}●", gfx::GREEN);
             ctx.text

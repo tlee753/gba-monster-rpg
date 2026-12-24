@@ -84,8 +84,14 @@ pub enum BattleEvent {
     NoEffect {
         target: Who,
     },
-    SuperEffective,
-    NotVeryEffective,
+    /// `doubly`: both of the target's types are weak to the move (4x).
+    SuperEffective {
+        doubly: bool,
+    },
+    /// `doubly`: both of the target's types resist the move (1/4x).
+    NotVeryEffective {
+        doubly: bool,
+    },
     CriticalHit,
     HitCount(u8),
     /// HP went down to `hp`.

@@ -1,6 +1,6 @@
 //! Sanity checks on the game's real content, run on the host with `cargo test`.
 
-use content::{GAME, MAPS, START, species};
+use content::{GAME, MAPS, REGION_PINS, START, species};
 use engine::{
     battle::{Action, Battle, BattleKind, LearnChoice, Outcome, Request},
     mon::Mon,
@@ -230,6 +230,23 @@ fn evolutions_lead_to_stronger_species_without_loops() {
     }
 }
 
+/// The dex lists species by id, so each evolution must come straight after the species it
+/// evolves from.
+#[test]
+fn evolutions_follow_the_species_they_evolve_from() {
+    for (id, s) in GAME.species.iter().enumerate() {
+        if let Some(e) = s.evolves {
+            assert_eq!(
+                e.into as usize,
+                id + 1,
+                "{} should come right after {}",
+                GAME.species(e.into).name,
+                s.name
+            );
+        }
+    }
+}
+
 /// Saves store map ids and story flags, so the maps and trainers that existed before the
 /// world grew must keep theirs.
 #[test]
@@ -322,6 +339,67 @@ fn losing_anywhere_wakes_you_in_front_of_a_healer() {
             healer_above || start,
             "{} respawns away from a healer",
             map.name
+        );
+    }
+}
+
+#[test]
+fn every_map_is_on_the_region_map_and_towns_can_be_flown_to() {
+    use content::{REGION_PIN_OF_MAP, REGION_PINS};
+    for (i, map) in MAPS.iter().enumerate() {
+        assert!(
+            (REGION_PIN_OF_MAP[i] as usize) < REGION_PINS.len(),
+            "{} has no pin on the region map",
+            map.name
+        );
+    }
+    for pin in REGION_PINS.iter().filter(|p| p.town) {
+        let map = &MAPS[pin.map as usize];
+        let (to, x, y) = map.respawn;
+        // Flying lands in front of the town's own healer.
+        assert_eq!(to, pin.map, "{} has no healer to fly to", map.name);
+        assert!(map.can_walk(x, y), "{}: can't land at ({x}, {y})", map.name);
+    }
+}
+
+/// The region map matches the world: consecutive pins sit in a straight line, and the road
+/// between them leaves one map by the edge facing the other and enters it by the opposite
+/// edge (walking north out of a map arrives at the bottom of the next).
+#[test]
+fn region_map_matches_where_the_roads_leave_each_map() {
+    // The edge of `from` that its warp to `to` is on, as a direction (dx, dy).
+    let edge = |from: u16, to: u16| -> (i32, i32) {
+        let m = &MAPS[from as usize];
+        let w = m
+            .warps
+            .iter()
+            .find(|w| w.to_map == to)
+            .unwrap_or_else(|| panic!("{} has no road to {}", m.name, MAPS[to as usize].name));
+        match (w.x, w.y) {
+            (_, 0) => (0, -1),
+            (_, y) if y == m.height - 1 => (0, 1),
+            (0, _) => (-1, 0),
+            (x, _) if x == m.width - 1 => (1, 0),
+            _ => panic!(
+                "{}'s road to {} isn't on an edge",
+                m.name, MAPS[to as usize].name
+            ),
+        }
+    };
+    for pair in REGION_PINS.windows(2) {
+        let (a, b) = (&pair[0], &pair[1]);
+        let (dx, dy) = (b.x as i32 - a.x as i32, b.y as i32 - a.y as i32);
+        let names = (MAPS[a.map as usize].name, MAPS[b.map as usize].name);
+        assert!(
+            dx == 0 || dy == 0,
+            "{names:?}: pins must be in a line across or down"
+        );
+        let dir = (dx.signum(), dy.signum());
+        assert_eq!(edge(a.map, b.map), dir, "{names:?}: leaving the first");
+        assert_eq!(
+            edge(b.map, a.map),
+            (-dir.0, -dir.1),
+            "{names:?}: entering the second"
         );
     }
 }

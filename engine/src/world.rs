@@ -247,6 +247,22 @@ impl SpeciesSet {
     }
 }
 
+/// A set of maps, by id (at most 64): the places the player has been.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct MapSet(pub [u32; 2]);
+
+impl MapSet {
+    pub fn contains(&self, map: u16) -> bool {
+        map < 64 && self.0[(map / 32) as usize] & (1 << (map % 32)) != 0
+    }
+
+    pub fn insert(&mut self, map: u16) {
+        if map < 64 {
+            self.0[(map / 32) as usize] |= 1 << (map % 32);
+        }
+    }
+}
+
 /// Story flags, 256 of them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Flags(pub [u32; 8]);

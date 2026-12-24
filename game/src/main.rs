@@ -17,6 +17,7 @@ mod menus;
 mod naming;
 mod overworld;
 mod pc;
+mod region;
 mod save;
 mod shop;
 mod summary;
@@ -92,12 +93,8 @@ fn main(mut gba: agb::Gba) -> ! {
     let mut saves = save::Saves::new(&mut gba.save);
     let saved = saves.load();
     let state = if title(&mut ctx, saved.is_some()) {
-        let mut state = saved.unwrap();
-        // Saves from before version 3 have no player name.
-        if state.player.name.is_empty() {
-            state.player.name = Name::new(DEFAULT_PLAYER_NAME);
-        }
-        state
+        // Saves from older builds don't load (see engine::save), so they start a new game.
+        saved.unwrap()
     } else {
         let mut state = new_game();
         let name = naming::enter_name(&mut ctx, "Your name?", Name::EMPTY, &mut |_| {});

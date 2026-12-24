@@ -26,7 +26,7 @@ use engine::{
 use crate::{
     battle, card, dex, evolve,
     gfx::{CHARACTERS, Ctx, Menu, Rect, TILESET},
-    menus, naming, pc,
+    menus, naming, pc, region,
     save::Saves,
     shop,
 };
@@ -392,12 +392,12 @@ fn talk(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, npc_index: usize
 fn start_menu(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, saves: &mut Saves) {
     let mut pos = ctx.memory.start_menu;
     loop {
-        let options: Vec<String> = ["Team", "Bag", "Dex", "Card", "Save", "Close"]
+        let options: Vec<String> = ["Team", "Bag", "Dex", "Map", "Card", "Save", "Close"]
             .iter()
             .map(|s| String::from(*s))
             .collect();
         let Some(choice) = ctx.choose(
-            &Menu::list(Rect::new(21, 0, 9, 14), &options)
+            &Menu::list(Rect::new(21, 0, 9, 16), &options)
                 .start_at(pos)
                 .cancellable(true),
             &mut |f| world.draw(state, f),
@@ -489,8 +489,22 @@ fn start_menu(ctx: &mut Ctx, world: &mut World, state: &mut SaveData, saves: &mu
                 }
             }
             2 => dex::show(ctx, &state.player),
-            3 => card::show(ctx, &state.player),
-            4 => {
+            3 => {
+                // The map art needs the overworld's video memory.
+                world.unload(ctx);
+                let fly = region::show(ctx, state);
+                if let Some(map) = fly {
+                    (state.map, state.x, state.y) = MAPS[map as usize].respawn;
+                    state.facing = Facing::Down;
+                    *world = World::new(state.map);
+                }
+                world.reload(ctx, state);
+                if fly.is_some() {
+                    break;
+                }
+            }
+            4 => card::show(ctx, &state.player),
+            5 => {
                 let ok = saves.write(state);
                 ctx.clear_screen();
                 say(
@@ -517,6 +531,7 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
     let mut running = false;
     ctx.clear_screen();
     loop {
+        state.player.visited.insert(state.map);
         world.update_scroll(&state);
         ctx.present(&mut |f| world.draw(&state, f));
         // After a warp the map takes some frames to fill in (the screen shows nothing until

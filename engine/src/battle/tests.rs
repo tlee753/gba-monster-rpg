@@ -508,6 +508,8 @@ fn save_round_trips_and_rejects_garbage() {
             p.seen.insert(EMBERPUP);
             p.seen.insert(SPROUTLE);
             p.caught.insert(EMBERPUP);
+            p.visited.insert(2);
+            p.visited.insert(40);
             p
         },
         storage: {
@@ -683,64 +685,6 @@ fn with_checksum(mut body: Vec<u8>) -> Vec<u8> {
     body
 }
 
-/// A v2 save: a v4 one with empty storage, without the storage (a count, then a length per
-/// box) or the player record (empty name: 1 + 4 + 1 + 32 + 32 bytes).
-fn as_version_2(save: &SaveData) -> Vec<u8> {
-    let v4 = save.to_bytes();
-    let storage = 1 + crate::storage::BOX_COUNT;
-    let mut v2 = v4[..v4.len() - 2 - storage - 70].to_vec();
-    v2[4] = 2;
-    with_checksum(v2)
-}
-
-#[test]
-fn version_2_saves_load_with_the_party_in_the_dex() {
-    let party = vec![mon(EMBERPUP, 12), mon(SPROUTLE, 3)];
-    let save = SaveData {
-        map: 0,
-        x: 1,
-        y: 2,
-        facing: Facing::Down,
-        party: party.clone(),
-        bag: Bag::default(),
-        flags: Flags::default(),
-        player: crate::save::Player::from_party(&party),
-        storage: Default::default(),
-    };
-    let loaded = SaveData::from_bytes(&as_version_2(&save), &DATA).unwrap();
-    assert_eq!(loaded, save);
-    assert!(loaded.player.caught.contains(SPROUTLE));
-    assert_eq!(loaded.player.caught.len(), 2);
-    assert_eq!(loaded.player.money, 0);
-}
-
-#[test]
-fn version_1_saves_still_load_without_nicknames() {
-    let party = vec![mon(EMBERPUP, 12)];
-    let save = SaveData {
-        map: 0,
-        x: 1,
-        y: 2,
-        facing: Facing::Down,
-        party: party.clone(),
-        bag: Bag::default(),
-        flags: Flags::default(),
-        player: crate::save::Player::from_party(&party),
-        storage: Default::default(),
-    };
-    // A v1 save is a v2 one minus the nickname length byte after each species.
-    let v2 = as_version_2(&save);
-    let party_start = 4 + 1 + 2 + 2 + 2 + 1 + 1;
-    let mut v1 = v2[..v2.len() - 2].to_vec();
-    v1[4] = 1;
-    assert_eq!(v1.remove(party_start + 2), 0, "empty nickname");
-    let checksum = v1
-        .iter()
-        .fold(0u16, |a, b| a.wrapping_mul(31).wrapping_add(*b as u16));
-    v1.extend_from_slice(&checksum.to_le_bytes());
-    assert_eq!(SaveData::from_bytes(&v1, &DATA), Ok(save));
-}
-
 #[test]
 fn moves_can_be_reordered_mid_battle_without_taking_a_turn() {
     let mut b = Battle::new(
@@ -787,21 +731,25 @@ fn evolution_is_ready_from_its_level_and_keeps_the_monster() {
 }
 
 #[test]
-fn version_3_saves_load_with_empty_storage() {
-    let party = vec![mon(EMBERPUP, 12)];
+fn saves_from_before_version_6_start_a_new_game() {
     let save = SaveData {
         map: 0,
         x: 1,
         y: 2,
         facing: Facing::Down,
-        party: party.clone(),
+        party: vec![mon(EMBERPUP, 12)],
         bag: Bag::default(),
         flags: Flags::default(),
-        player: crate::save::Player::from_party(&party),
+        player: Default::default(),
         storage: Default::default(),
     };
-    let v4 = save.to_bytes();
-    let mut v3 = v4[..v4.len() - 2 - (1 + crate::storage::BOX_COUNT)].to_vec();
-    v3[4] = 3;
-    assert_eq!(SaveData::from_bytes(&with_checksum(v3), &DATA), Ok(save));
+    let bytes = save.to_bytes();
+    for version in 1..6 {
+        let mut old = bytes[..bytes.len() - 2].to_vec();
+        old[4] = version;
+        assert_eq!(
+            SaveData::from_bytes(&with_checksum(old), &DATA),
+            Err(crate::save::LoadError::WrongVersion)
+        );
+    }
 }

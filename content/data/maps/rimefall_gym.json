@@ -1,21 +1,21 @@
 {
   "name": "Rimefall Gym",
-  "border": "M",
+  "border": "N",
   "backdrop": "mountain",
   "respawn": "rimefall",
   "layout": [
-    "MMMMMMMMMMMM",
-    "M::::::::::M",
-    "M::::==::::M",
-    "M:B::==::B:M",
-    "M::::==::::M",
-    "M:B::==::B:M",
-    "M::::==::::M",
-    "M:B::==::B:M",
-    "M::::==::::M",
-    "M::::==::::M",
-    "M::::==::::M",
-    "MMMMM==MMMMM"
+    "NNNNNNNNNNNN",
+    "N**********N",
+    "N****II****N",
+    "N*Y**II**Y*N",
+    "N****II****N",
+    "N*Y**II**Y*N",
+    "N****II****N",
+    "N*Y**II**Y*N",
+    "N****II****N",
+    "N****II****N",
+    "N****II****N",
+    "NNNNNIINNNNN"
   ],
   "npcs": [
     {

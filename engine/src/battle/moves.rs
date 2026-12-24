@@ -176,9 +176,13 @@ fn deal_damage(b: &mut Battle, side: SideId, target_side: SideId, mv: &MoveData)
         });
     }
     if effectiveness > 4 {
-        b.events.push_back(BattleEvent::SuperEffective);
+        b.events.push_back(BattleEvent::SuperEffective {
+            doubly: effectiveness >= 16,
+        });
     } else if effectiveness < 4 {
-        b.events.push_back(BattleEvent::NotVeryEffective);
+        b.events.push_back(BattleEvent::NotVeryEffective {
+            doubly: effectiveness <= 1,
+        });
     }
     if hits > 1 {
         b.events.push_back(BattleEvent::HitCount(landed));

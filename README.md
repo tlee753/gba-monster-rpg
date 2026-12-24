@@ -35,10 +35,11 @@ What works out of the box:
   - multi-hit, drain, recoil, healing and "stronger when low" moves
   - abilities, a simple AI, switching, items, running away and catching
   - experience, level-ups and learning moves (with a "forget which move?" prompt)
-  - a move's name turns green when it's super effective and red when it's not very
-    effective, and each throw shows its catch chance
+  - a move's name turns green when it's super effective (light green at 4x) and red when
+    it's not very effective (magenta at 1/4x), and each throw shows its catch chance
   - in the move menu, names are coloured too: orange for no effect, green for super
-    effective, red for not very effective, cyan for a same-type move (when neutral)
+    effective (light green at 4x), red for not very effective (magenta at 1/4x), cyan for a
+    same-type move (when neutral)
   - evolution at a level, offered with a yes/no after a battle or Dev Candy
 - **Content:** 39 original monsters, at least one of each type, 16 of which evolve. Eight
   towns, each with a healer, a shop and a gym, joined by routes from Ashbrook through Summit
@@ -47,7 +48,9 @@ What works out of the box:
   another (losing to any of them starts the League again).
 - **Menus:** team (summary with Info/Stats/Moves tabs, rename, reorder), bag (use items;
   level-up items can be used several at once, offering each move reached on the way), a dex of every species marking the ones seen and
-  caught, a player card (portrait, name, money, badges out of 8), save.
+  caught (each evolution listed right after the species it evolves from, with an arrow), a player card (portrait, name, money, badges out of 8), a region map that flies
+  you to any town already visited (the world is laid out as the map shows it: each road
+  leaves a map by the edge facing the next one), save.
 - **Progress:** trainers pay prize money (20 per level of their team), and gym leaders give
   badges.
 - **Saving:** battery save (SRAM) with a versioned, checksummed format, and Continue on the
@@ -91,7 +94,7 @@ agb-gbafix target/thumbv4t-none-eabi/release/game -o ../monster-rpg.gba
 | D-pad       | walk / turn                   | move the cursor        |
 | A           | talk, read signs              | choose, next message   |
 | B           | toggle running                | back, next message     |
-| Start       | open the menu (Team, Bag, Dex, Card, Save) |           |
+| Start       | open the menu (Team, Bag, Dex, Map, Card, Save) |      |
 
 ## Making it your own
 

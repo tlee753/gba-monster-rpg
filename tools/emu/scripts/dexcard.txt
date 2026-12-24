@@ -26,6 +26,9 @@ wait 20
 shot 04_dex_page
 press B
 wait 20
+# Past Map to the Card.
+press DOWN
+wait 5
 press DOWN
 wait 5
 press A

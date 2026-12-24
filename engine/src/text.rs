@@ -63,8 +63,8 @@ pub fn describe(data: &GameData, event: &BattleEvent) -> Option<String> {
         }
         E::Missed { who } => format!("{}'s attack missed!", name(data, who)),
         E::NoEffect { target } => format!("It had no effect on {}...", name(data, target)),
-        E::SuperEffective => String::from("It's super effective!"),
-        E::NotVeryEffective => String::from("It's not very effective..."),
+        E::SuperEffective { .. } => String::from("It's super effective!"),
+        E::NotVeryEffective { .. } => String::from("It's not very effective..."),
         E::CriticalHit => String::from("A critical hit!"),
         E::HitCount(n) => format!("Hit {n} time(s)!"),
         E::Damaged { .. } => return None,

@@ -210,6 +210,9 @@ fn run() -> Res<()> {
             ));
         }
     }
+    if map_files.len() > 64 {
+        return Err("game.json: at most 64 maps (saves store a visited bit per map)".into());
+    }
     let badges: Vec<String> = get(obj(&game_json, "game.json")?, "badges", "game.json")?
         .as_array()
         .ok_or("game.json: \"badges\" must be a list of 8 names")?
@@ -1229,10 +1232,81 @@ fn gen_start(out: &mut String, names: &Names, json: &Value) -> Res<()> {
         get_u64(g, "heal_y", what)?,
     )
     .unwrap();
+    gen_region_map(out, names, g)?;
     writeln!(
         out,
         "/// Gym badge names, in the order the player card shows them.\npub static BADGES: [&str; 8] = [{}];",
         names.badges.iter().map(|b| rust_str(b)).collect::<Vec<_>>().join(", ")
+    )
+    .unwrap();
+    Ok(())
+}
+
+/// The region map: game.json's "region_map" pins (drawn by tools/artgen too), and for every
+/// map the pin it shows as (the pin whose map name is the longest prefix of its own, so
+/// "pinecrest_gym" is at "pinecrest").
+fn gen_region_map(out: &mut String, names: &Names, g: &serde_json::Map<String, Value>) -> Res<()> {
+    let what = "game.json region_map";
+    const BIOMES: [&str; 9] = [
+        "grass", "forest", "mountain", "snow", "beach", "marsh", "desert", "red", "town",
+    ];
+    let mut pins = Vec::new();
+    let mut pin_maps = Vec::new();
+    let mut taken = Vec::new();
+    for (i, pin) in get(g, "region_map", "game.json")?
+        .as_array()
+        .ok_or("game.json: \"region_map\" must be a list of pins")?
+        .iter()
+        .enumerate()
+    {
+        let what = format!("{what} pin {i}");
+        let p = obj(pin, &what)?;
+        let map_name = get_str(p, "map", &what)?;
+        let map = lookup(&names.maps, map_name, "map", &what)?;
+        let (x, y) = (get_u64(p, "x", &what)?, get_u64(p, "y", &what)?);
+        // Rows 16 and down hold the name box.
+        if x >= 30 || y >= 16 {
+            return Err(format!("{what}: ({x}, {y}) is off the map (30 x 16 tiles)"));
+        }
+        if taken.contains(&(x, y)) {
+            return Err(format!("{what}: two pins at ({x}, {y})"));
+        }
+        taken.push((x, y));
+        let biome = get_str(p, "biome", &what)?;
+        if !BIOMES.contains(&biome) {
+            return Err(format!(
+                "{what}: unknown biome \"{biome}\" ({})",
+                BIOMES.join(", ")
+            ));
+        }
+        let town = p.get("town").and_then(Value::as_bool).unwrap_or(false);
+        pins.push(format!(
+            "RegionPin {{ map: {map}, x: {x}, y: {y}, town: {town} }}"
+        ));
+        pin_maps.push(map_name.to_owned());
+    }
+    if pins.len() >= 255 {
+        return Err(format!("{what}: at most 254 pins"));
+    }
+    let of_map: Vec<String> = names
+        .maps
+        .iter()
+        .map(|m| {
+            pin_maps
+                .iter()
+                .enumerate()
+                .filter(|(_, p)| m.starts_with(p.as_str()))
+                .max_by_key(|(_, p)| p.len())
+                .map_or(255, |(i, _)| i)
+                .to_string()
+        })
+        .collect();
+    writeln!(
+        out,
+        "/// Pins on the region map, in travel order (consecutive pins are joined by a road).\npub static REGION_PINS: &[RegionPin] = &[{}];\n/// For each map, its pin in REGION_PINS (255 for none).\npub static REGION_PIN_OF_MAP: [u8; {}] = [{}];",
+        pins.join(", "),
+        of_map.len(),
+        of_map.join(", ")
     )
     .unwrap();
     Ok(())

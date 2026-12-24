@@ -1,0 +1,37 @@
+# New game, then the region map from the start menu: only Ashbrook visited, the cursor moved
+# to an unvisited town, then back out. Then walk north and look at the player from behind.
+wait 60
+press A
+wait 60
+# Keep the default player name.
+press START
+wait 60
+# No nickname for the starter.
+press B
+wait 40
+press START
+wait 20
+press DOWN
+wait 5
+press DOWN
+wait 5
+press DOWN
+wait 5
+shot 01_menu
+press A
+wait 60
+shot 02_map
+press UP
+wait 10
+shot 03_pinecrest
+press B
+wait 60
+shot 04_back
+press B
+wait 20
+hold UP 16
+wait 20
+shot 05_walk_up
+hold LEFT 2
+wait 20
+shot 06_left

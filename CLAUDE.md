@@ -22,7 +22,8 @@ feature list and BUILDING.md for setup.
   - `battle.rs`: draws engine events
   - `overworld.rs`, `menus.rs` (party, bag with pockets, team, yes/no, quantity), `summary.rs`,
     `naming.rs`, `save.rs`, `shop.rs`, `pc.rs` (deposit, box browser)
-  - `dex.rs` (scrolling species list), `card.rs` (player card)
+  - `dex.rs` (scrolling species list), `card.rs` (player card), `region.rs` (the start
+    menu's Map: region map, fly to visited towns)
   - `build.rs`: generates the sprite includes from `species.json` and `characters.json`
 - `tools/artgen`: draws all placeholder art in `assets/`. `tools/emu`: headless mGBA script
   runner.
@@ -51,9 +52,10 @@ cd game && cargo clippy && cargo fmt
 - UI: build the ROM and run an emu script, then look at the PNGs. The emu prints the game's
   `agb::println!` output and panics as `[gba] ...`, so check that too.
 - Scripts are in `tools/emu/scripts/`: `tour`, `trainer`, `catch`, `save` (uses `restart`),
-  `hello`, `vram` (Summit Pass battles with menus open; start there to run it), `devitems` (move swap, Dev Candy, then Dev Orb in a wild battle), `team` (nickname
+  `hello`, `map` (the region map on a new game, then the player from behind), `vram` (Summit Pass battles with menus open; start there to run it), `devitems` (move swap, Dev Candy, then Dev Orb in a wild battle), `team` (nickname
   the starter, the candy NPC, summary pages, move swap, rename), `candy` (use 13 Dev Candy at
   once, the move prompts, evolving into Infernewt, then the summary), `dexcard` (the Dex, scrolled, then the Player Card).
+  - The start menu is Team, Bag, Dex, Map, Card, Save, Close.
   - `catch`, `devitems` and `candy` were written before the bag had pockets (Medicine, then
     Orbs; LEFT/RIGHT switch), so their bag presses may need updating.
   - `catch` and `devitems` meet whichever wild monster the encounter table rolls, so they drift
@@ -94,7 +96,7 @@ cd game && cargo clippy && cargo fmt
   bank-14 colour 2 in `gfx.rs`.
 - **Dark mode UI colours** are the `BOX`/`BAR_BG` constants in `tools/artgen`. artgen asserts
   that tileset, ui and both battle backdrops share fewer than 208 colours (it prints the
-  count; it's around 183). Tiles reuse shared constants (one `WOOD_*` set for trunks, doors,
+  count; it's around 195, and region_map counts too). Tiles reuse shared constants (one `WOOD_*` set for trunks, doors,
   fences and signs) rather than `shade()` variants, which each add a colour.
 - **Battle backdrops.** A map's `"backdrop"` (`grass`, the default, or `mountain`) becomes
   `MapData::backdrop`, and `battle::run` draws `BATTLE_BG` or `BATTLE_BG_MOUNTAIN`. Summit
@@ -105,7 +107,7 @@ cd game && cargo clippy && cargo fmt
   the map (`World::unload`/`reload`) for the length of a battle.
 - **ui.png** is 10 tiles wide. Its tile indices are the `ui_tile` constants in `gfx.rs` and
   must match artgen. Tiles 10–36 are the player card's badge bar (three tiles per badge colour,
-  then three grey), 37–38 spare, 50–58 an old thin exp bar, now unused. 60–68 the exp bar set into a box's bottom edge, 70–123 the two-tile-tall HP bar (no frame; text goes inside; also on the summary), 124–129 spare. From tile 130 each type has ten tiles: its badge (six) then its battle icon (2×2, a 12 px rounded square with an 8×8 symbol from `type_glyph` in artgen), coloured from `colors` in
+  then three grey), 37–38 spare, 50–58 an old thin exp bar, now unused. 60–68 the exp bar set into a box's bottom edge, 70–123 the two-tile-tall HP bar (no frame; text goes inside; also on the summary), 124–127 the region map's town markers (visited, unvisited, then both gold for the cursor), 128–129 spare. From tile 130 each type has ten tiles: its badge (six) then its battle icon (2×2, a 12 px rounded square with an 8×8 symbol from `type_glyph` in artgen), coloured from `colors` in
   `types.json` (build.rs requires one per type). After the types come the summary's stat
   bars: `STAT_TIERS` (6) colours from red to green, 18 tiles each: a 4 px band over a grey
   track in the top half of a tile, then the bottom half (`STAT_TIERS` in artgen). Then 18
@@ -125,8 +127,29 @@ cd game && cargo clippy && cargo fmt
     lines share a tile row and printing one clears the other.
 - **Text rendering.** `gfx::TextRenderer` replaces agb's `RegularBackgroundTextRenderer`. It
   draws the shadow (colour 2) one pixel right, down and diagonally, because agb's diagonal-only
-  drop shadow left notches. Colours 3–6 of banks 15 and 14 are green, red, gold and dim: put
+  drop shadow left notches. Colours 3–10 of banks 15 and 14 are green, red, gold, dim, orange, cyan, lime (4x effective) and magenta (1/4x): put
   `gfx::GREEN`/`RED`/`GOLD`/`DIM` in a string to switch, and `gfx::NORMAL` to switch back.
+- **Biomes** are tile sets in tileset.json (appended after `pc`): snow `*`, snow grass `%`,
+  ice `I`, snowy pine `Y`, snow cliff `N`; desert scrub `x`, cactus `C` (on sand `s`); palm `p`,
+  shallows `w`; red ground `r`, red scrub `k`, red cliff `K`; mud `m`, reeds `|`, bog `W`,
+  dead tree `L`. Signs on them: `j` snow, `q` sand, `z` red, `n` mud. Frostline Trail and
+  Rimefall are snow and ice, Cascade Path (south half) and Tidewater tropical beach, Static
+  Moor marsh, Windward Cliffs desert, Dragon's Spine red rock. The new colours are the
+  `SNOW`/`RED_ROCK`/`MUD`/`BOG` constants in artgen; everything else reuses existing ones.
+  The PC stands on a stone slab so it suits any ground. There are still only two battle
+  backdrops (grass, mountain).
+- **Region map.** game.json's `"region_map"` lists pins in travel order (`map`, tile `x`/`y`
+  in 30×16, `biome`, `town`). The world matches it: consecutive pins sit in a straight line,
+  and the warps between them are on facing edges (north edge of one, south edge of the
+  next), so turns happen inside maps (Cascade Path, Tidewater, Voltport, Rimefall,
+  Gloamvale, Skyreach and Crestholm are corners). `region_map_matches_where_the_roads_leave_each_map`
+  in content_test enforces it, so moving a pin can mean moving a map's exits. artgen draws `assets/region_map.png` from it (land near each
+  pin in its biome's colour, roads joining consecutive pins, sea elsewhere; rows 16+ are sea
+  for the name box), and build.rs emits `REGION_PINS` and `REGION_PIN_OF_MAP` (a map's pin
+  is the one whose name is the longest prefix of its id, so gyms and League rooms need no
+  pin). Moving a pin means rerunning artgen. Towns fly to `MapData::respawn` (in front of
+  their healer; content_test checks it). The overworld is unloaded while the map shows.
+  `Player::visited` records every map entered (set each frame in `overworld::run`).
 - **Signs** need a sign tile in the map layout under them: `S` on grass or `Z` on gravel (build.rs
   accepts any tile whose name ends in `sign`). build.rs rejects a sign
   without one, because it would be invisible.
@@ -148,7 +171,7 @@ cd game && cargo clippy && cargo fmt
   shared round `face` (the same 12 px head from every side, two-pixel eyes, blush), then a
   `Hair` style, a three-row `Outfit` and stubby `legs`, coloured by role letters from
   `look()` (a new character name gets short hair and a shirt in colours from its name).
-  Robin is `look("player")` (`Hair::Spiky`, `Outfit::Jacket`; `portrait.png` is that sprite
+  Robin is `look("player")` (`Hair::Spiky`, `Outfit::Bomber`: black jacket, white tee, jeans, black shoes; `portrait.png` is that sprite
   at 4×). Characters and monsters (64×64 PNGs) are each their own `include_aseprite!`, since
   one include for all of them runs out of the 16 sprite palettes. agb names each sprite tag
   after the uppercased file stem.
@@ -171,6 +194,9 @@ cd game && cargo clippy && cargo fmt
   Morrow) → Windward Cliffs → Skyreach (Gale, Kestrel) → Dragon's Spine → Crestholm (Crest,
   Sable) → Champion's Climb → Crest League (Elites Brigid, Corvin, Seraphine, Torvald, then
   Champion Wren). Gyms are `<town>_gym`.
+- Directions: north from Ashbrook to Cascade Path, east to Tidewater, south through
+  Fernhollow to Voltport, east to Rimefall, north to Gloamvale, east to Skyreach, north to
+  Crestholm, then west along Champion's Climb into the League plaza's east side.
 - **Warps** can be gated: `"badges": n` and `"after": "<trainer on this map>"`, with optional
   `"locked"` lines (otherwise "You need n badges..."). Each town's exit onward needs the
   badges won so far.
@@ -194,7 +220,10 @@ cd game && cargo clippy && cargo fmt
   starting bag, and Tester Juno in Ashbrook gives 10 Capture Orb, 5 Dev Orb and 100 Dev Candy every time (`"repeat": true`
   gives without a story flag). Remove them before a real release.
 - Save format v2 added nicknames, v3 added `Player` (name, money, badges, dex seen and
-  caught sets) and v4 the storage boxes. Older saves still load, with the party marked as caught. The dex stores a bit
+  caught sets), v4 the storage boxes and v5 `Player::visited` (a bit per map, so build.rs
+  caps maps at 64). v6 reordered species.json so each evolution follows its base form (the
+  dex order, checked by content_test; the dex marks evolutions with an arrow) and reshaped
+  the routes, so saves before v6 are rejected and the game starts anew. The dex stores a bit
   per species, so build.rs caps species at 256. Adding a flagged NPC or trainer before
   existing ones renumbers story flags, which breaks old saves. Maps are numbered in the
   order of game.json's `"maps"` list (ids and flags follow it; build.rs rejects a map file
