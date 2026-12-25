@@ -428,6 +428,62 @@ fn region_map_matches_where_the_roads_leave_each_map() {
     }
 }
 
+/// A road out of a map is as wide on both sides, and every open tile across it is a warp:
+/// a walkable edge tile beside a road's warps would otherwise look like part of the exit
+/// and lead nowhere.
+#[test]
+fn every_lane_of_a_road_out_is_a_warp() {
+    for map in MAPS.iter() {
+        let (w, h) = (map.width as i32, map.height as i32);
+        for warp in map.warps.iter() {
+            let (x, y) = (warp.x as i32, warp.y as i32);
+            // Only roads out: warps on an edge to a map whose own warp back is on an edge.
+            let step = match (x, y) {
+                (_, 0) => (1, 0),
+                (_, y) if y == h - 1 => (1, 0),
+                (0, _) => (0, 1),
+                (x, _) if x == w - 1 => (0, 1),
+                _ => continue,
+            };
+            let to = &MAPS[warp.to_map as usize];
+            let back = to
+                .warps
+                .iter()
+                .filter(|v| {
+                    MAPS[v.to_map as usize].name == map.name
+                        && (v.x == 0 || v.y == 0 || v.x == to.width - 1 || v.y == to.height - 1)
+                })
+                .count();
+            if back == 0 {
+                continue; // a door mat back out to a street
+            }
+            let lanes = map
+                .warps
+                .iter()
+                .filter(|v| v.to_map == warp.to_map && (v.x == warp.x || v.y == warp.y))
+                .count();
+            assert_eq!(
+                lanes,
+                back,
+                "{}'s road to {} is a different width at each end",
+                map.name,
+                to.name
+            );
+            for side in [-1, 1] {
+                let (nx, ny) = (x + step.0 * side, y + step.1 * side);
+                if map.can_walk(nx, ny) {
+                    assert!(
+                        map.warp_at(nx, ny).is_some(),
+                        "{} ({nx}, {ny}) is open beside the road to {} but isn't a warp",
+                        map.name,
+                        to.name
+                    );
+                }
+            }
+        }
+    }
+}
+
 /// Beating the Champion opens the way into a map that resets the League (the trophy room),
 /// so the Elites and the Champion can be fought again, and that map leads back out.
 #[test]

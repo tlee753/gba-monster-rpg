@@ -1874,6 +1874,55 @@ fn object(c: &mut Canvas, oy: i32, thing: &str) -> bool {
             c.rect(6, oy + 10, 4, 1, rgb(104, 224, 112));
             c.rect(3, oy + 9, 1, 4, BLACK);
         }
+        // ---- map exits: glowing chevrons painted on the road, pointing out of the map
+        "exit_n" | "exit_s" | "exit_w" | "exit_e" => {
+            let glow = rgb(120, 240, 255);
+            let rim = rgb(24, 96, 140);
+            // Two chevrons (in "north" coordinates: u across, v along, apex at the top).
+            let mut put = |u: i32, v: i32, col: C| {
+                if !(0..16).contains(&v) {
+                    return;
+                }
+                let (x, y) = match thing {
+                    "exit_n" => (u, v),
+                    "exit_s" => (u, 15 - v),
+                    "exit_w" => (v, u),
+                    _ => (15 - v, u),
+                };
+                c.set(x, oy + y, col);
+            };
+            let ink = rgb(16, 40, 72);
+            for top in [1, 7] {
+                // A dark outline first, then a two-pixel glowing stroke.
+                for k in 0..6 {
+                    for (u, v) in [(7 - k, top + k), (8 + k, top + k)] {
+                        for dv in -1..=3 {
+                            put(u, v + dv, ink);
+                        }
+                    }
+                }
+                for k in 0..6 {
+                    for (u, v) in [(7 - k, top + k), (8 + k, top + k)] {
+                        put(u, v, glow);
+                        put(u, v + 1, glow);
+                        put(u, v + 2, rim);
+                    }
+                }
+                put(7, top, WHITE);
+                put(8, top, WHITE);
+            }
+        }
+        "gatepost" => {
+            shadow(c, oy, 8.0, 14.5, 4.0);
+            c.rect(6, oy + 3, 4, 12, METAL_DARK);
+            c.rect(6, oy + 3, 1, 12, METAL);
+            c.rect(5, oy + 13, 6, 2, METAL_DARK);
+            // A light band down the pillar and a lit cap.
+            c.rect(8, oy + 5, 1, 7, rgb(120, 240, 255));
+            c.rect(5, oy + 1, 6, 2, rgb(120, 240, 255));
+            c.rect(6, oy, 4, 1, WHITE);
+            c.rect(5, oy + 3, 6, 1, rgb(24, 96, 140));
+        }
         "pylon" => {
             shadow(c, oy, 8.0, 14.5, 5.0);
             // Two legs leaning together, braced.

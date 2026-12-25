@@ -4,8 +4,8 @@
   "backdrop": "mountain",
   "respawn": "pinecrest_center",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMMMM҃҃҃MMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMM҃҃҃MMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMM仔亷亷亷仔MMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMM仔҃҃҃仔MMMMMMMMMMMMMMMMMMMM",
     "MM:M:M:M::::MMM::::::M҃҃҃MMMM::M:::MM:M::M::MM",
     "MMM:::::ѵѴѴѴѶ:::ѭѭѭѭѭű҃҃҃χ::::ѵѴѴѴѴѶ::ššššš:MM",
     "MMM::::ű҅҄ҍ҄҆::::::::Σ҃҃҃:::::҅ҍ҄҄҄҆::Ǫ:Ť::MMM",
@@ -39,9 +39,9 @@
     "MM::š:::::ŤŤŤŤŤŤŤŤŤ:::҃҃҃ѭѭѭѭѭѭѭ::::::::::::MM",
     "MM:ѭѭѭѭѭ::::::::::::::҃҃҃:::::::::ŤŤŤŤŤŤŤŤŤ:MM",
     "MM::::::::ŤŤŤŤŤŤŤŤŤ::χ҃҃҃ѭѭѭѭѭѭѭ::::::::::::MM",
-    "MM::::M::::M:M:MMMM:::҃҃҃:::::::M:M:::M:M:M:MM",
-    "MMMMMMMMMMMMMMMMMMMMMM҃҃҃MMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMM҃҃҃MMMMMMMMMMMMMMMMMMMMM"
+    "MM::::M::::M:M:MMMM::Σ҃҃҃:::::::M:M:::M:M:M:MM",
+    "MMMMMMMMMMMMMMMMMMMMM仔҃҃҃仔MMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMM仔亶亶亶仔MMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
@@ -101,6 +101,13 @@
       "lines": [
         "PINECREST MINING CO-OP",
         "Open to all visitors."
+      ]
+    },
+    {
+      "x": 21,
+      "y": 35,
+      "lines": [
+        "SOUTH: MOSSY TRAIL"
       ]
     }
   ],
@@ -188,6 +195,20 @@
       "to": "pinecrest_house4",
       "to_x": 7,
       "to_y": 7
+    },
+    {
+      "x": 24,
+      "y": 37,
+      "to": "mossy_trail",
+      "to_x": 18,
+      "to_y": 1
+    },
+    {
+      "x": 24,
+      "y": 0,
+      "to": "summit_pass",
+      "to_x": 27,
+      "to_y": 54
     }
   ]
 }

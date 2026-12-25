@@ -4,9 +4,9 @@
   "backdrop": "grass",
   "respawn": "fernhollow_center",
   "layout": [
-    "TTTTTTTTTTTTTTTTTTTTTTǟǟǟTTTTTTTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTTTTTTTTǟǟǟTTTTTTTTTTTTTTTTTTTTT",
-    "TTTT.......T.f...TTT..ǟǟǟTT.TTTT..T..T..T...TT",
+    "TTTTTTTTTTTTTTTTTTTTT亳亼亼亼亳TTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTT亳ǟǟǟ亳TTTTTTTTTTTTTTTTTTTT",
+    "TTTT.......T.f...TTT.ΡǟǟǟTT.TTTT..T..T..T...TT",
     "TTT...Ǒǐǐǐǒǫ..ĭĦĦĦĦĦĴ.ǟǟǟϠ...Ǒǐǐǐǐǒ.乳乳乳乳乳乳乳.TT",
     "TT....ǡǠίǠǢ...ŀĿĿĿĿĿŁ.ǟǟǟ....ǡǠίǠǠǢ.........TT",
     "TT....Ǖǔǔǔǖ...ļĻĻĻĻĻĽ.ǟǟǟ....Ǖǔǔǔǔǖ.乳乳乳乳乳乳乳TTT",
@@ -40,8 +40,8 @@
     "TT.................Ȫ..ǟǟǟ..............ΰ...ȪTT",
     "TTT.ććććććć...........ǟǟǟT.T.T.T..乳乳乳乳乳乳乳乳乳.TT",
     "TTTTT.TT..T..T...T.T.Ρǟǟǟ..T......TT..T.....TT",
-    "TTTTTTTTTTTTTTTTTTTTTTǟǟǟTTTTTTTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTTTTTTTTǟǟǟTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTT亳ǟǟǟ亳TTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTT亳亽亽亽亳TTTTTTTTTTTTTTTTTTTT"
   ],
   "npcs": [
     {
@@ -100,6 +100,13 @@
       "lines": [
         "FERNHOLLOW BIODOME",
         "Open to all visitors."
+      ]
+    },
+    {
+      "x": 21,
+      "y": 2,
+      "lines": [
+        "NORTH: BLOOM ROAD"
       ]
     }
   ],
@@ -187,6 +194,20 @@
       "to": "fernhollow_house4",
       "to_x": 6,
       "to_y": 8
+    },
+    {
+      "x": 24,
+      "y": 0,
+      "to": "bloom_road",
+      "to_x": 17,
+      "to_y": 58
+    },
+    {
+      "x": 24,
+      "y": 37,
+      "to": "static_moor",
+      "to_x": 18,
+      "to_y": 1
     }
   ]
 }

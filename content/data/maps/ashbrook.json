@@ -4,8 +4,8 @@
   "backdrop": "grass",
   "respawn": "ashbrook_center",
   "layout": [
-    "TTTTTTTTTTTTTTTTTTTTTçççTTTTTTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTTTTTTTçççTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTT亳亲亲亲亳TTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTT亳ççç亳TTTTTTTTTTTTTTTTTTT",
     "TT...TT...T..TTT.T.TϙçççT..fT..T.T.T..T.T.TT",
     "TT.ҠÙØØØØÚ..ÙØØØØØÚ..ççç..ÙØØØØÚf.ǫǫǫǫǫ...TT",
     "TTT.éèè丣èê乸.éè丣èèèê.Ρçççϙ.éèèǆèê..........TT",
@@ -221,6 +221,13 @@
       "to": "ashbrook_house2",
       "to_x": 7,
       "to_y": 7
+    },
+    {
+      "x": 23,
+      "y": 0,
+      "to": "mossy_trail",
+      "to_x": 18,
+      "to_y": 48
     }
   ]
 }

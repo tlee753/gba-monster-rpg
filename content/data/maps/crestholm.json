@@ -22,11 +22,11 @@
     "KKKrrrrrrrźŹŹŹŹŹŹŹŹŹŻrrƄƄƄɅgggggggɆrƄƄƄƄƄƄƄƄƄrKK",
     "KKrrĤĤĤĤĤrƉƋƈƈƈƋƈƋƈƈƊrrƄƄƄɂɁɁɁɁɁɁɁɃkƄƄĊƄƄƄĊƄƄrKK",
     "KKrrrrrrrrƉƈƋƈƋƃƈƈƋƈƊrrƄƄƄɈɊɇɇɄɊɇɊɉrҞƄƄƄƄƄƄƄҞrKK",
-    "KKϛΥrrrrϛҪƉƋƈƋƈŸƈƋƈƋƊϛrƄƄƄɈɇɊɇɀɇɊɇɉϛrrrrrϛrrrrKK",
-    "ƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄrKKK",
-    "ƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄrrKK",
-    "ƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄϛKKK",
-    "KKrrϛrrrrkϛrrkrΥϛrҪrrrrƄƄƄrϛrrΥrkϛrrrrrϛrrrrrrKK",
+    "从从ϛΥrrrrϛҪƉƋƈƋƈŸƈƋƈƋƊϛrƄƄƄɈɇɊɇɀɇɊɇɉϛrrrrrϛrrrrKK",
+    "仐ƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄrKKK",
+    "仐ƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄrrKK",
+    "仐ƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄƄϛKKK",
+    "从从rrϛrrrrkϛrrkrΥϛrҪrrrrƄƄƄrϛrrΥrkϛrrrrrϛrrrrrrKK",
     "KKKrrrrrrrrrrrrrϦrrrrrϛƄƄƄrrrrrǋrrrrrrrrrϦrrrrKK",
     "KKrrrrŶŵŵŵŷrįĨĨĨĨĨĶrrrrƄƄƄЄϽϽϽϽЋrrrrrŶŵŵŵŷrkrKKK",
     "KKKrrrƆҋƅƅƇrŀĿĿĿĿĿŁҪrrrƄƄƄКЙЙЙЙЛrrrrrƆƅÆƅƇkrkrKK",
@@ -41,9 +41,9 @@
     "KKrǯǯǯǯǯǯǯrrƭƭƭƭƭƭƭƭƭrrƄƄƄrrrrrĤĤĤĤĤĤĤĤĤrrrrrrKK",
     "KKrrrrkrrrrrrrrrrrrrrrĤƄƄƄrrkrrrrrrrrrrrrrrrrrKK",
     "KKKǯǯǯǯǯǯǯrrƭƭƭƭƭƭƭƭƭrrƄƄƄrrrrrĤĤĤĤĤĤĤĤĤrrrrrrKK",
-    "KKrrrKrKrKKKKrrrrrrrrrϛƄƄƄKrKrkrKrKrKrrKrrKKrrKK",
-    "KKKKKKKKKKKKKKKKKKKKKKKƄƄƄKKKKKKKKKKKKKKKKKKKKKK",
-    "KKKKKKKKKKKKKKKKKKKKKKKƄƄƄKKKKKKKKKKKKKKKKKKKKKK"
+    "KKrrrKrKrKKKKrrrrrrrrrϛƄƄƄKΥKrkrKrKrKrrKrrKKrrKK",
+    "KKKKKKKKKKKKKKKKKKKKKK从ƄƄƄ从KKKKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKK从仍仍仍从KKKKKKKKKKKKKKKKKKKKK"
   ],
   "npcs": [
     {
@@ -92,6 +92,13 @@
       "lines": [
         "CRESTHOLM GREAT FORGE",
         "Open to all visitors."
+      ]
+    },
+    {
+      "x": 27,
+      "y": 37,
+      "lines": [
+        "SOUTH: DRAGON'S SPINE"
       ]
     }
   ],
@@ -179,6 +186,20 @@
       "to": "crestholm_house4",
       "to_x": 7,
       "to_y": 8
+    },
+    {
+      "x": 25,
+      "y": 39,
+      "to": "dragons_spine",
+      "to_x": 18,
+      "to_y": 1
+    },
+    {
+      "x": 0,
+      "y": 21,
+      "to": "victory_road",
+      "to_x": 58,
+      "to_y": 21
     }
   ]
 }

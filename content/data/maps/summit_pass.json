@@ -4,8 +4,8 @@
   "backdrop": "mountain",
   "respawn": "pinecrest",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMM仔亵亵仔MMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMM仔==仔MMMMMMMMMMMMMMMMMMMMMMMM",
     "MMMM:MMMM::BBM::MMM:MMM::==:M::MBB:MMMMM::MMM:MMM:MM",
     "MM:::::::B::B:B::::MM::::==::::BB:BBBB:::::::::BBMMM",
     "MM:::::::BBBBBBBB:::MM:::==:::BBB:BBBBB::::::::::MMM",
@@ -58,8 +58,8 @@
     "MMM:;======================M;;:::::::BB::::BB:::::MM",
     "MM::;======================;;::::::::BBBB:ҰB::::::MM",
     "MMMMM;MM;M::::MMMM;;MMM:;==;:MMMMMMM::BMB:M::M:M::MM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMM==MMMMMMMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMMM仔===仔MMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMM仔亴亴亴仔MMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
@@ -221,6 +221,13 @@
       "to": "cascade_path",
       "to_x": 20,
       "to_y": 50
+    },
+    {
+      "x": 27,
+      "y": 55,
+      "to": "pinecrest",
+      "to_x": 24,
+      "to_y": 1
     }
   ],
   "encounters": {

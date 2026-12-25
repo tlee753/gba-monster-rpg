@@ -4940,6 +4940,191 @@
       "char": "亱",
       "name": "wreck@gravel",
       "collision": "block"
+    },
+    {
+      "char": "亲",
+      "name": "exit_n@ash_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亳",
+      "name": "gatepost@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "亴",
+      "name": "exit_s@path",
+      "collision": "walk"
+    },
+    {
+      "char": "亵",
+      "name": "exit_n@path",
+      "collision": "walk"
+    },
+    {
+      "char": "亶",
+      "name": "exit_s@pine_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亷",
+      "name": "exit_n@pine_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亸",
+      "name": "exit_s@tide_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亹",
+      "name": "gatepost@sand",
+      "collision": "block"
+    },
+    {
+      "char": "人",
+      "name": "exit_e@tide_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亻",
+      "name": "exit_w@tide_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亼",
+      "name": "exit_n@fern_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亽",
+      "name": "exit_s@fern_road",
+      "collision": "walk"
+    },
+    {
+      "char": "亾",
+      "name": "holosign@mud",
+      "collision": "block"
+    },
+    {
+      "char": "亿",
+      "name": "exit_n@volt_road",
+      "collision": "walk"
+    },
+    {
+      "char": "什",
+      "name": "gatepost@dock",
+      "collision": "block"
+    },
+    {
+      "char": "仁",
+      "name": "exit_e@volt_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仂",
+      "name": "exit_w@rime_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仃",
+      "name": "gatepost@snow",
+      "collision": "block"
+    },
+    {
+      "char": "仄",
+      "name": "holosign@ice",
+      "collision": "block"
+    },
+    {
+      "char": "仅",
+      "name": "exit_e@rime_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仆",
+      "name": "exit_n@rime_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仇",
+      "name": "exit_s@gloam_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仈",
+      "name": "exit_n@gloam_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仉",
+      "name": "exit_e@gloam_road",
+      "collision": "walk"
+    },
+    {
+      "char": "今",
+      "name": "exit_w@sky_road",
+      "collision": "walk"
+    },
+    {
+      "char": "介",
+      "name": "exit_e@sky_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仌",
+      "name": "exit_n@sky_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仍",
+      "name": "exit_s@crest_road",
+      "collision": "walk"
+    },
+    {
+      "char": "从",
+      "name": "gatepost@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "仏",
+      "name": "exit_n@crest_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仐",
+      "name": "exit_w@crest_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仑",
+      "name": "exit_e@path",
+      "collision": "walk"
+    },
+    {
+      "char": "仒",
+      "name": "exit_w@path",
+      "collision": "walk"
+    },
+    {
+      "char": "仓",
+      "name": "exit_e@crown_road",
+      "collision": "walk"
+    },
+    {
+      "char": "仔",
+      "name": "gatepost@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "仕",
+      "name": "gatepost@mud",
+      "collision": "block"
+    },
+    {
+      "char": "他",
+      "name": "gatepost@dusk_grass",
+      "collision": "block"
     }
   ]
 }

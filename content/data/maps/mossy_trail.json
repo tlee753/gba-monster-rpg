@@ -4,9 +4,9 @@
   "backdrop": "grass",
   "respawn": "ashbrook",
   "layout": [
-    "TTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTT",
-    "TTTT.TTTT....T..==T.TTT....fT.RTTT",
+    "TTTTTTTTTTTTTTT亳亵亵亵亳TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTT亳===亳TTTTTTTTTTTTTT",
+    "TTTT.TTTT....T..===.TTT....fT.RTTT",
     "TT.~.~~~~.~~...,==,,.,,RR....RRRTT",
     "TT.~~~~~~~~~,...==,,,RRRRR....RTTT",
     "TTT~~~~~~TT,,,.Ρ==,,,,RRR.....fTTT",
@@ -52,8 +52,8 @@
     "TTf......f......==...TTTT~.....TTT",
     "TT..............==...TTTT.....TTTT",
     "TT.T.TTT..T.T..T==..TTTTTTT.TTT.TT",
-    "TTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTT亳===亳TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTT亳亴亴亴亳TTTTTTTTTTTTTT"
   ],
   "npcs": [
     {
@@ -151,6 +151,20 @@
       "y": 0,
       "to": "pinecrest",
       "to_x": 23,
+      "to_y": 36
+    },
+    {
+      "x": 18,
+      "y": 49,
+      "to": "ashbrook",
+      "to_x": 23,
+      "to_y": 1
+    },
+    {
+      "x": 18,
+      "y": 0,
+      "to": "pinecrest",
+      "to_x": 24,
       "to_y": 36
     }
   ],

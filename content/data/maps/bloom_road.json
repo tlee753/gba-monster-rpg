@@ -4,10 +4,10 @@
   "backdrop": "grass",
   "respawn": "tidewater",
   "layout": [
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
-    "TT.......T..T.,==TTTR..T...f.TTT",
-    "TTT......两...,,==R,,,.........TT",
+    "TTTTTTTTTTTTTT亳亵亵亵亳TTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTT亳===亳TTTTTTTTTTTTT",
+    "TT.......T..TΡ,===TTR..T...f.TTT",
+    "TTT......两...,,===,,,.........TT",
     "TTT..........,,===,,,.........TT",
     "TT..f.........,,,,RRRR........TT",
     "TT...T.f........==TTTT.....f.TTT",
@@ -61,9 +61,9 @@
     "TTT......f.....Ρ..f....==.....TT",
     "TT.............==========RTT..TT",
     "TTT............==========RT..TTT",
-    "TT.TTTTT.TT....==TTT..TT..T..TTT",
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT"
+    "TT.TTTTT.TT....===TT..TT..T..TTT",
+    "TTTTTTTTTTTTTT亳===亳TTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTT亳亴亴亴亳TTTTTTTTTTTTT"
   ],
   "npcs": [
     {
@@ -179,6 +179,13 @@
         "BLOOM ROAD",
         "SOUTH: FERNHOLLOW, the garden town."
       ]
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "lines": [
+        "NORTH: TIDEWATER"
+      ]
     }
   ],
   "warps": [
@@ -208,6 +215,20 @@
       "y": 59,
       "to": "fernhollow",
       "to_x": 23,
+      "to_y": 1
+    },
+    {
+      "x": 17,
+      "y": 0,
+      "to": "tidewater",
+      "to_x": 29,
+      "to_y": 36
+    },
+    {
+      "x": 17,
+      "y": 59,
+      "to": "fernhollow",
+      "to_x": 24,
       "to_y": 1
     }
   ],

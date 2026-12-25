@@ -4,9 +4,9 @@
   "backdrop": "marsh",
   "respawn": "fernhollow",
   "layout": [
-    "LLLLLLLLLLLLLLLL==LLLLLLLLLLLLLLLL",
-    "LLLLLLLLLLLLLLLL==LLLLLLLLLLLLLLLL",
-    "LLLLmLLLLmmmmLm|==LmLLLmLLLmLmmLLL",
+    "LLLLLLLLLLLLLLL仕亵亵亵仕LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLLL仕===仕LLLLLLLLLLLLLL",
+    "LLLLmLLLLmmmmLm|===亾LLLmLLLmLmmLLL",
     "LLmmmmmmmmmmmm||==|LLmmmmLL|L|mWLL",
     "LLmWmmmmmmmmmm||==|LLLmmm|LLLLWLLL",
     "LLLWWmmmmmmmmm|||||LLLmmmmLLLLWLLL",
@@ -58,8 +58,8 @@
     "LLLmmmmmmmmmmm||======mmmmmmmmmmLL",
     "LLLmmmmmmmmmmm||======mmmmmmmmmmLL",
     "LLmLmLmmLmmLLLL|==||LLLmLLmLmmmmLL",
-    "LLLLLLLLLLLLLLLL==LLLLLLLLLLLLLLLL",
-    "LLLLLLLLLLLLLLLL==LLLLLLLLLLLLLLLL"
+    "LLLLLLLLLLLLLLL仕===仕LLLLLLLLLLLLLL",
+    "LLLLLLLLLLLLLLL仕亴亴亴仕LLLLLLLLLLLLLL"
   ],
   "npcs": [
     {
@@ -175,6 +175,13 @@
         "STATIC MOOR",
         "SOUTH: VOLTPORT. Storms gather here."
       ]
+    },
+    {
+      "x": 19,
+      "y": 2,
+      "lines": [
+        "NORTH: FERNHOLLOW"
+      ]
     }
   ],
   "warps": [
@@ -204,6 +211,20 @@
       "y": 55,
       "to": "voltport",
       "to_x": 27,
+      "to_y": 1
+    },
+    {
+      "x": 18,
+      "y": 0,
+      "to": "fernhollow",
+      "to_x": 24,
+      "to_y": 36
+    },
+    {
+      "x": 18,
+      "y": 55,
+      "to": "voltport",
+      "to_x": 28,
       "to_y": 1
     }
   ],

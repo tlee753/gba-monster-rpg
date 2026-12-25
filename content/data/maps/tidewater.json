@@ -21,12 +21,12 @@
     "ppsss乩乩乩ǲǵ乩乩乩乩ssssɅgggggggɆ乩乩乩ss乩乩乩ǲǵ乩乩乩乩sw~~~~~~~~~~~~~",
     "ppsss乩乩乩乩乩乩乩乩乩ssssɂɁɁɁɁɁɁɁɃ乩乩乩ss乩乩乩乩乩乩乩乩乩sw~~~~~~~~~~~~~",
     "ppsss乩乩ĕ乩乩乩ĕ乩乩ssssɈɊɇɇɄɊɇɊɉ乩乩乩ss乩乩ĕ乩乩乩ĕ乩乩sw~~~~~~~~~~~~~",
-    "ppϊssң乩乩乩乩乩乩乩ңϊsssɈɇɊɇɀɇɊɇɉ乩乩乩ssң乩乩乩乩乩乩乩ңsw~~~~~~~~~~~~~",
-    "乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩ϊsssssssssssw~~~~~~~~~~~~~",
-    "乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩ssssssssssssw~~~~~~~~~~~~~",
-    "乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乛乚乚乚乚乚乚乚乚乚乜sw~~~~~~~~~~~~~",
-    "pppsϊssssβϊsssssϊsssssϊΨsss乩乩乩乫乪乪乪乪乪乪乪乪乪乬sw~~~~~~~~~~~~~",
-    "ppss乛乚乚乚乜sss乛乚乚乚乚乜sİĩĩĩĩĩķs乩乩乩乫乪乪乪乪乪乪乪乪乪乬sw~~~~~~~~~~~~~",
+    "亹亹ϊssң乩乩乩乩乩乩乩ңϊsssɈɇɊɇɀɇɊɇɉ乩乩乩ssң乩乩乩乩乩乩乩ңsw~~~~~~~~~~~~~",
+    "亻乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩ϊsssssssssssw~~~~~~~~~~~~~",
+    "亻乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩ssssssssssssw~~~~~~~~~~~~~",
+    "亻乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乛乚乚乚乚乚乚乚乚乚乜sw~~~~~~~~~~~~~",
+    "亹亹psϊssssβϊsssssϊsssssϊΨsss乩乩乩乫乪乪乪乪乪乪乪乪乪乬sw~~~~~~~~~~~~~",
+    "ppΨs乛乚乚乚乜sss乛乚乚乚乚乜sİĩĩĩĩĩķs乩乩乩乫乪乪乪乪乪乪乪乪乪乬sw~~~~~~~~~~~~~",
     "ppss乫乪乪乪乬sss乫乪乪乪乪乬sŀĿĿĿĿĿŁs乩乩乩也乞乞乞乞乞乞乞乞乞习sw~~~~~~~~~~~~~",
     "ppps也乞乞乞习sss也乞乞乞乞习sļĻĻĻĻĻĽs乩乩乩乮买乭乭乭买乭买乭乭乯sw~~~~~~~~~~~~~",
     "ppss乮买乨买乯sss乮买乭乨乭乯sŃŅłľłŅńs乩乩乩乮乭买乭买乨乭乭买乭乯sw~~~~~~~~~~~~~",
@@ -40,8 +40,8 @@
     "ppsssssssssssssssssssssssss乩乩乩ssϫsssssssssw~~~~~~~~~~~~~",
     "ppssѱѱѱѱѱѱѱѱѱs了ѱѱѱѱѱѱѱѱѱsss乩乩乩sspspspspspsw~~~~~~~~~~~~~",
     "ppspsppppssssssssssssspspsΨ乩乩乩pspsspssppssw~~~~~~~~~~~~~",
-    "ppppppppppppppppppppppppppp乩乩乩ppppppppppppw~~~~~~~~~~~~~",
-    "ppppppppppppppppppppppppppp乩乩乩ppppppppppppw~~~~~~~~~~~~~"
+    "pppppppppppppppppppppppppp亹乩乩乩亹pppppppppppw~~~~~~~~~~~~~",
+    "pppppppppppppppppppppppppp亹亸亸亸亹pppppppppppw~~~~~~~~~~~~~"
   ],
   "npcs": [
     {
@@ -109,6 +109,13 @@
       "lines": [
         "TIDEWATER AQUARIUM",
         "Open to all visitors."
+      ]
+    },
+    {
+      "x": 2,
+      "y": 22,
+      "lines": [
+        "WEST: CASCADE PATH"
       ]
     }
   ],
@@ -196,6 +203,20 @@
       "to": "tidewater_house4",
       "to_x": 7,
       "to_y": 8
+    },
+    {
+      "x": 0,
+      "y": 20,
+      "to": "cascade_path",
+      "to_x": 38,
+      "to_y": 27
+    },
+    {
+      "x": 29,
+      "y": 37,
+      "to": "bloom_road",
+      "to_x": 17,
+      "to_y": 1
     }
   ]
 }

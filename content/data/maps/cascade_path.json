@@ -28,11 +28,11 @@
     "ppssssssssssssppspppsssssssssssssssssppp",
     "ppsssssssssssssppssssssssssssssssssssppp",
     "ppsspppsssssspppppssssssssxxĞssssssssppp",
-    "pppsspppssssspppppsssssssxxxxxxxxsΨssspp",
-    "pppsspsss乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩xxxxxx乩乩乩x乩乩乩乩乩",
-    "ppssppsss乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩xxxxxxx乩xx乩乩乩乩乩",
-    "ppsssssss乩乩xxxsspppppxxxxpppxxxxxxxxxppp",
-    "ppsssssss乩乩xxxssppspxxxxxspxxxxxxssssppp",
+    "pppsspppssssspppppsssssssxxxxxxxxsΨsss亹亹",
+    "pppsspsss乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩xxxxxx乩乩乩x乩乩乩乩人",
+    "ppssppsss乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩乩xxxxxxx乩xx乩乩乩乩人",
+    "ppsssssss乩乩xxxsspppppxxxxpppxxxxxxxxx乩乩人",
+    "ppsssssss乩乩xxxssppspxxxxxspxxxxxxssssp亹亹",
     "pppsspsss乩乩xxsspxxxpxxxxxppppssssssssspp",
     "ppppppsss乩乩xxppppxxppxxxsssssssssssssppp",
     "ppsps了sss乩乩xxppppxxxxssssssssssssssssspp",
@@ -53,9 +53,9 @@
     "pppppppppppsssssssssspssssss乩乩spppsssspp",
     "ppssspssspsssssssss乩乩乩乩乩乩乩乩乩乩乩ppppppsspp",
     "pppsspssssssssssssp乩乩乩乩乩乩乩乩乩乩乩pppssssppp",
-    "ppppppssspssppspspp乩乩sppssppssppppsspppp",
-    "ppppppppppppppppppp乩乩ppppppppppppppppppp",
-    "ppppppppppppppppppp乩乩ppppppppppppppppppp"
+    "ppppppssspssppspspp乩乩Ψppssppssppppsspppp",
+    "pppppppppppppppppp亹乩乩亹pppppppppppppppppp",
+    "pppppppppppppppppp亹亸亸亹pppppppppppppppppp"
   ],
   "npcs": [
     {
@@ -143,6 +143,13 @@
         "CASCADE PATH",
         "NORTH, then EAST: TIDEWATER, by the sea."
       ]
+    },
+    {
+      "x": 21,
+      "y": 49,
+      "lines": [
+        "SOUTH: SUMMIT PASS"
+      ]
     }
   ],
   "warps": [
@@ -173,6 +180,13 @@
       "to": "tidewater",
       "to_x": 1,
       "to_y": 19
+    },
+    {
+      "x": 39,
+      "y": 27,
+      "to": "tidewater",
+      "to_x": 1,
+      "to_y": 20
     }
   ],
   "encounters": {
