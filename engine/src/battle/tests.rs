@@ -766,6 +766,33 @@ fn version_6_saves_load_unplaced_with_their_maps_visited() {
 }
 
 #[test]
+fn version_7_saves_load_unplaced() {
+    let save = SaveData {
+        map: 4,
+        x: 7,
+        y: 9,
+        facing: Facing::Up,
+        party: vec![mon(EMBERPUP, 12)],
+        bag: Bag::default(),
+        flags: Flags::default(),
+        player: Default::default(),
+        storage: Default::default(),
+    };
+    let mut old = save.to_bytes();
+    old.truncate(old.len() - 2);
+    old[4] = 7;
+    let loaded = SaveData::from_bytes(&with_checksum(old), &DATA).unwrap();
+    assert_eq!(loaded.map, 4);
+    assert_eq!(
+        (loaded.x, loaded.y),
+        (crate::save::UNPLACED, crate::save::UNPLACED)
+    );
+    // A save made now keeps its place.
+    let now = SaveData::from_bytes(&save.to_bytes(), &DATA).unwrap();
+    assert_eq!((now.x, now.y), (7, 9));
+}
+
+#[test]
 fn saves_from_before_version_6_start_a_new_game() {
     let save = SaveData {
         map: 0,
@@ -787,4 +814,39 @@ fn saves_from_before_version_6_start_a_new_game() {
             Err(crate::save::LoadError::WrongVersion)
         );
     }
+}
+
+#[test]
+fn move_effects_read_as_short_sentences() {
+    use crate::data::{Category, MoveData, MoveEffect, MoveTarget, Stat, Status};
+    let mut m = MoveData {
+        name: "Test",
+        typ: None,
+        category: Category::Special,
+        power: 60,
+        accuracy: 100,
+        pp: 10,
+        priority: 0,
+        target: MoveTarget::Foe,
+        contact: false,
+        effects: &[],
+    };
+    assert_eq!(crate::text::move_effects(&m), "No added effect.");
+    m.effects = &[
+        MoveEffect::Status {
+            status: Status::Burn,
+            chance: 10,
+        },
+        MoveEffect::StatChange {
+            stat: Stat::Spe,
+            stages: -2,
+            chance: 100,
+            on_user: false,
+        },
+    ];
+    m.priority = 1;
+    assert_eq!(
+        crate::text::move_effects(&m),
+        "10%: burns the foe. Lowers foe's Speed sharply. Usually goes first."
+    );
 }

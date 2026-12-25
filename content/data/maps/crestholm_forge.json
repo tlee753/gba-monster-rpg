@@ -1,0 +1,62 @@
+{
+  "name": "Crestholm Great Forge",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "crestholm",
+  "layout": [
+    "žžžżžƀžžżžƀžƀžžźž",
+    "ſſſſſſſſſſſſſſſſſ",
+    "ŹŹŹǪŹŹϡŹŕĥŕŹϡŕŹŹŹ",
+    "ŹŹŹŹŹŹŹŹҕŹŹŹŹŹŹŹŹ",
+    "ŹŹŹŹŹŹŹŹҕŹŹŹŹŹŹŹŹ",
+    "ŹŹŹŕŕŕŹŹҕŹŹϡϡϡŹŹŹ",
+    "ŹŹŹŹŹŹŹŹҕŹŹŹŹŹŹŹŹ",
+    "ŹŹŹŹŹŹŹŹҕŹŹŹŹŹŹŹŹ",
+    "ŹŹŹǪǪǪŹŹŹŹŹĥĥĥŹŹŹ",
+    "ŹѓŹŹŹŹŹŹŹŹŹŹŹŹŹѓŹ",
+    "ŹŹŹŹŹŹŹŹОŹŹŹŹŹŹŹŹ"
+  ],
+  "npcs": [
+    {
+      "character": "smith",
+      "x": 15,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The Great Forge burns on volcano heat alone.",
+        "Every Champion's crown was hammered here."
+      ]
+    },
+    {
+      "character": "engineer",
+      "x": 14,
+      "y": 3,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Those pipes run straight down to the magma.",
+        "Don't touch. Seriously. Don't."
+      ]
+    },
+    {
+      "character": "worker",
+      "x": 6,
+      "y": 6,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Salamagma like to nap by the furnace."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "crestholm",
+      "to_x": 15,
+      "to_y": 19
+    }
+  ]
+}

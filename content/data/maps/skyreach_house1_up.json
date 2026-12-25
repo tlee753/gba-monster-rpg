@@ -1,0 +1,38 @@
+{
+  "name": "Cloud Loft",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "skyreach",
+  "layout": [
+    "ӉӉӉӉӉӋӉӉӉӉӆӉ",
+    "ӊӊӊӊӊӊӊӊӊӊӊӊ",
+    "ӅĉϑӅӅӅǂ乫ұƷӅӅ",
+    "ӅÿӅӅӅӅӅӅӅӅӅӅ",
+    "ӅӅӅӅҐҝҝӅӅӅӅӅ",
+    "ӅӅӅӅҝҝҝӅӅӅӅӅ",
+    "ӅќӅӅӅӅӅӅӅӅӮӅ",
+    "ӅӅӅӅӅӅӅӅӅӅӅӅ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 7,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Someday I'll fly an airship all by myself!",
+        "Mum says I need to tie my shoes first."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 10,
+      "y": 6,
+      "to": "skyreach_house1",
+      "to_x": 1,
+      "to_y": 5
+    }
+  ]
+}

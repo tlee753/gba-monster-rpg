@@ -1,0 +1,62 @@
+{
+  "name": "Skyreach Sky Terminal",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "skyreach",
+  "layout": [
+    "ӉӋӉӉӉӉӇӉӉӉӆӉӉӋӉӇӉ",
+    "ӊӊӊӊӊӊӊӊӊӊӊӊӊӊӊӊӊ",
+    "ӅӅśӅęę丹ӅӅќӅӅӅαӅęӅ",
+    "ӅӅӅӅӅӅӅӅҝӅӅӅӅӅӅӅӅ",
+    "ӅӅӅӅӅӅӅӅҝӅӅӅӅӅӅӅӅ",
+    "ӅӅӅαααӅӅҝӅӅęęӅӅӅӅ",
+    "ӅӅӅӅӅӅӅӅҝӅӅӅӅӅӅӅӅ",
+    "ӅӅӅӅӅӅӅӅҝӅӅӅӅӅӅӅӅ",
+    "ӅӅӅ丹丹ӅӅӅӅӅӅαααӅӅӅ",
+    "ӅќӅӅӅӅӅӅӅӅӅӅӅӅӅќӅ",
+    "ӅӅӅӅӅӅӅӅШӅӅӅӅӅӅӅӅ"
+  ],
+  "npcs": [
+    {
+      "character": "pilot",
+      "x": 12,
+      "y": 6,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Welcome to the Sky Terminal. All flights are delayed.",
+        "There's a Galvanox sleeping on the runway again."
+      ]
+    },
+    {
+      "character": "worker",
+      "x": 2,
+      "y": 4,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "From here, airships carry mail to every town.",
+        "Faster than walking, if not by much."
+      ]
+    },
+    {
+      "character": "kid",
+      "x": 15,
+      "y": 4,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "That airship is called the Gale Runner. It's my favourite."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "skyreach",
+      "to_x": 15,
+      "to_y": 18
+    }
+  ]
+}

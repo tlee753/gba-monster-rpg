@@ -1,0 +1,40 @@
+{
+  "name": "Forgewright House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "crestholm",
+  "layout": [
+    "žžźžƀžŽžžƀžžž",
+    "ſſſſſſſſſſſſſ",
+    "ŹŹŹ丼ŹϋŹŹŤҵδǺŹ",
+    "ŹŹҕҕҕŹŹŹŹŹŹŹŹ",
+    "ŹŹҕҕҕ乥ŹŹŹŹŹŹŹ",
+    "ŹŹӛӛŹŹŹŹŹ下ŹŹŹ",
+    "ŹăŹŹŹŹŹŹŹŹŹŹŹ",
+    "ŹùҌŹŹŹŹŹŹŹŹŹŹ",
+    "ŹŹŹŹŹŹŹŹŹŹŹŹŹ",
+    "ŹŹŹŹŹŹОŹŹŹŹŹŹ"
+  ],
+  "npcs": [
+    {
+      "character": "smith",
+      "x": 7,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "My family has worked the Great Forge for nine generations.",
+        "The tenth generation wants to be a pop star."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "crestholm",
+      "to_x": 19,
+      "to_y": 9
+    }
+  ]
+}

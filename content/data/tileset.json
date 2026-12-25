@@ -1,212 +1,4625 @@
 {
   "comment": "Metatiles (16x16) in the order they appear in assets/tileset.png. 'char' is the map layout character.",
   "tiles": [
-    { "char": ".", "name": "grass_ground",        "collision": "walk" },
-    { "char": ",", "name": "tall_grass",          "collision": "grass" },
-    { "char": "=", "name": "path",                "collision": "walk" },
-    { "char": "f", "name": "flowers",             "collision": "walk" },
-    { "char": "T", "name": "tree",                "collision": "block" },
-    { "char": "~", "name": "water",               "collision": "block" },
-    { "char": "#", "name": "wall",                "collision": "block" },
-    { "char": "^", "name": "roof",                "collision": "block" },
-    { "char": "D", "name": "door",                "collision": "block" },
-    { "char": "F", "name": "fence",               "collision": "block" },
-    { "char": "s", "name": "sand",                "collision": "walk" },
-    { "char": "R", "name": "rock",                "collision": "block" },
-    { "char": "S", "name": "sign",                "collision": "block" },
-    { "char": ":", "name": "gravel",              "collision": "walk" },
-    { "char": "M", "name": "cliff",               "collision": "block" },
-    { "char": ";", "name": "rocky_grass",         "collision": "grass" },
-    { "char": "O", "name": "open_door",           "collision": "walk" },
-    { "char": "B", "name": "boulder",             "collision": "block" },
-    { "char": "Z", "name": "gravel_sign",         "collision": "block" },
-    { "char": "v", "name": "shop_roof",           "collision": "block" },
-    { "char": "P", "name": "pc",                  "collision": "block" },
-    { "char": "*", "name": "snow",                "collision": "walk" },
-    { "char": "%", "name": "snow_grass",          "collision": "grass" },
-    { "char": "I", "name": "ice",                 "collision": "walk" },
-    { "char": "Y", "name": "snow_tree",           "collision": "block" },
-    { "char": "N", "name": "snow_cliff",          "collision": "block" },
-    { "char": "j", "name": "snow_sign",           "collision": "block" },
-    { "char": "x", "name": "dry_grass",           "collision": "grass" },
-    { "char": "C", "name": "cactus",              "collision": "block" },
-    { "char": "q", "name": "sand_sign",           "collision": "block" },
-    { "char": "p", "name": "palm",                "collision": "block" },
-    { "char": "w", "name": "shallows",            "collision": "block" },
-    { "char": "r", "name": "red_ground",          "collision": "walk" },
-    { "char": "k", "name": "red_grass",           "collision": "grass" },
-    { "char": "K", "name": "red_cliff",           "collision": "block" },
-    { "char": "z", "name": "red_sign",            "collision": "block" },
-    { "char": "m", "name": "mud",                 "collision": "walk" },
-    { "char": "|", "name": "reeds",               "collision": "grass" },
-    { "char": "W", "name": "bog",                 "collision": "block" },
-    { "char": "L", "name": "dead_tree",           "collision": "block" },
-    { "char": "n", "name": "mud_sign",            "collision": "block" },
-    { "char": "g", "name": "gym_roof",            "collision": "block" },
-    { "char": "G", "name": "gold_roof",           "collision": "block" },
-    { "char": "U", "name": "trophy_sign",         "collision": "block" },
-    { "char": "À", "name": "ash_roof",            "collision": "block" },
-    { "char": "Á", "name": "ash_eave",            "collision": "block" },
-    { "char": "Â", "name": "ash_wall",            "collision": "block" },
-    { "char": "Ã", "name": "ash_window",          "collision": "block" },
-    { "char": "Ä", "name": "ash_door",            "collision": "block" },
-    { "char": "Å", "name": "pine_roof",           "collision": "block" },
-    { "char": "Æ", "name": "pine_eave",           "collision": "block" },
-    { "char": "Ç", "name": "pine_wall",           "collision": "block" },
-    { "char": "È", "name": "pine_window",         "collision": "block" },
-    { "char": "É", "name": "pine_door",           "collision": "block" },
-    { "char": "Ê", "name": "tide_roof",           "collision": "block" },
-    { "char": "Ë", "name": "tide_eave",           "collision": "block" },
-    { "char": "Ì", "name": "tide_wall",           "collision": "block" },
-    { "char": "Í", "name": "tide_window",         "collision": "block" },
-    { "char": "Î", "name": "tide_door",           "collision": "block" },
-    { "char": "Ï", "name": "fern_roof",           "collision": "block" },
-    { "char": "Ð", "name": "fern_eave",           "collision": "block" },
-    { "char": "Ñ", "name": "fern_wall",           "collision": "block" },
-    { "char": "Ò", "name": "fern_window",         "collision": "block" },
-    { "char": "Ó", "name": "fern_door",           "collision": "block" },
-    { "char": "Ô", "name": "volt_roof",           "collision": "block" },
-    { "char": "Õ", "name": "volt_eave",           "collision": "block" },
-    { "char": "Ö", "name": "volt_wall",           "collision": "block" },
-    { "char": "Ø", "name": "volt_window",         "collision": "block" },
-    { "char": "Ù", "name": "volt_door",           "collision": "block" },
-    { "char": "Ú", "name": "rime_roof",           "collision": "block" },
-    { "char": "Û", "name": "rime_eave",           "collision": "block" },
-    { "char": "Ü", "name": "rime_wall",           "collision": "block" },
-    { "char": "Ý", "name": "rime_window",         "collision": "block" },
-    { "char": "Þ", "name": "rime_door",           "collision": "block" },
-    { "char": "ß", "name": "gloam_roof",          "collision": "block" },
-    { "char": "à", "name": "gloam_eave",          "collision": "block" },
-    { "char": "á", "name": "gloam_wall",          "collision": "block" },
-    { "char": "â", "name": "gloam_window",        "collision": "block" },
-    { "char": "ã", "name": "gloam_door",          "collision": "block" },
-    { "char": "ä", "name": "sky_roof",            "collision": "block" },
-    { "char": "å", "name": "sky_eave",            "collision": "block" },
-    { "char": "æ", "name": "sky_wall",            "collision": "block" },
-    { "char": "ç", "name": "sky_window",          "collision": "block" },
-    { "char": "è", "name": "sky_door",            "collision": "block" },
-    { "char": "é", "name": "crest_roof",          "collision": "block" },
-    { "char": "ê", "name": "crest_eave",          "collision": "block" },
-    { "char": "ë", "name": "crest_wall",          "collision": "block" },
-    { "char": "ì", "name": "crest_window",        "collision": "block" },
-    { "char": "í", "name": "crest_door",          "collision": "block" },
-    { "char": "î", "name": "crown_roof",          "collision": "block" },
-    { "char": "ï", "name": "crown_eave",          "collision": "block" },
-    { "char": "ð", "name": "crown_wall",          "collision": "block" },
-    { "char": "ñ", "name": "crown_window",        "collision": "block" },
-    { "char": "ò", "name": "crown_door",          "collision": "block" },
-    { "char": "ó", "name": "center_roof",         "collision": "block" },
-    { "char": "ô", "name": "center_sign",         "collision": "block" },
-    { "char": "õ", "name": "shop_sign",           "collision": "block" },
-    { "char": "ö", "name": "gym_sign",            "collision": "block" },
-    { "char": "ø", "name": "pavement",            "collision": "walk" },
-    { "char": "ù", "name": "cobble",              "collision": "walk" },
-    { "char": "ú", "name": "dusk_grass",          "collision": "walk" },
-    { "char": "û", "name": "dusk_tall_grass",     "collision": "grass" },
-    { "char": "ü", "name": "boardwalk",           "collision": "walk" },
-    { "char": "ý", "name": "dock",                "collision": "walk" },
-    { "char": "þ", "name": "crosswalk",           "collision": "walk" },
-    { "char": "ÿ", "name": "hedge",               "collision": "block" },
-    { "char": "Ā", "name": "topiary",             "collision": "block" },
-    { "char": "ā", "name": "flowers2",            "collision": "walk" },
-    { "char": "Ă", "name": "mushrooms",           "collision": "walk" },
-    { "char": "ă", "name": "garden",              "collision": "block" },
-    { "char": "Ą", "name": "well",                "collision": "block" },
-    { "char": "ą", "name": "mailbox",             "collision": "block" },
-    { "char": "Ć", "name": "pine_gravel",         "collision": "block" },
-    { "char": "ć", "name": "crate_gravel",        "collision": "block" },
-    { "char": "Ĉ", "name": "crate_pave",          "collision": "block" },
-    { "char": "ĉ", "name": "logpile",             "collision": "block" },
-    { "char": "Ċ", "name": "lantern_gravel",      "collision": "block" },
-    { "char": "ċ", "name": "minecart",            "collision": "block" },
-    { "char": "Č", "name": "umbrella",            "collision": "block" },
-    { "char": "č", "name": "boat",                "collision": "block" },
-    { "char": "Ď", "name": "sandcastle",          "collision": "block" },
-    { "char": "ď", "name": "lamp_pave",           "collision": "block" },
-    { "char": "Đ", "name": "pylon",               "collision": "block" },
-    { "char": "đ", "name": "transformer",         "collision": "block" },
-    { "char": "Ē", "name": "pave_sign",           "collision": "block" },
-    { "char": "ē", "name": "snowman",             "collision": "block" },
-    { "char": "Ĕ", "name": "lantern_snow",        "collision": "block" },
-    { "char": "ĕ", "name": "snow_bush",           "collision": "block" },
-    { "char": "Ė", "name": "woodpile_snow",       "collision": "block" },
-    { "char": "ė", "name": "gravestone",          "collision": "block" },
-    { "char": "Ę", "name": "lantern_dusk",        "collision": "block" },
-    { "char": "ę", "name": "dusk_tree",           "collision": "block" },
-    { "char": "Ě", "name": "glowshroom",          "collision": "walk" },
-    { "char": "ě", "name": "dusk_sign",           "collision": "block" },
-    { "char": "Ĝ", "name": "urn",                 "collision": "block" },
-    { "char": "ĝ", "name": "banner",              "collision": "block" },
-    { "char": "Ğ", "name": "windmill",            "collision": "block" },
-    { "char": "ğ", "name": "dragon_statue",       "collision": "block" },
-    { "char": "Ġ", "name": "brazier",             "collision": "block" },
-    { "char": "ġ", "name": "fountain_tl",         "collision": "block" },
-    { "char": "Ģ", "name": "fountain_tr",         "collision": "block" },
-    { "char": "ģ", "name": "fountain_bl",         "collision": "block" },
-    { "char": "Ĥ", "name": "fountain_br",         "collision": "block" },
-    { "char": "ĥ", "name": "statue",              "collision": "block" },
-    { "char": "Ħ", "name": "planter",             "collision": "block" },
-    { "char": "ħ", "name": "lamp_cobble",         "collision": "block" },
-    { "char": "Ĩ", "name": "cobble_sign",         "collision": "block" },
-    { "char": "ĩ", "name": "flagpole",            "collision": "block" },
-    { "char": "Ī", "name": "void",                "collision": "block" },
-    { "char": "ī", "name": "iwall_wood",          "collision": "block" },
-    { "char": "Ĭ", "name": "iwallb_wood",         "collision": "block" },
-    { "char": "ĭ", "name": "iwindow_wood",        "collision": "block" },
-    { "char": "Į", "name": "iwall_paper",         "collision": "block" },
-    { "char": "į", "name": "iwallb_paper",        "collision": "block" },
-    { "char": "İ", "name": "iwindow_paper",       "collision": "block" },
-    { "char": "ı", "name": "iwall_stone",         "collision": "block" },
-    { "char": "Ĳ", "name": "iwallb_stone",        "collision": "block" },
-    { "char": "ĳ", "name": "iwindow_stone",       "collision": "block" },
-    { "char": "Ĵ", "name": "iwall_marble",        "collision": "block" },
-    { "char": "ĵ", "name": "iwallb_marble",       "collision": "block" },
-    { "char": "Ķ", "name": "iwindow_marble",      "collision": "block" },
-    { "char": "ķ", "name": "floor_wood",          "collision": "walk" },
-    { "char": "ĸ", "name": "floor_tile",          "collision": "walk" },
-    { "char": "Ĺ", "name": "floor_stone",         "collision": "walk" },
-    { "char": "ĺ", "name": "floor_marble",        "collision": "walk" },
-    { "char": "Ļ", "name": "bed_top@wood",        "collision": "block" },
-    { "char": "ļ", "name": "bed_bottom@wood",     "collision": "block" },
-    { "char": "Ľ", "name": "table@wood",          "collision": "block" },
-    { "char": "ľ", "name": "bookshelf@wood",      "collision": "block" },
-    { "char": "Ŀ", "name": "plant@wood",          "collision": "block" },
-    { "char": "ŀ", "name": "stove@wood",          "collision": "block" },
-    { "char": "Ł", "name": "tv@wood",             "collision": "block" },
-    { "char": "ł", "name": "fireplace@wood",      "collision": "block" },
-    { "char": "Ń", "name": "crate@wood",          "collision": "block" },
-    { "char": "ń", "name": "barrel@wood",         "collision": "block" },
-    { "char": "Ņ", "name": "mat@wood",            "collision": "walk" },
-    { "char": "ņ", "name": "bed_top@stone",       "collision": "block" },
-    { "char": "Ň", "name": "bed_bottom@stone",    "collision": "block" },
-    { "char": "ň", "name": "table@stone",         "collision": "block" },
-    { "char": "ŉ", "name": "bookshelf@stone",     "collision": "block" },
-    { "char": "Ŋ", "name": "plant@stone",         "collision": "block" },
-    { "char": "ŋ", "name": "stove@stone",         "collision": "block" },
-    { "char": "Ō", "name": "fireplace@stone",     "collision": "block" },
-    { "char": "ō", "name": "crate@stone",         "collision": "block" },
-    { "char": "Ŏ", "name": "barrel@stone",        "collision": "block" },
-    { "char": "ŏ", "name": "mat@stone",           "collision": "walk" },
-    { "char": "Ő", "name": "brazier@stone",       "collision": "block" },
-    { "char": "ő", "name": "pillar@stone",        "collision": "block" },
-    { "char": "Œ", "name": "counter@tile",        "collision": "block" },
-    { "char": "œ", "name": "heal_machine@tile",   "collision": "block" },
-    { "char": "Ŕ", "name": "shelf@tile",          "collision": "block" },
-    { "char": "ŕ", "name": "plant@tile",          "collision": "block" },
-    { "char": "Ŗ", "name": "table@tile",          "collision": "block" },
-    { "char": "ŗ", "name": "bookshelf@tile",      "collision": "block" },
-    { "char": "Ř", "name": "mat@tile",            "collision": "walk" },
-    { "char": "ř", "name": "rug@tile",            "collision": "walk" },
-    { "char": "Ś", "name": "pillar@tile",         "collision": "block" },
-    { "char": "ś", "name": "counter@marble",      "collision": "block" },
-    { "char": "Ŝ", "name": "heal_machine@marble", "collision": "block" },
-    { "char": "ŝ", "name": "shelf@marble",        "collision": "block" },
-    { "char": "Ş", "name": "plant@marble",        "collision": "block" },
-    { "char": "ş", "name": "table@marble",        "collision": "block" },
-    { "char": "Š", "name": "bookshelf@marble",    "collision": "block" },
-    { "char": "š", "name": "mat@marble",          "collision": "walk" },
-    { "char": "Ţ", "name": "rug@marble",          "collision": "walk" },
-    { "char": "ţ", "name": "pillar@marble",       "collision": "block" },
-    { "char": "Ť", "name": "brazier@marble",      "collision": "block" }
+    {
+      "char": ".",
+      "name": "grass_ground",
+      "collision": "walk"
+    },
+    {
+      "char": ",",
+      "name": "tall_grass",
+      "collision": "grass"
+    },
+    {
+      "char": "=",
+      "name": "path",
+      "collision": "walk"
+    },
+    {
+      "char": "f",
+      "name": "flowers",
+      "collision": "walk"
+    },
+    {
+      "char": "T",
+      "name": "tree",
+      "collision": "block"
+    },
+    {
+      "char": "~",
+      "name": "water",
+      "collision": "block"
+    },
+    {
+      "char": "#",
+      "name": "wall",
+      "collision": "block"
+    },
+    {
+      "char": "^",
+      "name": "roof",
+      "collision": "block"
+    },
+    {
+      "char": "D",
+      "name": "door",
+      "collision": "block"
+    },
+    {
+      "char": "F",
+      "name": "fence",
+      "collision": "block"
+    },
+    {
+      "char": "s",
+      "name": "sand",
+      "collision": "walk"
+    },
+    {
+      "char": "R",
+      "name": "rock",
+      "collision": "block"
+    },
+    {
+      "char": "S",
+      "name": "sign",
+      "collision": "block"
+    },
+    {
+      "char": ":",
+      "name": "gravel",
+      "collision": "walk"
+    },
+    {
+      "char": "M",
+      "name": "cliff",
+      "collision": "block"
+    },
+    {
+      "char": ";",
+      "name": "rocky_grass",
+      "collision": "grass"
+    },
+    {
+      "char": "O",
+      "name": "open_door",
+      "collision": "walk"
+    },
+    {
+      "char": "B",
+      "name": "boulder",
+      "collision": "block"
+    },
+    {
+      "char": "Z",
+      "name": "gravel_sign",
+      "collision": "block"
+    },
+    {
+      "char": "v",
+      "name": "shop_roof",
+      "collision": "block"
+    },
+    {
+      "char": "P",
+      "name": "pc",
+      "collision": "block"
+    },
+    {
+      "char": "*",
+      "name": "snow",
+      "collision": "walk"
+    },
+    {
+      "char": "%",
+      "name": "snow_grass",
+      "collision": "grass"
+    },
+    {
+      "char": "I",
+      "name": "ice",
+      "collision": "walk"
+    },
+    {
+      "char": "Y",
+      "name": "snow_tree",
+      "collision": "block"
+    },
+    {
+      "char": "N",
+      "name": "snow_cliff",
+      "collision": "block"
+    },
+    {
+      "char": "j",
+      "name": "snow_sign",
+      "collision": "block"
+    },
+    {
+      "char": "x",
+      "name": "dry_grass",
+      "collision": "grass"
+    },
+    {
+      "char": "C",
+      "name": "cactus",
+      "collision": "block"
+    },
+    {
+      "char": "q",
+      "name": "sand_sign",
+      "collision": "block"
+    },
+    {
+      "char": "p",
+      "name": "palm",
+      "collision": "block"
+    },
+    {
+      "char": "w",
+      "name": "shallows",
+      "collision": "block"
+    },
+    {
+      "char": "r",
+      "name": "red_ground",
+      "collision": "walk"
+    },
+    {
+      "char": "k",
+      "name": "red_grass",
+      "collision": "grass"
+    },
+    {
+      "char": "K",
+      "name": "red_cliff",
+      "collision": "block"
+    },
+    {
+      "char": "z",
+      "name": "red_sign",
+      "collision": "block"
+    },
+    {
+      "char": "m",
+      "name": "mud",
+      "collision": "walk"
+    },
+    {
+      "char": "|",
+      "name": "reeds",
+      "collision": "grass"
+    },
+    {
+      "char": "W",
+      "name": "bog",
+      "collision": "block"
+    },
+    {
+      "char": "L",
+      "name": "dead_tree",
+      "collision": "block"
+    },
+    {
+      "char": "n",
+      "name": "mud_sign",
+      "collision": "block"
+    },
+    {
+      "char": "g",
+      "name": "gym_roof",
+      "collision": "block"
+    },
+    {
+      "char": "G",
+      "name": "gold_roof",
+      "collision": "block"
+    },
+    {
+      "char": "U",
+      "name": "trophy_sign",
+      "collision": "block"
+    },
+    {
+      "char": "À",
+      "name": "dusk_grass",
+      "collision": "walk"
+    },
+    {
+      "char": "Á",
+      "name": "dusk_tall_grass",
+      "collision": "grass"
+    },
+    {
+      "char": "Â",
+      "name": "void",
+      "collision": "block"
+    },
+    {
+      "char": "Ã",
+      "name": "dock",
+      "collision": "walk"
+    },
+    {
+      "char": "Ä",
+      "name": "hedge",
+      "collision": "block"
+    },
+    {
+      "char": "Å",
+      "name": "airship@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Æ",
+      "name": "antenna@crest_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Ç",
+      "name": "antenna@gloam_roof",
+      "collision": "block"
+    },
+    {
+      "char": "È",
+      "name": "antenna@pine_roof",
+      "collision": "block"
+    },
+    {
+      "char": "É",
+      "name": "antenna@rime_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Ê",
+      "name": "antenna@volt_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Ë",
+      "name": "aquarium@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ì",
+      "name": "aquarium@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Í",
+      "name": "aquarium@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Î",
+      "name": "aquarium@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ï",
+      "name": "aquarium@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ð",
+      "name": "aquarium@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ñ",
+      "name": "aquarium@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ò",
+      "name": "aquarium@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ó",
+      "name": "aquarium@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ô",
+      "name": "aquarium@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Õ",
+      "name": "arcade@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ö",
+      "name": "arcade@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "×",
+      "name": "arcade@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ø",
+      "name": "arena_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ù",
+      "name": "arena_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "Ú",
+      "name": "arena_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "Û",
+      "name": "arena_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "Ü",
+      "name": "arena_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "Ý",
+      "name": "ash_cap@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Þ",
+      "name": "ash_capl@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ß",
+      "name": "ash_capr@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "à",
+      "name": "ash_door",
+      "collision": "block"
+    },
+    {
+      "char": "á",
+      "name": "ash_edge",
+      "collision": "block"
+    },
+    {
+      "char": "â",
+      "name": "ash_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "ã",
+      "name": "ash_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "ä",
+      "name": "ash_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "å",
+      "name": "ash_iart",
+      "collision": "block"
+    },
+    {
+      "char": "æ",
+      "name": "ash_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "ç",
+      "name": "ash_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "è",
+      "name": "ash_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "é",
+      "name": "ash_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "ê",
+      "name": "ash_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "ë",
+      "name": "ash_panel",
+      "collision": "block"
+    },
+    {
+      "char": "ì",
+      "name": "ash_road",
+      "collision": "walk"
+    },
+    {
+      "char": "í",
+      "name": "ash_roof",
+      "collision": "block"
+    },
+    {
+      "char": "î",
+      "name": "ash_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "ï",
+      "name": "ash_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "ð",
+      "name": "ash_wall",
+      "collision": "block"
+    },
+    {
+      "char": "ñ",
+      "name": "ash_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "ò",
+      "name": "ash_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "ó",
+      "name": "ash_window",
+      "collision": "block"
+    },
+    {
+      "char": "ô",
+      "name": "barrel@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "õ",
+      "name": "beacon@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ö",
+      "name": "beacon@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "÷",
+      "name": "beacon@mud",
+      "collision": "block"
+    },
+    {
+      "char": "ø",
+      "name": "bed_bottom@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ù",
+      "name": "bed_bottom@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ú",
+      "name": "bed_bottom@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "û",
+      "name": "bed_bottom@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ü",
+      "name": "bed_bottom@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ý",
+      "name": "bed_bottom@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "þ",
+      "name": "bed_bottom@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ÿ",
+      "name": "bed_bottom@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ā",
+      "name": "bed_bottom@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ā",
+      "name": "bed_bottom@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ă",
+      "name": "bed_top@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ă",
+      "name": "bed_top@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ą",
+      "name": "bed_top@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ą",
+      "name": "bed_top@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ć",
+      "name": "bed_top@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ć",
+      "name": "bed_top@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ĉ",
+      "name": "bed_top@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ĉ",
+      "name": "bed_top@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ċ",
+      "name": "bed_top@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ċ",
+      "name": "bed_top@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Č",
+      "name": "beehive@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "č",
+      "name": "bench@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ď",
+      "name": "bench@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ď",
+      "name": "bench@crest_road",
+      "collision": "block"
+    },
+    {
+      "char": "Đ",
+      "name": "bench@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "đ",
+      "name": "bench@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ē",
+      "name": "bench@gloam_road",
+      "collision": "block"
+    },
+    {
+      "char": "ē",
+      "name": "bench@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ĕ",
+      "name": "bench@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ĕ",
+      "name": "bench@pine_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ė",
+      "name": "bench@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ė",
+      "name": "bench@rime_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ę",
+      "name": "bench@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ę",
+      "name": "bench@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ě",
+      "name": "bench@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ě",
+      "name": "bench@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ĝ",
+      "name": "bench@volt_road",
+      "collision": "block"
+    },
+    {
+      "char": "ĝ",
+      "name": "bigflower@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ğ",
+      "name": "bigflower@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ğ",
+      "name": "billboard@volt_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ġ",
+      "name": "billboard@volt_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ġ",
+      "name": "billboard@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ģ",
+      "name": "bin@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ģ",
+      "name": "buoy@sand",
+      "collision": "block"
+    },
+    {
+      "char": "Ĥ",
+      "name": "buoy@water",
+      "collision": "block"
+    },
+    {
+      "char": "ĥ",
+      "name": "canister@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ħ",
+      "name": "canister@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ħ",
+      "name": "canister@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ĩ",
+      "name": "canister@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ĩ",
+      "name": "center_cap@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ī",
+      "name": "center_cap@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ī",
+      "name": "center_cap@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ĭ",
+      "name": "center_cap@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ĭ",
+      "name": "center_cap@sand",
+      "collision": "block"
+    },
+    {
+      "char": "Į",
+      "name": "center_cap@snow",
+      "collision": "block"
+    },
+    {
+      "char": "į",
+      "name": "center_cap@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "İ",
+      "name": "center_capl@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ı",
+      "name": "center_capl@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ĳ",
+      "name": "center_capl@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ĳ",
+      "name": "center_capl@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ĵ",
+      "name": "center_capl@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ĵ",
+      "name": "center_capl@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Ķ",
+      "name": "center_capl@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "ķ",
+      "name": "center_capr@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ĸ",
+      "name": "center_capr@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ĺ",
+      "name": "center_capr@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ĺ",
+      "name": "center_capr@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ļ",
+      "name": "center_capr@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ļ",
+      "name": "center_capr@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Ľ",
+      "name": "center_capr@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "ľ",
+      "name": "center_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ŀ",
+      "name": "center_edge",
+      "collision": "block"
+    },
+    {
+      "char": "ŀ",
+      "name": "center_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ł",
+      "name": "center_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "ł",
+      "name": "center_panel",
+      "collision": "block"
+    },
+    {
+      "char": "Ń",
+      "name": "center_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ń",
+      "name": "center_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ņ",
+      "name": "center_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "ņ",
+      "name": "center_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ň",
+      "name": "center_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "ň",
+      "name": "center_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "ŉ",
+      "name": "center_window",
+      "collision": "block"
+    },
+    {
+      "char": "Ŋ",
+      "name": "charger@volt_road",
+      "collision": "block"
+    },
+    {
+      "char": "ŋ",
+      "name": "charger@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ō",
+      "name": "clinic_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ō",
+      "name": "clinic_iart",
+      "collision": "block"
+    },
+    {
+      "char": "Ŏ",
+      "name": "clinic_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "ŏ",
+      "name": "clinic_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "Ő",
+      "name": "clinic_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "ő",
+      "name": "clinic_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "Œ",
+      "name": "condenser@sand",
+      "collision": "block"
+    },
+    {
+      "char": "œ",
+      "name": "console@arena_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ŕ",
+      "name": "console@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ŕ",
+      "name": "console@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ŗ",
+      "name": "console@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ŗ",
+      "name": "console@lab_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ř",
+      "name": "console@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ř",
+      "name": "console@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ś",
+      "name": "console@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ś",
+      "name": "console@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ŝ",
+      "name": "console@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ŝ",
+      "name": "console@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ş",
+      "name": "container@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ş",
+      "name": "container@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Š",
+      "name": "container@pine_road",
+      "collision": "block"
+    },
+    {
+      "char": "š",
+      "name": "container_blue@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ţ",
+      "name": "counter@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ţ",
+      "name": "counter@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ť",
+      "name": "counter@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ť",
+      "name": "counter@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ŧ",
+      "name": "counter@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ŧ",
+      "name": "counter@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ũ",
+      "name": "counter@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ũ",
+      "name": "counter@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ū",
+      "name": "counter@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ū",
+      "name": "counter@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ŭ",
+      "name": "counter@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ŭ",
+      "name": "counter@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ů",
+      "name": "crate@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ů",
+      "name": "crate@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ű",
+      "name": "crate@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ű",
+      "name": "crate@pine_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ų",
+      "name": "crest_cap@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ų",
+      "name": "crest_capl@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ŵ",
+      "name": "crest_capr@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ŵ",
+      "name": "crest_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ŷ",
+      "name": "crest_edge",
+      "collision": "block"
+    },
+    {
+      "char": "ŷ",
+      "name": "crest_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ÿ",
+      "name": "crest_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ź",
+      "name": "crest_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ź",
+      "name": "crest_iart",
+      "collision": "block"
+    },
+    {
+      "char": "Ż",
+      "name": "crest_idoor",
+      "collision": "block"
+    },
+    {
+      "char": "ż",
+      "name": "crest_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "Ž",
+      "name": "crest_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "ž",
+      "name": "crest_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "ſ",
+      "name": "crest_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "ƀ",
+      "name": "crest_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "Ɓ",
+      "name": "crest_panel",
+      "collision": "block"
+    },
+    {
+      "char": "Ƃ",
+      "name": "crest_road",
+      "collision": "walk"
+    },
+    {
+      "char": "ƃ",
+      "name": "crest_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Ƅ",
+      "name": "crest_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "ƅ",
+      "name": "crest_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ɔ",
+      "name": "crest_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ƈ",
+      "name": "crest_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "ƈ",
+      "name": "crest_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ɖ",
+      "name": "crest_window",
+      "collision": "block"
+    },
+    {
+      "char": "Ɗ",
+      "name": "crown_cap@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ƌ",
+      "name": "crown_capl@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ƌ",
+      "name": "crown_capr@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ƍ",
+      "name": "crown_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ǝ",
+      "name": "crown_edge",
+      "collision": "block"
+    },
+    {
+      "char": "Ə",
+      "name": "crown_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ɛ",
+      "name": "crown_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ƒ",
+      "name": "crown_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ƒ",
+      "name": "crown_iart",
+      "collision": "block"
+    },
+    {
+      "char": "Ɠ",
+      "name": "crown_idoor",
+      "collision": "block"
+    },
+    {
+      "char": "Ɣ",
+      "name": "crown_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "ƕ",
+      "name": "crown_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "Ɩ",
+      "name": "crown_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "Ɨ",
+      "name": "crown_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "Ƙ",
+      "name": "crown_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "ƙ",
+      "name": "crown_panel",
+      "collision": "block"
+    },
+    {
+      "char": "ƚ",
+      "name": "crown_road",
+      "collision": "walk"
+    },
+    {
+      "char": "ƛ",
+      "name": "crown_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Ɯ",
+      "name": "crown_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ɲ",
+      "name": "crown_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "ƞ",
+      "name": "crown_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ɵ",
+      "name": "crown_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ơ",
+      "name": "crown_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "ơ",
+      "name": "crown_window",
+      "collision": "block"
+    },
+    {
+      "char": "Ƣ",
+      "name": "cryotank@ice",
+      "collision": "block"
+    },
+    {
+      "char": "ƣ",
+      "name": "cryotank@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ƥ",
+      "name": "cryotank@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ƥ",
+      "name": "crystal@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ʀ",
+      "name": "crystal@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ƨ",
+      "name": "crystal@gloam_road",
+      "collision": "block"
+    },
+    {
+      "char": "ƨ",
+      "name": "crystal_ice@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ʃ",
+      "name": "crystal_ice@ice",
+      "collision": "block"
+    },
+    {
+      "char": "ƪ",
+      "name": "crystal_ice@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ƫ",
+      "name": "crystal_red@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ƭ",
+      "name": "darktree@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ƭ",
+      "name": "darktree@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ʈ",
+      "name": "darktree@gloam_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ư",
+      "name": "datashelf@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ư",
+      "name": "datashelf@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ʊ",
+      "name": "datashelf@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ʋ",
+      "name": "datashelf@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ƴ",
+      "name": "datashelf@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƴ",
+      "name": "datashelf@lab_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ƶ",
+      "name": "datashelf@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƶ",
+      "name": "datashelf@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ʒ",
+      "name": "datashelf@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ƹ",
+      "name": "datashelf@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƹ",
+      "name": "datashelf@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƺ",
+      "name": "desk@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƻ",
+      "name": "desk@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ƽ",
+      "name": "desk@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƽ",
+      "name": "desk@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƾ",
+      "name": "desk@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ƿ",
+      "name": "desk@lab_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǀ",
+      "name": "desk@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǁ",
+      "name": "desk@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǂ",
+      "name": "desk@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǃ",
+      "name": "desk@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ǆ",
+      "name": "desk@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǅ",
+      "name": "dish@ash_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ǆ",
+      "name": "dish@rime_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Ǉ",
+      "name": "dish@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ǈ",
+      "name": "dish@volt_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ǉ",
+      "name": "dragon@crest_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ǌ",
+      "name": "dragon@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ǋ",
+      "name": "drill@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ǌ",
+      "name": "drill@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ǎ",
+      "name": "drill@pine_road",
+      "collision": "block"
+    },
+    {
+      "char": "ǎ",
+      "name": "fern_cap@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ǐ",
+      "name": "fern_capl@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ǐ",
+      "name": "fern_capr@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ǒ",
+      "name": "fern_door",
+      "collision": "block"
+    },
+    {
+      "char": "ǒ",
+      "name": "fern_edge",
+      "collision": "block"
+    },
+    {
+      "char": "Ǔ",
+      "name": "fern_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "ǔ",
+      "name": "fern_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ǖ",
+      "name": "fern_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ǖ",
+      "name": "fern_iart",
+      "collision": "block"
+    },
+    {
+      "char": "Ǘ",
+      "name": "fern_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "ǘ",
+      "name": "fern_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "Ǚ",
+      "name": "fern_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "ǚ",
+      "name": "fern_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "Ǜ",
+      "name": "fern_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "ǜ",
+      "name": "fern_panel",
+      "collision": "block"
+    },
+    {
+      "char": "ǝ",
+      "name": "fern_road",
+      "collision": "walk"
+    },
+    {
+      "char": "Ǟ",
+      "name": "fern_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ǟ",
+      "name": "fern_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ǡ",
+      "name": "fern_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "ǡ",
+      "name": "fern_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ǣ",
+      "name": "fern_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "ǣ",
+      "name": "fern_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ǥ",
+      "name": "fern_window",
+      "collision": "block"
+    },
+    {
+      "char": "ǥ",
+      "name": "flag@crown_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Ǧ",
+      "name": "flag@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ǧ",
+      "name": "flag@league_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ǩ",
+      "name": "floodlight@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ǩ",
+      "name": "flowerbox@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ǫ",
+      "name": "forge@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǫ",
+      "name": "forge@crest_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ǭ",
+      "name": "forge@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ǭ",
+      "name": "fountain_bl@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ǯ",
+      "name": "fountain_bl@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "ǯ",
+      "name": "fountain_bl@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "ǰ",
+      "name": "fountain_br@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ǳ",
+      "name": "fountain_br@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "ǲ",
+      "name": "fountain_br@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "ǳ",
+      "name": "fountain_tl@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ǵ",
+      "name": "fountain_tl@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "ǵ",
+      "name": "fountain_tl@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ƕ",
+      "name": "fountain_tr@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ƿ",
+      "name": "fountain_tr@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ǹ",
+      "name": "fountain_tr@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "ǹ",
+      "name": "fridge@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ǻ",
+      "name": "fridge@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǻ",
+      "name": "fridge@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ǽ",
+      "name": "fridge@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǽ",
+      "name": "fridge@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ǿ",
+      "name": "fridge@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ǿ",
+      "name": "fridge@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȁ",
+      "name": "fridge@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ȁ",
+      "name": "fridge@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȃ",
+      "name": "fridge@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ȃ",
+      "name": "fridge@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȅ",
+      "name": "glass_table@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ȅ",
+      "name": "glass_table@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȇ",
+      "name": "glass_table@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ȇ",
+      "name": "glass_table@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȉ",
+      "name": "glass_table@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ȉ",
+      "name": "glass_table@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȋ",
+      "name": "glass_table@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ȋ",
+      "name": "glass_table@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȍ",
+      "name": "glass_table@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ȍ",
+      "name": "glass_table@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ȏ",
+      "name": "gloam_cap@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ȏ",
+      "name": "gloam_capl@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ȑ",
+      "name": "gloam_capr@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ȑ",
+      "name": "gloam_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ȓ",
+      "name": "gloam_edge",
+      "collision": "block"
+    },
+    {
+      "char": "ȓ",
+      "name": "gloam_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ȕ",
+      "name": "gloam_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "ȕ",
+      "name": "gloam_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ȗ",
+      "name": "gloam_iart",
+      "collision": "block"
+    },
+    {
+      "char": "ȗ",
+      "name": "gloam_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "Ș",
+      "name": "gloam_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "ș",
+      "name": "gloam_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "Ț",
+      "name": "gloam_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "ț",
+      "name": "gloam_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "Ȝ",
+      "name": "gloam_panel",
+      "collision": "block"
+    },
+    {
+      "char": "ȝ",
+      "name": "gloam_road",
+      "collision": "walk"
+    },
+    {
+      "char": "Ȟ",
+      "name": "gloam_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ȟ",
+      "name": "gloam_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ƞ",
+      "name": "gloam_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "ȡ",
+      "name": "gloam_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ȣ",
+      "name": "gloam_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "ȣ",
+      "name": "gloam_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ȥ",
+      "name": "gloam_window",
+      "collision": "block"
+    },
+    {
+      "char": "ȥ",
+      "name": "glowshroom@dusk_grass",
+      "collision": "walk"
+    },
+    {
+      "char": "Ȧ",
+      "name": "glowshroom@gloam_road",
+      "collision": "walk"
+    },
+    {
+      "char": "ȧ",
+      "name": "glowshroom@grass_ground",
+      "collision": "walk"
+    },
+    {
+      "char": "Ȩ",
+      "name": "gym_cap@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ȩ",
+      "name": "gym_cap@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ȫ",
+      "name": "gym_cap@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ȫ",
+      "name": "gym_cap@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ȭ",
+      "name": "gym_cap@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ȭ",
+      "name": "gym_cap@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Ȯ",
+      "name": "gym_cap@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "ȯ",
+      "name": "gym_capl@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ȱ",
+      "name": "gym_capl@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ȱ",
+      "name": "gym_capl@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ȳ",
+      "name": "gym_capl@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ȳ",
+      "name": "gym_capl@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ȴ",
+      "name": "gym_capl@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ȵ",
+      "name": "gym_capl@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "ȶ",
+      "name": "gym_capr@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ȷ",
+      "name": "gym_capr@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ȸ",
+      "name": "gym_capr@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ȹ",
+      "name": "gym_capr@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ⱥ",
+      "name": "gym_capr@sand",
+      "collision": "block"
+    },
+    {
+      "char": "Ȼ",
+      "name": "gym_capr@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ȼ",
+      "name": "gym_capr@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ƚ",
+      "name": "gym_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ⱦ",
+      "name": "gym_edge",
+      "collision": "block"
+    },
+    {
+      "char": "ȿ",
+      "name": "gym_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "ɀ",
+      "name": "gym_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ɂ",
+      "name": "gym_panel",
+      "collision": "block"
+    },
+    {
+      "char": "ɂ",
+      "name": "gym_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ƀ",
+      "name": "gym_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ʉ",
+      "name": "gym_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ʌ",
+      "name": "gym_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ɇ",
+      "name": "gym_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "ɇ",
+      "name": "gym_window",
+      "collision": "block"
+    },
+    {
+      "char": "Ɉ",
+      "name": "hall_cap@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ɉ",
+      "name": "hall_capl@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ɋ",
+      "name": "hall_capr@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ɋ",
+      "name": "hall_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ɍ",
+      "name": "hall_edge",
+      "collision": "block"
+    },
+    {
+      "char": "ɍ",
+      "name": "hall_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ɏ",
+      "name": "hall_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "ɏ",
+      "name": "hall_panel",
+      "collision": "block"
+    },
+    {
+      "char": "Α",
+      "name": "hall_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Β",
+      "name": "hall_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Γ",
+      "name": "hall_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "Δ",
+      "name": "hall_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ε",
+      "name": "hall_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ζ",
+      "name": "hall_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "Η",
+      "name": "hall_window",
+      "collision": "block"
+    },
+    {
+      "char": "Θ",
+      "name": "heal@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ι",
+      "name": "heater@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Κ",
+      "name": "heatlamp@rime_road",
+      "collision": "block"
+    },
+    {
+      "char": "Λ",
+      "name": "heatlamp@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Μ",
+      "name": "holosign@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ν",
+      "name": "holosign@dry_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ξ",
+      "name": "holosign@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ο",
+      "name": "holosign@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Π",
+      "name": "holosign@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ρ",
+      "name": "holosign@red_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Σ",
+      "name": "holosign@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Τ",
+      "name": "holosign@reeds",
+      "collision": "block"
+    },
+    {
+      "char": "Υ",
+      "name": "holosign@rocky_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Φ",
+      "name": "holosign@sand",
+      "collision": "block"
+    },
+    {
+      "char": "Χ",
+      "name": "holosign@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Ψ",
+      "name": "holosign@snow_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ω",
+      "name": "holosign@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ϊ",
+      "name": "hovercar@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ϋ",
+      "name": "hovercar_red@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "ά",
+      "name": "hovercar_white@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "έ",
+      "name": "hydro@fern_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ή",
+      "name": "hydro@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ί",
+      "name": "kiosk@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ΰ",
+      "name": "kiosk@sand",
+      "collision": "block"
+    },
+    {
+      "char": "α",
+      "name": "kiosk@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "β",
+      "name": "kiosk@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "γ",
+      "name": "kitchen@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "δ",
+      "name": "kitchen@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ε",
+      "name": "kitchen@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ζ",
+      "name": "kitchen@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "η",
+      "name": "kitchen@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "θ",
+      "name": "kitchen@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ι",
+      "name": "kitchen@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "κ",
+      "name": "kitchen@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "λ",
+      "name": "kitchen@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "μ",
+      "name": "kitchen@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ν",
+      "name": "lab_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ξ",
+      "name": "lab_iart",
+      "collision": "block"
+    },
+    {
+      "char": "ο",
+      "name": "lab_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "π",
+      "name": "lab_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "ρ",
+      "name": "lab_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "ς",
+      "name": "lab_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "σ",
+      "name": "lab_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "τ",
+      "name": "labbench@lab_floor",
+      "collision": "block"
+    },
+    {
+      "char": "υ",
+      "name": "lamp_amber@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "φ",
+      "name": "lamp_amber@pine_road",
+      "collision": "block"
+    },
+    {
+      "char": "χ",
+      "name": "lamp_cyan@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ψ",
+      "name": "lamp_cyan@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ω",
+      "name": "lamp_cyan@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "ϊ",
+      "name": "lamp_floor@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϋ",
+      "name": "lamp_floor@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ό",
+      "name": "lamp_floor@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ύ",
+      "name": "lamp_floor@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ώ",
+      "name": "lamp_floor@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ϗ",
+      "name": "lamp_floor@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϐ",
+      "name": "lamp_floor@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϑ",
+      "name": "lamp_floor@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϒ",
+      "name": "lamp_floor@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϓ",
+      "name": "lamp_floor@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϔ",
+      "name": "lamp_gold@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "ϕ",
+      "name": "lamp_gold@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ϖ",
+      "name": "lamp_green@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "ϗ",
+      "name": "lamp_green@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ϙ",
+      "name": "lamp_lava@crest_road",
+      "collision": "block"
+    },
+    {
+      "char": "ϙ",
+      "name": "lamp_lava@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ϛ",
+      "name": "lamp_pink@volt_road",
+      "collision": "block"
+    },
+    {
+      "char": "ϛ",
+      "name": "lamp_pink@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ϝ",
+      "name": "lamp_violet@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "ϝ",
+      "name": "lamp_violet@gloam_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ϟ",
+      "name": "lamp_warm@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ϟ",
+      "name": "lamp_warm@rime_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ϡ",
+      "name": "lamp_warm@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ϡ",
+      "name": "lavapipe@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ϣ",
+      "name": "lavapipe@crest_road",
+      "collision": "block"
+    },
+    {
+      "char": "ϣ",
+      "name": "lavapipe@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ϥ",
+      "name": "league_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ϥ",
+      "name": "league_iart",
+      "collision": "block"
+    },
+    {
+      "char": "Ϧ",
+      "name": "league_idoor",
+      "collision": "block"
+    },
+    {
+      "char": "ϧ",
+      "name": "league_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "Ϩ",
+      "name": "league_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "ϩ",
+      "name": "league_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "Ϫ",
+      "name": "lifebuoy@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ϫ",
+      "name": "lightpillar@arena_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ϭ",
+      "name": "lightpillar@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϭ",
+      "name": "lightpillar@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ϯ",
+      "name": "lightpillar@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϯ",
+      "name": "lightpillar@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "ϰ",
+      "name": "lightpillar@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϱ",
+      "name": "lightpillar@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ϲ",
+      "name": "lightpillar@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ϳ",
+      "name": "lightpillar@league_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϴ",
+      "name": "lightpillar@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ϵ",
+      "name": "mart_cap@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "϶",
+      "name": "mart_cap@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ϸ",
+      "name": "mart_cap@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ϸ",
+      "name": "mart_cap@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ϲ",
+      "name": "mart_cap@sand",
+      "collision": "block"
+    },
+    {
+      "char": "Ϻ",
+      "name": "mart_cap@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ϻ",
+      "name": "mart_cap@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "ϼ",
+      "name": "mart_capl@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Ͻ",
+      "name": "mart_capl@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ͼ",
+      "name": "mart_capl@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ͽ",
+      "name": "mart_capl@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ѐ",
+      "name": "mart_capl@sand",
+      "collision": "block"
+    },
+    {
+      "char": "Ё",
+      "name": "mart_capl@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Ђ",
+      "name": "mart_capl@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ѓ",
+      "name": "mart_capr@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Є",
+      "name": "mart_capr@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ѕ",
+      "name": "mart_capr@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "І",
+      "name": "mart_capr@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ї",
+      "name": "mart_capr@sand",
+      "collision": "block"
+    },
+    {
+      "char": "Ј",
+      "name": "mart_capr@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Љ",
+      "name": "mart_capr@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Њ",
+      "name": "mart_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ћ",
+      "name": "mart_edge",
+      "collision": "block"
+    },
+    {
+      "char": "Ќ",
+      "name": "mart_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ѝ",
+      "name": "mart_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ў",
+      "name": "mart_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Џ",
+      "name": "mart_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "А",
+      "name": "mart_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "Б",
+      "name": "mart_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "В",
+      "name": "mart_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "Г",
+      "name": "mart_panel",
+      "collision": "block"
+    },
+    {
+      "char": "Д",
+      "name": "mart_roof",
+      "collision": "block"
+    },
+    {
+      "char": "Е",
+      "name": "mart_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ж",
+      "name": "mart_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "З",
+      "name": "mart_wall",
+      "collision": "block"
+    },
+    {
+      "char": "И",
+      "name": "mart_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "Й",
+      "name": "mart_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "К",
+      "name": "mart_window",
+      "collision": "block"
+    },
+    {
+      "char": "Л",
+      "name": "mat@arena_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "М",
+      "name": "mat@ash_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Н",
+      "name": "mat@clinic_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "О",
+      "name": "mat@crest_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "П",
+      "name": "mat@crown_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Р",
+      "name": "mat@fern_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "С",
+      "name": "mat@gloam_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Т",
+      "name": "mat@grass_ground",
+      "collision": "walk"
+    },
+    {
+      "char": "У",
+      "name": "mat@lab_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ф",
+      "name": "mat@league_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Х",
+      "name": "mat@mart_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ц",
+      "name": "mat@pine_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ч",
+      "name": "mat@rime_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ш",
+      "name": "mat@sky_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Щ",
+      "name": "mat@tide_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ъ",
+      "name": "mat@volt_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ы",
+      "name": "neon@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ь",
+      "name": "obelisk@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "Э",
+      "name": "obelisk@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ю",
+      "name": "obelisk@gloam_road",
+      "collision": "block"
+    },
+    {
+      "char": "Я",
+      "name": "orecart@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "а",
+      "name": "orecart@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "б",
+      "name": "pad@gravel",
+      "collision": "walk"
+    },
+    {
+      "char": "в",
+      "name": "pad@sky_road",
+      "collision": "walk"
+    },
+    {
+      "char": "г",
+      "name": "palm_pot@sand",
+      "collision": "block"
+    },
+    {
+      "char": "д",
+      "name": "palm_pot@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "е",
+      "name": "pillar_ruin@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ж",
+      "name": "pine_cap@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "з",
+      "name": "pine_capl@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "и",
+      "name": "pine_capr@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "й",
+      "name": "pine_door",
+      "collision": "block"
+    },
+    {
+      "char": "к",
+      "name": "pine_edge",
+      "collision": "block"
+    },
+    {
+      "char": "л",
+      "name": "pine_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "м",
+      "name": "pine_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "н",
+      "name": "pine_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "о",
+      "name": "pine_iart",
+      "collision": "block"
+    },
+    {
+      "char": "п",
+      "name": "pine_idoor",
+      "collision": "block"
+    },
+    {
+      "char": "р",
+      "name": "pine_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "с",
+      "name": "pine_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "т",
+      "name": "pine_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "у",
+      "name": "pine_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "ф",
+      "name": "pine_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "х",
+      "name": "pine_panel",
+      "collision": "block"
+    },
+    {
+      "char": "ц",
+      "name": "pine_road",
+      "collision": "walk"
+    },
+    {
+      "char": "ч",
+      "name": "pine_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ш",
+      "name": "pine_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "щ",
+      "name": "pine_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "ъ",
+      "name": "pine_wall",
+      "collision": "block"
+    },
+    {
+      "char": "ы",
+      "name": "pine_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "ь",
+      "name": "pine_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "э",
+      "name": "pine_window",
+      "collision": "block"
+    },
+    {
+      "char": "ю",
+      "name": "pipes@crest_roof",
+      "collision": "block"
+    },
+    {
+      "char": "я",
+      "name": "pipes@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ѐ",
+      "name": "pipes@pine_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ё",
+      "name": "plant@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ђ",
+      "name": "plant@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ѓ",
+      "name": "plant@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "є",
+      "name": "plant@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ѕ",
+      "name": "plant@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "і",
+      "name": "plant@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ї",
+      "name": "plant@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ј",
+      "name": "plant@lab_floor",
+      "collision": "block"
+    },
+    {
+      "char": "љ",
+      "name": "plant@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "њ",
+      "name": "plant@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ћ",
+      "name": "plant@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ќ",
+      "name": "plant@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ѝ",
+      "name": "plant@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ў",
+      "name": "plant@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "џ",
+      "name": "planter@ash_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ѡ",
+      "name": "planter@crest_road",
+      "collision": "block"
+    },
+    {
+      "char": "ѡ",
+      "name": "planter@gloam_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ѣ",
+      "name": "planter@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ѣ",
+      "name": "planter@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ѥ",
+      "name": "planter@pine_road",
+      "collision": "block"
+    },
+    {
+      "char": "ѥ",
+      "name": "planter@rime_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ѧ",
+      "name": "planter@tide_road",
+      "collision": "block"
+    },
+    {
+      "char": "ѧ",
+      "name": "planter@volt_road",
+      "collision": "block"
+    },
+    {
+      "char": "Ѩ",
+      "name": "planter_gold@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "ѩ",
+      "name": "planter_gold@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ѫ",
+      "name": "planter_gold@league_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ѫ",
+      "name": "plasmatorch@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ѭ",
+      "name": "plasmatorch@crest_road",
+      "collision": "block"
+    },
+    {
+      "char": "ѭ",
+      "name": "plasmatorch@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ѯ",
+      "name": "pump@mud",
+      "collision": "block"
+    },
+    {
+      "char": "ѯ",
+      "name": "pylon@mud",
+      "collision": "block"
+    },
+    {
+      "char": "Ѱ",
+      "name": "pylon@volt_road",
+      "collision": "block"
+    },
+    {
+      "char": "ѱ",
+      "name": "pylon@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "Ѳ",
+      "name": "relay@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "ѳ",
+      "name": "relay@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ѵ",
+      "name": "rime_cap@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ѵ",
+      "name": "rime_capl@snow",
+      "collision": "block"
+    },
+    {
+      "char": "Ѷ",
+      "name": "rime_capr@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ѷ",
+      "name": "rime_door",
+      "collision": "block"
+    },
+    {
+      "char": "Ѹ",
+      "name": "rime_edge",
+      "collision": "block"
+    },
+    {
+      "char": "ѹ",
+      "name": "rime_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ѻ",
+      "name": "rime_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "ѻ",
+      "name": "rime_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ѽ",
+      "name": "rime_iart",
+      "collision": "block"
+    },
+    {
+      "char": "ѽ",
+      "name": "rime_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "Ѿ",
+      "name": "rime_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "ѿ",
+      "name": "rime_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "Ҁ",
+      "name": "rime_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "ҁ",
+      "name": "rime_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "҂",
+      "name": "rime_panel",
+      "collision": "block"
+    },
+    {
+      "char": "҃",
+      "name": "rime_road",
+      "collision": "walk"
+    },
+    {
+      "char": "҄",
+      "name": "rime_roof",
+      "collision": "block"
+    },
+    {
+      "char": "҅",
+      "name": "rime_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "҆",
+      "name": "rime_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "҇",
+      "name": "rime_wall",
+      "collision": "block"
+    },
+    {
+      "char": "҈",
+      "name": "rime_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "҉",
+      "name": "rime_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ҋ",
+      "name": "rime_window",
+      "collision": "block"
+    },
+    {
+      "char": "ҋ",
+      "name": "robot@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҍ",
+      "name": "robot@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҍ",
+      "name": "robot@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҏ",
+      "name": "robot@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҏ",
+      "name": "robot@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ґ",
+      "name": "robot@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ґ",
+      "name": "robot@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ғ",
+      "name": "robot@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ғ",
+      "name": "rug@ash_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ҕ",
+      "name": "rug@clinic_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ҕ",
+      "name": "rug@crest_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Җ",
+      "name": "rug@crown_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "җ",
+      "name": "rug@fern_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ҙ",
+      "name": "rug@gloam_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ҙ",
+      "name": "rug@grass_ground",
+      "collision": "walk"
+    },
+    {
+      "char": "Қ",
+      "name": "rug@lab_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "қ",
+      "name": "rug@pine_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ҝ",
+      "name": "rug@rime_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ҝ",
+      "name": "rug@sky_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ҟ",
+      "name": "rug@tide_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ҟ",
+      "name": "rug@volt_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ҡ",
+      "name": "rug_red@clinic_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ҡ",
+      "name": "rug_red@crest_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ң",
+      "name": "rug_red@gloam_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ң",
+      "name": "rug_red@league_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "Ҥ",
+      "name": "rug_red@pine_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ҥ",
+      "name": "server@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҧ",
+      "name": "server@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҧ",
+      "name": "server@lab_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҩ",
+      "name": "server@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҩ",
+      "name": "shelf@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҫ",
+      "name": "shelf@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҫ",
+      "name": "shelf@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҭ",
+      "name": "shelf@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҭ",
+      "name": "shelf@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ү",
+      "name": "shelf@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ү",
+      "name": "shelf@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ұ",
+      "name": "shelf@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ұ",
+      "name": "shelf@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҳ",
+      "name": "shelf@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҳ",
+      "name": "shelf@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҵ",
+      "name": "sink@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҵ",
+      "name": "sink@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҷ",
+      "name": "sink@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҷ",
+      "name": "sink@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҹ",
+      "name": "sink@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҹ",
+      "name": "sink@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Һ",
+      "name": "sink@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "һ",
+      "name": "sink@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҽ",
+      "name": "sink@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ҽ",
+      "name": "sink@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ҿ",
+      "name": "sky_cap@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "ҿ",
+      "name": "sky_capl@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ӏ",
+      "name": "sky_capr@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "Ӂ",
+      "name": "sky_door",
+      "collision": "block"
+    },
+    {
+      "char": "ӂ",
+      "name": "sky_edge",
+      "collision": "block"
+    },
+    {
+      "char": "Ӄ",
+      "name": "sky_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "ӄ",
+      "name": "sky_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ӆ",
+      "name": "sky_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "ӆ",
+      "name": "sky_iart",
+      "collision": "block"
+    },
+    {
+      "char": "Ӈ",
+      "name": "sky_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "ӈ",
+      "name": "sky_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "Ӊ",
+      "name": "sky_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "ӊ",
+      "name": "sky_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "Ӌ",
+      "name": "sky_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "ӌ",
+      "name": "sky_panel",
+      "collision": "block"
+    },
+    {
+      "char": "Ӎ",
+      "name": "sky_road",
+      "collision": "walk"
+    },
+    {
+      "char": "ӎ",
+      "name": "sky_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ӏ",
+      "name": "sky_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "Ӑ",
+      "name": "sky_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "ӑ",
+      "name": "sky_wall",
+      "collision": "block"
+    },
+    {
+      "char": "Ӓ",
+      "name": "sky_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "ӓ",
+      "name": "sky_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "Ӕ",
+      "name": "sky_window",
+      "collision": "block"
+    },
+    {
+      "char": "ӕ",
+      "name": "snowbot@ice",
+      "collision": "block"
+    },
+    {
+      "char": "Ӗ",
+      "name": "snowbot@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ӗ",
+      "name": "snowmobile@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ә",
+      "name": "snowmobile@snow",
+      "collision": "block"
+    },
+    {
+      "char": "ә",
+      "name": "sofa@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӛ",
+      "name": "sofa@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӛ",
+      "name": "sofa@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӝ",
+      "name": "sofa@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӝ",
+      "name": "sofa@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӟ",
+      "name": "sofa@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӟ",
+      "name": "sofa@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӡ",
+      "name": "sofa@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӡ",
+      "name": "sofa@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӣ",
+      "name": "sofa@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӣ",
+      "name": "sofa@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӥ",
+      "name": "solar@ash_roof",
+      "collision": "block"
+    },
+    {
+      "char": "ӥ",
+      "name": "solar@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ӧ",
+      "name": "solar@sand",
+      "collision": "block"
+    },
+    {
+      "char": "ӧ",
+      "name": "stairs_down@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ө",
+      "name": "stairs_down@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ө",
+      "name": "stairs_down@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӫ",
+      "name": "stairs_down@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӫ",
+      "name": "stairs_down@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӭ",
+      "name": "stairs_down@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӭ",
+      "name": "stairs_down@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӯ",
+      "name": "stairs_down@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӯ",
+      "name": "stairs_down@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӱ",
+      "name": "stairs_down@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӱ",
+      "name": "stairs_up@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӳ",
+      "name": "stairs_up@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӳ",
+      "name": "stairs_up@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӵ",
+      "name": "stairs_up@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӵ",
+      "name": "stairs_up@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӷ",
+      "name": "stairs_up@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӷ",
+      "name": "stairs_up@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӹ",
+      "name": "stairs_up@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӹ",
+      "name": "stairs_up@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӻ",
+      "name": "stairs_up@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӻ",
+      "name": "statue@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "Ӽ",
+      "name": "statue@crown_road",
+      "collision": "block"
+    },
+    {
+      "char": "ӽ",
+      "name": "statue@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "Ӿ",
+      "name": "statue@league_floor",
+      "collision": "block"
+    },
+    {
+      "char": "ӿ",
+      "name": "steamvent@red_ground",
+      "collision": "block"
+    },
+    {
+      "char": "一",
+      "name": "steamvent@snow",
+      "collision": "block"
+    },
+    {
+      "char": "丁",
+      "name": "synth@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丂",
+      "name": "synth@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "七",
+      "name": "synth@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丄",
+      "name": "synth@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丅",
+      "name": "synth@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丆",
+      "name": "synth@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "万",
+      "name": "synth@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丈",
+      "name": "synth@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "三",
+      "name": "synth@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "上",
+      "name": "table@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "下",
+      "name": "table@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丌",
+      "name": "table@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "不",
+      "name": "table@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "与",
+      "name": "table@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丏",
+      "name": "table@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丐",
+      "name": "table@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丑",
+      "name": "table@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丒",
+      "name": "table@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "专",
+      "name": "table@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "且",
+      "name": "tank@lab_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丕",
+      "name": "tank@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "世",
+      "name": "telescope@dusk_grass",
+      "collision": "block"
+    },
+    {
+      "char": "丗",
+      "name": "telescope@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丘",
+      "name": "telescope@gloam_roof",
+      "collision": "block"
+    },
+    {
+      "char": "丙",
+      "name": "tide_cap@sand",
+      "collision": "block"
+    },
+    {
+      "char": "业",
+      "name": "tide_capl@sand",
+      "collision": "block"
+    },
+    {
+      "char": "丛",
+      "name": "tide_capr@sand",
+      "collision": "block"
+    },
+    {
+      "char": "东",
+      "name": "tide_door",
+      "collision": "block"
+    },
+    {
+      "char": "丝",
+      "name": "tide_edge",
+      "collision": "block"
+    },
+    {
+      "char": "丞",
+      "name": "tide_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "丟",
+      "name": "tide_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "丠",
+      "name": "tide_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "両",
+      "name": "tide_iart",
+      "collision": "block"
+    },
+    {
+      "char": "丢",
+      "name": "tide_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "丣",
+      "name": "tide_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "两",
+      "name": "tide_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "严",
+      "name": "tide_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "並",
+      "name": "tide_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "丧",
+      "name": "tide_panel",
+      "collision": "block"
+    },
+    {
+      "char": "丨",
+      "name": "tide_road",
+      "collision": "walk"
+    },
+    {
+      "char": "丩",
+      "name": "tide_roof",
+      "collision": "block"
+    },
+    {
+      "char": "个",
+      "name": "tide_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "丫",
+      "name": "tide_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "丬",
+      "name": "tide_wall",
+      "collision": "block"
+    },
+    {
+      "char": "中",
+      "name": "tide_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "丮",
+      "name": "tide_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "丯",
+      "name": "tide_window",
+      "collision": "block"
+    },
+    {
+      "char": "丰",
+      "name": "transformer@volt_road",
+      "collision": "block"
+    },
+    {
+      "char": "丱",
+      "name": "transformer@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "串",
+      "name": "trellis@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "丳",
+      "name": "trophy@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "临",
+      "name": "trophy@league_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丵",
+      "name": "turbine@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "丶",
+      "name": "turbine@sky_road",
+      "collision": "block"
+    },
+    {
+      "char": "丷",
+      "name": "turbine_small@grass_ground",
+      "collision": "block"
+    },
+    {
+      "char": "丸",
+      "name": "turbine_small@sand",
+      "collision": "block"
+    },
+    {
+      "char": "丹",
+      "name": "turbine_small@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "为",
+      "name": "turbine_small@sky_roof",
+      "collision": "block"
+    },
+    {
+      "char": "主",
+      "name": "tv@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丼",
+      "name": "tv@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丽",
+      "name": "tv@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "举",
+      "name": "tv@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "丿",
+      "name": "tv@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乀",
+      "name": "tv@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乁",
+      "name": "tv@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乂",
+      "name": "tv@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乃",
+      "name": "tv@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乄",
+      "name": "tv@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "久",
+      "name": "umbrella@sand",
+      "collision": "block"
+    },
+    {
+      "char": "乆",
+      "name": "vending@clinic_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乇",
+      "name": "vending@mart_floor",
+      "collision": "block"
+    },
+    {
+      "char": "么",
+      "name": "vending@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "义",
+      "name": "vending@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "乊",
+      "name": "volt_cap@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "之",
+      "name": "volt_capl@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "乌",
+      "name": "volt_capr@volt_walk",
+      "collision": "block"
+    },
+    {
+      "char": "乍",
+      "name": "volt_door",
+      "collision": "block"
+    },
+    {
+      "char": "乎",
+      "name": "volt_edge",
+      "collision": "block"
+    },
+    {
+      "char": "乏",
+      "name": "volt_edge_l",
+      "collision": "block"
+    },
+    {
+      "char": "乐",
+      "name": "volt_edge_r",
+      "collision": "block"
+    },
+    {
+      "char": "乑",
+      "name": "volt_floor",
+      "collision": "walk"
+    },
+    {
+      "char": "乒",
+      "name": "volt_iart",
+      "collision": "block"
+    },
+    {
+      "char": "乓",
+      "name": "volt_idoor",
+      "collision": "block"
+    },
+    {
+      "char": "乔",
+      "name": "volt_iscreen",
+      "collision": "block"
+    },
+    {
+      "char": "乕",
+      "name": "volt_ishelf",
+      "collision": "block"
+    },
+    {
+      "char": "乖",
+      "name": "volt_iwall",
+      "collision": "block"
+    },
+    {
+      "char": "乗",
+      "name": "volt_iwallb",
+      "collision": "block"
+    },
+    {
+      "char": "乘",
+      "name": "volt_iwindow",
+      "collision": "block"
+    },
+    {
+      "char": "乙",
+      "name": "volt_panel",
+      "collision": "block"
+    },
+    {
+      "char": "乚",
+      "name": "volt_road",
+      "collision": "walk"
+    },
+    {
+      "char": "乛",
+      "name": "volt_roof",
+      "collision": "block"
+    },
+    {
+      "char": "乜",
+      "name": "volt_roof_l",
+      "collision": "block"
+    },
+    {
+      "char": "九",
+      "name": "volt_roof_r",
+      "collision": "block"
+    },
+    {
+      "char": "乞",
+      "name": "volt_tower",
+      "collision": "block"
+    },
+    {
+      "char": "也",
+      "name": "volt_walk",
+      "collision": "walk"
+    },
+    {
+      "char": "习",
+      "name": "volt_wall",
+      "collision": "block"
+    },
+    {
+      "char": "乡",
+      "name": "volt_wall_l",
+      "collision": "block"
+    },
+    {
+      "char": "乢",
+      "name": "volt_wall_r",
+      "collision": "block"
+    },
+    {
+      "char": "乣",
+      "name": "volt_window",
+      "collision": "block"
+    },
+    {
+      "char": "乤",
+      "name": "wardrobe@ash_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乥",
+      "name": "wardrobe@crest_floor",
+      "collision": "block"
+    },
+    {
+      "char": "书",
+      "name": "wardrobe@crown_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乧",
+      "name": "wardrobe@fern_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乨",
+      "name": "wardrobe@gloam_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乩",
+      "name": "wardrobe@pine_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乪",
+      "name": "wardrobe@rime_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乫",
+      "name": "wardrobe@sky_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乬",
+      "name": "wardrobe@tide_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乭",
+      "name": "wardrobe@volt_floor",
+      "collision": "block"
+    },
+    {
+      "char": "乮",
+      "name": "windsock@gravel",
+      "collision": "block"
+    },
+    {
+      "char": "乯",
+      "name": "windsock@sky_road",
+      "collision": "block"
+    },
+    {
+      "char": "买",
+      "name": "windsock@sky_roof",
+      "collision": "block"
+    },
+    {
+      "char": "乱",
+      "name": "wreck@gravel",
+      "collision": "block"
+    }
   ]
 }

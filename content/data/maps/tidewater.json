@@ -4,38 +4,50 @@
   "backdrop": "beach",
   "respawn": "tidewater_center",
   "layout": [
-    "ppppppppppppppppppppppppppw~~~~~",
-    "ppppppppppppppppppppppppppw~~~~~",
-    "ppppspspsssspppspppssppsppw~~~~~",
-    "ppssssspspspsspüüssssČssssw~~~~~",
-    "ppspssssssČpĎssüüĎssssssssw~~~~~",
-    "ppspssspssspĎssüüÊÊÊÊsssssw~~~~~",
-    "pppssssssssssssüüÊÊÊÊsssssw~~~~~",
-    "pppsČsĎsssĎssssüüËËËËsssssw~~~~~",
-    "pppÊÊÊÊpgggggggüüÌÍÍÌsssssw~~~~~",
-    "pppËËËËsgggögggüüÌÌÎÌsssssw~~~~~",
-    "pppÌÍÍÌsÌÍÌÍÌÍÌüüssüsssssČw~~~~~",
-    "pppÌÌÎÌsÌÍÌÎÌÍÌüüssssssČČsw~~~~~",
-    "üüüüüüüüüüüüüüüüüsssssssspw~~~~~",
-    "üüüüüüüüüüüüüüüüüssĎpssĎssw~~~~~",
-    "pppsssssóóóóóqsüüsvvvvpsssw~~~~~",
-    "pppsssssóóôóóssüüsvvõvssssw~~~~~",
-    "ppsppsssÌÍÌÍÌssüüsÌÍÍÌssspw~~~~~",
-    "ppssssssÌÍÎÍÌssüüsÌÌÎÌssssw~~~~~",
-    "ppsüüüüüüüüüüüüüüüüüüüüüüüýýý~~~",
-    "ppsüüüüüüüüüüüüüüüüüüüüüüüýýý~~~",
-    "ppppČssssssssssüüsssssssssw~~~~~",
-    "ppssspsssssssssüüssĎssssssw~~~~~",
-    "pppsppspsspsspsüüspspsppssw~~~~~",
-    "pppsppssspspssqüüppssppppsw~~~~~",
-    "pppppppppppppppüüpppppppppw~~~~~",
-    "pppppppppppppppüüpppppppppw~~~~~"
+    "ppppppppppppppppppppppppppppppppppppppppppw~~~~~",
+    "ppppppppppppppppppppppppppppppppppppppppppw~~~~~",
+    "ppspspppppsspppspsppppssspppppspppsppspsspw~~~~~",
+    "pppsssppsspspspsspspspsψsssppssspspsssssssw~~~~~",
+    "pppss业丙丙丙丛sssssЀϹϹϹϹЇss丨丨丨业丙丙丙丙丛sp业丙丙丙丙丛Ϫsw~~~~~",
+    "pppss个丩丩丩丫sssssЕДДДДЖss丨丨丨个丩丩丩丩丫ss个丩丩丩丩丫ssw~~~~~",
+    "pppps丞丝丝丝丟psss久ЌЋЋЋЋЍss丨丨丨丞丝丝丝丝丟ss丞丝丝丝丝丟ssw~~~~~",
+    "ppsss中丯丧丯丮ss丸ssИКЗГЗЙss丨丨丨中丯丬丧丬丮ss中丯丬丧丬丮ssw~~~~~",
+    "ppspψ中丬东丬丮ψsss久ИКЗЊЗЙsψ丨丨丨中丯丬东丬丮ψϪ中丯丬东丬丮ψĘwĤ~~~~",
+    "ppss丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨ÃÃ~~~~",
+    "ppss丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨ÃÃ~~~~",
+    "ppsssssψsssssψsssssψsss丨丨丨ψssssssssψssssssw~~~~~",
+    "pppssssssϪssssȳȬȬȬȬȬȬȬȺ丨丨丨Ѧ丨丨丨丨丨丨丨ѦssssssswĤ~~~~",
+    "pppsг业丙丙丙丛ssssɂgggggggɃ丨丨丨丨丨ω丨丨丨ω丨丨sssps久swĤ~~~~",
+    "pppss个丩丩丩丫sss久ɂgggggggɃ丨丨丨丨丨丨ǵǸ丨丨丨丨sssssssw~~~~~",
+    "ppp久s丞丝丝丝丟ssssȿȾȾȾȾȾȾȾɀ丨丨丨丨丨丨ǯǲ丨丨丨丨sssssssw~~~~~",
+    "ppsss中丯丧丯丮ssssɅɇɄɄɁɇɄɇɆ丨丨丨丨丨丨丨丨丨丨丨丨久ssssssw~~~~~",
+    "ppψss中丬东丬丮ψssΰɅɄɇɄȽɄɇɄɆ丨丨丨丨丨ě丨丨丨ě丨丨ssssssϪw~~~~~",
+    "丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨Ѧ丨丨丨丨丨丨丨Ѧssspsssw~~~~~",
+    "丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨ψss久sspsssssssssw~~~~~",
+    "丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨sss业丙丙丙丙丙丙丙丙丙丛ssw~~~~~",
+    "ppssψsssssssψssssΦψssгs丨丨丨sss个丩丩丩丩丩丩丩丩丩丫久sw~~~~~",
+    "ppspssгsssssssssĴĭĭĭĭĭĻ丨丨丨sss个丩丩丩丩丩丩丩丩丩丫ssw~~~~~",
+    "pppгssssssssssssńŃŃŃŃŃŅ丨丨丨ssp丞丝丝丝丝丝丝丝丝丝丟ssw~~~~~",
+    "ppssssssss丸sssssŀĿĿĿĿĿŁ丨丨丨sss中丯丬丬丬丯丬丯丬丬丮ssw~~~~~",
+    "ppppssssssss久sssŇŉņłņŉň丨丨丨ψss中丬丯丬丯丧丬丬丯丬丮ssw~~~~~",
+    "ppspssssssψssssгŇŉņľņŉň丨丨丨sss中丯丬丯丬东丬丯丬丯丮ψsw~~~~~",
+    "ppsψ丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨ÃÃ~~~~",
+    "pppp丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨丨ÃÃ~~~~",
+    "ppssĘssψsssssψsssssψsss丨丨丨ssψĘssssψΦssssssw~~~~~",
+    "pppssssssssspssssssϪsss丨丨丨sssгsssss久ssssssw~~~~~",
+    "ppspsssssssϪssssssssssг丨丨丨sssssssssssϪsssswĤ~~~~",
+    "ppsssssssssssss久ssssϪsψ丨丨丨ssssssssssϪ久ssssw~~~~~",
+    "ppsssssss久ssssssssss久ss丨丨丨s丸ssssss久sssssssw~~~~~",
+    "ppsppssssssspгsssssspsΦ丨丨丨ψspsppspsssspsspw~~~~~",
+    "ppsspsssppppppppppppssp丨丨丨sssspspssspppspsw~~~~~",
+    "ppppppppppppppppppppppp丨丨丨ppppppppppppppppw~~~~~",
+    "ppppppppppppppppppppppp丨丨丨ppppppppppppppppw~~~~~"
   ],
   "npcs": [
     {
       "character": "swimmer",
       "x": 5,
-      "y": 14,
+      "y": 11,
       "facing": "up",
       "kind": "talk",
       "lines": [
@@ -45,9 +57,9 @@
     },
     {
       "character": "lass",
-      "x": 2,
-      "y": 18,
-      "facing": "right",
+      "x": 13,
+      "y": 21,
+      "facing": "up",
       "kind": "give_item",
       "lines": [
         "You came all the way over the mountains? Take these!"
@@ -64,108 +76,126 @@
     },
     {
       "character": "villager",
-      "x": 17,
-      "y": 11,
+      "x": 26,
+      "y": 16,
       "facing": "left",
       "kind": "talk",
       "lines": [
         "Kelpup love the cascades west of town.",
         "Their kelp ears flop when they shake off water."
       ]
-    },
-    {
-      "character": "fisher",
-      "lines": [
-        "Fancy a trip round the bay?",
-        "Sorry, the boat's not for hire today."
-      ],
-      "facing": "right",
-      "kind": "talk",
-      "x": 14,
-      "y": 15
     }
   ],
   "signs": [
     {
-      "x": 14,
-      "y": 23,
+      "x": 22,
+      "y": 34,
       "lines": [
         "TIDEWATER",
         "Where the mountain streams meet the sea."
       ]
     },
     {
-      "x": 13,
-      "y": 14,
+      "x": 17,
+      "y": 21,
       "lines": [
         "TIDEWATER GYM",
         "Leader: Marina, the unbreakable wave."
+      ]
+    },
+    {
+      "x": 35,
+      "y": 29,
+      "lines": [
+        "TIDEWATER AQUARIUM",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
       "x": 0,
-      "y": 12,
+      "y": 18,
       "to": "cascade_path",
-      "to_x": 32,
-      "to_y": 21
+      "to_x": 38,
+      "to_y": 25
     },
     {
       "x": 0,
-      "y": 13,
+      "y": 19,
       "to": "cascade_path",
-      "to_x": 32,
-      "to_y": 22
+      "to_x": 38,
+      "to_y": 26
     },
     {
-      "x": 15,
-      "y": 25,
+      "x": 23,
+      "y": 37,
       "to": "bloom_road",
-      "to_x": 12,
+      "to_x": 15,
       "to_y": 1
     },
     {
-      "x": 16,
-      "y": 25,
+      "x": 24,
+      "y": 37,
       "to": "bloom_road",
-      "to_x": 13,
+      "to_x": 16,
       "to_y": 1
     },
     {
-      "x": 11,
-      "y": 11,
-      "to": "tidewater_gym",
-      "to_x": 7,
-      "to_y": 15
-    },
-    {
-      "x": 10,
+      "x": 18,
       "y": 17,
+      "to": "tidewater_gym",
+      "to_x": 8,
+      "to_y": 17
+    },
+    {
+      "x": 34,
+      "y": 26,
+      "to": "tidewater_aquarium",
+      "to_x": 8,
+      "to_y": 9
+    },
+    {
+      "x": 19,
+      "y": 26,
       "to": "tidewater_center",
+      "to_x": 7,
+      "to_y": 8
+    },
+    {
+      "x": 18,
+      "y": 8,
+      "to": "tidewater_shop",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 37,
+      "y": 8,
+      "to": "tidewater_house1",
       "to_x": 6,
       "to_y": 7
     },
     {
-      "x": 20,
+      "x": 7,
       "y": 17,
-      "to": "tidewater_shop",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 5,
-      "y": 11,
-      "to": "tidewater_house1",
-      "to_x": 4,
-      "to_y": 5
-    },
-    {
-      "x": 19,
-      "y": 9,
       "to": "tidewater_house2",
-      "to_x": 4,
-      "to_y": 5
+      "to_x": 7,
+      "to_y": 8
+    },
+    {
+      "x": 29,
+      "y": 8,
+      "to": "tidewater_house3",
+      "to_x": 7,
+      "to_y": 7
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "to": "tidewater_house4",
+      "to_x": 7,
+      "to_y": 8
     }
   ]
 }

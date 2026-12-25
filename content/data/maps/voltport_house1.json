@@ -1,37 +1,47 @@
 {
-  "name": "Worker's House",
-  "border": "Ī",
+  "name": "Neon Flat",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "voltport",
   "layout": [
-    "ĮĮİĮĮĮĮİĮĮĮ",
-    "įįįįįįįįįįį",
-    "ķľķŀŁķľķķĻķ",
-    "ķķķķķķķķķļķ",
-    "ķķķķķķķķķķķ",
-    "ķĿķķķķķķķķķ",
-    "ķķķķķķĽĿķķķ",
-    "ķķķķķŅķķķķķ"
+    "乖乖乘乖乘乖乖乖乒乖乖乖乖",
+    "乗乗乗乗乗乗乗乗乗乗乗乗乗",
+    "乑ȃμҽŭ乑乑乑乑乄乑ϓ乑",
+    "乑乑乑乑乑乑Ғ乑ҟҟҟ乑乑",
+    "乑乑乑乑乑三乑乑ҟҟҟ乑乑",
+    "乑乑专乑乑乑乑乑ӣӣ乑乑乑",
+    "乑乑乑乑乑乑乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑乑乑乑乑乑Ӻ乑",
+    "乑Ô乑乑乑乑乑乑乑乑乑Ô乑",
+    "乑乑乑乑乑乑Ъ乑乑乑乑乑乑"
   ],
   "npcs": [
     {
-      "character": "worker",
+      "character": "gamer",
       "x": 7,
-      "y": 2,
-      "facing": "down",
+      "y": 6,
+      "facing": "right",
       "kind": "talk",
       "lines": [
-        "The power plant lights every lamp from here to the moor."
+        "Voltport never sleeps, so neither do I.",
+        "The arcade's high score board has my name on it. Twice."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 9,
       "to": "voltport",
-      "to_x": 19,
-      "to_y": 18
+      "to_x": 46,
+      "to_y": 10
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "to": "voltport_house1_up",
+      "to_x": 9,
+      "to_y": 6
     }
   ]
 }

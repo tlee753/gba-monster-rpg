@@ -4,47 +4,53 @@
   "backdrop": "mountain",
   "respawn": "crestholm",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMM:MM:M::M:MM::MMM::M::MM:MM:M:MM:::M::M:MM:M:MM",
-    "MMM:::::::BBB::::::::::::::::::::::::::::::::::::MMM",
-    "MM:::::::BBBB::::::::::::::::::::::::BBB::::::::::MM",
-    "MM:::::::BBBBB::::::::::::::::;;;;::MMBBB:::::::::MM",
-    "MM:::::::BBBB::::::::::::===;;;;;;;===B:::::::::::MM",
-    "MMM::::::BBBB;;;:::::::::==;;;;;;;;===::::::::::::MM",
-    "MMM:::;;;;BB;;;;;::::::::==:;;B;;;;;==::::::::::::MM",
-    "MM:::;;;;;;B;;;;;::::::::==:::;;;;;;==BBBB:::::::MMM",
-    "MM::=;;;;;;=====:::::::::==:::;;;;;;==BBB::::::::MMM",
-    "MMM:==;;;;=================MMM:;;::;==B:::::::::::MM",
-    "MM::==:MM;;;;;=============MM:::::::==:::::;;;;;::MM",
-    "MM::==MMM;;;;;;;;;::::::MMMMM:::::::==::::;;;;;;;MMM",
-    "MM::==M:;;;;;;;::::::::::MM:::::::::==:;;;;;;;;;;:MM",
-    "MM::==:::;;;;;::::::::::::::::::::::==;M;;;;;;;;;MMM",
-    "======Z:::::::::::::::::::::::::::::==;;;;;=========",
-    "======:B::::::::::::::::::::::::::::==;;;;;=========",
-    "MMM:B::B::B:::::::::::::::::::::::::::B;;;BBBBB:::MM",
-    "MMM:BBBBBBB:::M::B:::::::::::::::;;;BBBB:::BBB::MMMM",
-    "MM::BBBBBB::MMM::BB:::::::::::::;;;;;BB:::::BBBBMMMM",
-    "MM:BBB::B:::BBBBBBBB::::::::::::;;;;;BB:::::BBBBMMMM",
-    "MM::::::::::M::::BBBB::::::::::::;;;;BB:::;;;BBBMMMM",
-    "MMM:::MMM:M:::::::::;;;;;;:::::::::;;BBB:;;;;;B;::MM",
-    "MM:::MMMMMM::::::::;;;;;;;;:B::::::::::::;;;;;;;:MMM",
-    "MM:::::BBM:::::::B:;;B;;;;;BBB:::::::::::;;;;;;;::MM",
-    "MM::::BBBB:::::::BB;BB;;;;BBBB::::::::::::;;;;;::MMM",
-    "MM:::::BBB::::::BBBBBB;;;BBBB:::::::::::::::::::::MM",
-    "MM:::::B:BBB::::BB;BBB;:::::::::::::::::::::::::::MM",
-    "MM::::::BBBB::::BBB;B;;:::::::::::::::::::::::::::MM",
-    "MM:::::::::B::::BBBB;;:BB::::::::::::::::::::::::MMM",
-    "MM:MM:::::MMMM:MBBBBM:::MMMMMM:::M::MM:M:MMM::MM::MM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMBMMBM::M:MM::MMM::MBBMM:MM:M:MM:::M::M:MM:M:MM::::::MM",
+    "MMM::BBBB:B:::ϲ::::::::::BBBB:BB:::::::::;;;;;;:::::::::::MM",
+    "MMM::;BBB:B::::::::::::::BBM::BB::::::::;;;;;;;B::::::::BBMM",
+    "MM::;;;;;;BBB:::::::::::::BMMBB::::::::::;;;==;BB::::::::MMM",
+    "MM::;;MM;BBBBMM::::::::::BBMM:::::::::::::::==;B;::::::::MMM",
+    "MMM::;M;;BBBBB::::::::BB::::::;;;;:::::::::;==;BB;::::::::MM",
+    "MM:ö:::::::::::::::::BBB:::::;;;;;;::::::::;==;;;;::::::::MM",
+    "MM::::::::::::::::::::BB:::::;;;;;;:::::::::==;;;;;;:::::MMM",
+    "MM::::::::::::::::::::BB:::::;;;;;;:::::::::==;;;BBBB:::::MM",
+    "MM:::::::::::::::B::::::::::::;;;;::::::::::==;;;;;BB::::MMM",
+    "MM:::::::::BBB;BBB::::::::::::::::::::::::::==;;;;BBB::::MMM",
+    "MM:::::::::BBB;;BB::::::::::::::::::::::::::==:::::BBB:::MMM",
+    "MMM:::::::::BBB;BB;;;::::::::::::::::::::::M==M:::::BB::::MM",
+    "MMM::::::::::;;;BMMM;;:::MMM::::::::::::MMMM==M:::BBBB:::MMM",
+    "MM:::::::::::::;;MMMMM:::::MM:::::::::M:::M:==BB:BBBB:::::MM",
+    "MM;;:::::;;;;;;:;;MMMMM::::M::::::::::M::::M==BB;;BB:;;;;MMM",
+    "MM;;;Υ;;;;;;;;==:::::::::::M::::::::MMMMM::M==;B;;;;;;;;;MMM",
+    "=====;;;;=======;:::::::::::::::::::::M::::B========;;;=====",
+    "=====;;;;=======;;:::::::::::::::::::::::::B=========;;=====",
+    "MM;;;;;;::::::==;::::::::BBBB:;;;:::::е:::::==B:::::::::::MM",
+    "MM::::::::::::==:::::::::BBBBBB;;;::::::::::==BB:::B:::::MMM",
+    "MM::::::::::::==:::::::::BBBBB;;;;::::::::::==BBBBBBB:::::MM",
+    "MM:::MMö::::::==:::::::::MB:M:;;;:::::::::::==BBBBBBB:::::MM",
+    "MM::::M::::MMM==:::::::::MMMMM::::::::::::::==BBB:BB::MM::MM",
+    "MM::::MM::MMM:==::::::::::MMM::::::::M::::::==::B:BBMMMM:MMM",
+    "MM:::MM::::MM:======================:M::::::==::::;;;MMM:MMM",
+    "MMM:;;;:::::::======================:BM::BB:==:::;;;;;;;;:MM",
+    "MM:;;;;;;;:ϲ::MMMM::::BB::::::::::==BB::::BM==:::;;;;;;;;:MM",
+    "MM:;;;;;;;;:::MMMMM::::B:::MMM::BB==::::::BM==MM::;;;;;;::MM",
+    "MMM;;;;;;B;:;;;MMM:::::::::MMM;;;B==;;;;BBMM==MM::ϲ:;;:::MMM",
+    "MMM:;;;;;B;;;;;MMM;:::::::::M;;;;;;;;;;;;B:M==MM:::::::::MMM",
+    "MM:::::BBB::;;;;M;;;:::::::::;;;;;;;;;;=======;;:::::::::MMM",
+    "MM:::::::B:::;;;;;;;:::::::::;;;;;;;;;;=======;;;B::::::::MM",
+    "MM:::::::::::B;;;;;;::::::::::MM;;;;;;:MM::::;;;:B::::B:::MM",
+    "MMM::::::::::B;;;;;:::ϲ:::::::MM:::::::::::::::::B:::BBBB:MM",
+    "MM::MMMMMM:::M::MM:M:MMM::MM::MMM:MMMM::MM:MM:MM:MB::MMMM:MM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "ace",
-      "x": 37,
-      "y": 18,
-      "facing": "up",
+      "x": 43,
+      "y": 21,
+      "facing": "right",
       "kind": "trainer",
       "name": "Ace Bryn",
       "team": [
@@ -70,9 +76,9 @@
     },
     {
       "character": "mystic",
-      "x": 35,
-      "y": 5,
-      "facing": "down",
+      "x": 43,
+      "y": 28,
+      "facing": "right",
       "kind": "trainer",
       "name": "Mystic Odette",
       "team": [
@@ -98,9 +104,9 @@
     },
     {
       "character": "hiker",
-      "x": 24,
-      "y": 9,
-      "facing": "right",
+      "x": 32,
+      "y": 29,
+      "facing": "up",
       "kind": "trainer",
       "name": "Hiker Magnus",
       "team": [
@@ -126,9 +132,9 @@
     },
     {
       "character": "ace",
-      "x": 16,
-      "y": 10,
-      "facing": "down",
+      "x": 13,
+      "y": 27,
+      "facing": "right",
       "kind": "trainer",
       "name": "Ace Kira",
       "team": [
@@ -159,8 +165,8 @@
   ],
   "signs": [
     {
-      "x": 6,
-      "y": 16,
+      "x": 5,
+      "y": 18,
       "lines": [
         "CHAMPION'S CLIMB",
         "The last road to the League."
@@ -169,32 +175,32 @@
   ],
   "warps": [
     {
-      "x": 51,
-      "y": 16,
+      "x": 59,
+      "y": 19,
       "to": "crestholm",
       "to_x": 1,
-      "to_y": 12
+      "to_y": 19
     },
     {
-      "x": 51,
-      "y": 17,
+      "x": 59,
+      "y": 20,
       "to": "crestholm",
       "to_x": 1,
-      "to_y": 13
+      "to_y": 20
     },
     {
       "x": 0,
-      "y": 16,
+      "y": 19,
       "to": "league",
-      "to_x": 32,
-      "to_y": 13
+      "to_x": 52,
+      "to_y": 22
     },
     {
       "x": 0,
-      "y": 17,
+      "y": 20,
       "to": "league",
-      "to_x": 32,
-      "to_y": 14
+      "to_x": 52,
+      "to_y": 23
     }
   ],
   "encounters": {

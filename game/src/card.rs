@@ -64,6 +64,10 @@ fn draw(ctx: &mut Ctx, player: &Player) {
 
 /// Shows the card until B (or A) is pressed.
 pub fn show(ctx: &mut Ctx, player: &Player) {
+    ctx.full_ui(|ctx| show_card(ctx, player))
+}
+
+fn show_card(ctx: &mut Ctx, player: &Player) {
     draw(ctx, player);
     let sprite = PORTRAIT.sprite(0);
     let mut scene = |f: &mut GraphicsFrame| {

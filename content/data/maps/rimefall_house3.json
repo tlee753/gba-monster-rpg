@@ -1,0 +1,39 @@
+{
+  "name": "Snowline Pod",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "rimefall",
+  "layout": [
+    "ѿѿѾѿѿҁѿѼѿѿѿҁѿ",
+    "ҀҀҀҀҀҀҀҀҀҀҀҀҀ",
+    "ѻѻѻ乁ѻϐѻѻŪҺιȀѻ",
+    "ѻѻҜҜҜѻѻѻѻѻѻѻѻ",
+    "ѻѻҜҜҜѻѻѻѻѻѻѻѻ",
+    "ѻĈӠӠѻ丆ѻѻÑ丐ѻѻѻ",
+    "ѻþѻѻѻѻѻѻѻѻѻѻѻ",
+    "ѻѻѻѻѻѻѻѻѻѻѻћѻ",
+    "ѻѻѻѻѻѻЧѻѻѻѻѻѻ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 2,
+      "y": 4,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Before the heaters, we lived in snow houses.",
+        "Honestly, I miss them. They were cosier."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 8,
+      "to": "rimefall",
+      "to_x": 8,
+      "to_y": 18
+    }
+  ]
+}

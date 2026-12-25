@@ -1,0 +1,38 @@
+{
+  "name": "Star Loft",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "gloamvale",
+  "layout": [
+    "șșțșșșșșȗșțș",
+    "ȚȚȚȚȚȚȚȚȚȚȚȚ",
+    "ȕĆώȕƾȕȕȕ乨ҭÖȕ",
+    "ȕüȕȕȕȕȕȕȕȕȕȕ",
+    "ȕȕȕȕҘҘҘȕȕȕȕȕ",
+    "ȕȕȕȕҏҘҘȕȕȕȕȕ",
+    "ȕіȕȕȕȕȕȕȕȕӫȕ",
+    "ȕȕȕȕȕȕȕȕȕȕȕȕ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 8,
+      "y": 3,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "I have a telescope! I named a star after my Shadepaw.",
+        "It's the one that's hard to see."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 10,
+      "y": 6,
+      "to": "gloamvale_house1",
+      "to_x": 11,
+      "to_y": 5
+    }
+  ]
+}

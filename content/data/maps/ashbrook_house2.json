@@ -1,0 +1,39 @@
+{
+  "name": "Garden Cottage",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "ashbrook",
+  "layout": [
+    "èèèçèèèêèèåèæè",
+    "éééééééééééééé",
+    "äää主äϊäääŢҴγǹä",
+    "ääғғғäääääääää",
+    "ääғғғёääääääää",
+    "äĂәәääääää上äää",
+    "äøäääääääƯääää",
+    "ääääääääääääҩä",
+    "äääääääМääääää"
+  ],
+  "npcs": [
+    {
+      "character": "gardener",
+      "x": 4,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The hover-mowers keep the lawns, but I still weed by hand.",
+        "Monsters like a garden with a little mess in it."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 7,
+      "y": 8,
+      "to": "ashbrook",
+      "to_x": 38,
+      "to_y": 26
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Marble House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "league",
+  "layout": [
+    "ƖƕƖƖƖƖƒƖƖƘƖƖƖƖ",
+    "ƗƗƗƗƗƗƗƗƗƗƗƗƗƗ",
+    "ƑǻεҶťƑƑƑƑƑ丽ƑόƑ",
+    "ƑƑƑƑƑƑƑƑƑҖҖҖƑƑ",
+    "ƑƑƑƑƑƑƑƑƑҖҖҖƑƑ",
+    "ƑƑ丌ƑƑƑƑƑƑӜӜƑƑƑ",
+    "ƑƑƑƑƑƑƑƑҍƑƑƑĄƑ",
+    "ƑƑƑƑƑƑƑƑƑƑƑ丂úƑ",
+    "ƑƑƑƑƑƑƑƑƑƑƑƑƑƑ",
+    "ƑƑƑƑƑƑƑПƑƑƑƑƑƑ"
+  ],
+  "npcs": [
+    {
+      "character": "chef",
+      "x": 5,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I cook for the Elites! Brigid eats more than the rest combined."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 7,
+      "y": 9,
+      "to": "league",
+      "to_x": 38,
+      "to_y": 36
+    }
+  ]
+}

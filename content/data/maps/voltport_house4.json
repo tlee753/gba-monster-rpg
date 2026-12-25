@@ -1,0 +1,40 @@
+{
+  "name": "Harbour Flat",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "voltport",
+  "layout": [
+    "乖乖乘乖乖乖乘乖乖乖乖乔乖",
+    "乗乗乗乗乗乗乗乗乗乗乗乗乗",
+    "乑乑乑乄乑ϓ乑乑ŭҽμȃ乑",
+    "乑乑ҟҟҟ乑乑乑乑乑乑乑乑",
+    "乑乑ҟҟҟ三乑乑乑乑乑乑乑",
+    "乑乑ӣӣ乑乑乑乑ȍ专乑乑乑",
+    "乑ċ乑乑乑乑乑乑乑乑乑乑乑",
+    "乑ā乑乑乑乑乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑Ъ乑乑乑乑乑乑"
+  ],
+  "npcs": [
+    {
+      "character": "fisher",
+      "x": 6,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Even the boats here glow at night.",
+        "Makes for terrible fishing. Great photos, though."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "voltport",
+      "to_x": 41,
+      "to_y": 20
+    }
+  ]
+}

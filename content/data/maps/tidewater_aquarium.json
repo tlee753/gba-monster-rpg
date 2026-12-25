@@ -1,0 +1,63 @@
+{
+  "name": "Tidewater Aquarium",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "tidewater",
+  "layout": [
+    "两两两並两两两两丢两丣两两两並两两",
+    "严严严严严严严严严严严严严严严严严",
+    "丠Ó丕ÓŜ丠丠Ó丠丕丠丠丠Ó丠丠丠",
+    "丠丠丠丠丠丠丠丠Ҟ丠丠丠丠丠丠丠丠",
+    "丠丠丠丠丠丠丠丠Ҟ丠丠丠丠丠丠丠丠",
+    "丠丠丠ÓÓ丠丠丠Ҟ丠丠丕丕丕丠丠丠",
+    "丠丠丠丠丠丠丠丠Ҟ丠丠丠丠丠丠丠丠",
+    "丠丠丠丠丠丠丠丠Ҟ丠丠丠丠丠丠丠丠",
+    "丠丠丠丕丕丠丠丠丠丠丠丕丕丠丠丠丠",
+    "丠ѝ丠丠丠丠丠丠丠丠丠丠丠丠丠ѝ丠",
+    "丠丠丠丠丠丠丠丠Щ丠丠丠丠丠丠丠丠"
+  ],
+  "npcs": [
+    {
+      "character": "scientist",
+      "x": 13,
+      "y": 8,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Welcome to the Aquarium! Every tank is a slice of the bay.",
+        "Please don't tap the glass. The Toxigulp taps back."
+      ]
+    },
+    {
+      "character": "diver",
+      "x": 11,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "That tank? Water from the deepest trench we've reached.",
+        "Something in it glows when the lights go off."
+      ]
+    },
+    {
+      "character": "kid",
+      "x": 8,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I want to be a marine researcher when I grow up!",
+        "Or a fish."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "tidewater",
+      "to_x": 34,
+      "to_y": 27
+    }
+  ]
+}

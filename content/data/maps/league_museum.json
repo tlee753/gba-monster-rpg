@@ -1,0 +1,62 @@
+{
+  "name": "Crown Museum",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "league",
+  "layout": [
+    "ƖƘƖƔƖƖƖƘƖƔƖƕƖƘƖƖƖ",
+    "ƗƗƗƗƗƗƗƗƗƗƗƗƗƗƗƗƗ",
+    "Ƒ丳ƲƑƑƲ丳ƑӻƑƑƑƑӻƑӻƑ",
+    "ƑƑƑƑƑƑƑƑҖƑƑƑƑƑƑƑƑ",
+    "ƑƑƑƑƑƑƑƑҖƑƑƑƑƑƑƑƑ",
+    "ƑƑƑӻӻӻƑƑҖƑƑϮϮϮƑƑƑ",
+    "ƑƑƑƑƑƑƑƑҖƑƑƑƑƑƑƑƑ",
+    "ƑƑƑƑƑƑƑƑҖƑƑƑƑƑƑƑƑ",
+    "ƑƑƑ丳丳丳ƑƑƑƑƑϮϮϮƑƑƑ",
+    "ƑєƑƑƑƑƑƑƑƑƑƑƑƑƑєƑ",
+    "ƑƑƑƑƑƑƑƑПƑƑƑƑƑƑƑƑ"
+  ],
+  "npcs": [
+    {
+      "character": "curator",
+      "x": 5,
+      "y": 7,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Welcome to the Crown Museum, home of the League's history.",
+        "Every Champion has a statue here. There's room for one more."
+      ]
+    },
+    {
+      "character": "noble",
+      "x": 10,
+      "y": 3,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "That trophy belonged to the first Champion.",
+        "It's smaller than you'd think."
+      ]
+    },
+    {
+      "character": "kid",
+      "x": 13,
+      "y": 7,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I come here every day to look at the dragon statue."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "league",
+      "to_x": 28,
+      "to_y": 36
+    }
+  ]
+}

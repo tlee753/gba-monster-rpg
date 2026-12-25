@@ -1,0 +1,40 @@
+{
+  "name": "Radio Pod",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "rimefall",
+  "layout": [
+    "ѿѿѿѼѿѿҁѿѿѿҁѿ",
+    "ҀҀҀҀҀҀҀҀҀҀҀҀ",
+    "ѻȀιҺŪѻѻѻ乁ѻϐѻ",
+    "ѻѻѻѻѻѻѻҜҜҜѻѻ",
+    "ѻѻѻѻѻѻѻҜҜҜѻѻ",
+    "ѻѻ丐ѻѻѻѻӠӠ丆ѻѻ",
+    "ѻѻѻѻѻѻѻѻѻѻĈѻ",
+    "ѻѻȋѻѻѻѻѻѻѻþѻ",
+    "ѻҰѻѻѻѻѻѻѻѻѻѻ",
+    "ѻѻѻѻѻѻЧѻѻѻѻѻ"
+  ],
+  "npcs": [
+    {
+      "character": "engineer",
+      "x": 8,
+      "y": 4,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "The dishes outside listen to the sky.",
+        "Mostly they hear weather. Sometimes they hear singing."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "rimefall",
+      "to_x": 6,
+      "to_y": 9
+    }
+  ]
+}

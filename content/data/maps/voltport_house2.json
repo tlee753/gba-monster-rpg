@@ -1,37 +1,40 @@
 {
-  "name": "Voltport House",
-  "border": "Ī",
+  "name": "Dockside Flat",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "voltport",
   "layout": [
-    "ĮĮĮĮĮİİĮĮĮ",
-    "įįįįįįįįįį",
-    "ķŀľľķŁķķĻķ",
-    "ķķķķĿķķķļķ",
-    "ķĽķķķķķķķķ",
-    "ķķķķķķķķķķ",
-    "ķķķĿķķķķķķ",
-    "ķķķķķŅķķķķ"
+    "乖乖乒乖乖乖乔乖乘乖乘乖乖乖",
+    "乗乗乗乗乗乗乗乗乗乗乗乗乗乗",
+    "乑ȃμҽŭ乑乑乑乑乑乄乑ϓ乑",
+    "乑乑乑乑乑乑乑乑乑ўҟҟ乑乑",
+    "乑乑乑乑乑乑乑乑Ôҟҟҟ乑乑",
+    "乑乑专乑乑乑乑乑乑ӣӣ乑乑乑",
+    "乑乑乑乑乑乑乑乑乑乑乑乑ċ乑",
+    "乑乑乑乑乑乑乑乑乑乑乑乑ā乑",
+    "乑ҳ乑乑乑乑乑乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑乑Ъ乑乑乑乑乑乑"
   ],
   "npcs": [
     {
-      "character": "kid",
-      "x": 6,
-      "y": 4,
+      "character": "worker",
+      "x": 4,
+      "y": 6,
       "facing": "down",
       "kind": "talk",
       "lines": [
-        "When storms roll in off the moor, the pylons hum like a song."
+        "I service the charging stations along the harbour.",
+        "Pike's monsters drain them faster than the cars do."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 7,
+      "y": 9,
       "to": "voltport",
-      "to_x": 13,
-      "to_y": 18
+      "to_x": 18,
+      "to_y": 10
     }
   ]
 }

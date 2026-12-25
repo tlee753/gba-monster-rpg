@@ -1,0 +1,38 @@
+{
+  "name": "Residence Loft",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "league",
+  "layout": [
+    "ƖƔƖƖƖƖƘƖƒƖ",
+    "ƗƗƗƗƗƗƗƗƗƗ",
+    "ƑĄόƑƼ书ҫ丂ƑƑ",
+    "ƑúƑƑƑƑƑƑƑƑ",
+    "ƑƑƑҍҖҖҖƑƑƑ",
+    "ƑƑƑƑҖҖҖƑƑƑ",
+    "ƑєƑƑƑƑƑƑөƑ",
+    "ƑƑƑƑƑƑƑƑƑƑ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 6,
+      "y": 5,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "I'm going to be Champion one day!",
+        "First I have to finish my homework."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 6,
+      "to": "league_house1",
+      "to_x": 1,
+      "to_y": 6
+    }
+  ]
+}

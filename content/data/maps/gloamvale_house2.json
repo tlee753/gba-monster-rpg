@@ -1,37 +1,40 @@
 {
-  "name": "Lantern House",
-  "border": "Ī",
+  "name": "Crystal House",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "gloamvale",
   "layout": [
-    "ııııĳıĳıııı",
-    "ĲĲĲĲĲĲĲĲĲĲĲ",
-    "ĹŉĹĹŉĹŋĹĹņĹ",
-    "ĹĹĹĹĹĹĹĹŎŇĹ",
-    "ĹĹĹĹĹĹĹĹĹĹĹ",
-    "ĹŊĹĹĹĹĹĹĹĹĹ",
-    "ĹĹĹĹĹĹĹĹňĹĹ",
-    "ĹĹĹĹĹŏĹĹĹĹĹ"
+    "șȖșșțșșșȘșșșțș",
+    "ȚȚȚȚȚȚȚȚȚȚȚȚȚȚ",
+    "ȕȕȕ丿ȕώȕȕȕŧҸηǽȕ",
+    "ȕȕҘҘҘȕȕȕȕȕȕȕȕȕ",
+    "ȕȕҘҘҘȕȕȕȕȕȕȕȕȕ",
+    "ȕȕӞӞȕȕȕȕȕȕ与ȕȕȕ",
+    "ȕĆȕȕȕȕіȕȕȕȕ丄ȕȕ",
+    "ȕüȕȕȕȕȕȕȕȕȕȕȕȕ",
+    "ȕȕȕȕȕȕȕȕȕȕȕȕÏȕ",
+    "ȕȕȕȕȕȕȕСȕȕȕȕȕȕ"
   ],
   "npcs": [
     {
-      "character": "noble",
+      "character": "curator",
       "x": 6,
-      "y": 3,
+      "y": 4,
       "facing": "down",
       "kind": "talk",
       "lines": [
-        "Gloamvale never sees a sunrise. We like it that way."
+        "The crystals grow a little every night.",
+        "Nobody knows what feeds them. Nobody's asking."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 7,
+      "y": 9,
       "to": "gloamvale",
-      "to_x": 7,
-      "to_y": 14
+      "to_x": 39,
+      "to_y": 18
     }
   ]
 }

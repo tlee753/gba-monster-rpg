@@ -1,37 +1,40 @@
 {
-  "name": "Mossy Cottage",
-  "border": "Ī",
+  "name": "Moss Cottage",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "fernhollow",
   "layout": [
-    "īīĭīīĭīīīīī",
-    "ĬĬĬĬĬĬĬĬĬĬĬ",
-    "ķķŀľľŁķķķĻķ",
-    "ķķķķķķķķķļķ",
-    "ķńķķķķĿķķķķ",
-    "ķķķķķķķķķķķ",
-    "ķĽķķķķķķķķķ",
-    "ķķķķķŅķķķķķ"
+    "ǙǗǙǖǙǙǘǙǛǙǛǙ",
+    "ǚǚǚǚǚǚǚǚǚǚǚǚ",
+    "ǕǕǕ举ǕύǕŦҷζǼǕ",
+    "ǕǕҗҗÎǕǕǕǕǕǕǕ",
+    "ǕѕҗҗҗǕǕǕǕǕǕǕ",
+    "ǕǕӝӝǕǕǕǕ不ǕǕǕ",
+    "ǕąǕǕǕǕǕǕǕǕǕǕ",
+    "ǕûǕǕǕǕǕǕǕǕǕǕ",
+    "ǕǕǕǕǕǕǕǕǕǕҬǕ",
+    "ǕǕǕǕǕǕРǕǕǕǕǕ"
   ],
   "npcs": [
     {
-      "character": "kid",
-      "x": 2,
-      "y": 5,
+      "character": "elder",
+      "x": 4,
+      "y": 7,
       "facing": "down",
       "kind": "talk",
       "lines": [
-        "I found a mushroom as big as my head behind the gym!"
+        "The living roofs keep us cool in summer.",
+        "And the bees keep us busy."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 9,
       "to": "fernhollow",
-      "to_x": 19,
-      "to_y": 16
+      "to_x": 8,
+      "to_y": 8
     }
   ]
 }

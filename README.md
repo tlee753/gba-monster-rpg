@@ -34,7 +34,8 @@ What works out of the box:
   - stat stages, burn/paralysis/poison/sleep, flinching
   - multi-hit, drain, recoil, healing and "stronger when low" moves
   - abilities, a simple AI, switching, items, running away and catching
-  - experience, level-ups and learning moves (with a "forget which move?" prompt)
+  - experience, level-ups and learning moves (a "forget which move?" screen compares
+    the new move with the four known ones: type, category, power, accuracy, PP and effects)
   - a move's name turns green when it's super effective (light green at 4x) and red when
     it's not very effective (magenta at 1/4x), and each throw shows its catch chance
   - in the move menu, names are coloured too: orange for no effect, green for super
@@ -45,9 +46,11 @@ What works out of the box:
   lines have three stages, including all three starters), and 88 moves, with a strong
   never-missing attack for every type. A new game offers a choice of starter: Cindrake
   (Fire), Puddlit (Water) or Mossback (Grass/Ground). Eight
-  towns, each in its own building style (Pinecrest's slate and stone, Tidewater's whitewash
-  and piers, Rimefall's snowy log cabins, Gloamvale's purple slate and lanterns, and so on),
-  with houses you can walk into, a Healing Centre, a shop and a gym themed after its type.
+  sci-fi towns, each in its own building style (Ashbrook's solar-roofed eco homes,
+  Pinecrest's mining colony, Tidewater's ocean labs, Voltport's neon towers, Rimefall's
+  arctic pods, Gloamvale's twilight observatories, and so on), with four or five homes to
+  walk into (some with an upstairs), a landmark building (a research lab, an aquarium, an
+  arcade, a forge...), a Healing Centre, a shop and a gym themed after its type.
   They are joined by large routes in their biomes, each with a battle backdrop to match:
   from Ashbrook through Summit
   Pass, the coast, a moor, the snowline, a dark wood and the cliffs to Crestholm. Then

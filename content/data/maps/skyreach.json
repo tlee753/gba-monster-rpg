@@ -1,42 +1,54 @@
 {
   "name": "Skyreach",
   "border": "M",
-  "backdrop": "desert",
+  "backdrop": "mountain",
   "respawn": "skyreach_center",
   "layout": [
-    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM",
-    "MM:::MM:::MM:MM==M:M:::MM:MMM:MM",
-    "MMMMM::ĝ::::M:Z==MB::::B:M:::MMM",
-    "MM:M:::::::::Ĝ:==::::Ğ:::::ĞMMMM",
-    "MM::::::Ĝ::::::==::::::::::Ĝ:MMM",
-    "MM:::::::::::::==:::::::::Ğ:MMMM",
-    "MMM::ĝ:::::::::==::::::::::::MMM",
-    "MMMääää:óóóóó::==:ggggggg:Ĝ::MMM",
-    "MM:åååå:óóôóó::==:gggöggg:::M:MM",
-    "MMMæççæ:æçæçæ::==:æçæçæçæĜ::M:MM",
-    "MM:ææèæĝæçèçæ::==:æçæèæçæ:::::MM",
-    "=============================:MM",
-    "=============================:MM",
-    "MM::::::Ĝ::vvvv==::::Z:::::::MMM",
-    "MMM:ĝĜ::ĜĜ:vvõv==::::Ğ:::::::MMM",
-    "MM:::::::::æççæ==::::B::::::::MM",
-    "MM:B::::::Bææèæ==:ĝ:::ĝ:::::Ğ:MM",
-    "MM:M::Ĝ::::::=:==ääää:::B:::::MM",
-    "MM::ĝ:ĝ::::::::==åååå:::Ĝ::::MMM",
-    "MMM::::::Ğ:Ğ:Ğ:==æççæĞ::::::::MM",
-    "MM:M:Ĝ:::::::::==ææèæ:::::::B:MM",
-    "MM:M:ĝ::M:MMM::==::=:M:ĝ:MM:::MM",
-    "MMM:MM:M:M:::M:M:::M::M:M:MMM:MM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMӍӍӍMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMӍӍӍMMMMMMMMMMMMMMMMMMMMM",
+    "MM::MMM:::M::MMMбMMM:χӍӍӍΠMMMM:M:MMM::M:MMM:MM",
+    "MMMҿҾҾҾӀ:::::MM:ϾϷϷϷϷЅӍӍӍ:MбMҿҾҾҾӀ:::бMM::M:MM",
+    "MMMӏӎ买ӎӐ::::ѣ:::ЕДДДДЖӍӍӍχ:::ӏӎ买ӎӐб:::乮б乮::MMM",
+    "MM:Ӄӂӂӂӄ::::::::ЌЋЋЋЋЍӍӍӍ::B:Ӄӂӂӂӄ:::Bѣ::бM:MM",
+    "MM:ӒӔӌӔӓ::::::乮:ИКЗГЗЙӍӍӍб::BӒӔӌӔӓ::::::::::MM",
+    "MMMӒӑӁӑӓб:χ:бί:ίИКЗЊЗЙӍӍӍί::χӒӑӁӑӓχ:::::χ:::MM",
+    "MMMχӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍ:MMM",
+    "MM::ӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍ::MM",
+    "MM:::::χ::乮::χ:ѣ::бχ:乮ӍӍӍχ::::бχ:::::χ::::::MM",
+    "MM:M::б:::ҿҾҾҾҾҾҾҾҾҾӀ:ӍӍӍ::::::::бB:бÅб丵:丵M:MM",
+    "MMM:б:::::ӏӎӎӎӎӎӎӎ为ӎӐ:ӍӍӍ:::::::::::::::бб::MM",
+    "MM:M:::丵::ӏӎӎӎӎӎӎӎ买ӎӐ:ӍӍӍÅ:ѣĲīīīīīĹ:::::::::MM",
+    "MM:ѣ::::::ӃӂӂӂӂӂӂӂӂӂӄχӍӍӍ:::ńŃŃŃŃŃŅ:::::::M:MM",
+    "MMM::::::乮ӒӔӑӑӑӔӑӔӑӑӓ:ӍӍӍ:::ŀĿĿĿĿĿŁ::::::б:MMM",
+    "MMM::::::乮ӒӑӔӑӔӌӑӑӔӑӓ:ӍӍӍχ::Ňŉņłņŉň:::::бÅ::MM",
+    "MMM:χ::::бӒӔӑӔӑӁӑӔӑӔӓ:ӍӍӍ::ίŇŉņľņŉňχ:::::χ::MM",
+    "ӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍMMMM",
+    "ӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍбMMM",
+    "ӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍ::MM",
+    "MMχ:::::χ:::::χΠ::::χ:ӍӍӍ::ѣ::χ::::::χ:::::MMM",
+    "MM:Å::::::::ȱȪȪȪȪȪȪȪȸ:ӍӍӍχ::::::::::::::::бMMM",
+    "MM::ҿҾҾҾҾӀ::ɂgggggggɃ:ӍӍӍ::ί::ҿҾҾҾҾӀ::::::::MM",
+    "MMM:ӏӎӎӎ为Ӑί:ɂgggggggɃ:ӍӍӍ:::::ӏӎӎ买ӎӐ:::::::MMM",
+    "MM::Ӄӂӂӂӂӄ::ȿȾȾȾȾȾȾȾɀĔӍӍӍ::ѣ:бӃӂӂӂӂӄ丵:::::M:MM",
+    "MMM:ӒӔӑӌӑӓ::ɅɇɄɄɁɇɄɇɆχӍӍӍ::::ίӒӔӑӌӑӓ:B::::б:MM",
+    "MMMбӒӔӑӁӑӓχ乮ɅɄɇɄȽɄɇɄɆĔӍӍӍ:::χÅӒӔӑӁӑӓχ:::::бMMM",
+    "MMMχӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍMMMM",
+    "MMMбӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍ::MM",
+    "MMMBĔ::χ:::::χ:乮Π::χ::ӍӍӍχ:::::χ:::::::χί:::MM",
+    "MMM::::б::::丵:::::::::ӍӍӍ::::::::::::ί:B:::MMM",
+    "MMM:B:::::B:ѣ:::::ѣ:::ӍӍӍб::::б:::::::::::::MM",
+    "MMM::::::::б::ίB::::::ӍӍӍ::::ί::::::::::::::MM",
+    "MM::MM:M:::::::乮:::::ίχб:M:B:MM::M::MM:::M::MM",
+    "MM:MM::M:MMMM::M::M::M::MMM:::MMM:MM:MM:MMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "villager",
-      "x": 14,
-      "y": 10,
-      "facing": "right",
+      "x": 37,
+      "y": 7,
+      "facing": "down",
       "kind": "talk",
       "lines": [
         "The Dragon's Spine is a hard climb.",
@@ -45,108 +57,126 @@
     },
     {
       "character": "swimmer",
-      "x": 27,
-      "y": 14,
+      "x": 26,
+      "y": 10,
       "facing": "up",
       "kind": "talk",
       "lines": [
         "I came for the view. Can you see the sea from here?",
         "That's Tidewater, way down there!"
       ]
-    },
-    {
-      "character": "kid",
-      "lines": [
-        "Hold on to your hat!",
-        "The wind up here never stops."
-      ],
-      "facing": "up",
-      "kind": "talk",
-      "x": 9,
-      "y": 14
     }
   ],
   "signs": [
     {
-      "x": 14,
-      "y": 3,
+      "x": 25,
+      "y": 2,
       "lines": [
         "SKYREACH",
         "The town above the clouds."
       ]
     },
     {
-      "x": 21,
-      "y": 14,
+      "x": 16,
+      "y": 30,
       "lines": [
         "SKYREACH GYM",
         "Leader: Kestrel, rider of the gale."
+      ]
+    },
+    {
+      "x": 15,
+      "y": 21,
+      "lines": [
+        "SKYREACH SKY TERMINAL",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
       "x": 0,
-      "y": 12,
+      "y": 18,
       "to": "windward_cliffs",
-      "to_x": 56,
-      "to_y": 12
-    },
-    {
-      "x": 0,
-      "y": 13,
-      "to": "windward_cliffs",
-      "to_x": 56,
-      "to_y": 13
-    },
-    {
-      "x": 15,
-      "y": 0,
-      "to": "dragons_spine",
-      "to_x": 13,
-      "to_y": 48
-    },
-    {
-      "x": 16,
-      "y": 0,
-      "to": "dragons_spine",
-      "to_x": 14,
-      "to_y": 48
-    },
-    {
-      "x": 21,
-      "y": 11,
-      "to": "skyreach_gym",
-      "to_x": 7,
+      "to_x": 66,
       "to_y": 15
     },
     {
-      "x": 10,
-      "y": 11,
-      "to": "skyreach_center",
-      "to_x": 6,
-      "to_y": 7
+      "x": 0,
+      "y": 19,
+      "to": "windward_cliffs",
+      "to_x": 66,
+      "to_y": 16
     },
     {
-      "x": 13,
+      "x": 22,
+      "y": 0,
+      "to": "dragons_spine",
+      "to_x": 16,
+      "to_y": 56
+    },
+    {
+      "x": 23,
+      "y": 0,
+      "to": "dragons_spine",
+      "to_x": 17,
+      "to_y": 56
+    },
+    {
+      "x": 16,
+      "y": 27,
+      "to": "skyreach_gym",
+      "to_x": 8,
+      "to_y": 17
+    },
+    {
+      "x": 15,
       "y": 17,
-      "to": "skyreach_shop",
-      "to_x": 5,
-      "to_y": 6
+      "to": "skyreach_terminal",
+      "to_x": 8,
+      "to_y": 9
     },
     {
-      "x": 5,
-      "y": 11,
-      "to": "skyreach_house1",
-      "to_x": 4,
-      "to_y": 6
+      "x": 31,
+      "y": 17,
+      "to": "skyreach_center",
+      "to_x": 7,
+      "to_y": 8
     },
     {
       "x": 19,
-      "y": 21,
+      "y": 7,
+      "to": "skyreach_shop",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 7,
+      "y": 27,
+      "to": "skyreach_house1",
+      "to_x": 7,
+      "to_y": 7
+    },
+    {
+      "x": 31,
+      "y": 7,
       "to": "skyreach_house2",
-      "to_x": 5,
-      "to_y": 6
+      "to_x": 7,
+      "to_y": 7
+    },
+    {
+      "x": 33,
+      "y": 27,
+      "to": "skyreach_house3",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "to": "skyreach_house4",
+      "to_x": 7,
+      "to_y": 8
     }
   ]
 }

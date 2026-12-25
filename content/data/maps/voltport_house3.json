@@ -1,0 +1,40 @@
+{
+  "name": "Circuit House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "voltport",
+  "layout": [
+    "乖乘乖乖乕乖乖乖乖乖乘乖",
+    "乗乗乗乗乗乗乗乗乗乗乗乗",
+    "乑ȃμҽŭ乑乑乑乄乑ϓ乑",
+    "乑乑乑乑乑乑乑ҟҟҟ乑乑",
+    "乑Ғ乑乑乑乑乑ҟҟҟ乑乑",
+    "乑乑专乑ȍ乑乑ӣӣ乑乑乑",
+    "乑乑乑乑乑乑乑乑乑乑ċ乑",
+    "乑乑乑乑乑乑乑乑乑乑ā乑",
+    "乑Ô乑乑乑乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑Ъ乑乑乑乑乑"
+  ],
+  "npcs": [
+    {
+      "character": "engineer",
+      "x": 7,
+      "y": 7,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "This whole city runs on one tidal grid.",
+        "When Pike trains, the lights flicker for blocks."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "voltport",
+      "to_x": 38,
+      "to_y": 10
+    }
+  ]
+}

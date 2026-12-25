@@ -44,7 +44,7 @@ pub fn run(ctx: &mut Ctx, party: &mut [Mon], scene: Scene) {
             ctx.message(&format!("{name} has no moves to remember."), scene);
             continue;
         }
-        if let Some(m) = choose_move(ctx, &name, &moves, scene) {
+        if let Some(m) = ctx.full_ui(|ctx| choose_move(ctx, &name, &moves)) {
             menus::learn_move(ctx, &mut party[i], m, scene);
         }
     }
@@ -53,7 +53,9 @@ pub fn run(ctx: &mut Ctx, party: &mut [Mon], scene: Scene) {
 
 /// Lists `moves` with their types; the details of the one under the cursor go in the message
 /// box. Returns the one chosen, or `None` for B.
-fn choose_move(ctx: &mut Ctx, name: &str, moves: &[MoveId], scene: Scene) -> Option<MoveId> {
+fn choose_move(ctx: &mut Ctx, name: &str, moves: &[MoveId]) -> Option<MoveId> {
+    // Full screen, without the map (see `Ctx::full_ui`).
+    let scene: Scene = &mut |_| {};
     let options: Vec<(String, String)> = moves
         .iter()
         .map(|&m| {
@@ -67,26 +69,7 @@ fn choose_move(ctx: &mut Ctx, name: &str, moves: &[MoveId], scene: Scene) -> Opt
     ctx.text
         .print(14, 8, 200, 12, &format!("Moves {name} can remember"));
     let pick = ctx.scroll_list(LIST, &options, "", 0, &[], scene, &mut |ctx, i| {
-        let data = GAME.move_data(moves[i]);
-        let category = match data.category {
-            engine::data::Category::Physical => "Physical",
-            engine::data::Category::Special => "Special",
-            engine::data::Category::Status => "Status",
-        };
-        let power = if data.power > 0 {
-            format!("Power {}", data.power)
-        } else {
-            String::from("Power -")
-        };
-        let accuracy = if data.accuracy > 0 {
-            format!("Accuracy {}", data.accuracy)
-        } else {
-            String::from("Never misses")
-        };
-        menus::describe(
-            ctx,
-            &format!("{category}   {power}\n{accuracy}   PP {}", data.pp),
-        );
+        menus::describe_move(ctx, moves[i])
     });
     ctx.clear_screen();
     match pick {

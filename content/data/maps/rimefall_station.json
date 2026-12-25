@@ -1,0 +1,63 @@
+{
+  "name": "Rimefall Polar Station",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "rimefall",
+  "layout": [
+    "ѿѿѽѿҁѿҁѿѿѼѿѽѿѿѿѿѿ",
+    "ҀҀҀҀҀҀҀҀҀҀҀҀҀҀҀҀҀ",
+    "ѻҨѻѻΙƣѻѻѻŚƶѻҨѻѻҨѻ",
+    "ѻѻѻѻѻѻѻѻҜѻѻѻѻѻѻѻѻ",
+    "ѻѻѻѻѻѻѻѻҜѻѻѻѻѻѻѻѻ",
+    "ѻѻѻƣƣѻѻѻҜѻѻΙΙΙѻѻѻ",
+    "ѻѻѻѻѻѻѻѻҜѻѻѻѻѻѻѻѻ",
+    "ѻѻѻѻѻѻѻѻҜѻѻѻѻѻѻѻѻ",
+    "ѻѻѻΙΙѻѻѻѻѻѻӗӗѻѻѻѻ",
+    "ѻћѻѻѻѻѻѻѻѻѻѻѻѻѻћѻ",
+    "ѻѻѻѻѻѻѻѻЧѻѻѻѻѻѻѻѻ"
+  ],
+  "npcs": [
+    {
+      "character": "scientist",
+      "x": 6,
+      "y": 7,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Welcome to the Polar Station. Please close the airlock.",
+        "We track every blizzard from here."
+      ]
+    },
+    {
+      "character": "ranger",
+      "x": 9,
+      "y": 7,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Duskwood is north. The cold gives way to dark.",
+        "Bring light. Bring friends."
+      ]
+    },
+    {
+      "character": "engineer",
+      "x": 10,
+      "y": 6,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "That cryo tank holds a sample from the glacier.",
+        "It's been humming lately."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "rimefall",
+      "to_x": 30,
+      "to_y": 27
+    }
+  ]
+}

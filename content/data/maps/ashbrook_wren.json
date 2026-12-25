@@ -1,38 +1,51 @@
 {
   "name": "Wren's House",
-  "border": "Ī",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "ashbrook",
   "layout": [
-    "īīīīīĭīĭīī",
-    "ĬĬĬĬĬĬĬĬĬĬ",
-    "ķķŁľľŀķķĻķ",
-    "ķķķķķķķĿļķ",
-    "ķķķķķķķķķķ",
-    "ķķķķķķķķķķ",
-    "ķķĽķĿķķķķķ",
-    "ķķķķķŅķķķķ"
+    "èèåèèèêèèêèè",
+    "éééééééééééé",
+    "äǹγҴŢäää主äϊä",
+    "äääääääғғғää",
+    "äääääääғғғää",
+    "ää上äȄääәәäää",
+    "äääääёääääĂä",
+    "ääääääääääøä",
+    "äёääääääääää",
+    "ääääääМäääää"
   ],
   "npcs": [
     {
       "character": "kid",
       "x": 3,
-      "y": 3,
-      "facing": "down",
+      "y": 4,
+      "facing": "left",
       "kind": "talk",
       "lines": [
-        "Wren left for Mossy Trail in a hurry.",
-        "Always racing someone, that's Wren!"
+        "Wren left at dawn. Said something about beating you to Pinecrest.",
+        "Our parents run the solar farm. Wren just runs."
+      ]
+    },
+    {
+      "character": "elder",
+      "x": 6,
+      "y": 4,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Wren's had a League poster over the bed since age five.",
+        "That one won't stop until the Crown is theirs."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 9,
       "to": "ashbrook",
-      "to_x": 5,
-      "to_y": 17
+      "to_x": 29,
+      "to_y": 8
     }
   ]
 }

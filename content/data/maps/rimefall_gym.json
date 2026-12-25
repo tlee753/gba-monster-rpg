@@ -1,31 +1,33 @@
 {
   "name": "Rimefall Gym",
-  "border": "Ī",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "rimefall",
   "layout": [
-    "īīĭīīīīīīīīīĭīī",
-    "ĬĬĬĬĬĬĬĬĬĬĬĬĬĬĬ",
-    "ķķķķķķķķķķķķķķķ",
-    "ķķ*IIIIIIIII*ķķ",
-    "Ŀķ*IIYIIIIIIēķĿ",
-    "ķķēēIIIIIIIĕ*ķķ",
-    "ķķ*IIĕIYYIIēĕķķ",
-    "Ŀķ*YIIIIYĕIĕYķĿ",
-    "ķķ*IIIIYIIII*ķķ",
-    "ķķ*ēIIIēYIII*ķķ",
-    "Ŀķ*IIIIIIIIĕYķĿ",
-    "ķķ*IYIIIēēII*ķķ",
-    "ķķēIIYēĕIIYY*ķķ",
-    "ĿķēIIIĕYYēĕI*ķĿ",
-    "ķķYIIIIIēĕIēYķķ",
-    "ķķķķķķķķķķķķķķķ",
-    "ķķķķķķķŅķķķķķķķ"
+    "ÚÚÙÚÚÜÚÚÚÚÚÚÙÚÜÚÚ",
+    "ÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛÛ",
+    "ØœØØØØØØØØØØØØØœØ",
+    "ØØIIIIIIIIIIIIIØØ",
+    "ϫØƢӕYƢYIIƢӕIIIƩØϫ",
+    "ØØIIIIIIIIƩIƩIYØØ",
+    "ØØIƩIIIƩIIIӕYƩIØØ",
+    "ϫØIYIIƩIIIӕIƢIIØϫ",
+    "ØØƢƢIIƢIIIIƢIIIØØ",
+    "ØØӕYIIIIƩƢIIӕIIØØ",
+    "ϫØIIIIIIIIYӕYIIØϫ",
+    "ØØƢIIIƢIƩIƩIƢƩYØØ",
+    "ØØIIӕӕIIIIIIIƩYØØ",
+    "ϫØIӕIIIIIYYYIYƢØϫ",
+    "ØØIIƩƢIƩIӕӕIƩƢIØØ",
+    "ØØYYIӕӕƢIIIƩƢIIØØ",
+    "ØØIƢƢӕӕƢIIIIIYӕØØ",
+    "ØØØØØØØØØØØØØØØØØ",
+    "ØØØØØØØØЛØØØØØØØØ"
   ],
   "npcs": [
     {
       "character": "neve",
-      "x": 7,
+      "x": 8,
       "y": 3,
       "facing": "down",
       "kind": "trainer",
@@ -56,9 +58,9 @@
     },
     {
       "character": "neve",
-      "x": 6,
-      "y": 11,
-      "facing": "up",
+      "x": 7,
+      "y": 7,
+      "facing": "down",
       "kind": "trainer",
       "name": "Skier Sol",
       "team": [
@@ -81,11 +83,11 @@
   ],
   "warps": [
     {
-      "x": 7,
-      "y": 16,
+      "x": 8,
+      "y": 18,
       "to": "rimefall",
-      "to_x": 7,
-      "to_y": 12
+      "to_x": 16,
+      "to_y": 18
     }
   ]
 }

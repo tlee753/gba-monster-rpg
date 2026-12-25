@@ -1,0 +1,39 @@
+{
+  "name": "Tidal Flat",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "tidewater",
+  "layout": [
+    "两両两两並两两两两並两两丣两",
+    "严严严严严严严严严严严严严严",
+    "丠丠丠乃丠ϒ丠丠丠ŬҼλȂ丠",
+    "丠丠ҞҞҞ丠丠丠丠丠丠丠丠丠",
+    "丠丠ҞҞҞ丠丠丠丠丠丠丠丠丠",
+    "丠ĊӢӢ丠丠丠丠丠丠丒丠ґ丠",
+    "丠Ā丠丠丠丠丠丠丠丠丠丈丠丠",
+    "丠丠丠丠丠丠丠丠丠丠丠丠ѝ丠",
+    "丠丠丠丠丠丠丠Щ丠丠丠丠丠丠"
+  ],
+  "npcs": [
+    {
+      "character": "swimmer",
+      "x": 6,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The domes keep the salt off the labs.",
+        "And off my hair, mostly."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 7,
+      "y": 8,
+      "to": "tidewater",
+      "to_x": 29,
+      "to_y": 9
+    }
+  ]
+}

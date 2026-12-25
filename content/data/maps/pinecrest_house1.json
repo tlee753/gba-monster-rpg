@@ -1,37 +1,47 @@
 {
-  "name": "Miner's House",
-  "border": "Ī",
+  "name": "Miner's Bunk",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "pinecrest",
   "layout": [
-    "ııĳııĳııı",
-    "ĲĲĲĲĲĲĲĲĲ",
-    "ķĻķľŀŁķľķ",
-    "ķļķķķķĿķķ",
-    "ķķķķķķķķķ",
-    "ķķĽĿķķķķķ",
-    "ķķķķŅķķķķ"
+    "тттфтттсттфттт",
+    "уууууууууууууу",
+    "ннн乀нϏнннũҹθǿн",
+    "ннқққннннннннн",
+    "ннқққƵнннÐнннн",
+    "ннӟӟнннннн丏ннн",
+    "нннннннннннннн",
+    "нӶнннннннннннн",
+    "нÐннннннннннњн",
+    "нннннннЦнннннн"
   ],
   "npcs": [
     {
       "character": "miner",
-      "x": 2,
-      "y": 2,
-      "facing": "down",
+      "x": 6,
+      "y": 3,
+      "facing": "left",
       "kind": "talk",
       "lines": [
-        "The mines under Pinecrest run deeper than the mountain is tall.",
-        "Pebblit love the old tunnels."
+        "The tunnels under Pinecrest run deeper than the mountain is tall.",
+        "Pebblit love the old shafts. They hum to the drills."
       ]
     }
   ],
   "warps": [
     {
-      "x": 4,
-      "y": 6,
+      "x": 7,
+      "y": 9,
       "to": "pinecrest",
-      "to_x": 19,
-      "to_y": 20
+      "to_x": 36,
+      "to_y": 28
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "to": "pinecrest_house1_up",
+      "to_x": 9,
+      "to_y": 6
     }
   ]
 }

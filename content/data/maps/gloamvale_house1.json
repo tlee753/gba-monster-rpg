@@ -1,38 +1,46 @@
 {
-  "name": "Gloamvale House",
-  "border": "Ī",
+  "name": "Twilight House",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "gloamvale",
   "layout": [
-    "ıĳııııĳıııı",
-    "ĲĲĲĲĲĲĲĲĲĲĲ",
-    "ĹņĹŉĹĹŉĹŋĹĹ",
-    "ĹŇĹĹĹōĹĹĹĹĹ",
-    "ĹĹĹĹĹĹĹňĹĹĹ",
-    "ĹĹĹĹĹĹĹĹĹĹĹ",
-    "ĹŊĹĹĹĹĹĹĹĹĹ",
-    "ĹĹĹĹĹŏĹĹĹĹĹ"
+    "șșȘșșȖșșțșșșș",
+    "ȚȚȚȚȚȚȚȚȚȚȚȚȚ",
+    "ȕǽηҸŧȕȕȕȕ丿ȕώȕ",
+    "ȕȕȕȕȕȕȕȕƳҘҘȕȕ",
+    "ȕȕȕȕȕȕȕȕҘҘҘȕȕ",
+    "ȕȕ与ȕȕȕȕȕӞӞȕȕȕ",
+    "ȕȕȕȕȕȕȕȕȕÏȕӵȕ",
+    "ȕіȕȕȕȕȕȕȕȕȕіȕ",
+    "ȕȕȕȕȕȕСȕȕȕȕȕȕ"
   ],
   "npcs": [
     {
-      "character": "elder",
-      "x": 4,
-      "y": 2,
+      "character": "mystic",
+      "x": 3,
+      "y": 5,
       "facing": "down",
       "kind": "talk",
       "lines": [
-        "The lanterns here burn green.",
-        "Some say the Wispurr light them when no one is looking."
+        "The sun never quite rises over Gloamvale.",
+        "We like it that way. The stars stay out longer."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 8,
       "to": "gloamvale",
-      "to_x": 25,
-      "to_y": 12
+      "to_x": 9,
+      "to_y": 8
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "to": "gloamvale_house1_up",
+      "to_x": 9,
+      "to_y": 6
     }
   ]
 }

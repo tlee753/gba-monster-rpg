@@ -1,0 +1,40 @@
+{
+  "name": "Lantern House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "gloamvale",
+  "layout": [
+    "șȖșșșșșțșțșșș",
+    "ȚȚȚȚȚȚȚȚȚȚȚȚȚ",
+    "ȕȕȕ丿ȕώȕȕŧҸηǽȕ",
+    "ȕȕҘҘҘȕÏȕȕȕȕȕȕ",
+    "ȕȕҘҘҘȕȕȕȕȕȕȕȕ",
+    "ȕȕӞӞȕȕȕȕȕ与ȕȕȕ",
+    "ȕĆȉȕȕȕȕȕȕȕȕȕȕ",
+    "ȕüȕȕȕȕȕȕȕȕȕȕȕ",
+    "ȕȕȕȕȕȕȕȕȕȕȕÏȕ",
+    "ȕȕȕȕȕȕСȕȕȕȕȕȕ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 3,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The violet lamps were the first electric lights in the valley.",
+        "We never got around to changing the colour."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "gloamvale",
+      "to_x": 32,
+      "to_y": 8
+    }
+  ]
+}

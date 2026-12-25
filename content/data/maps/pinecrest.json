@@ -4,38 +4,50 @@
   "backdrop": "mountain",
   "respawn": "pinecrest_center",
   "layout": [
-    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM",
-    "MM:MMMMM::M:MMM==Z:M:M:M:MMMM:MM",
-    "MM::M:MM:M:::Ć:==:::Ć:::MM::MMMM",
-    "MMM:::Ć::::::::==::::::::B:::MMM",
-    "MM:B:::::::::::==::Ċ::::::::MMMM",
-    "MMM::::::::::::==::::::::ĉĆ:::MM",
-    "MMMĆ:::::::::::==::::::::Bċ:::MM",
-    "MM:::vvvv:óóóóó==::ĉggggggg:MMMM",
-    "MM:M:vvõv:óóôóó==Ć:Ćgggöggg:::MM",
-    "MMM::ÇÈÈÇ:ÇÈÇÈÇ==::ĆÇÈÇÈÇÈÇ:M:MM",
-    "MMM::ÇÇÉÇ:ÇÈÉÈÇ==Ć::ÇÈÇÉÇÈÇ::MMM",
-    "MMM==========================MMM",
-    "MM:==========================MMM",
-    "MMMM::Ć::::::::==::::::Z:::::MMM",
-    "MM:MĆ::::::Ć:::==ÅÅÅÅÅĆ::Ć:::MMM",
-    "MMM:ċ::::::::::==ÅÅÅÅÅ:::::::MMM",
-    "MMMMć::::::ÅÅÅÅ==ÆÆÆÆÆĉ::ĉ:::MMM",
-    "MMMĆ:::::::ÆÆÆÆ==ÇÈÇÈÇ:::Ć::MMMM",
-    "MMM::::::::ÇÈÈÇ==ÇÈÉÈÇ::::ĆĆBMMM",
-    "MMM::::::ĉ:ÇÇÉÇ==::=::Ċ:::::::MM",
-    "MM:M:::::::::=:==Ć:::::::::::MMM",
-    "MMM:::M:ĊMĆ::::==:::Ć:::M:M:::MM",
-    "MMM::::::::MMM:==:MM:MM:M::MMMMM",
-    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMM==MMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMцццMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMцццMMMMMMMMMMMMMMMMMMMMM",
+    "MM:M:MMM::::MMM::M:MMMцццMMMM:MM:M:MM:MM:M::MM",
+    "MMM:M:::зжжжиM::BM::MŮцццυMMM:зжжжжиMM:::M::MM",
+    "MMM:::::шчѐчщ::::Ş:::Πццц:::::шѐчччщ:::::::MMM",
+    "MMM:::::лкккм::::::ŞǨ:ццц:::::лккккм:::::::MMM",
+    "MM:::Ş::ыэхэь:ô:::::::ццц:::ô:ыэъхъь:ô:::::MMM",
+    "MMMMυŮ::ыъйъьǨ:υ:::::υццц:::υ:ыэъйъьυ::::::MMM",
+    "MM::цццццццццццццццццццццццццццццццццццццц:MMM",
+    "MMM:цццццццццццццццццццццццццццццццццццццц:MMM",
+    "MM:ѤцццццццѤυ:::::υ:::цццυ:::::υ:::::::υ:::MMM",
+    "MM:ццφцццφцц::::::::::цццŮ::::::Ů:Ů:::::Ǩ::MMM",
+    "MM:ццццǍцццц:ȱȪȪȪȪȪȪȪȸццц::Ş:::::::::::::::MMM",
+    "MMMццццццццц:ɂgggggggɃцццϾϷϷϷϷЅ:::зжжжия::::MM",
+    "MM:ццццццццц:ɂgggggggɃцццЕДДДДЖ:::шчÈчщ:::MMMM",
+    "MMMццĕцццĕцц:ȿȾȾȾȾȾȾȾɀцццЌЋЋЋЋЍ:::лкккм:Ǩ:::MM",
+    "MMMѤцццццццѤ:ɅɇɄɄɁɇɄɇɆцццИКЗГЗЙŞ::ыэхэь:::B:MM",
+    "MM:Mυ:::::υ:ΠɅɄɇɄȽɄɇɄɆцццИКЗЊЗЙυ:Bыъйъьυ:ŮMMMM",
+    "MM::ццццццццццццццццццццццццццццццццццццццMMMM",
+    "MM::цццццццццццццццццццццццццццццццццццццц::MM",
+    "MM::цццццццццццццццццццццццццццццццццццццц:MMM",
+    "MM::::υ::::зжжжжжжжжжицццυ:::::::υ::::ǋ::υ:MMM",
+    "MMM:ô:::Я::шччччччÈччщццц::::::::::::ǋ:::::MMM",
+    "MM:::::::::шччччѐччччщцццĲīīīīīĹ:зжжжжиŞ::M:MM",
+    "MMM:::::::šлкккккккккмцццńŃŃŃŃŃŅ:шѐчччщ:::M:MM",
+    "MMMM:::::::ыэъъъэъэъъьцццŀĿĿĿĿĿŁ:лккккм::::MMM",
+    "MMM::ǋ:::Ǩ:ыъэъэхъъэъьцццŇŉņłņŉň:ыэъхъь:::::MM",
+    "MMMMυ:::::υыэъэъйъэъэьцццŇŉņľņŉňЯыэъйъь:υ::MMM",
+    "MMM:цццццццццццццццццццццццццццццццццццццц:MMM",
+    "MMM:ццццццццццццццццццццццццццццццццццццццMMMM",
+    "MM:M:Ǩ:υ::::Ǩυ::Π::υ::цццυ:::::υ:::::υ::::M:MM",
+    "MMM::::::Ů::::::я::ô::ццц::::::я:::::::::::MMM",
+    "MM:M:::я::::::::::Ů:Ů:ццц:::::::::я:::::::::MM",
+    "MM:M::::::::B::::я::::ццц:::::::яя::::::::M:MM",
+    "MM::ǨM::M:::::MM:::::υццц:MMM:šM:MM:M:M:::MMMM",
+    "MMM::MMM:::M:M:MMMM:::ццц::M:::MMMM:M:M:MMM:MM",
+    "MMMMMMMMMMMMMMMMMMMMMMцццMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMцццMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "villager",
-      "x": 3,
-      "y": 11,
+      "x": 20,
+      "y": 7,
       "facing": "down",
       "kind": "talk",
       "lines": [
@@ -45,9 +57,9 @@
     },
     {
       "character": "hiker",
-      "x": 17,
-      "y": 20,
-      "facing": "left",
+      "x": 30,
+      "y": 10,
+      "facing": "up",
       "kind": "talk",
       "lines": [
         "Summit Pass is just north of here.",
@@ -56,97 +68,126 @@
     },
     {
       "character": "miner",
+      "kind": "talk",
       "lines": [
         "Summit Pass is north of here.",
         "The wind up there will freeze your ears off."
       ],
       "facing": "up",
-      "kind": "talk",
-      "x": 19,
-      "y": 14
+      "x": 38,
+      "y": 30
     }
   ],
   "signs": [
     {
-      "x": 23,
-      "y": 14,
+      "x": 12,
+      "y": 17,
       "lines": [
         "PINECREST GYM",
         "Leader: Garrick, the rock-solid."
       ]
     },
     {
-      "x": 17,
-      "y": 2,
+      "x": 21,
+      "y": 4,
       "lines": [
         "PINECREST",
         "The town at the foot of the peaks."
+      ]
+    },
+    {
+      "x": 16,
+      "y": 30,
+      "lines": [
+        "PINECREST MINING CO-OP",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
-      "x": 15,
-      "y": 25,
+      "x": 22,
+      "y": 37,
       "to": "mossy_trail",
-      "to_x": 12,
+      "to_x": 16,
       "to_y": 1
-    },
-    {
-      "x": 16,
-      "y": 25,
-      "to": "mossy_trail",
-      "to_x": 13,
-      "to_y": 1
-    },
-    {
-      "x": 15,
-      "y": 0,
-      "to": "summit_pass",
-      "to_x": 21,
-      "to_y": 46
-    },
-    {
-      "x": 16,
-      "y": 0,
-      "to": "summit_pass",
-      "to_x": 22,
-      "to_y": 46
     },
     {
       "x": 23,
-      "y": 11,
-      "to": "pinecrest_gym",
-      "to_x": 7,
-      "to_y": 15
+      "y": 37,
+      "to": "mossy_trail",
+      "to_x": 17,
+      "to_y": 1
     },
     {
-      "x": 12,
-      "y": 11,
+      "x": 22,
+      "y": 0,
+      "to": "summit_pass",
+      "to_x": 25,
+      "to_y": 54
+    },
+    {
+      "x": 23,
+      "y": 0,
+      "to": "summit_pass",
+      "to_x": 26,
+      "to_y": 54
+    },
+    {
+      "x": 17,
+      "y": 17,
+      "to": "pinecrest_gym",
+      "to_x": 8,
+      "to_y": 17
+    },
+    {
+      "x": 16,
+      "y": 27,
+      "to": "pinecrest_hq",
+      "to_x": 8,
+      "to_y": 9
+    },
+    {
+      "x": 28,
+      "y": 27,
       "to": "pinecrest_center",
+      "to_x": 7,
+      "to_y": 8
+    },
+    {
+      "x": 28,
+      "y": 17,
+      "to": "pinecrest_shop",
       "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 36,
+      "y": 27,
+      "to": "pinecrest_house1",
+      "to_x": 7,
+      "to_y": 8
+    },
+    {
+      "x": 36,
+      "y": 17,
+      "to": "pinecrest_house2",
+      "to_x": 7,
       "to_y": 7
     },
     {
-      "x": 7,
-      "y": 11,
-      "to": "pinecrest_shop",
-      "to_x": 5,
-      "to_y": 6
+      "x": 33,
+      "y": 7,
+      "to": "pinecrest_house3",
+      "to_x": 6,
+      "to_y": 8
     },
     {
-      "x": 19,
-      "y": 19,
-      "to": "pinecrest_house1",
-      "to_x": 4,
-      "to_y": 5
-    },
-    {
-      "x": 13,
-      "y": 20,
-      "to": "pinecrest_house2",
-      "to_x": 5,
-      "to_y": 5
+      "x": 10,
+      "y": 7,
+      "to": "pinecrest_house4",
+      "to_x": 7,
+      "to_y": 7
     }
   ]
 }

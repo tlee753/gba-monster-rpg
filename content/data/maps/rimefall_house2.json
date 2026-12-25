@@ -1,37 +1,40 @@
 {
-  "name": "Rimefall House",
-  "border": "Ī",
+  "name": "Ice Lab Quarters",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "rimefall",
   "layout": [
-    "īīĭīīīīĭī",
-    "ĬĬĬĬĬĬĬĬĬ",
-    "ķłŀľŁľķĻķ",
-    "ķķķķķķķļķ",
-    "ķńķķķķķķķ",
-    "ķĽķķķķĿķķ",
-    "ķķķķķķķķķ",
-    "ķķķķŅķķķķ"
+    "ѿѿҁѿҁѿѼѿѿѿѾѿѿ",
+    "ҀҀҀҀҀҀҀҀҀҀҀҀҀ",
+    "ѻѻѻ乁ѻϐѻѻŪҺιȀѻ",
+    "ѻѻҜҜҜѻѻѻѻѻѻѻѻ",
+    "ѻѻҜҜҜѻ乪ѻѻѻȋѻѻ",
+    "ѻѻӠӠѻѻѻѻѻ丐ѻѻѻ",
+    "ѻĈѻѻѻѻѻѻѻѻѻѻѻ",
+    "ѻþѻѻѻѻѻѻѻѻѻѻѻ",
+    "ѻѻѻѻѻѻѻѻѻѻѻҰѻ",
+    "ѻѻѻѻѻѻЧѻѻѻѻѻѻ"
   ],
   "npcs": [
     {
-      "character": "kid",
+      "character": "scientist",
       "x": 2,
-      "y": 4,
+      "y": 6,
       "facing": "down",
       "kind": "talk",
       "lines": [
-        "I built a snowman, and a Shiverling sat on its head!"
+        "I drill ice cores older than the League.",
+        "There are monster tracks frozen in some of them."
       ]
     }
   ],
   "warps": [
     {
-      "x": 4,
-      "y": 7,
+      "x": 6,
+      "y": 9,
       "to": "rimefall",
-      "to_x": 7,
-      "to_y": 18
+      "to_x": 40,
+      "to_y": 9
     }
   ]
 }

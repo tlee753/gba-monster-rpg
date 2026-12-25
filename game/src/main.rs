@@ -13,6 +13,7 @@ mod card;
 mod dex;
 mod evolve;
 mod gfx;
+mod learn;
 mod menus;
 mod naming;
 mod overworld;

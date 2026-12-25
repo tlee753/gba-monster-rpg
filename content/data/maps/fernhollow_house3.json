@@ -1,0 +1,39 @@
+{
+  "name": "Vine House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "fernhollow",
+  "layout": [
+    "ǙǙǙǙǙǛǙǙǖǙǙǗǙ",
+    "ǚǚǚǚǚǚǚǚǚǚǚǚǚ",
+    "ǕǼζҷŦǕǕǕǕ举ǕύǕ",
+    "ǕǕǕǕǕǕǕǕҗҗҗǕǕ",
+    "ǕǕǕǕǕǕǕǕҗҗҗǕǕ",
+    "ǕǕ不ǕǕǕǕǕӝӝǕąǕ",
+    "ǕǕǕǕҎǕǕǕǕǕÎûǕ",
+    "ǕǕǕǕǕǕǕǕǕǕǕǕǕ",
+    "ǕǕǕǕǕǕРǕǕǕǕǕǕ"
+  ],
+  "npcs": [
+    {
+      "character": "chef",
+      "x": 6,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Everything I cook grew in this town.",
+        "Sprigle love the herb beds. I've stopped fighting it."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 8,
+      "to": "fernhollow",
+      "to_x": 6,
+      "to_y": 15
+    }
+  ]
+}

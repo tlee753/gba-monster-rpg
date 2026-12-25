@@ -1,37 +1,38 @@
 {
-  "name": "Crownhaven House",
-  "border": "Ī",
+  "name": "Gilded House",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "league",
   "layout": [
-    "ĴĴĴĴĶĶĴĴĴĴĴ",
-    "ĵĵĵĵĵĵĵĵĵĵĵ",
-    "ķĻķŁľķķķŀľķ",
-    "ķļķķķķķķķķķ",
-    "ķķķĽķķķķķķķ",
-    "ķķķķķķķķķķķ",
-    "ķķĿķķķķŃķķķ",
-    "ķķķķķŅķķķķķ"
+    "ƖƖƔƖƖƘƖƖƕƖƒƖ",
+    "ƗƗƗƗƗƗƗƗƗƗƗƗ",
+    "ƑƑƑ丽ƑόƑťҶεǻƑ",
+    "ƑƑҖ丂ҖƑƑƑƑƑƑƑ",
+    "ƑƑҖҖҖƑƑєƑƑƑƑ",
+    "ƑĄӜӜƑƑƑƑ丌ƑƑƑ",
+    "ƑúƑƑƑƑƑƑƑƑƑƑ",
+    "ƑƑƑƑƑƑƑƑƑƑƑƑ",
+    "ƑƑƑƑƑƑПƑƑƑƑƑ"
   ],
   "npcs": [
     {
       "character": "elder",
-      "x": 2,
-      "y": 2,
-      "facing": "down",
+      "x": 10,
+      "y": 6,
+      "facing": "right",
       "kind": "talk",
       "lines": [
-        "I watched Wren march into the League hall.",
-        "Didn't even stop to say hello."
+        "I watched Wren's first League match from this window.",
+        "That child battles like a storm."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 8,
       "to": "league",
-      "to_x": 7,
+      "to_x": 11,
       "to_y": 8
     }
   ]

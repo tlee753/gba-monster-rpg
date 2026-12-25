@@ -19,8 +19,7 @@ wait 20
 press DOWN
 press A
 wait 30
-# The bag is sorted by name: Capture Orb, Dev Candy, Dev Orb, Potion.
-press DOWN
+# The bag opens on Medicine, sorted by name: Dev Candy, Potion.
 press A
 wait 30
 press A

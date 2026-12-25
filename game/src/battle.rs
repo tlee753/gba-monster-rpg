@@ -535,6 +535,21 @@ pub fn run(
     foes: Vec<Mon>,
     bag: &mut Bag,
 ) -> BattleResult {
+    // Each backdrop has its own background palette; the overworld loads its own
+    // again when it shows the map.
+    ctx.set_palette(gfx::Palette::Battle(backdrop));
+    fight(ctx, kind, backdrop, intro, party, foes, bag)
+}
+
+fn fight(
+    ctx: &mut Ctx,
+    kind: BattleKind,
+    backdrop: Backdrop,
+    intro: Option<String>,
+    party: Vec<Mon>,
+    foes: Vec<Mon>,
+    bag: &mut Bag,
+) -> BattleResult {
     ctx.clear_screen();
     let scenery = gfx::backdrop(backdrop);
     let mut bg = RegularBackground::new(
@@ -610,24 +625,12 @@ pub fn run(
                     &format!("{name} wants to learn {new}, but already knows four moves."),
                     &mut |f| view.draw(f),
                 );
-                let mut options: Vec<String> = mon
-                    .moves
-                    .iter()
-                    .flatten()
-                    .map(|s| format!("Forget {}", GAME.move_data(s.id).name))
-                    .collect();
-                options.push(format!("Don't learn {new}"));
-                ctx.show_message(MESSAGE_BOX, "Which move should be forgotten?", &mut |f| {
-                    view.draw(f)
-                });
-                let pick = ctx.choose(&Menu::list(Rect::new(0, 0, 30, 12), &options), &mut |f| {
-                    view.draw(f)
-                });
+                let pick = crate::learn::choose_forget(ctx, mon, move_id);
                 ctx.clear_screen();
                 draw_hud(ctx, &view);
                 let choice = match pick {
-                    Some(i) if i < 4 => LearnChoice::Forget(i),
-                    _ => LearnChoice::Skip,
+                    Some(i) => LearnChoice::Forget(i),
+                    None => LearnChoice::Skip,
                 };
                 battle
                     .learn(choice)

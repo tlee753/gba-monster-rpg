@@ -1,0 +1,62 @@
+{
+  "name": "Pinecrest Mining Co-op",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "pinecrest",
+  "layout": [
+    "ттстттртфтрттттфт",
+    "ууууууууууууууууу",
+    "нǌħннннаħнǌнħннşн",
+    "ннннннннқнннннннн",
+    "ннннннннқнннннннн",
+    "нннħħħннқннşşşннн",
+    "ннннннннқнннннннн",
+    "ннннннннқнннннннн",
+    "нннřřннннннаааннн",
+    "нњнннннннннннннњн",
+    "ннннннннЦнннннннн"
+  ],
+  "npcs": [
+    {
+      "character": "worker",
+      "x": 13,
+      "y": 6,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Co-op rules: helmets on, monsters fed, no digging past lunch.",
+        "The deep shafts are closed. Too many wild things down there."
+      ]
+    },
+    {
+      "character": "engineer",
+      "x": 3,
+      "y": 6,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "This console tracks every cart in the mountain.",
+        "Cart 7 has been missing for a week. I suspect Pebblit."
+      ]
+    },
+    {
+      "character": "miner",
+      "x": 14,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Ore from here built half of Voltport's towers."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "pinecrest",
+      "to_x": 16,
+      "to_y": 28
+    }
+  ]
+}

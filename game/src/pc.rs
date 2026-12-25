@@ -118,6 +118,10 @@ fn draw_details(ctx: &mut Ctx, mon: &Mon) {
 /// Looks through the boxes: UP/DOWN pick a monster, LEFT/RIGHT (or L/R) change box, A opens
 /// what to do with it, B leaves.
 fn boxes(ctx: &mut Ctx, party: &mut Vec<Mon>, storage: &mut Storage) {
+    ctx.full_ui(|ctx| browse(ctx, party, storage))
+}
+
+fn browse(ctx: &mut Ctx, party: &mut Vec<Mon>, storage: &mut Storage) {
     let shown: Cell<Option<&'static Sprite>> = Cell::new(None);
     let mut scene = |f: &mut GraphicsFrame| {
         if let Some(sprite) = shown.get() {

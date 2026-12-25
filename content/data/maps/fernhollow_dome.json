@@ -1,0 +1,62 @@
+{
+  "name": "Fernhollow Biodome",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "fernhollow",
+  "layout": [
+    "ǙǙǖǙǙǙǙǛǙǛǙǗǙǙǙǛǙ",
+    "ǚǚǚǚǚǚǚǚǚǚǚǚǚǚǚǚǚ",
+    "...Ѣ..ή.ї..ĞήĞѢ..",
+    "........ҙ........",
+    "........ҙ........",
+    "...ѢѢ...ҙ..ĞĞ....",
+    "........ҙ........",
+    "........ҙ........",
+    "...ČČČ.....ĞĞĞ...",
+    ".ї.............ї.",
+    "........Т........"
+  ],
+  "npcs": [
+    {
+      "character": "gardener",
+      "x": 10,
+      "y": 6,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "The Biodome grows plants from every corner of the region.",
+        "Some of them bloom only when a Grass monster sings."
+      ]
+    },
+    {
+      "character": "scientist",
+      "x": 8,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "We keep the air here a little richer than outside.",
+        "Monsters raised in here grow strong roots."
+      ]
+    },
+    {
+      "character": "kid",
+      "x": 10,
+      "y": 7,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Shh! The giant flower is sleeping."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "fernhollow",
+      "to_x": 16,
+      "to_y": 27
+    }
+  ]
+}

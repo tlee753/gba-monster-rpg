@@ -1,0 +1,63 @@
+{
+  "name": "Gloamvale Observatory",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "gloamvale",
+  "layout": [
+    "șșȗșȗșțșșțșșȖșțșș",
+    "ȚȚȚȚȚȚȚȚȚȚȚȚȚȚȚȚȚ",
+    "ȕҦƳƦȕȕȕŖ丗ŖȕȕȕȕȕƳȕ",
+    "ȕȕȕȕȕȕȕȕҘȕȕȕȕȕȕȕȕ",
+    "ȕȕȕȕȕȕȕȕҘȕȕȕȕȕȕȕȕ",
+    "ȕȕȕƳƳƳȕȕҘȕȕŖŖȕȕȕȕ",
+    "ȕȕȕȕȕȕȕȕҘȕȕȕȕȕȕȕȕ",
+    "ȕȕȕȕȕȕȕȕҘȕȕȕȕȕȕȕȕ",
+    "ȕȕȕ丗丗ȕȕȕȕȕȕЭЭȕȕȕȕ",
+    "ȕіȕȕȕȕȕȕȕȕȕȕȕȕȕіȕ",
+    "ȕȕȕȕȕȕȕȕСȕȕȕȕȕȕȕȕ"
+  ],
+  "npcs": [
+    {
+      "character": "scientist",
+      "x": 1,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Welcome to the Observatory, the darkest skies in the region.",
+        "We've mapped four thousand stars and one very rude comet."
+      ]
+    },
+    {
+      "character": "mystic",
+      "x": 2,
+      "y": 7,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Some say monsters fell from the sky long ago.",
+        "The crystals sing when you mention it."
+      ]
+    },
+    {
+      "character": "curator",
+      "x": 14,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "That obelisk was here before the town.",
+        "Its glow matches the phases of the moon."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "gloamvale",
+      "to_x": 16,
+      "to_y": 27
+    }
+  ]
+}

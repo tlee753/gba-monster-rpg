@@ -1,38 +1,40 @@
 {
-  "name": "Brazier House",
-  "border": "Ī",
+  "name": "Basalt House",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "crestholm",
   "layout": [
-    "ıııııĳĳııı",
-    "ĲĲĲĲĲĲĲĲĲĲ",
-    "ĹĹĹĹŋŉŉĹņĹ",
-    "ĹĹĹĹĹĹĹĹŇĹ",
-    "ĹĹĹĹĹĹŊĹĹĹ",
-    "ĹĹŊĹňĹĹĹĹĹ",
-    "ĹĹĹĹĹĹĹĹĹĹ",
-    "ĹĹĹĹĹŏĹĹĹĹ"
+    "žžžžżžźžƀžƀžž",
+    "ſſſſſſſſſſſſſ",
+    "ŹǺδҵŤŹŹŹŹ丼ŹϋŹ",
+    "ŹŹŹŹŹŹŹŹҕҕҕŹŹ",
+    "ŹŹŹŹŹŹŹŹҕҕҕѓŹ",
+    "ŹŹ下ŹŹŹŹŹӛӛŹŹŹ",
+    "ŹŹŹŹŹŹŹŹȆŹŹăŹ",
+    "ŹŹŹŹŹŹŹŹŹŹŹùŹ",
+    "ŹѓŹŹŹŹŹŹŹŹŹŹŹ",
+    "ŹŹŹŹŹŹОŹŹŹŹŹŹ"
   ],
   "npcs": [
     {
-      "character": "kid",
+      "character": "worker",
       "x": 4,
-      "y": 4,
-      "facing": "down",
+      "y": 6,
+      "facing": "left",
       "kind": "talk",
       "lines": [
-        "The braziers have burned for a hundred years.",
-        "Sable keeps every one of them lit."
+        "These walls are cut from cooled lava.",
+        "They hold the heat all night."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 9,
       "to": "crestholm",
-      "to_x": 6,
-      "to_y": 12
+      "to_x": 39,
+      "to_y": 29
     }
   ]
 }

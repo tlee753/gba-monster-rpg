@@ -1,0 +1,40 @@
+{
+  "name": "Foreman's House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "pinecrest",
+  "layout": [
+    "трттотттфттфт",
+    "ууууууууууууу",
+    "нǿθҹũнннн乀нϏн",
+    "ннннннннқққнн",
+    "ннннннн乩қққнн",
+    "нн丏нннннӟӟннн",
+    "нннннннннннćн",
+    "нннн丅ннннннýн",
+    "нњннннннннннн",
+    "ннннннЦнннннн"
+  ],
+  "npcs": [
+    {
+      "character": "engineer",
+      "x": 10,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Every drill in Pinecrest answers to me.",
+        "Rock types hate Water and Grass. Remember that in the gym."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "pinecrest",
+      "to_x": 33,
+      "to_y": 8
+    }
+  ]
+}

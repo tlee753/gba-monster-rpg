@@ -219,6 +219,35 @@ const BAG_LIST: ScrollArea = ScrollArea {
 /// Pocket tabs: this many tiles wide each, from tile column 1 on tile row 1.
 const TAB_W: i32 = 9;
 
+/// A move's details in the message box: its type and category badges, power, accuracy and
+/// PP, then what it does.
+pub fn describe_move(ctx: &mut Ctx, id: engine::data::MoveId) {
+    let data = GAME.move_data(id);
+    describe(ctx, "");
+    let ty = MESSAGE_BOX.y + 1;
+    let mut tx = MESSAGE_BOX.x + 1;
+    if let Some(t) = data.typ {
+        ctx.type_badge_raised(tx, ty, t, 1);
+        tx += crate::gfx::BADGE_W + 1;
+    }
+    ctx.category_badge(tx, ty, data.category);
+    tx += crate::gfx::BADGE_W + 1;
+    let num = |v: u8| {
+        if v > 0 {
+            format!("{v}")
+        } else {
+            String::from("-")
+        }
+    };
+    let stats = format!("Pow {}  Acc {}", num(data.power), num(data.accuracy));
+    let w = (MESSAGE_BOX.x + MESSAGE_BOX.w - 1 - tx) * 8;
+    ctx.text.print(tx * 8, ty * 8, w, 12, &stats);
+    let (x, _) = MESSAGE_BOX.text_origin();
+    let effects = format!("PP {}. {}", data.pp, engine::text::move_effects(data));
+    ctx.text
+        .print(x, (ty + 2) * 8, MESSAGE_BOX.w * 8 - 20, 12, &effects);
+}
+
 /// Shows `text` in the message box at once (for descriptions that follow a cursor).
 pub fn describe(ctx: &mut Ctx, text: &str) {
     ctx.ui.draw_box(MESSAGE_BOX);
@@ -345,19 +374,9 @@ pub fn learn_move(ctx: &mut Ctx, mon: &mut Mon, move_id: engine::data::MoveId, s
         &format!("{name} wants to learn {new}, but already knows four moves."),
         scene,
     );
-    let mut options: Vec<String> = mon
-        .moves
-        .iter()
-        .flatten()
-        .map(|s| format!("Forget {}", GAME.move_data(s.id).name))
-        .collect();
-    options.push(format!("Don't learn {new}"));
-    ctx.clear_screen();
-    ctx.show_message(MESSAGE_BOX, "Which move should be forgotten?", scene);
-    let pick = ctx.choose(&Menu::list(Rect::new(0, 0, 30, 12), &options), scene);
-    ctx.clear_screen();
+    let pick = crate::learn::choose_forget(ctx, mon, move_id);
     let text = match pick {
-        Some(slot) if slot < options.len() - 1 => {
+        Some(slot) => {
             let old = mon.replace_move(&GAME, slot, move_id);
             let old = old.map_or("", |id| GAME.move_data(id).name);
             format!("{name} forgot {old} and learned {new}!")

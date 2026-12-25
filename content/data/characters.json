@@ -31,6 +31,16 @@
     "miner",
     "worker",
     "noble",
-    "mum"
+    "mum",
+    "scientist",
+    "engineer",
+    "pilot",
+    "diver",
+    "gamer",
+    "ranger",
+    "smith",
+    "curator",
+    "gardener",
+    "chef"
   ]
 }

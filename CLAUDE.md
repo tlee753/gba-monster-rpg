@@ -21,11 +21,16 @@ feature list and BUILDING.md for setup.
     (scrolling two-column list used by the bag, shop and PC), type badges, message box
   - `battle.rs`: draws engine events
   - `overworld.rs`, `menus.rs` (party, bag with pockets, team, yes/no, quantity), `summary.rs`,
-    `naming.rs`, `save.rs`, `shop.rs`, `pc.rs` (deposit, box browser), `starter.rs` (new game starter choice), `tutor.rs` (Move Tutor)
+    `naming.rs`, `save.rs`, `shop.rs`, `pc.rs` (deposit, box browser), `starter.rs` (new game starter choice), `tutor.rs` (Move Tutor), `learn.rs`
+    (the learn-a-move screen: the new move above the four known ones, with type and category
+    badges, power, accuracy, PP and `text::move_effects`; used by battles, Dev Candy and the
+    Tutor; `menus::describe_move` is the one-box version)
   - `dex.rs` (scrolling species list), `card.rs` (player card), `region.rs` (the start
     menu's Map: region map, fly to visited towns)
   - `build.rs`: generates the sprite includes from `species.json` and `characters.json`
-- `tools/artgen`: draws all placeholder art in `assets/`. `tools/emu`: headless mGBA script
+- `tools/artgen`: draws all placeholder art in `assets/`
+  (`artgen <root> --preview <layout.txt> <out.png>` draws a grid of tile names, one row per
+  line, to try out art without a map). `tools/emu`: headless mGBA script
   runner.
 
 ## Commands
@@ -70,9 +75,10 @@ cd game && cargo clippy && cargo fmt
     at `"starter_level"`; `game/src/starter.rs`), then whether to nickname it: scripts answer
     `press START` (empty name, which becomes "Robin"), `press A` twice (Cindrake, Yes),
     then `press B` (No).
-  - A new game starts in the bedroom of `ashbrook_home` (Mum is there, and heals). From the
-    start, `hold DOWN 16`, `hold RIGHT 32`, `hold DOWN 12` walks out of the front door
-    The older positional scripts (`tour`, `trainer`, `catch`,
+  - A new game starts beside the bed in `ashbrook_home_up` ("Your Room"); the stairs lead
+    down to `ashbrook_home`, where Mum heals. From the start, `hold RIGHT 40`,
+    `hold DOWN 24`, `hold RIGHT 8` takes the stairs, then `hold UP 8`, `hold RIGHT 40`,
+    `hold DOWN 32` walks out of the front door. The older positional scripts (`tour`, `trainer`, `catch`,
     `team`, ...) were written for the old Ashbrook and now drift: they need a walk out of
     the house and new routes to their NPCs.
   - Timing-dependent scripts drift. Spamming `press B` is a safe way to advance messages,
@@ -83,12 +89,20 @@ cd game && cargo clippy && cargo fmt
 
 ## Gotchas
 
-- **Palettes.** Background art (tileset, ui, battle_bg) is included in 256-colour mode so it
-  shares one palette filled from bank 0 upwards.
+- **Palettes.** Background art is included in 256-colour mode, and there is one palette per
+  situation (`gfx::Palette`): `World(pin)` for each region-map pin's maps (interiors
+  included; artgen writes `assets/tilesets/<pin>.png` and `<pin>_ui.png`, reduced to that
+  area's colours, and game/build.rs includes them as `AREAS`), `Battle(backdrop)` (full
+  ui.png and the backdrop) and `Menu` (full ui.png and the region map). `Ctx::set_palette`
+  swaps them behind a blank frame. Pages that draw type badges, stat bars or the badge bar
+  run inside `ctx.full_ui(|ctx| ...)`, which loads `Menu` over a world palette and restores
+  it after, and must not draw the map. Area UI copies keep exact colours only for UI tiles
+  drawn over the map (below 10 and 39..124). agb sorts 256-colour palettes, so each
+  included module has its own UI copy (`UiLayer::src`).
   - Text is a separate 16-colour layer using bank 15 (normal) and bank 14 (selected/inverted),
     set in `Ctx::new`.
   - Bank 13 is gold text for a menu option marked for swapping, so background art must stay
-    under 208 colours (it's around 50).
+    under 208 colours (artgen merges each palette down to 207).
   - In 16-colour mode agb's packer used all 16 banks for about 41 colours, which is why the
     backgrounds are 256-colour.
 - **Clearing layers.** `clear_all` swaps in a new background but keeps the old one (and the
@@ -154,22 +168,25 @@ cd game && cargo clippy && cargo fmt
   Moor marsh, Windward Cliffs desert, Dragon's Spine red rock. The new colours are the
   `SNOW`/`RED_ROCK`/`MUD`/`BOG` constants in artgen; everything else reuses existing ones.
   The PC stands on a stone slab so it suits any ground.
-- **Town and interior tiles** (`tools/artgen/src/town.rs`, appended to tileset.json after the
-  biomes, 207 tiles in all; map tiles are a u8, so 256 at most). Layout characters for them
-  are Latin-1/Latin Extended-A letters (build.rs reads layouts with `chars()`); look tiles up
-  by name in tileset.json rather than memorising them.
-  - Each town style (`ash`, `pine`, `tide`, `fern`, `volt`, `rime`, `gloam`, `sky`, `crest`,
-    `crown`) has `<style>_roof`, `_eave`, `_wall`, `_window` and `_door`. Healing Centres use
-    `center_roof` with a `center_sign` tile, shops `v` + `shop_sign`, gyms `g` + `gym_sign`,
-    the League hall `G`.
-  - Town grounds and decorations: `pavement`, `cobble`, `dusk_grass`, `boardwalk`, `dock`,
-    `crosswalk`, and props per town (`well`, `minecart`, `umbrella`, `boat`, `pylon`,
-    `snowman`, `gravestone`, `glowshroom`, `windmill`, `dragon_statue`, the 2×2 `fountain_*`
-    and more).
-  - Interiors: `iwall_`/`iwallb_`/`iwindow_<wood|paper|stone|marble>` (two wall rows),
-    `floor_<wood|tile|stone|marble>`, and furniture named `<thing>@<floor>` (bed, table,
-    bookshelf, stove, tv, fireplace, counter, heal_machine, shelf, pillar, mat, rug...).
-    `void` (black) is every interior's border. `crown_door` is the League rooms' way on.
+- **Town and interior tiles** are sci-fi (`tools/artgen/src/scifi.rs`; the old medieval
+  `town.rs` now only supplies `dusk_grass`, `dusk_tall_grass`, `void`, `dock` and `hedge`).
+  Map tiles are a u16 and tileset.json has about 900; layout characters past the ASCII base
+  tiles are Latin, Greek, Cyrillic and CJK letters (build.rs reads layouts with `chars()`),
+  so look tiles up by name. Names pick the art:
+  - `<kit>_<part>`: a building. Kits are the towns (`ash` eco suburb, `pine` mining colony,
+    `tide` ocean lab, `fern` greenhouse, `volt` neon port, `rime` arctic pods, `gloam`
+    observatory, `sky` sandstone and copper, `crest` basalt forge, `crown` marble and gold)
+    plus `center` (rose roof), `mart` (blue), `gym` (orange) and `hall` (gold). Parts:
+    `cap`/`capl`/`capr` (the rounded top row, drawn over the ground: `ash_capl@grass_ground`),
+    `roof`(`_l`/`_r`), `edge`(`_l`/`_r`, the fascia), `wall`(`_l`/`_r`), `window`, `door`
+    and `panel` (the emblem over the door).
+  - `<town>_road` (paving), `volt_walk`, `volt_tower` (Voltport's border).
+  - `<room>_floor`, `_iwall`, `_iwallb`, `_iwindow`, `_iscreen`, `_iart`, `_ishelf`, `_idoor`
+    for the towns' rooms and `clinic`, `mart`, `lab`, `arena` (gyms) and `league`.
+  - `<object>@<tile>`: an object drawn over any tile (`lamp_green@ash_road`, `sofa@ash_floor`,
+    `boat@water`, `solar@ash_roof`); `object()` in scifi.rs lists them. Signs can be
+    `holosign@<ground>` (build.rs accepts an object whose name ends in `sign`).
+  - `void` (black) is every interior's border. Healing Centres keep the `pc` tile.
 - **Region map.** game.json's `"region_map"` lists pins in travel order (`map`, tile `x`/`y`
   in 30×16, `biome`, `town`). The world matches it: consecutive pins sit in a straight line,
   and the warps between them are on facing edges (north edge of one, south edge of the
@@ -260,11 +277,15 @@ cd game && cargo clippy && cargo fmt
   followed as a chain (a route names its town, a town its centre, the shop and homes their
   town); build.rs resolves it and rejects loops. `MapData::arrival` is where flying lands:
   in front of an outdoor healer, else just outside the door that leads to the respawn map.
-- Save v7 (maps capped at 256, `MapSet` of 8 words). A v6 save loads with its maps visited
-  but the player at `save::UNPLACED`, and `main.rs` puts them at their map's respawn, since
-  every map's layout changed.
-- The maps were generated by a throwaway script (`gen.py`, from the v0.2 maps); the JSON is
-  now the source.
+- Save v8 (maps capped at 256, `MapSet` of 8 words). v6 and v7 saves load with their maps
+  visited but the player at `save::UNPLACED`, and `main.rs` puts them at their map's
+  respawn, since every map's layout changed.
+- Towns have 4–5 homes (one with an upstairs room, `<home>_up`, reached by `stairs_up`/
+  `stairs_down` warps), a Healing Centre, a shop, a gym and a landmark (`ashbrook_lab`,
+  `pinecrest_hq`, `tidewater_aquarium`, `fernhollow_dome`, `voltport_arcade`,
+  `rimefall_station`, `gloamvale_observatory`, `skyreach_terminal`, `crestholm_forge`,
+  `league_museum`), street lamps and paved squares. The maps were generated by a throwaway
+  script (round 9's `gen2.py`); the JSON is now the source.
 
 ## Known gaps / next steps
 

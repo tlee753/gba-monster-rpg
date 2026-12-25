@@ -715,7 +715,7 @@ fn gen_tileset(out: &mut String, json: &Value) -> Res<Vec<Tile>> {
     let pc = result.iter().position(|t| t.name == "pc");
     writeln!(
         out,
-        "/// The metatile of the PC (the tile named \"pc\" in tileset.json), if there is one.\npub const PC_TILE: Option<u8> = {pc:?};\n"
+        "/// The metatile of the PC (the tile named \"pc\" in tileset.json), if there is one.\npub const PC_TILE: Option<u16> = {pc:?};\n"
     )
     .unwrap();
     Ok(result)
@@ -769,7 +769,7 @@ fn gen_maps(
         let border_char = m.get("border").and_then(Value::as_str).unwrap_or("T");
         let border = tileset
             .iter()
-            .position(|t| border_char.starts_with(t.ch))
+            .position(|t| t.name == border_char || border_char.chars().eq(core::iter::once(t.ch)))
             .ok_or(format!("{what}: unknown border tile \"{border_char}\""))?;
 
         let pos = |o: &Map<String, Value>, what: &str| -> Res<(i64, i64)> {
@@ -969,10 +969,11 @@ fn gen_maps(
             let (x, y) = pos(s, &what)?;
             // A sign is only seen if the map draws one there.
             let under = layout[y as usize].chars().nth(x as usize);
-            if !tileset
-                .iter()
-                .any(|t| t.name.ends_with("sign") && Some(t.ch) == under)
-            {
+            if !tileset.iter().any(|t| {
+                // A sign tile, or a sign object standing on another tile (`holosign@...`).
+                let thing = t.name.split('@').next().unwrap_or("");
+                (t.name.ends_with("sign") || thing.ends_with("sign")) && Some(t.ch) == under
+            }) {
                 return Err(format!(
                     "{what}: put a sign tile in the layout at ({x}, {y}) (see tileset.json)"
                 ));
@@ -1082,7 +1083,7 @@ fn gen_maps(
             format!(
                 "MapData {{ name: {}, width: {width}, height: {height}, tiles: &{:?}, border_tile: {border}, collision: &[{}], npcs: &[{}], signs: &[{}], warps: &[{}], encounter_rate: {rate}, encounters: &[{}], backdrop: {backdrop}, resets_league: {resets_league}, respawn: __RESPAWN__, arrival: __ARRIVAL__ }}",
                 rust_str(get_str(m, "name", &what)?),
-                tiles.iter().map(|t| t.parse::<u8>().unwrap()).collect::<Vec<_>>(),
+                tiles.iter().map(|t| t.parse::<u16>().unwrap()).collect::<Vec<_>>(),
                 collision.join(", "),
                 npcs.join(", "),
                 signs.join(", "),

@@ -25,6 +25,7 @@ use image::{
 };
 
 mod backdrops;
+mod scifi;
 mod town;
 
 type C = [u8; 4];
@@ -982,8 +983,10 @@ fn draw_metatile(c: &mut Canvas, oy: i32, name: &str) {
             mud_base(c, oy, seed);
             sign(c, oy, MUD_DARK);
         }
+        other if scifi::draw(c, oy, other) => {}
         other if town::draw(c, oy, other) => {}
-        _ => {
+        other => {
+            eprintln!("artgen: no art for tile \"{other}\"");
             // Unknown tile: a checker so it's obvious in game.
             for y in 0..16 {
                 for x in 0..16 {
@@ -1304,7 +1307,7 @@ fn ui(root: &Path) {
             _ => CLEAR,
         });
     }
-    // 70..=123: the battle HP bar, two tiles tall with no frame or track: for green, yellow
+    // 70..=123: the battle HP bar, two tiles tall with no frame, over a dim track: for green, yellow
     // and red, the top row filled 0..=8 px then the bottom row filled 0..=8 px. The bar is
     // 12 px tall (y 3..=14 across the pair), tall enough for text inside it. The summary's
     // stat bars, after the type tiles, are drawn the same way in the STAT_TIERS colours.
@@ -1317,8 +1320,11 @@ fn ui(root: &Path) {
             for fill in 0..=8 {
                 tile(&mut c, first + half * 9 + fill, &|x, y| {
                     let py = y + half * 8;
-                    if x >= fill || !(3..=14).contains(&py) {
+                    if !(3..=14).contains(&py) {
                         BOX
+                    } else if x >= fill {
+                        // The empty part of the bar: a dim track, so an empty bar still shows.
+                        BAR_BG
                     } else if py == 3 {
                         shade(col, 40)
                     } else if py == 14 {
@@ -4434,9 +4440,10 @@ fn region_map(root: &Path) {
 /// The background art shares one 256-colour palette, of which the game keeps the top three
 /// banks for text (see game/src/gfx.rs), so the images may use 208 colours between them.
 /// The background images, which share one 256-colour palette in the game.
-const BACKGROUNDS: [&str; 12] = [
-    "tileset",
-    "ui",
+/// The battle backdrops. Each has a palette of its own with ui.png (`include_background_gfx!`
+/// in game/src/gfx.rs), as does the region map; each area of the overworld has one too (see
+/// `area_tilesets`).
+const BACKDROPS: [&str; 9] = [
     "battle_bg",
     "battle_bg_mountain",
     "battle_bg_snow",
@@ -4446,16 +4453,203 @@ const BACKGROUNDS: [&str; 12] = [
     "battle_bg_canyon",
     "battle_bg_dusk",
     "battle_bg_indoor",
-    "region_map",
 ];
+
+/// Each palette's images (besides ui.png, which is in all of them and keeps its colours).
+fn palettes() -> Vec<(&'static str, &'static str)> {
+    let mut v = vec![("menu", "region_map")];
+    v.extend(BACKDROPS.iter().map(|b| (*b, *b)));
+    v
+}
+
+/// The weighted distance between two colours that colour merging minimises.
+fn colour_distance(a: C, b: C) -> u64 {
+    let d = |i: usize| (a[i] as i64 - b[i] as i64).pow(2) as u64;
+    2 * d(0) + 4 * d(1) + 3 * d(2)
+}
+
+/// Writes `assets/tilesets/<pin>.png` for each region-map pin: assets/tileset.png (which keeps
+/// every colour) reduced to a palette of its own that, with ui.png's colours, fits in 207.
+/// A colour's weight is how often it shows on that area's maps (a map's pin is the pin whose
+/// map id is the longest prefix of the map's id, as in content/build.rs), so colours only in
+/// tiles the area never uses go first, and the rest merge where it shows least.
+fn area_tilesets(root: &Path) {
+    use std::collections::{HashMap, HashSet};
+    let tiles_json = read_json(&root.join("content/data/tileset.json"));
+    let tiles = tiles_json["tiles"].as_array().unwrap();
+    let char_of: HashMap<char, usize> = tiles
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t["char"].as_str().unwrap().chars().next().unwrap(), i))
+        .collect();
+    let name_of: HashMap<&str, usize> = tiles
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t["name"].as_str().unwrap(), i))
+        .collect();
+    let game = read_json(&root.join("content/data/game.json"));
+    let pins: Vec<String> = game["region_map"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| p["map"].as_str().unwrap().to_owned())
+        .collect();
+    let mut usage = vec![vec![0u64; tiles.len()]; pins.len()];
+    for map in game["maps"].as_array().unwrap() {
+        let id = map.as_str().unwrap();
+        let Some(pin) = pins
+            .iter()
+            .enumerate()
+            .filter(|(_, p)| id.starts_with(p.as_str()))
+            .max_by_key(|(_, p)| p.len())
+            .map(|(i, _)| i)
+        else {
+            continue;
+        };
+        let m = read_json(&root.join(format!("content/data/maps/{id}.json")));
+        for row in m["layout"].as_array().unwrap() {
+            for c in row.as_str().unwrap().chars() {
+                usage[pin][char_of[&c]] += 1;
+            }
+        }
+        // The border fills the screen beyond the map's edges.
+        let border = m["border"].as_str().unwrap_or("T");
+        let b = name_of
+            .get(border)
+            .copied()
+            .unwrap_or_else(|| char_of[&border.chars().next().unwrap()]);
+        usage[pin][b] += 300;
+    }
+    let master = image::open(root.join("assets/tileset.png"))
+        .unwrap()
+        .to_rgba8();
+    // Only the UI drawn over the map keeps its colours in an area's palette: boxes, the
+    // highlight, the exp and HP bars. Pages with type badges and the like switch to the
+    // battle palette (`Ctx::full_ui` in the game), so their colours may merge away here.
+    let ui_img = image::open(root.join("assets/ui.png")).unwrap().to_rgba8();
+    let over_map = |t: u32| t < 10 || (39..124).contains(&t);
+    let ui: HashSet<C> = ui_img
+        .enumerate_pixels()
+        .filter(|(x, y, p)| p.0[3] == 255 && over_map(y / 8 * 10 + x / 8))
+        .map(|(.., p)| p.0)
+        .collect();
+    let ui_rest: HashSet<C> = ui_img
+        .pixels()
+        .filter(|p| p.0[3] == 255 && !ui.contains(&p.0))
+        .map(|p| p.0)
+        .collect();
+    // Each tile's colours, with their pixel counts.
+    let tile_colours: Vec<HashMap<C, u64>> = (0..tiles.len() as u32)
+        .map(|t| {
+            let mut m = HashMap::new();
+            for y in t * 16..t * 16 + 16 {
+                for x in 0..16 {
+                    let p = master.get_pixel(x, y).0;
+                    if p[3] == 255 {
+                        *m.entry(p).or_default() += 1;
+                    }
+                }
+            }
+            m
+        })
+        .collect();
+    fs::create_dir_all(root.join("assets/tilesets")).unwrap();
+    for (pin, name) in pins.iter().enumerate() {
+        let mut weight: HashMap<C, u64> = HashMap::new();
+        for (t, colours) in tile_colours.iter().enumerate() {
+            for (&c, &n) in colours {
+                *weight.entry(c).or_default() += n * usage[pin][t];
+            }
+        }
+        for &c in &ui_rest {
+            weight.entry(c).or_insert(0);
+        }
+        for &c in &ui {
+            weight.insert(c, u64::MAX / 4);
+        }
+        let mut into: HashMap<C, C> = HashMap::new();
+        let mut colours: Vec<C> = weight.keys().copied().collect();
+        // Colours this area never shows go first, straight into the nearest colour it does.
+        let (shown, unseen): (Vec<C>, Vec<C>) = colours.iter().partition(|c| weight[*c] > 0);
+        if colours.len() > 207 {
+            for c in unseen {
+                let to = *shown
+                    .iter()
+                    .min_by_key(|&&s| colour_distance(c, s))
+                    .unwrap();
+                into.insert(c, to);
+            }
+            colours = shown;
+        }
+        // Then the colour that costs least to lose, into its nearest, until they fit.
+        while colours.len() > 207 {
+            let mut best: Option<(u64, usize, usize)> = None;
+            for (i, &a) in colours.iter().enumerate() {
+                if ui.contains(&a) {
+                    continue;
+                }
+                let (j, d) = colours
+                    .iter()
+                    .enumerate()
+                    .filter(|&(j, _)| j != i)
+                    .map(|(j, &b)| (j, colour_distance(a, b)))
+                    .min_by_key(|&(_, d)| d)
+                    .unwrap();
+                let cost = weight[&a].saturating_mul(d);
+                if best.is_none_or(|(c, ..)| cost < c) {
+                    best = Some((cost, i, j));
+                }
+            }
+            let (_, i, j) = best.expect("only the UI's colours are left");
+            let (a, b) = (colours[i], colours[j]);
+            let w = weight[&a];
+            *weight.get_mut(&b).unwrap() = weight[&b].saturating_add(w);
+            into.insert(a, b);
+            colours.swap_remove(i);
+        }
+        let resolve = |mut c: C| {
+            while let Some(&n) = into.get(&c) {
+                c = n;
+            }
+            c
+        };
+        let mut img = master.clone();
+        for p in img.pixels_mut().filter(|p| p.0[3] == 255) {
+            p.0 = resolve(p.0);
+        }
+        // The area's own copy of ui.png, in the same palette: the UI over the map is exact,
+        // the rest (only shown with the battle palette) is crushed.
+        let mut ui_copy = ui_img.clone();
+        for p in ui_copy.pixels_mut().filter(|p| p.0[3] == 255) {
+            p.0 = resolve(p.0);
+        }
+        ui_copy
+            .save(root.join(format!("assets/tilesets/{name}_ui.png")))
+            .unwrap();
+        img.save(root.join(format!("assets/tilesets/{name}.png")))
+            .unwrap();
+        let used: usize = tile_colours
+            .iter()
+            .enumerate()
+            .filter(|(t, _)| usage[pin][*t] > 0)
+            .flat_map(|(_, m)| m.keys())
+            .collect::<HashSet<_>>()
+            .len();
+        println!(
+            "{name}: {} colours on its maps, {} in its palette",
+            used,
+            colours.len()
+        );
+    }
+}
 
 /// Merges colours across the background images until they fit the palette (fewer than 208;
 /// the top banks are the text's). Each step folds the colour that costs least to lose (its
 /// pixel count times its distance from the nearest other colour) into that nearest colour.
 /// The UI's colours are kept exactly. This lets the art use any colours it likes.
-fn reduce_background_colours(root: &Path) {
+fn reduce_background_colours(root: &Path, label: &str, names: &[&str]) {
     use std::collections::HashMap;
-    let mut images: Vec<(PathBuf, RgbaImage)> = BACKGROUNDS
+    let mut images: Vec<(PathBuf, RgbaImage)> = names
         .iter()
         .map(|name| {
             let path = root.join(format!("assets/{name}.png"));
@@ -4469,7 +4663,8 @@ fn reduce_background_colours(root: &Path) {
             *counts.entry(p.0).or_default() += 1;
         }
     }
-    let pinned: std::collections::HashSet<C> = images[1]
+    // ui.png is first in each group.
+    let pinned: std::collections::HashSet<C> = images[0]
         .1
         .pixels()
         .filter(|p| p.0[3] == 255)
@@ -4522,26 +4717,26 @@ fn reduce_background_colours(root: &Path) {
         img.save(&*path).unwrap();
     }
     println!(
-        "background art: merged {before} colours into {}",
+        "{label} palette: merged {before} colours into {}",
         colours.len()
     );
 }
 
 fn check_background_colours(root: &Path) {
-    let mut all = std::collections::HashSet::new();
-    for name in BACKGROUNDS {
-        let img = image::open(root.join(format!("assets/{name}.png")))
-            .unwrap()
-            .to_rgba8();
-        all.extend(img.pixels().filter(|p| p.0[3] == 255).map(|p| p.0));
+    for (label, image) in palettes() {
+        let mut all = std::collections::HashSet::new();
+        for name in ["ui", image] {
+            let img = image::open(root.join(format!("assets/{name}.png")))
+                .unwrap()
+                .to_rgba8();
+            all.extend(img.pixels().filter(|p| p.0[3] == 255).map(|p| p.0));
+        }
+        println!("{label} palette: {} colours (at most 207)", all.len());
+        assert!(all.len() < 208, "too many colours in the {label} palette");
     }
-    println!("background art: {} colours (at most 208)", all.len());
     // Video memory holds 512 256-colour tiles, shared by the backdrop, the overworld map, the
     // UI and the text, so a battle backdrop must repeat itself.
-    for name in BACKGROUNDS
-        .iter()
-        .filter(|n| n.starts_with("battle_bg") || **n == "region_map")
-    {
+    for name in BACKDROPS.iter().chain(&["region_map"]) {
         let img = image::open(root.join(format!("assets/{name}.png")))
             .unwrap()
             .to_rgba8();
@@ -4557,7 +4752,6 @@ fn check_background_colours(root: &Path) {
         println!("{name}: {} distinct tiles (at most 200)", tiles.len());
         assert!(tiles.len() <= 200, "{name} has too many distinct tiles");
     }
-    assert!(all.len() < 208, "too many background colours");
 }
 
 fn read_json(path: &Path) -> serde_json::Value {
@@ -4574,13 +4768,42 @@ fn main() {
         "usage: artgen <repo root>  ({} has no content/data)",
         root.display()
     );
+    // `artgen <root> --preview <layout> <out.png>` draws a scene from tile names (one row per
+    // line, names separated by spaces) without touching the assets, to try out new tiles.
+    let args: Vec<String> = std::env::args().collect();
+    if args.get(2).map(String::as_str) == Some("--preview") {
+        let text = fs::read_to_string(&args[3]).unwrap();
+        let rows: Vec<Vec<&str>> = text
+            .lines()
+            .filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
+            .map(|l| l.split_whitespace().collect())
+            .collect();
+        let w = rows.iter().map(Vec::len).max().unwrap_or(0) as u32;
+        let mut out = Canvas::new(w * 16, rows.len() as u32 * 16);
+        for (ty, row) in rows.iter().enumerate() {
+            for (tx, name) in row.iter().enumerate() {
+                let mut t = Canvas::new(16, 16);
+                draw_metatile(&mut t, 0, name);
+                for y in 0..16 {
+                    for x in 0..16 {
+                        out.set(tx as i32 * 16 + x, ty as i32 * 16 + y, t.get(x, y));
+                    }
+                }
+            }
+        }
+        out.save(Path::new(&args[4]));
+        return;
+    }
     tileset(&root);
     ui(&root);
     battle_bg(&root);
     battle_bg_mountain(&root);
     backdrops::all(&root);
     region_map(&root);
-    reduce_background_colours(&root);
+    for (label, image) in palettes() {
+        reduce_background_colours(&root, label, &["ui", image]);
+    }
+    area_tilesets(&root);
     check_background_colours(&root);
     characters(&root);
     monsters(&root);

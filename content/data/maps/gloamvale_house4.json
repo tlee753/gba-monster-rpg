@@ -1,0 +1,40 @@
+{
+  "name": "Shade House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "gloamvale",
+  "layout": [
+    "șșșȖșșșșșțșțș",
+    "ȚȚȚȚȚȚȚȚȚȚȚȚȚ",
+    "ȕǽηҸŧȕȕȕȕ丿ȕώȕ",
+    "ȕȕȕȕȕȕȕȕҘҘҘȕȕ",
+    "ȕȕȕȕȕȕȕȕҘҘҘȕȕ",
+    "ȕȕ与ȕȕȕȕȕӞӞȕȕȕ",
+    "ȕȕȕȕȕȕȕȕȕȕȕĆȕ",
+    "ȕȕȕȕȉƳȕȕȕȕȕüȕ",
+    "ȕіȕȕȕȕȕȕȕȕȕȕȕ",
+    "ȕȕȕȕȕȕСȕȕȕȕȕȕ"
+  ],
+  "npcs": [
+    {
+      "character": "lass",
+      "x": 9,
+      "y": 3,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Ghost monsters drift through the walls here.",
+        "I leave a light on for them."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "gloamvale",
+      "to_x": 39,
+      "to_y": 26
+    }
+  ]
+}

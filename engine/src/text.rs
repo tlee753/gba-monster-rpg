@@ -4,7 +4,7 @@ use alloc::{format, string::String};
 
 use crate::{
     battle::{BattleEvent, CantMove, Cause, Outcome, PLAYER, Who},
-    data::{GameData, Stat, Status},
+    data::{GameData, MoveData, MoveEffect, MoveTarget, Stat, Status},
 };
 
 fn name(data: &GameData, who: Who) -> String {
@@ -43,6 +43,75 @@ pub fn stat_name(stat: Stat) -> &'static str {
         Stat::Spe => "Speed",
         Stat::Accuracy => "accuracy",
     }
+}
+
+/// What a move does besides its damage, in a sentence or two short enough for a line or
+/// two of the screen, e.g. "30% chance to burn. Usually goes first."
+pub fn move_effects(m: &MoveData) -> String {
+    let mut out: alloc::vec::Vec<String> = alloc::vec::Vec::new();
+    let odds = |chance: u8| {
+        if chance >= 100 || chance == 0 {
+            String::new()
+        } else {
+            format!("{chance}%: ")
+        }
+    };
+    for e in m.effects {
+        out.push(match *e {
+            MoveEffect::Status { status, chance } => {
+                let verb = match status {
+                    Status::Burn => "burns",
+                    Status::Paralysis => "paralyzes",
+                    Status::Poison => "poisons",
+                    Status::Sleep => "puts to sleep",
+                };
+                let who = if m.target == MoveTarget::User {
+                    "the user"
+                } else {
+                    "the foe"
+                };
+                format!("{}{verb} {who}", odds(chance))
+            }
+            MoveEffect::StatChange {
+                stat,
+                stages,
+                chance,
+                on_user,
+            } => {
+                let verb = if stages > 0 { "raises" } else { "lowers" };
+                let how = if stages.abs() >= 2 { " sharply" } else { "" };
+                let who = if on_user { "user" } else { "foe" };
+                format!("{}{verb} {who}'s {}{how}", odds(chance), stat_name(stat))
+            }
+            MoveEffect::Flinch { chance } => format!("{}makes the foe flinch", odds(chance)),
+            MoveEffect::Drain { percent } => format!("heals {percent}% of damage dealt"),
+            MoveEffect::Recoil { percent } => format!("{percent}% recoil damage"),
+            MoveEffect::Heal { percent } => format!("heals {percent}% of max HP"),
+            MoveEffect::MultiHit { min, max } => format!("hits {min}-{max} times"),
+            MoveEffect::HighCrit => String::from("often lands critical hits"),
+            MoveEffect::PowerWhenLow { multiplier } => {
+                format!("{multiplier}x power at half HP or less")
+            }
+        });
+    }
+    if m.priority > 0 {
+        out.push(String::from("usually goes first"));
+    } else if m.priority < 0 {
+        out.push(String::from("usually goes last"));
+    }
+    if out.is_empty() {
+        return String::from("No added effect.");
+    }
+    let mut s = String::new();
+    for part in out {
+        let mut chars = part.chars();
+        if let Some(c) = chars.next() {
+            s.extend(c.to_uppercase());
+            s.push_str(chars.as_str());
+        }
+        s.push_str(". ");
+    }
+    String::from(s.trim_end())
 }
 
 /// The message for an event, or `None` for events that only update the screen.

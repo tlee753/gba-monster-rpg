@@ -1,0 +1,40 @@
+{
+  "name": "Ash House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "crestholm",
+  "layout": [
+    "žžƀžžžžźžžžžƀž",
+    "ſſſſſſſſſſſſſſ",
+    "ŹǺδҵŤŹŹŹŹŹ丼ŹϋŹ",
+    "ŹŹŹŹŹŹŹŹŹҕҕҕŹŹ",
+    "ŹŹŹŹŹŹŹŹŹҕҕҕŹŹ",
+    "ŹŹ下ŹŹŹŹŹŹӛӛŹŹŹ",
+    "ŹŹŹŹŹŹŹŹŹŹŹŹăŹ",
+    "ŹŹŹŹѓŹÌŹŹŹŹŹùŹ",
+    "ŹѓŹŹŹŹŹŹŹŹŹŹŹŹ",
+    "ŹŹŹŹŹŹŹОŹŹŹŹŹŹ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 4,
+      "y": 5,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Crestholm is the last stop before the League.",
+        "Rest, train, and don't rush the climb."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 7,
+      "y": 9,
+      "to": "crestholm",
+      "to_x": 8,
+      "to_y": 29
+    }
+  ]
+}

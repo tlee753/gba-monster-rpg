@@ -4,38 +4,44 @@
   "backdrop": "desert",
   "respawn": "gloamvale",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMsssMsssMMMsMMMMMMssMsMsssMssssMssMMssMssMssMMsssssMssMMM",
-    "MMMsssssssssssssxxxxxxxssssssssMsssssssCCCsssssssssssssMMM",
-    "MMsssssssssssssxxxxxxxxxsssssMMMssssxxCCCCsssssssssssssMMM",
-    "MMMssssssssssssxxxxxxxxsssss==============ssssssssssssssMM",
-    "MMMssssssssssssxxxxxxxxsssss==============sssssssssssssMMM",
-    "MMssssssssssssssxxxxxxxxssss==xxxCCCxxxx==sssssssxxssssMMM",
-    "MMMssCssssssssssssxxxxxxxsss==xCCCCCssss==MMssssxxxxssssMM",
-    "MMsssCCCssssssssssxMxxxxxsss==xCCCCCsCss==xxxsssxxxxsssMMM",
-    "MMMssssMssssssssssMMMxxxssss==xxxxxssCCCxxxxxxssxxxxxxssMM",
-    "MMsssssMsssssssssMMMMsssssss==sssssCsxCCxxxxxssxxCxxqxxMMM",
-    "==================sMMMssssss==ssssCCsxCCxxxxx=============",
-    "==================sMsMxxxxss==sMsCCCxxxCxxxxx=============",
-    "MMsCsssssMMsssss==sMMMMMxxxs==MMMxxxxsxxxxxxssssxxxxxxsMMM",
-    "MMCCsssssMMsssss==sxMMMMMxxs==MMMxxCCsssssssssssssssssssMM",
-    "MMCCCCssssssssss==============MMMsxxCssssssssssssssssssMMM",
-    "MMMMMsssssssssss==============sMssCsssssssssssssssssssssMM",
-    "MMMMssssssssssxxxxxsssssssssssssssCCCssssssssssCsxxxxCsMMM",
-    "MMMMMMsssssssxxxxxxxsssssssssssMMMCCMMMMssssssCCxxxxxCCCMM",
-    "MMsssssssssssxxxxxxxssssCCsssssMMMssMMMssssssCCCxxxxxCCMMM",
-    "MMMsssssssssssxxxxxssssssCCssssMMMCCssssssssssCsxxxxCCCMMM",
-    "MMMsMMssCCssssssssssssssCCCsssssMMCCsssssssssssssxxxxsssMM",
-    "MMMMMMMssMMsssMssssMsMMsCCMsMMMMMCMMMMsMssMMsssMsssMssMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMsCsMCssMMMsMMMMMMCCMsMsssMsMssMssMMssMssMssMMsssssMsCMMMsMMsMMsMMM",
+    "MMMCCCCsCCCssssCCCCCCCCssssCMMCsssssssssssssssssssssӦsCCCŒssssssssMM",
+    "MMsCCCCsCCCssssCCCCCCCCsssMMMMMMssssssssssssssssssssssCssssssssssMMM",
+    "MMMCCCsCCCCssCCsCCCsCssssssMMsssssssssssssssssssssssssŒssxxxxxxsssMM",
+    "MMsŒsssssCsssCssCssssŒsssssMMsssssssssssssssssssssssssssxxxxxxxxsMMM",
+    "MMMssssssssssCCsxxxxsssssCsCCMMsssssssssssssssssssssxxxxxxxxxxxsssMM",
+    "MMssssssssCssCCCCxxxxssCCCxsCCCssssssssssssssssssssxxxxxxxxxxxxssMMM",
+    "MMssssssssCCCCCCCxxxxssCxxCxCCssssssssssssssssssCssCxxxxxxxxxxxxsMMM",
+    "MMsssssssssssssCxxxxxxxxxCCCCsssssssssssssssssssCCCCCxxxxxxxxxxxssMM",
+    "MMssssssssssssssxxxxxxxxxxCCssŒsssssssssssssssssCCCsssssxxxxxxxssMMM",
+    "MMMssssssssxxxxxxsssxxxxxxCsxxxxxsssssssssxxxxsssCCssssssxxxxxssssMM",
+    "MMssssssssxxxxxxxxssssssssCxxxxxMxsssssssxxxxxxssssssssssssssssssMMM",
+    "MMMssssssssxxxxxxCCsssxxxxCCxxxxMMxssxxxxxxxxxsssssӍӍssssssssxΝxxsMM",
+    "ӍӍӍӍӍӍsssssssssCCCCssxxxxxxCssxxMMMxxxxxxxxxsssssssӍӍӍӍӍӍӍӍӍxxxӍӍӍӍӍ",
+    "ӍӍӍӍӍӍsssssssssCsCCssxxxxxxsssMMMMMsxxxxxxxxxӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍӍxxӍӍӍӍӍ",
+    "MMMsӍӍsssCCsssssCCCsssxxxxsӍӍӍӍӍӍӍӍӍӍӍxxxxxxxӍӍӍӍӍӍӍӍsssssssssssssMM",
+    "MMMMӍӍsssCCsssssCsCssssssssӍӍӍӍӍӍӍӍӍӍӍxxxxxxsssssssssssӦsssssssssMMM",
+    "MMMMӍӍMCCCCsssssssssxxsssssӍӍxxCCxMMMMMMMxxsssssssssssssssssssssssMM",
+    "MMMsӍӍssCsssssssssCCxxxssssӍӍxCMMCCMsMMMMsssssssCCssssssssssssssssMM",
+    "MMsCӍӍssCCCCssssCCCCxxxssCCӍӍxxMMxsssMMMMsssMMsssCCssssssssssssssMMM",
+    "MMMCӍӍssCCCCssssCCCCxxxsCCCӍӍsMCMssssMssssssMMssCCCsssxxssssssssssMM",
+    "MMsCӍӍsssCCCsssssssCCxxCCxxxӍsCCCCCsssssssssMMssCCsssxxxCCssssssssMM",
+    "MMMsӍӍsssssCsssxxxsCCMMMxxxxxssCCCsssCCssssCCssssssssxxCCCssssssssMM",
+    "MMssӍӍӍӍӍӍxxxxxxxxxӍӍxxxxxxxxCCCCCCssCCCssssCssssssssxCCCCssssssssMM",
+    "MMssӍӍӍӍӍxxxxxxxxxxӍӍxxxxxxxxsCCCCssssCCCsMsCsŒsssssCCCCCCssCCsssMMM",
+    "MMssssssssxxxxxxxxCCssxxxxxxssssssssssCCsMMMCssssssssssssCCCCCsssMMM",
+    "MMMssssssssssssssssCCsssssssssssssssssssMMMMsssssssssssssCCCCCssssMM",
+    "MMssMsMMMMMsMMMMsMCCMMsssMsssMssMMsMMsMsMsMMMssssMssMMsMsMMCsMsssMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "hiker",
-      "x": 12,
-      "y": 11,
+      "x": 6,
+      "y": 24,
       "facing": "down",
       "kind": "trainer",
       "name": "Hiker Tor",
@@ -62,8 +68,8 @@
     },
     {
       "character": "kestrel",
-      "x": 24,
-      "y": 18,
+      "x": 21,
+      "y": 27,
       "facing": "up",
       "kind": "trainer",
       "name": "Pilot Skye",
@@ -86,9 +92,9 @@
     },
     {
       "character": "ace",
-      "x": 27,
-      "y": 5,
-      "facing": "right",
+      "x": 28,
+      "y": 16,
+      "facing": "down",
       "kind": "trainer",
       "name": "Ace Vera",
       "team": [
@@ -114,9 +120,9 @@
     },
     {
       "character": "mystic",
-      "x": 39,
-      "y": 9,
-      "facing": "right",
+      "x": 48,
+      "y": 15,
+      "facing": "down",
       "kind": "trainer",
       "name": "Mystic Ione",
       "team": [
@@ -139,8 +145,8 @@
   ],
   "signs": [
     {
-      "x": 52,
-      "y": 11,
+      "x": 62,
+      "y": 14,
       "lines": [
         "WINDWARD CLIFFS",
         "EAST: SKYREACH, above the clouds."
@@ -150,31 +156,31 @@
   "warps": [
     {
       "x": 0,
-      "y": 12,
+      "y": 15,
       "to": "gloamvale",
-      "to_x": 30,
-      "to_y": 12
+      "to_x": 44,
+      "to_y": 18
     },
     {
       "x": 0,
-      "y": 13,
+      "y": 16,
       "to": "gloamvale",
-      "to_x": 30,
-      "to_y": 13
+      "to_x": 44,
+      "to_y": 19
     },
     {
-      "x": 57,
-      "y": 12,
+      "x": 67,
+      "y": 15,
       "to": "skyreach",
       "to_x": 1,
-      "to_y": 12
+      "to_y": 18
     },
     {
-      "x": 57,
-      "y": 13,
+      "x": 67,
+      "y": 16,
       "to": "skyreach",
       "to_x": 1,
-      "to_y": 13
+      "to_y": 19
     }
   ],
   "encounters": {

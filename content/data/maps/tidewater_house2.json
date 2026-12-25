@@ -1,36 +1,40 @@
 {
-  "name": "Tidewater House",
-  "border": "Ī",
+  "name": "Hull House",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "tidewater",
   "layout": [
-    "ĮĮİĮĮİĮĮĮ",
-    "įįįįįįįįį",
-    "ķĻķľŀŁķľķ",
-    "ķļķķķķĿķķ",
-    "ķķķķķķķķķ",
-    "ķķĽĿķķķķķ",
-    "ķķķķŅķķķķ"
+    "两两两並两两两两两两两両两两",
+    "严严严严严严严严严严严严严严",
+    "丠丠丠乃丠ϒ丠丠丠ŬҼλȂ丠",
+    "丠丠ҞҞҞ丠丠丠丠丠丠丠丠丠",
+    "丠丠ҞҞҞ丠丠丠丠Ó丠丠丠丠",
+    "丠丠ӢӢ丠丠丠丠丠丠丒丠丠丠",
+    "丠Ċ丠丠丠丠丠丠丠丠丠丠丠丠",
+    "丠Ā丠丠丠丠丠丠丠丠丠丈丠丠",
+    "丠丠丠丠丠丠丠丠丠丠丠丠Ҳ丠",
+    "丠丠丠丠丠丠丠Щ丠丠丠丠丠丠"
   ],
   "npcs": [
     {
-      "character": "lass",
-      "x": 2,
-      "y": 2,
+      "character": "diver",
+      "x": 8,
+      "y": 4,
       "facing": "down",
       "kind": "talk",
       "lines": [
-        "Marina swims out past the reef every morning, rain or shine."
+        "I dive the reef for the Aquarium every morning.",
+        "Kelpup follow me down. They're terrible at keeping secrets."
       ]
     }
   ],
   "warps": [
     {
-      "x": 4,
-      "y": 6,
+      "x": 7,
+      "y": 9,
       "to": "tidewater",
-      "to_x": 19,
-      "to_y": 10
+      "to_x": 7,
+      "to_y": 18
     }
   ]
 }

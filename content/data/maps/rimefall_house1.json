@@ -1,38 +1,47 @@
 {
-  "name": "Rimefall Lodge",
-  "border": "Ī",
+  "name": "Warm Pod",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "rimefall",
   "layout": [
-    "īīĭīīĭīīīīī",
-    "ĬĬĬĬĬĬĬĬĬĬĬ",
-    "ķĻķķŁľŀķłľķ",
-    "ķļĽķķķķķķķķ",
-    "ķķķķķķķķķĿķ",
-    "ķķķķķķķķķķķ",
-    "ķķĿķķķķķķķķ",
-    "ķķķķķŅķķķķķ"
+    "ѿѼѿҁѿѾѿҁѿѿѽѿ",
+    "ҀҀҀҀҀҀҀҀҀҀҀҀ",
+    "ѻȀιҺŪѻѻѻ乁ѻϐѻ",
+    "ѻѻѻѻѻѻѻҜҜҜѻѻ",
+    "ѻѻѻѻѻѻѻҜҜҜѻѻ",
+    "ѻѻ丐ѻѻѻѻӠӠÑѻѻ",
+    "ѻѻѻѻѻѻѻѻѻѻѻѻ",
+    "ѻѻѻѻѻѻѻѻѻƶӷѻ",
+    "ѻÑѻѻѻѻѻѻѻѻћѻ",
+    "ѻѻѻѻѻѻЧѻѻѻѻѻ"
   ],
   "npcs": [
     {
-      "character": "elder",
-      "x": 7,
+      "character": "ranger",
+      "x": 4,
       "y": 5,
-      "facing": "down",
+      "facing": "left",
       "kind": "talk",
       "lines": [
-        "Sit by the fire a while.",
-        "The Frostline wind cuts right to the bone."
+        "Every pod in Rimefall is heated by the vents below.",
+        "Step off the warm paths and you'll know it."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 6,
+      "y": 9,
       "to": "rimefall",
-      "to_x": 20,
-      "to_y": 22
+      "to_x": 33,
+      "to_y": 9
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "to": "rimefall_house1_up",
+      "to_x": 8,
+      "to_y": 6
     }
   ]
 }

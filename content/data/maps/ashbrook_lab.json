@@ -1,0 +1,63 @@
+{
+  "name": "Ashbrook Research Lab",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "ashbrook",
+  "layout": [
+    "ρπρρρσρρξρρσρρορρ",
+    "ςςςςςςςςςςςςςςςςς",
+    "νƿννƿŗννν且νν且ҧҧνν",
+    "ννννννννҚνννννννν",
+    "ννννννννҚνννννννν",
+    "ννντττννҚννƿƿƿννν",
+    "ννννννννҚνννννννν",
+    "ννννννννҚνννννννν",
+    "ννν且且ννννννƴƴƴννν",
+    "νјνννννννννννννјν",
+    "ννννννννУνννννννν"
+  ],
+  "npcs": [
+    {
+      "character": "scientist",
+      "x": 11,
+      "y": 6,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Welcome to the Research Lab! We study how monsters grow.",
+        "Every species in the Dex was first catalogued in this room."
+      ]
+    },
+    {
+      "character": "scientist",
+      "x": 15,
+      "y": 4,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "This tank holds a Puddlit that refuses to evolve.",
+        "Honestly? I think it just likes being small."
+      ]
+    },
+    {
+      "character": "engineer",
+      "x": 5,
+      "y": 6,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "The Dex in your pocket syncs with these servers.",
+        "Catch something new and the whole lab cheers."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "ashbrook",
+      "to_x": 13,
+      "to_y": 26
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Pollen House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "fernhollow",
+  "layout": [
+    "ǙǙǙǛǙǙǙǛǙǗǙǘǙ",
+    "ǚǚǚǚǚǚǚǚǚǚǚǚǚ",
+    "ǕǕǕ举ǕύǕǕŦҷζǼǕ",
+    "ǕҎҗҗҗǕǕǕǕǕǕǕǕ",
+    "ǕǕҗҗҗǕǕǕǕǕǕǕǕ",
+    "ǕǕӝӝǕǕǕǕǕ不ǕǕǕ",
+    "ǕąǕǕǕǕǕǕǕǕǕǕǕ",
+    "Ǖû七ǕǕǕǕǕǕǕǕǕǕ",
+    "ǕǕǕǕǕǕǕǕǕǕǕѕǕ",
+    "ǕǕǕǕǕǕРǕǕǕǕǕǕ"
+  ],
+  "npcs": [
+    {
+      "character": "lass",
+      "x": 5,
+      "y": 3,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "The beehives are run by little robots now.",
+        "The bees seem to like them. Mostly."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "fernhollow",
+      "to_x": 39,
+      "to_y": 14
+    }
+  ]
+}

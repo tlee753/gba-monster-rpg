@@ -179,8 +179,9 @@ fn draw_info(ctx: &mut Ctx, m: &Mon) {
     let next = if m.level >= MAX_LEVEL {
         String::from("Max")
     } else {
-        format!("{}", m.exp_to_next_level(&GAME))
+        format!("{} to next level", m.exp_to_next_level(&GAME))
     };
+    ctx.text.print(x * 8 + 4, y * 8, 40, 12, "Exp");
     let text_w = TextLayer::width(&next);
     ctx.text
         .print((x + w) * 8 - text_w - 2, y * 8, text_w + 2, 12, &next);
@@ -272,7 +273,11 @@ fn draw_move_info(ctx: &mut Ctx, id: MoveId, with_type: bool) {
 ///
 /// The map isn't drawn behind it: its sprites would show through the boxes (on the GBA an
 /// object earlier in OAM wins over a later one regardless of priority).
-pub fn show(ctx: &mut Ctx, party: &mut [Mon], mut index: usize) -> usize {
+pub fn show(ctx: &mut Ctx, party: &mut [Mon], index: usize) -> usize {
+    ctx.full_ui(|ctx| show_party(ctx, party, index))
+}
+
+fn show_party(ctx: &mut Ctx, party: &mut [Mon], mut index: usize) -> usize {
     let mut page = 0;
     let mut move_cursor = 0;
     loop {
@@ -378,7 +383,11 @@ const LEARNSET: ScrollArea = ScrollArea {
 /// Stats (base stats) and Moves (every move it learns, in a list to scroll through, with the
 /// selected one's details at the top). LEFT/RIGHT change page; L/R (and UP/DOWN outside the
 /// moves page, as in the party summary) change species, stepping over ones not yet seen. Returns the species last shown, for the dex's cursor.
-pub fn show_species(ctx: &mut Ctx, player: &Player, mut species: SpeciesId) -> SpeciesId {
+pub fn show_species(ctx: &mut Ctx, player: &Player, species: SpeciesId) -> SpeciesId {
+    ctx.full_ui(|ctx| show_one_species(ctx, player, species))
+}
+
+fn show_one_species(ctx: &mut Ctx, player: &Player, mut species: SpeciesId) -> SpeciesId {
     let mut page = 0;
     let mut move_cursor = 0;
     loop {

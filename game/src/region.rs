@@ -95,6 +95,8 @@ fn draw(ctx: &mut Ctx, state: &SaveData, cursor: usize, here: usize) {
 /// Shows the region map. Returns the map to fly to, if the player chose a town.
 /// The caller frees the overworld's video memory first, since the map art needs it.
 pub fn show(ctx: &mut Ctx, state: &SaveData) -> Option<u16> {
+    // The region map has its own palette; the overworld loads its own again.
+    ctx.set_palette(crate::gfx::Palette::Menu);
     let mut bg = RegularBackground::new(
         Priority::P3,
         RegularBackgroundSize::Background32x32,

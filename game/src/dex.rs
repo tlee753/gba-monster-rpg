@@ -119,6 +119,10 @@ fn draw(ctx: &mut Ctx, player: &Player, order: &[SpeciesId], top: usize, cursor:
 
 /// Shows the dex until B is pressed.
 pub fn show(ctx: &mut Ctx, player: &Player) {
+    ctx.full_ui(|ctx| show_dex(ctx, player))
+}
+
+fn show_dex(ctx: &mut Ctx, player: &Player) {
     let order = GAME.dex_order();
     let count = order.len();
     let mut cursor = 0usize;

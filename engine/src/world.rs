@@ -158,9 +158,9 @@ pub struct MapData {
     pub width: i32,
     pub height: i32,
     /// Metatile (graphics) index per tile, row by row.
-    pub tiles: &'static [u8],
+    pub tiles: &'static [u16],
     /// Metatile drawn outside the map's edges.
-    pub border_tile: u8,
+    pub border_tile: u16,
     pub collision: &'static [Collision],
     pub npcs: &'static [NpcData],
     pub signs: &'static [SignData],
@@ -184,7 +184,7 @@ impl MapData {
         x >= 0 && y >= 0 && x < self.width && y < self.height
     }
 
-    pub fn tile(&self, x: i32, y: i32) -> u8 {
+    pub fn tile(&self, x: i32, y: i32) -> u16 {
         if self.in_bounds(x, y) {
             self.tiles[(y * self.width + x) as usize]
         } else {

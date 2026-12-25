@@ -1,0 +1,40 @@
+{
+  "name": "Aerie House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "skyreach",
+  "layout": [
+    "ӉӉӉӋӉӉӋӉӉӆӉӉ",
+    "ӊӊӊӊӊӊӊӊӊӊӊӊ",
+    "ӅӅӅ乂ӅϑӅūһκȁӅ",
+    "ӅӅȌҝҝӅӅӅӅӅӅӅ",
+    "ӅӅҝҝҝӅӅӅӅӅӅӅ",
+    "ӅӅӡӡӅӅӅӅ丑ӅӅӅ",
+    "ӅĉӅӅќӅӅӅӅӅӅӅ",
+    "ӅÿӅӅӅӅӅӅӅӅӅӅ",
+    "ӅӅӅӅӅӅӅӅӅӅұӅ",
+    "ӅӅӅӅӅӅШӅӅӅӅӅ"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 1,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "We built Skyreach where the wind was strongest.",
+        "Then complained about the wind for sixty years."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "skyreach",
+      "to_x": 33,
+      "to_y": 28
+    }
+  ]
+}

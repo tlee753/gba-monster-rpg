@@ -15,7 +15,9 @@ const MAGIC: &[u8; 4] = b"MRPG";
 /// the species it evolves from) and reshaped the routes, so older saves no longer load and
 /// the game starts anew. Version 7 has room for 256 maps visited (version 6 had 64); a
 /// version 6 save still loads, but the maps were redrawn, so its position is [`UNPLACED`].
-const VERSION: u8 = 7;
+/// Version 8 changes nothing in the format, but the maps were redrawn again (round 9's
+/// sci-fi towns), so a version 7 save loads [`UNPLACED`] too.
+const VERSION: u8 = 8;
 
 /// `SaveData::x` and `y` of a save from before the maps were redrawn: the game puts the
 /// player at the map's respawn spot instead.
@@ -144,7 +146,7 @@ impl SaveData {
             return Err(LoadError::NotASave);
         }
         let version = bytes[4];
-        if version != VERSION && version != 6 {
+        if !(6..=VERSION).contains(&version) {
             return Err(LoadError::WrongVersion);
         }
         let mut r = Reader { bytes, pos: 5 };
@@ -223,7 +225,7 @@ impl SaveData {
         if checksum != expected {
             return Err(LoadError::Corrupt);
         }
-        let (x, y) = if version == 6 {
+        let (x, y) = if version < VERSION {
             (UNPLACED, UNPLACED)
         } else {
             (x, y)

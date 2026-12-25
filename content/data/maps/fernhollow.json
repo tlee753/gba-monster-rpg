@@ -4,39 +4,51 @@
   "backdrop": "grass",
   "respawn": "fernhollow_center",
   "layout": [
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
-    "TTTT..T....T...==TTT..TTTTT.TTTT",
-    "TTTT.ă...TTT.T.==........TāĂ.TTT",
-    "TTT.....ggggggg==óóóóó.ā....TTTT",
-    "TTTT....gggöggg==óóôóó.Āă.T.T.TT",
-    "TTTā..ā.ÑÒÑÒÑÒÑ==ÑÒÑÒÑ......ĀTTT",
-    "TT.T.ă.āÑÒÑÓÑÒÑ==ÑÒÓÒÑ.ÏÏÏÏÏ..TT",
-    "TTTTT...S==============ÐÐÐÐÐ..TT",
-    "TT.Ă.....==============ÑÒÑÒÑT.TT",
-    "TTT...ā..==vvvv==....==ÑÒÓÒÑă.TT",
-    "TT.......==vvõv==....==..=...fTT",
-    "TT.ăT....==ÑÒÒÑ==ÏÏÏÏ==.....TTTT",
-    "TTT......==ÑÑÓÑ==ÐÐÐÐ==.....TTTT",
-    "TT.T.....==..=.==ÑÒÒÑ==..ā..T.TT",
-    "TT.......==ă...==ÑÑÓÑ==..ă..T.TT",
-    "TTTTă....==============.ă..ă.TTT",
-    "TT...ÿ...==============....Ā.TTT",
-    "TTTT.fff..f..T.==Ă.........ă..TT",
-    "TT.TT..~~~~ff.Ā==.Ā...........TT",
-    "TTT.Tf~~~~~~...==...........TTTT",
-    "TTT....~~~~.ā..==.ā.....TT.T.āTT",
-    "TT.T.T.fffT.fT.==.T.T...TT.T.TTT",
-    "TTT.T..T.TTTT.T==STT.T.T.TTfT.TT",
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTT==TTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTǝǝǝTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTǝǝǝTTTTTTTTTTTTTTTTTTTTT",
+    "TTTT..T.T..T.....TTTf.ǝǝǝTTTTTTT.TT..T.TT...TT",
+    "TTTή..ǏǎǎǎǐTǩ.ıĪĪĪĪĪĸTǝǝǝϞT.TǏǎǎǎǎǐ.TήT...f.TT",
+    "TT....ǟǞέǞǠ...ńŃŃŃŃŃŅĞǝǝǝ...串ǟǞέǞǞǠ.....f...TT",
+    "TT....Ǔǒǒǒǔ...ŀĿĿĿĿĿŁ.ǝǝǝ.Ğ..ǓǒǒǒǒǔĞή....f.TTT",
+    "TTTȧ..ǢǤǜǤǣ..ǩŇŉņłņŉň.ǝǝǝ....ǢǤǡǜǡǣ串.....ĞήTTT",
+    "TT.T.ѢǢǡǑǡǣ..ǩŇŉņľņŉňϞǝǝǝ..串ϞǢǤǡǑǡǣϞ..ήή...TTT",
+    "TT.ff...ǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝ.......TT",
+    "TT.T.....ǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǏǎǎǎǐ.TTT",
+    "TT.ǏǎǎǎǎǐǝǝϞ.f.ȧ.Ϟ.ȧǩ.ǝǝǝϞ..f..fϞf.ǝǝǟέǞǞǠ..TT",
+    "TTTǟǞǞέǞǠǝǝ....Ğ......ǝǝǝ..串.~~~...ǝǝǓǒǒǒǔ..TT",
+    "TT.Ǔǒǒǒǒǔǝǝ.T.........ǝǝǝ..f~~~~~TǩǝǝǢǤǜǤǣ.TTT",
+    "TT.ǢǤǡǜǡǣǝǝ.....Ͻ϶϶϶϶Єǝǝǝ....~~~...ǝǝǢǡǑǡǣTTTT",
+    "TTTǢǤǡǑǡǣǝǝ.f..ČЕДДДДЖǝǝǝ..f......Ϟǝǝ..ǝ....TT",
+    "TT..串.ǝ.Ϟǝǝē....ЌЋЋЋЋЍǝǝǝ..Ğf.ȧ....ǝǝ....串.TTT",
+    "TTT.....fǝǝ.....ИКЗГЗЙǝǝǝϞή..Ğ.Ѣ..ȧǝǝ.......TT",
+    "TT.T.....ǝǝ..f.TИКЗЊЗЙǝǝǝ..........ǝǝϞ......TT",
+    "TT.T.....ǝǝϞ.......ǝ.Ϟǝǝǝ.f........ǝǝ.Ѣ...TTTT",
+    "TTTT.....ǝǝ...ǩή......ǝǝǝf.......ȧ.ǝǝ....Ѣ.TTT",
+    "TT.Ѣ.....ǝǝǏǎǎǎǎǎǎǎǎǎǐǝǝǝ...ǩ.....Ϟǝǝ.......TT",
+    "TTTǩ....ϞǝǝǟǞǞǞǞǞǞǞǞǞǠǝǝǝ.ή........ǝǝ.....T.TT",
+    "TTT......ǝǝǟǞǞǞǞǞǞǞέǞǠǝǝǝϞȰȩȩȩȩȩȩȩȷǝǝ....fTTTT",
+    "TT.T.Ѣ串..ǝǝǓǒǒǒǒǒǒǒǒǒǔǝǝǝ.ɂgggggggɃǝǝϞ......TT",
+    "TTTT...f.ǝǝǢǤǡǡǡǤǡǤǡǡǣǝǝǝ.ɂgggggggɃǝǝ......TTT",
+    "TT.ȧ.....ǝǝǢǡǤǡǤǜǡǡǤǡǣǝǝǝfȿȾȾȾȾȾȾȾɀǝǝ.Č.ή..TTT",
+    "TT.......ǝǝǢǤǡǤǡǑǡǤǡǤǣǝǝǝ.ɅɇɄɄɁɇɄɇɆǝǝ..Č...TTT",
+    "TT....T串Ϟǝǝfȧ.ϞΟǝ...Ϟ.ǝǝǝȧɅɄɇɄȽɄɇɄɆǝǝȧ.ǩ...TTT",
+    "TT..ή.f..ǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝ...ȧ.T.TT",
+    "TTTTfȧ...ǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝǝϞ.....TTT",
+    "TT...f.....Ϟ..ȧ..Ϟ....ǝǝǝϞ....ΟϞ..........TTTT",
+    "TT.T..............串...ǝǝǝ.ȧ..............Č.TTT",
+    "TTTT..ǩĞ.ήή..........Ϟǝǝǝ...Ğ.....串........fTT",
+    "TT...fή..............Tǝǝǝ..Ѣ.ff......f....ǩ.TT",
+    "TTTT..TT....TT.ήT.Č..ȧǝǝǝT.......T..T.TT...TTT",
+    "TTTTTfTTT.T..T...T.T.ΟǝǝǝT.T.T..T.TTTTT.....TT",
+    "TTTTTTTTTTTTTTTTTTTTTTǝǝǝTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTǝǝǝTTTTTTTTTTTTTTTTTTTTT"
   ],
   "npcs": [
     {
       "character": "villager",
-      "x": 20,
-      "y": 11,
-      "facing": "right",
+      "x": 13,
+      "y": 10,
+      "facing": "up",
       "kind": "talk",
       "lines": [
         "Sprigle sprout in the tall grass along Bloom Road.",
@@ -45,107 +57,136 @@
     },
     {
       "character": "sorrel",
-      "x": 9,
-      "y": 18,
-      "facing": "up",
+      "x": 34,
+      "y": 21,
+      "facing": "right",
       "kind": "talk",
       "lines": [
         "Oh, that's my cousin in the gym. Same green thumb!"
       ]
     },
     {
-      "character": "lass",
-      "lines": [
-        "Sorrel's gardens bloom all year round.",
-        "Nobody knows the secret."
-      ],
-      "facing": "right",
+      "character": "gardener",
       "kind": "talk",
-      "x": 14,
-      "y": 3
+      "lines": [
+        "Welcome to the greenest town in the region!",
+        "Mind the bee-bots. They have right of way."
+      ],
+      "facing": "left",
+      "x": 37,
+      "y": 18
     }
   ],
   "signs": [
     {
-      "x": 17,
-      "y": 23,
+      "x": 21,
+      "y": 35,
       "lines": [
         "FERNHOLLOW",
         "The garden town, where everything grows."
       ]
     },
     {
-      "x": 8,
-      "y": 8,
+      "x": 30,
+      "y": 30,
       "lines": [
         "FERNHOLLOW GYM",
         "Leader: Sorrel, the patient gardener."
+      ]
+    },
+    {
+      "x": 15,
+      "y": 27,
+      "lines": [
+        "FERNHOLLOW BIODOME",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
-      "x": 15,
+      "x": 22,
       "y": 0,
       "to": "bloom_road",
-      "to_x": 12,
-      "to_y": 50
+      "to_x": 15,
+      "to_y": 58
     },
     {
-      "x": 16,
+      "x": 23,
       "y": 0,
       "to": "bloom_road",
-      "to_x": 13,
-      "to_y": 50
+      "to_x": 16,
+      "to_y": 58
     },
     {
-      "x": 15,
-      "y": 25,
+      "x": 22,
+      "y": 37,
       "to": "static_moor",
-      "to_x": 13,
+      "to_x": 16,
       "to_y": 1
     },
     {
-      "x": 16,
-      "y": 25,
+      "x": 23,
+      "y": 37,
       "to": "static_moor",
-      "to_x": 14,
+      "to_x": 17,
       "to_y": 1
     },
     {
-      "x": 11,
-      "y": 7,
+      "x": 30,
+      "y": 27,
       "to": "fernhollow_gym",
+      "to_x": 8,
+      "to_y": 17
+    },
+    {
+      "x": 16,
+      "y": 26,
+      "to": "fernhollow_dome",
+      "to_x": 8,
+      "to_y": 9
+    },
+    {
+      "x": 17,
+      "y": 7,
+      "to": "fernhollow_center",
       "to_x": 7,
-      "to_y": 15
+      "to_y": 8
     },
     {
       "x": 19,
+      "y": 17,
+      "to": "fernhollow_shop",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 32,
       "y": 7,
-      "to": "fernhollow_center",
+      "to": "fernhollow_house1",
+      "to_x": 7,
+      "to_y": 7
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "to": "fernhollow_house2",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 6,
+      "y": 14,
+      "to": "fernhollow_house3",
       "to_x": 6,
       "to_y": 7
     },
     {
-      "x": 13,
+      "x": 39,
       "y": 13,
-      "to": "fernhollow_shop",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 25,
-      "y": 10,
-      "to": "fernhollow_house1",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 19,
-      "y": 15,
-      "to": "fernhollow_house2",
-      "to_x": 5,
-      "to_y": 6
+      "to": "fernhollow_house4",
+      "to_x": 6,
+      "to_y": 8
     }
   ]
 }

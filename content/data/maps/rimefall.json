@@ -4,39 +4,51 @@
   "backdrop": "snow",
   "respawn": "rimefall_center",
   "layout": [
-    "YYYYYYYYYYYYYYY==YYYYYYYYYYYYYYY",
-    "YYYYYYYYYYYYYYY==YYYYYYYYYYYYYYY",
-    "YYY**YY*Y*Y*YYY==Y*Y*Y*YYYYYYYYY",
-    "YY*Y*Y*Y******Y==j*ēYY**YY***YYY",
-    "YYY**Ĕ*********==**********ĕYYYY",
-    "YYY************==****Y*******YYY",
-    "YY*==========================*YY",
-    "YYY==========================*YY",
-    "YYY*gggggggĕ*Y*==*************YY",
-    "YY*Ygggögggē*ē*==*******Y*****YY",
-    "YYY*ÜÝÜÝÜÝÜ****==*Ĕ*Ė**Ė*Ė***YYY",
-    "YY**ÜÝÜÞÜÝÜ****==**Y**********YY",
-    "=================óóóóó********YY",
-    "=================óóôóóĕ*ē*II**YY",
-    "YY***ÚÚÚÚj**Y**==ÜÝÜÝÜ***IIII*YY",
-    "YYY**ÛÛÛÛ****Ė*==ÜÝÞÝÜ****II*YYY",
-    "YY***ÜÝÝÜ******==**=**Ė*******YY",
-    "YY*Ė*ÜÜÞÜ**vvvv==*ÚÚÚÚ********YY",
-    "YY***ē*=***vvõv==*ÚÚÚÚ******Y*YY",
-    "YY*********ÜÝÝÜ==*ÛÛÛÛ****Y***YY",
-    "YY**ĖĔ*****ÜÜÞÜ==*ÜÝÝÜē*****YYYY",
-    "YY*Y*****Ė***=*==*ÜÜÞÜēĔY***Y*YY",
-    "YY***Y***Y*Ė***==***=*YYYYY***YY",
-    "YYY*YY**YY**YYYY**YY**Y*YYYYY*YY",
-    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
-    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+    "YYYYYYYYYYYYYYYYYYYYYY҃҃҃YYYYYYYYYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYY҃҃҃YYYYYYYYYYYYYYYYYYYYY",
+    "YY***YY**YY**YYY*Y*YYϠ҃҃҃***Y**Y*Y*YYYY*YY**YY",
+    "YYY****ƪY*YY*Y*******Χ҃҃҃YYY****Y***Y*YYӘYY*YY",
+    "YY*YѵѴѴѴѶƪӘǇ**ЁϺϺϺϺЈ**҃҃҃Ϡ**Ӗ*ѵѴѴѴѴѶ**ѵѴѴѴѶ*YY",
+    "YYY*҅҄ǆ҄҆*****ЕДДДДЖ*Λ҃҃҃*Ǉ***҅҄ǆ҄҄҆**҅҄҄ǆ҆*YY",
+    "YY*YѹѸѸѸѺ*****ЌЋЋЋЋЍ**҃҃҃****ƤѹѸѸѸѸѺƤ*ѹѸѸѸѺ*YY",
+    "YY*Y҈Ҋ҂Ҋ҉**Ǉ**ИКЗГЗЙ**҃҃҃*Ǉ*Ә*҈Ҋ҇҂҇҉**҈Ҋ҂Ҋ҉*YY",
+    "YYY*҈҇ѷ҇҉YϠ*ӘǇИКЗЊЗЙY*҃҃҃Ě**Ϡ*҈Ҋ҇ѷ҇҉ǇӘ҈҇ѷ҇҉*YY",
+    "YY*Ϡ҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃ϠYYY",
+    "YY**҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃Y*YY",
+    "YY*****Ϡ*****Ϡ*Λ***Ϡ**҃҃҃Ϡѥ҃҃҃҃҃҃҃ѥϠ******Y*YY",
+    "YYYY*****ƤǇ*ȴȭȭȭȭȭȭȭȻ*҃҃҃*҃҃ϟ҃҃҃ϟ҃҃Әƪ****ӖƤYYY",
+    "YYY**ѵѴѴѴѴѶ*ɂgggggggɃ*҃҃҃*҃҃҃҃Κ҃҃҃҃*********YY",
+    "YY***҅҄҄҄É҆*ɂgggggggɃ*҃҃҃*҃҃҃҃҃҃҃҃҃**ƪ******YY",
+    "YYY*ƪѹѸѸѸѸѺ*ȿȾȾȾȾȾȾȾɀϠ҃҃҃*҃҃҃҃҃҃҃҃҃*******Y*YY",
+    "YYYY*҈Ҋ҇҂҇҉*ɅɇɄɄɁɇɄɇɆ*҃҃҃*҃҃ė҃҃҃ė҃҃***Y*****YY",
+    "YYY*Ϡ҈Ҋ҇ѷ҇҉ϠɅɄɇɄȽɄɇɄɆƤ҃҃҃Ϡѥ҃҃҃҃҃҃҃ѥ******Ә**YY",
+    "҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃****Y**********Ӗ**YYY",
+    "҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃***Λ************Ӗ*YYY",
+    "҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃ѵѴѴѴѴѴѴѴѴѴѶ***YǇ***YY",
+    "YYϠ*Ǉ***Ϡ*****Ϡ*Χ***Ϡ*҃҃҃҅҄҄҄҄ǆ҄҄҄҄҆****ƪ**YYY",
+    "YY************ĵĮĮĮĮĮļ*҃҃҃҅҄҄҄҄҄É҄҄҄҆*******YYY",
+    "YY********Ǉ***ńŃŃŃŃŃŅ*҃҃҃ѹѸѸѸѸѸѸѸѸѸѺ*Ә******YY",
+    "YYY**Ƥ****Y***ŀĿĿĿĿĿŁΛ҃҃҃҈Ҋ҇҇҇Ҋ҇Ҋ҇҇҉******ΛYYY",
+    "YY*Y****ΛǇ***ǇŇŉņłņŉň*҃҃҃҈҇Ҋ҇Ҋ҂҇҇Ҋ҇҉******Y*YY",
+    "YYY*Ϡ*****Ϡ**YŇŉņľņŉň一҃҃҃҈Ҋ҇Ҋ҇ѷ҇Ҋ҇Ҋ҉Ϡ*****ƪ*YY",
+    "YYY*҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃**YY",
+    "YYY*҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃*YYY",
+    "YYY****Ϡ*****Ϡ*****Ϡ**҃҃҃Ϡ****ΧϠ*******Ϡ**Ǉ*YY",
+    "YYY**Ӗ*********Y******҃҃҃*********Y*******Ӗ*YY",
+    "YY*Y**IIIIII******Ә***҃҃҃******************YYY",
+    "YY***IIIIIIII******ƪ**҃҃҃*******ƪ******Ӗ**Y*YY",
+    "YYY***IIIIII*Y********҃҃҃*****************Y*YY",
+    "YYY*****Y**YYYY*Y**YYYϠ**Y****ǇYY****Y**YYY*YY",
+    "YY*****Y**Y*Y**Y*****Y*YYYY**YYYY**YYY*YYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
   ],
   "npcs": [
     {
       "character": "villager",
-      "x": 13,
-      "y": 5,
-      "facing": "down",
+      "x": 3,
+      "y": 10,
+      "facing": "right",
       "kind": "talk",
       "lines": [
         "North of here is Duskwood. It's dark even at noon.",
@@ -45,29 +57,18 @@
     },
     {
       "character": "hiker",
-      "x": 26,
-      "y": 5,
-      "facing": "down",
+      "x": 7,
+      "y": 21,
+      "facing": "up",
       "kind": "talk",
       "lines": [
         "Frostbun are fast. Their ears pick up a snowflake landing!"
       ]
-    },
-    {
-      "character": "kid",
-      "lines": [
-        "The pond froze solid.",
-        "You can slide right across it!"
-      ],
-      "facing": "down",
-      "kind": "talk",
-      "x": 2,
-      "y": 11
     }
   ],
   "signs": [
     {
-      "x": 17,
+      "x": 21,
       "y": 3,
       "lines": [
         "RIMEFALL",
@@ -75,77 +76,106 @@
       ]
     },
     {
-      "x": 9,
-      "y": 14,
+      "x": 16,
+      "y": 21,
       "lines": [
         "RIMEFALL GYM",
         "Leader: Neve, the silent snowfall."
+      ]
+    },
+    {
+      "x": 30,
+      "y": 29,
+      "lines": [
+        "RIMEFALL POLAR STATION",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
       "x": 0,
-      "y": 12,
+      "y": 18,
       "to": "frostline_trail",
-      "to_x": 56,
-      "to_y": 12
-    },
-    {
-      "x": 0,
-      "y": 13,
-      "to": "frostline_trail",
-      "to_x": 56,
-      "to_y": 13
-    },
-    {
-      "x": 15,
-      "y": 0,
-      "to": "duskwood",
-      "to_x": 14,
-      "to_y": 46
-    },
-    {
-      "x": 16,
-      "y": 0,
-      "to": "duskwood",
-      "to_x": 15,
-      "to_y": 46
-    },
-    {
-      "x": 7,
-      "y": 11,
-      "to": "rimefall_gym",
-      "to_x": 7,
+      "to_x": 66,
       "to_y": 15
     },
     {
-      "x": 19,
-      "y": 15,
+      "x": 0,
+      "y": 19,
+      "to": "frostline_trail",
+      "to_x": 66,
+      "to_y": 16
+    },
+    {
+      "x": 22,
+      "y": 0,
+      "to": "duskwood",
+      "to_x": 17,
+      "to_y": 54
+    },
+    {
+      "x": 23,
+      "y": 0,
+      "to": "duskwood",
+      "to_x": 18,
+      "to_y": 54
+    },
+    {
+      "x": 16,
+      "y": 17,
+      "to": "rimefall_gym",
+      "to_x": 8,
+      "to_y": 17
+    },
+    {
+      "x": 30,
+      "y": 26,
+      "to": "rimefall_station",
+      "to_x": 8,
+      "to_y": 9
+    },
+    {
+      "x": 17,
+      "y": 26,
       "to": "rimefall_center",
+      "to_x": 7,
+      "to_y": 8
+    },
+    {
+      "x": 17,
+      "y": 8,
+      "to": "rimefall_shop",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 33,
+      "y": 8,
+      "to": "rimefall_house1",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 40,
+      "y": 8,
+      "to": "rimefall_house2",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 8,
+      "y": 17,
+      "to": "rimefall_house3",
       "to_x": 6,
       "to_y": 7
     },
     {
-      "x": 13,
-      "y": 20,
-      "to": "rimefall_shop",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 20,
-      "y": 21,
-      "to": "rimefall_house1",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 7,
-      "y": 17,
-      "to": "rimefall_house2",
-      "to_x": 4,
-      "to_y": 6
+      "x": 6,
+      "y": 8,
+      "to": "rimefall_house4",
+      "to_x": 6,
+      "to_y": 8
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "name": "Hollis Loft",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "ashbrook",
+  "layout": [
+    "èèêèèèæèèêèè",
+    "éééééééééééé",
+    "äĂϊƺ乤ääҩ丁äää",
+    "äøääääääääää",
+    "ääääғёғäääää",
+    "ääääғғғäääää",
+    "äёääääääääӧä",
+    "ääääääääääää"
+  ],
+  "npcs": [
+    {
+      "character": "gamer",
+      "x": 7,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I'm ranked third in Ashbrook at Orb Blaster.",
+        "There are only three of us playing."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 10,
+      "y": 6,
+      "to": "ashbrook_house",
+      "to_x": 1,
+      "to_y": 5
+    }
+  ]
+}

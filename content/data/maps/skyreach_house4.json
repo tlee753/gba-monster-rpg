@@ -1,0 +1,39 @@
+{
+  "name": "Hangar House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "skyreach",
+  "layout": [
+    "ӉӉӉӉӉӉӉӉӋӉӈӉӋӉ",
+    "ӊӊӊӊӊӊӊӊӊӊӊӊӊӊ",
+    "ӅӅӅ乂ӅϑӅӅӅūһκȁӅ",
+    "ӅӅҝҝ万乫ӅӅӅӅӅӅӅӅ",
+    "ӅӅҝҝҝӅӅӅӅӅӅӅӅӅ",
+    "ӅӅӡӡӅӅӅӅӅӅ丑ӅӅӅ",
+    "ӅĉӅӅӅӅӅӅӅӅӅӅӅӅ",
+    "ӅÿӅӅӅӅӅӅӅӅӅӅӅӅ",
+    "ӅӅӅӅӅӅӅӅӅӅӅӅÒӅ",
+    "ӅӅӅӅӅӅӅШӅӅӅӅӅӅ"
+  ],
+  "npcs": [
+    {
+      "character": "worker",
+      "x": 8,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I fix airship engines. Mostly I untangle Hootstorm from them."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 7,
+      "y": 9,
+      "to": "skyreach",
+      "to_x": 5,
+      "to_y": 8
+    }
+  ]
+}

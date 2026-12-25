@@ -1,136 +1,173 @@
 {
   "name": "Crownhaven",
   "border": "M",
-  "backdrop": "mountain",
+  "backdrop": "grass",
   "respawn": "league_center",
   "layout": [
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MM...M.M.MMM.MMM..M.M........MM.MM",
-    "MMMÿ.M.M...MGGGGGGGGMĀ..Ā.M.....MM",
-    "MM...îîîîîāÿGGGGGGGGĀóóóóó.ā..M.MM",
-    "MMM..ïïïïïĀ.GGGGGGGG.óóôóóĀ.f...MM",
-    "MMMM.ðñðñð.āðñððñðñðĀðñðñð.....MMM",
-    "MMM..ðñòñð.āðññòòññðfðñòñðf...ÿMMM",
-    "MM.MĀ..ù.ùùùùùùùùùùùùùùùù.....TMMM",
-    "MM.Ā.....ùùùùùùùùùùùùùùùù.vvvvĀāMM",
-    "MMMMîîîîîùù..ùùSùùùùù..ùù.vvõv.āMM",
-    "MMMMïïïïïùù..ùĦùùùùĩù.fùù.ðññðfMMM",
-    "MM.Mðñðñðùù.ĀùùùùùùùùfāùùāððòðMSMM",
-    "MMM.ðñòñðùù..ùùùġĢùùùùùùùùùùùùùùùù",
-    "MM....ù..ùù..ùùùģĤùùùùùùùùùùùùùùùù",
-    "MMM.ā...fùù..ùùùùùùùù..ùù......MMM",
-    "MMMM.....ùù.āùĥùùùùĥù.Āùù...ÿ.M.MM",
-    "MM.......ùù.Āùùùùùùùù..ùùā...ĀfMMM",
-    "MMMÿ.Ā..āùùùùùùùùùùùùùùùù.....M.MM",
-    "MM.M.ÿ...ùùùùùùùùùùùùùùùù....ÿ.MMM",
-    "MMMĀ..āĀ...ā............f...ĀTMMMM",
-    "MMM..........Ā...T..ÿ....ā....Ā.MM",
-    "MM.........Ā...........f.ÿ....MMMM",
-    "MMM..................Āf.......ĀMMM",
-    "MM...āāM.Mÿf.MM...M...M...ā.M...MM",
-    "MM..M.M.Mā...MMMMMfMMMMMM.M.M.MMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MM.MMMMM.M.....MMfMM.......Mf.M.M.MMM.M.MM....M..M.MMM",
+    "MM.M.M...ƋƊƊƊƌ....ƋƊƊƊƌ..M...MƋƊƊƊƊƌ..MMÄ..M......MMMM",
+    "MM.f.f...ƜƛǥƛƝ....ƜǥƛƛƝÄ......ƜƛƛǥƛƝ...........f....MM",
+    "MMM..T..ÄƏƎƎƎƐ....ƏƎƎƎƐ..ѩ...ǩƏƎƎƎƎƐ......T.....Ä.ÄMMM",
+    "MMMM...Ä.ƟơƙơƠ....ƟơƙơƠ...ǩϱ..ƟơƞƙƞƠ................MM",
+    "MM...f..fƟƞƍƞƠϕ...ƟƞƍƞƠϕ.....ϕƟơƞƍƞƠϕǦ....ϕ.......M.MM",
+    "MMMMf...ϕƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚ....fM.MM",
+    "MM.....T.ƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚ.....MMMM",
+    "MMMM...ϱfƚƚÄ..f..ϕ........ϕϱ....ϕ..ǩ...ϕ.f.ƚƚϕ.....MMM",
+    "MMM..ѩf..ƚƚϕf..Ǧ...........................ƚƚ.......MM",
+    "MMM..T..fƚƚ.ӽ.....Ǧ..ɉɈɈɈɈɈɈɈɈɈɊ...T..ϱ....ƚƚ..T....MM",
+    "MM.......ƚƚffT....ѩ..ΒΑΑΑΑΑΑΑΑΑΓ.........ǩϕƚƚ.......MM",
+    "MMM.....ϕƚƚѨƚƚƚƚƚƚƚѨ.ΒΑΑΑΑΑΑΑΑΑΓǦ..........ƚƚf...ǦM.MM",
+    "MM....ǩ..ƚƚƚƚϔƚƚƚϔƚƚ.ɍɌɌɌɌɌɌɌɌɌɎ.ӽ.......ѩ.ƚƚ..T.Ǧ..MM",
+    "MMM.f.ǩ..ƚƚƚƚƚǴǷƚƚƚƚ.ΕΗΔΔΔΗΔΗΔΔΖ.........f.ƚƚϕ....MMMM",
+    "MMMM..ǩ..ƚƚƚƚƚǮǱƚƚƚƚ.ΕΔΗΔΗɏΔΔΗΔΖ..ıĪĪĪĪĪĸ..ƚƚ.....ѩMMM",
+    "MMMM.....ƚƚƚƚƚƚƚƚƚƚƚfΕΗΔΗɋɏɋΗΔΗΖϕ.ńŃŃŃŃŃŅ..ƚƚ...ǩӽ.MMM",
+    "MM.M....ēƚƚƚƚĐƚƚƚĐƚƚϱϕƚƚƚƚƚƚƚƚƚƚƚ.ŀĿĿĿĿĿŁ..ƚƚ.....MMMM",
+    "MM......ϕƚƚѨƚƚƚƚƚƚƚѨ.ΟƚӼƚϯƚƚƚϯƚӼƚ.Ňŉņłņŉň..ƚƚ.....f.MM",
+    "MMMM....fƚƚ..ϱѩ.ǩ.f...ƚƚƚƚƚƚƚƚƚƚƚǦŇŉņľņŉňϕ.ƚƚ..ϕÄ.ΟMMM",
+    "MMMT.....ƚƚ...........ƚƚƚƚƚǴǷƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚ",
+    "MM.......ƚƚϕ.....f....ƚƚƚƚƚǮǱƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚ",
+    "MM.M.....ƚƚ...f...Ä...ƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚ",
+    "MM.f...ǩfƚƚē..ǩ.f..ӽ.ϕƚƚƚƚƚƚƚƚƚƚƚϕ....fϕ...ƚƚϕ.....MMM",
+    "MM.M....ϕƚƚ....ǩ..Ä...ƚӼƚϯƚƚƚϯƚӼƚ......ǩ...ƚƚ..ϱ....MM",
+    "MMM.ǩ....ƚƚ..ӽ.....ǩӽ.ƚƚƚƚƚƚƚƚƚƚƚ........ϱ.ƚƚ...Ä.M.MM",
+    "MM.Äf....ƚƚ.........ϱ...ϕ.....ϕ..Ǧ....f..ϱϕƚƚ.......MM",
+    "MMM...f..ƚƚϕϱǦϱ...Ǧf...ƋƊƊƊƊƊƊƊƊƊƌ.T.Äϱ..ǩ.ƚƚ..f.ѩǦMMM",
+    "MMM...ǩ..ƚƚ.........Ǧϱ.ƜƛƛǥƛǥƛƛƛƛƝ.........ƚƚ.......MM",
+    "MMM......ƚƚ....Ͻ϶϶϶϶Є..ƜƛƛƛƛƛƛƛƛƛƝ.ƋƊƊƊƊƌ..ƚƚϕ.....MMM",
+    "MMMϱ..f.ϕƚƚ.f..ЕДДДДЖ..ƏƎƎƎƎƎƎƎƎƎƐ.ƜƛǥƛƛƝ..ƚƚ.....M.MM",
+    "MMMf..f.fƚƚ....ЌЋЋЋЋЍ..ƟơƞƞƞơƞơƞƞƠ.ƏƎƎƎƎƐ..ƚƚ.f...ϱ.MM",
+    "MMf......ƚƚ....ИКЗГЗЙ..ƟƞơƞơƙƞƞơƞƠ.ƟơƞƙƞƠ..ƚƚ....ѩ..MM",
+    "MMMÄ.f..ѩƚƚfϕ..ИКЗЊЗЙϕϱƟơƞơƞƍƞơƞơƠϕƟơƞƍƞƠϕ.ƚƚf......MM",
+    "MMM.....ēƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚ...ѩ.M.MM",
+    "MMMT.....ƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚƚ...ǩ..MMM",
+    "MM.M.....ϕ.....ϕ......ffϕ...Ο.ϕ......ϕ......ϕӽ..f..MMM",
+    "MM.f....Ǧ...........ѩ.........T..ǩ.................MMM",
+    "MMM...f..........ӽ..............f....f.......f....M.MM",
+    "MMM..........ӽ......ǩ...Ä.....Ǧ..ff.f............T.MMM",
+    "MMM....ѩM.......M..Mѩ..MMM.MÄMMǩM....MMM....fM.....MMM",
+    "MMM..MMMMMM..MM.MM.M.MMM..MMM.MMMMMMM.MMM....f.f.M..MM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"
   ],
   "npcs": [
     {
       "character": "guard",
-      "x": 19,
-      "y": 10,
-      "facing": "up",
+      "x": 44,
+      "y": 7,
+      "facing": "down",
       "kind": "talk",
       "lines": [
         "Beyond this door wait the four Elites, then the Champion.",
         "Lose once, and you start again from the first."
       ]
-    },
-    {
-      "character": "noble",
-      "lines": [
-        "The fountain's water comes from the peaks above Champion's Climb."
-      ],
-      "facing": "left",
-      "kind": "talk",
-      "x": 25,
-      "y": 9
     }
   ],
   "signs": [
     {
-      "x": 15,
-      "y": 10,
+      "x": 21,
+      "y": 20,
       "lines": [
         "CREST LEAGUE",
         "Only the best may call themselves Champion."
       ]
     },
     {
-      "x": 31,
-      "y": 12,
+      "x": 50,
+      "y": 21,
       "lines": [
         "CROWNHAVEN",
         "The city at the top of the climb."
+      ]
+    },
+    {
+      "x": 28,
+      "y": 38,
+      "lines": [
+        "CROWN MUSEUM",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
-      "x": 33,
-      "y": 13,
+      "x": 53,
+      "y": 22,
       "to": "victory_road",
       "to_x": 1,
-      "to_y": 16
+      "to_y": 19
     },
     {
-      "x": 33,
-      "y": 14,
+      "x": 53,
+      "y": 23,
       "to": "victory_road",
       "to_x": 1,
-      "to_y": 17
+      "to_y": 20
     },
     {
-      "x": 23,
-      "y": 7,
+      "x": 28,
+      "y": 35,
+      "to": "league_museum",
+      "to_x": 8,
+      "to_y": 9
+    },
+    {
+      "x": 37,
+      "y": 21,
       "to": "league_center",
+      "to_x": 7,
+      "to_y": 8
+    },
+    {
+      "x": 18,
+      "y": 35,
+      "to": "league_shop",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 33,
+      "y": 7,
+      "to": "league_house1",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "to": "league_house2",
       "to_x": 6,
       "to_y": 7
     },
     {
-      "x": 28,
-      "y": 12,
-      "to": "league_shop",
-      "to_x": 5,
-      "to_y": 6
+      "x": 38,
+      "y": 35,
+      "to": "league_house3",
+      "to_x": 7,
+      "to_y": 8
     },
     {
-      "x": 6,
-      "y": 13,
-      "to": "league_house1",
-      "to_x": 5,
-      "to_y": 5
-    },
-    {
-      "x": 7,
+      "x": 20,
       "y": 7,
-      "to": "league_house2",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 15,
-      "y": 7,
-      "to": "league_brigid",
+      "to": "league_house4",
       "to_x": 6,
-      "to_y": 11,
+      "to_y": 8
+    },
+    {
+      "x": 25,
+      "y": 18,
+      "to": "league_brigid",
+      "to_x": 7,
+      "to_y": 13,
       "badges": 8
     },
     {
-      "x": 16,
-      "y": 7,
+      "x": 27,
+      "y": 18,
       "to": "league_brigid",
-      "to_x": 6,
-      "to_y": 11,
+      "to_x": 7,
+      "to_y": 13,
       "badges": 8
     }
   ]

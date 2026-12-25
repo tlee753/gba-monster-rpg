@@ -1,37 +1,39 @@
 {
-  "name": "Skyreach House",
-  "border": "Ī",
+  "name": "Copper House",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "skyreach",
   "layout": [
-    "ĮĮİĮĮĮĮİĮĮĮ",
-    "įįįįįįįįįįį",
-    "ĹŉĹŋĹĹŉĹĹņĹ",
-    "ĹĹĹĹĹĹĹĹĹŇĹ",
-    "ĹĹĹĹĹĹĹĹĹĹĹ",
-    "ĹŊĹĹĹĹĹĹĹĹĹ",
-    "ĹĹĹĹĹĹňŊĹĹĹ",
-    "ĹĹĹĹĹŏĹĹĹĹĹ"
+    "ӉӇӉӉӉӉӈӉӋӉӉӋӉӉ",
+    "ӊӊӊӊӊӊӊӊӊӊӊӊӊӊ",
+    "ӅӅӅ乂ӅϑӅӅӅūһκȁӅ",
+    "ӅӅҝҝҝӅӅӅӅӅӅӅӅӅ",
+    "ӅӅҝҝҝӅӅȌӅӅӅӅӅӅ",
+    "ӅĉӡӡӅӅӅӅӅӅ丑ӅӅӅ",
+    "ӅÿƷӅӅӅӅӅӅӅӅӅӅӅ",
+    "ӅӅӅӅӅӅӅӅӅӅӅӅÒӅ",
+    "ӅӅӅӅӅӅӅШӅӅӅӅӅӅ"
   ],
   "npcs": [
     {
-      "character": "elder",
-      "x": 7,
-      "y": 2,
-      "facing": "down",
+      "character": "engineer",
+      "x": 3,
+      "y": 3,
+      "facing": "right",
       "kind": "talk",
       "lines": [
-        "Kestrel reads the wind like you or I read a book."
+        "The turbines up here never stop.",
+        "Kestrel's Flying monsters race them for fun."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 7,
+      "y": 8,
       "to": "skyreach",
-      "to_x": 19,
-      "to_y": 22
+      "to_x": 31,
+      "to_y": 8
     }
   ]
 }

@@ -25,7 +25,7 @@ use engine::{
 
 use crate::{
     battle, card, dex, evolve,
-    gfx::{CHARACTERS, Ctx, Menu, Rect, TILESET},
+    gfx::{self, CHARACTERS, Ctx, Menu, Rect},
     menus, naming, pc, region,
     save::Saves,
     shop, tutor,
@@ -47,7 +47,10 @@ fn facing_frame(f: Facing) -> usize {
 }
 
 pub struct World {
+    id: u16,
     map: &'static MapData,
+    /// The tileset (and palette) of the map's area.
+    area: &'static gfx::Area,
     bg: InfiniteScrolledMap,
     npc_facing: Vec<Facing>,
     /// Pixel offset of the walk in progress, counting down to 0.
@@ -60,7 +63,9 @@ impl World {
     fn new(map_id: u16) -> Self {
         let map = &MAPS[map_id as usize];
         Self {
+            id: map_id,
             map,
+            area: gfx::area(map_id),
             bg: Self::empty_map(),
             npc_facing: map.npcs.iter().map(|n| n.facing).collect(),
             walk: 0,
@@ -72,8 +77,13 @@ impl World {
         InfiniteScrolledMap::new(RegularBackground::new(
             Priority::P2,
             RegularBackgroundSize::Background32x32,
-            TILESET.tiles.format(),
+            gfx::AREAS[0].tileset.tiles.format(),
         ))
+    }
+
+    /// Loads the palette of the map's area (with a blank frame first, if it changes).
+    fn use_palette(&self, ctx: &mut Ctx) {
+        ctx.set_palette(gfx::Palette::of_map(self.id));
     }
 
     /// Frees the map's tiles (a battle backdrop needs the video memory), then shows one empty
@@ -87,6 +97,7 @@ impl World {
     fn reload(&mut self, ctx: &mut Ctx, state: &SaveData) {
         // One empty frame first: what was on screen (the battle) has just been freed.
         ctx.present(&mut |_| {});
+        self.use_palette(ctx);
         loop {
             self.update_scroll(state);
             ctx.present(&mut |f| self.draw(state, f));
@@ -105,12 +116,13 @@ impl World {
     fn update_scroll(&mut self, state: &SaveData) {
         let (px, py) = Self::player_px(state, self.walk);
         let map = self.map;
+        let tileset = self.area.tileset;
         self.bg
             .set_scroll_pos(vec2(px - PLAYER_SCREEN.0, py - PLAYER_SCREEN.1), move |p| {
                 let (mx, my) = (p.x.div_euclid(2), p.y.div_euclid(2));
                 let metatile = map.tile(mx, my) as usize;
                 let index = metatile * 4 + (p.y.rem_euclid(2) * 2 + p.x.rem_euclid(2)) as usize;
-                (&TILESET.tiles, TILESET.tile_settings[index])
+                (&tileset.tiles, tileset.tile_settings[index])
             });
     }
 
@@ -564,6 +576,7 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
     let mut rng = Rng::new(ctx.frame_count | 1);
     let mut running = false;
     ctx.clear_screen();
+    world.use_palette(ctx);
     loop {
         state.player.visited.insert(state.map);
         world.update_scroll(&state);
@@ -596,6 +609,7 @@ pub fn run(ctx: &mut Ctx, mut state: SaveData, saves: &mut Saves) -> ! {
                 state.x = warp.to_x;
                 state.y = warp.to_y;
                 world = World::new(state.map);
+                world.use_palette(ctx);
                 // The trophy room after the Champion: the League is ready for a rematch.
                 if world.map.resets_league {
                     reset_league(&mut state);

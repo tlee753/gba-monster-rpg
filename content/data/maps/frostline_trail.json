@@ -4,39 +4,45 @@
   "backdrop": "snow",
   "respawn": "voltport",
   "layout": [
-    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
-    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
-    "YY***Y**IYYY*YYYYYY**Y*Y*I*Y**I*Y**YY**Y**Y**YY*****Y**YYY",
-    "YYY*************%%%%%%%********N*******YYY*************YYY",
-    "YY********I****%%%%%%%%%*****NNNI***%%YYYYI************YYY",
-    "YYY****I*******%%%%%%%%*****==============**************YY",
-    "YYY************%%%%%%%%*****==============*************YYY",
-    "YY************I*%%%%%%%%*I*I==%%%YYY%%%%==*******%%****YYY",
-    "YYY**Y************%%%%%%%***==%YYYYY****==NN****%%%%****YY",
-    "YY***YYY******I***%N%%%%%***==%YYYYY*Y**==%%%***%%%%***YYY",
-    "YYY****N**********NNN%%%****==%%%%%**YYY%%%%%%**%%%%%%**YY",
-    "YY*****N******I**NNNN*******==*****Y*%YY%%%%%**%%Y%%j%%YYY",
-    "==================*NNN*****I==****YY*%YY%%%%%=============",
-    "==================*N*N%%%%**==*N*YYY%%%Y%%%%%=============",
-    "YY*Y*****NN*****==*NNNNN%%%*==NNN%%%%*%%%%%%****%%%%%%*YYY",
-    "YYYY*****NN*****==*%NNNNN%%*==NNN%%YY**********I********YY",
-    "YYYYYY*********I==============NNN*%%Y******************YYY",
-    "YYYNN***********==============*N**Y***********I*********YY",
-    "YYNN****I*****%%%%%I*II***********YYY*********IYI%%%%Y*YYY",
-    "YYYNNN*******%%%%%%%***********NNNYYNNNN******YY%%%%%YYYYY",
-    "YY***********%%%%%%%****YY*****NNN*INNN******YYY%%%%%YYYYY",
-    "YYY***********%%%%%******YY****NNNYY**********Y*%%%%YYYYYY",
-    "YYY*NN**YY**************YYY*****NNYY*************%%%%*I*YY",
-    "YYYYNNY**YY***Y**I*YIYYIYYY*YYYYYYYYYY*Y**YY***Y***Y**YYYY",
-    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
-    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YY*Y*YY**YYY*YYYYYYYYY*Y***Y*N**Y**YY**Y**Y**YYI****Y*YYYY*YY*YY*YYY",
+    "YYYYYYYIYYY*II*YYYYYYYY****YNNY***********************YYY*********YY",
+    "YYIYYYY*YYY****YYYYYYYY***NNNNNN***Λ******************Y*******I**YYY",
+    "YYYYYY*YYYY**YY*YYY*Y***I**NN******I*******I*******I*****%%%%%%***YY",
+    "YY*******Y***Y**Y**********NN**********************I*I**%%%%%%%%*YYY",
+    "YYY**********YY*%%%%*****Y*YYNN*************I*******%%%%%%%%%%%***YY",
+    "YY********Y**YYYY%%%%**YYY%IYYY********************%%%%%%%%%%%%**YYY",
+    "YY********YYYYYYY%%%%**Y%%Y%YY******************Y**Y%%%%%%%%%%%%*YYY",
+    "YY***I****I****Y%%%%%%%%%YYYY*******I*****I*****YYYYY%%%%%%%%%%%*IYY",
+    "YY*********I****%%%%%%%%%%YY********************YYY*****%%%%%%%**YYY",
+    "YYY********%%%%%%***%%%%%%Y*%%%%%****I****%%%%***YY*****I%%%%%****YY",
+    "YYI**I****%%%%%%%%********Y%%%%%N%*******%%%%%%*********I********YYY",
+    "YYYII******%%%%%%YY***%%%%YY%%%%NN%**%%%%%%%%%**Λ**҃҃********%Ψ%%*YY",
+    "҃҃҃҃҃҃*********YYYY**%%%%%%Y**%%NNN%%%%%%%%%*******҃҃҃҃҃҃҃҃҃%%%҃҃҃҃҃",
+    "҃҃҃҃҃҃********IY*YY**%%%%%%***NNNNN*%%%%%%%%%҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃҃%%҃҃҃҃҃",
+    "YYY*҃҃***YY*****YYY***%%%%*҃҃҃҃҃҃҃҃҃҃҃%%%%%%%҃҃҃҃҃҃҃҃*************YY",
+    "YYYN҃҃***YY*****Y*Y********҃҃҃҃҃҃҃҃҃҃҃%%%%%%*************I*******YYY",
+    "YYNN҃҃NYYYY*I*******%%*****҃҃%%YY%NNNNNNN%%***********************YY",
+    "YYY*҃҃*IY*****Ƥ***YY%%%Ƥ***҃҃%YNNYYN*NNNN*******YYI***I**********IYY",
+    "YY*Y҃҃Ƥ*YYYY****YYYY%%%**YY҃҃%%NN%***NNNN**INN***YY**************YYY",
+    "YYYY҃҃**YYYY****YYYY%%%*YYY҃҃*NYN**I*N*I****NN**YYY***%%**********YY",
+    "YY*Y҃҃***YYY*******YY%%YY%%%҃*YYYYY*****I***NNI*YY***%%%YY********YY",
+    "YYY*҃҃*****Y***%%%*YYNNN%%%%%**YYY***YY****YY*******I%%YYY********YY",
+    "YY**҃҃҃҃҃҃%%%%%%%%%҃҃%%%%%%%%YYYYYY**YYY****Y********%YYYY********YY",
+    "YY**҃҃҃҃҃%%%%%%%%%%҃҃%%%%%%%%*YYYY****YYY*N*Y*I*****YYYYYY**YY*Ǉ*YYY",
+    "YY*******I%%%%%%%%YY**%%%%%%**********YY*NNNY************YYYYY***YYY",
+    "YYY****************YY*******************NNNN*************YYYYYI***YY",
+    "YY**Y*YYYYY*YYYYIYYYYY***Y***Y**YY*YY*Y*Y*NNN***IY**YY*Y*YYY*Y*I*YYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY"
   ],
   "npcs": [
     {
       "character": "hiker",
-      "x": 12,
-      "y": 11,
-      "facing": "down",
+      "x": 3,
+      "y": 24,
+      "facing": "right",
       "kind": "trainer",
       "name": "Hiker Grum",
       "team": [
@@ -62,8 +68,8 @@
     },
     {
       "character": "neve",
-      "x": 23,
-      "y": 18,
+      "x": 21,
+      "y": 27,
       "facing": "up",
       "kind": "trainer",
       "name": "Skier Ilse",
@@ -86,9 +92,9 @@
     },
     {
       "character": "mystic",
-      "x": 27,
-      "y": 5,
-      "facing": "right",
+      "x": 29,
+      "y": 16,
+      "facing": "down",
       "kind": "trainer",
       "name": "Mystic Vale",
       "team": [
@@ -114,9 +120,9 @@
     },
     {
       "character": "ace",
-      "x": 39,
-      "y": 9,
-      "facing": "right",
+      "x": 48,
+      "y": 15,
+      "facing": "down",
       "kind": "trainer",
       "name": "Ace Hale",
       "team": [
@@ -139,8 +145,8 @@
   ],
   "signs": [
     {
-      "x": 52,
-      "y": 11,
+      "x": 62,
+      "y": 14,
       "lines": [
         "FROSTLINE TRAIL",
         "EAST: RIMEFALL, above the snowline."
@@ -150,31 +156,31 @@
   "warps": [
     {
       "x": 0,
-      "y": 12,
+      "y": 15,
       "to": "voltport",
-      "to_x": 30,
-      "to_y": 12
+      "to_x": 52,
+      "to_y": 20
     },
     {
       "x": 0,
-      "y": 13,
+      "y": 16,
       "to": "voltport",
-      "to_x": 30,
-      "to_y": 13
+      "to_x": 52,
+      "to_y": 21
     },
     {
-      "x": 57,
-      "y": 12,
+      "x": 67,
+      "y": 15,
       "to": "rimefall",
       "to_x": 1,
-      "to_y": 12
+      "to_y": 18
     },
     {
-      "x": 57,
-      "y": 13,
+      "x": 67,
+      "y": 16,
       "to": "rimefall",
       "to_x": 1,
-      "to_y": 13
+      "to_y": 19
     }
   ],
   "encounters": {

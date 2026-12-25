@@ -1,0 +1,38 @@
+{
+  "name": "Miner's Loft",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "pinecrest",
+  "layout": [
+    "ттоттттфттфт",
+    "уууууууууууу",
+    "нćϏǀн乩ннү丅нн",
+    "нýнннннннннн",
+    "ннннқққннннн",
+    "ннннњққннннн",
+    "нњннннннннӬн",
+    "нннннннннннн"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 7,
+      "y": 3,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Dad lets me drive the ore cart on weekends!",
+        "Only on the flat bits."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 10,
+      "y": 6,
+      "to": "pinecrest_house1",
+      "to_x": 1,
+      "to_y": 6
+    }
+  ]
+}

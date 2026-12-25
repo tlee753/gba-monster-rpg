@@ -4,39 +4,53 @@
   "backdrop": "canyon",
   "respawn": "crestholm_center",
   "layout": [
-    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
-    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
-    "KKkKrKKKrKrrKKKrrKkKrKrrKKKKKKKK",
-    "KKkrrrrrrrrĠrĠr==rKKrrKrKrrrrKKK",
-    "KKrĠrrrrrrrrrrr==rĠrrrrrkrrrrrKK",
-    "KKrrrrrrrrrrrrr==KrrrrrrrĠrrrKKK",
-    "KKKrrrrrrrrrrrr==rĠrrrĠrrrrrkrKK",
-    "KKKréééérrrrrrr==rrkrrrrrrkrrrKK",
-    "KKKréééérvvvvrr==rrrrrrrrrrrKKKK",
-    "KKKrêêêêrvvõvĠğ==rğrkrrkrrrrrkKK",
-    "KKKrëììërëììërr==rrrrrĠKkrrkKKKK",
-    "KKKzëëíëkëëíëkr==rrĠrkrğrrKğkKKK",
-    "=================rrrkrrğrrrrKKKK",
-    "=================ğrrrrrrKrğrrKKK",
-    "KKKréééérróóóóó==rrgggggggrrrKKK",
-    "KKKrêêêêrróóôóó==rrgggögggrrrKKK",
-    "KKKrëììëĠrëìëìë==rkëìëìëìërrkkKK",
-    "KKrKëëíëkkëìíìë==ğkëìëíëìëkrrKKK",
-    "KKK==========================KKK",
-    "KKr==========================KKK",
-    "KKKKğrkkrrrrrrr==rrrrrzrrrrrrrKK",
-    "KKrrĠrrrrrrĠrrğ==rrğrrrrrrrrrKKK",
-    "KKKrĠkrrrrKKrrK==KrrKrrKrrkğğrKK",
-    "KKKrrKrKrrrKKrr==rKkKKKrrKrKKKKK",
-    "KKKKKKKKKKKKKKK==KKKKKKKKKKKKKKK",
-    "KKKKKKKKKKKKKKK==KKKKKKKKKKKKKKK"
+    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    "KKrKrKKKKKKKKKKKrrrrrKrKrKKKKrkKrrrKKkKKrKKrKrKK",
+    "KKKrrKrKrKrrrrrrkrKrKrǊϙrKrKrrrrǬKrKrKƫrrrǬkKKKK",
+    "KKKrrrkӿrrrrrrǊrųŲŲŲŲŴrƂƂƂrrųŲŲŲŲŴrrrǬrrrrrrrKKK",
+    "KKrKrrrǊrƫǊrrrrrƄюƃƃƃƅrƂƂƂrrƄÆƃƃƃƅkǬrrrkrrrrKKKK",
+    "KKKKrrrrrrrrѭrrrŷŶŶŶŶŸrƂƂƂϙǬŷŶŶŶŶŸrrrrrrrrrrKKKK",
+    "KKKrǬӿrrrrrrrrrrƇƉƆƁƆƈrƂƂƂrrƇƉƆƁƆƈrrrrrrkrrrkKKK",
+    "KKrrϙrrrrrϙrrrrkƇƉƆŵƆƈϙƂƂƂrrƇƉƆŵƆƈϙkrrrrϙrrǊKrKK",
+    "KKKѭƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂrKKK",
+    "KKKrƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂϙrKK",
+    "KKKϣrrrϙrrrrrϙrrrrrϙrrrƂƂƂrkrrĖϙrrǬrѠƂƂƂƂƂƂƂѠKKK",
+    "KKKrrrrrrrųŲŲŲŲŲŲŲŲŲŴrrƂƂƂϙrǊƫrrǊrrrƂƂϘƂƂƂϘƂƂrKK",
+    "KKrϣrrrrrrƄƃƃƃƃƃƃƃƃÆƅkrƂƂƂȲȫȫȫȫȫȫȫȹrƂƂƂƂǉƂƂƂƂKKK",
+    "KKKKrϣrrkkƄƃƃюƃƃƃƃƃƃƅrrƂƂƂɂgggggggɃkƂƂƂƂƂƂƂƂƂrKK",
+    "KKKKrrkrrrŷŶŶŶŶŶŶŶŶŶŸӿrƂƂƂɂgggggggɃrƂƂƂƂƂƂƂƂƂKKK",
+    "KKkKrrrrrrƇƉƆƆƆƉƆƉƆƆƈkrƂƂƂȿȾȾȾȾȾȾȾɀrƂƂďƂƂƂďƂƂrKK",
+    "KKKrrrrrkrƇƆƉƆƉƁƆƆƉƆƈrkƂƂƂɅɇɄɄɁɇɄɇɆѭѠƂƂƂƂƂƂƂѠrKK",
+    "KKϙKΣrrrϙϣƇƉƆƉƆŵƆƉƆƉƈϙrƂƂƂɅɄɇɄȽɄɇɄɆϙrrĨrrϙѭkrrKK",
+    "ƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂKKKK",
+    "ƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂkrKK",
+    "ƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂϙKKK",
+    "KKKrϙrrrrrϙrkrrΣϙrѭrrrrƂƂƂrϙrrΣrrϙrrkrrϙĨrrrrrKK",
+    "KKKrrrrrrkrkrrrrkrrrrrϙƂƂƂrrrrrrrrrrrrkrrrrrKrKK",
+    "KKKKrkųŲŲŲŴǊĳĬĬĬĬĬĺrrrrƂƂƂϿϸϸϸϸІrĨrǬrųŲŲŲŴrkrKKK",
+    "KKKrǊrƄюƃƃƅrńŃŃŃŃŃŅrrrrƂƂƂЕДДДДЖrrrϣrƄƃÆƃƅrrrrKK",
+    "KKKrrrŷŶŶŶŸrŀĿĿĿĿĿŁkĨrrƂƂƂЌЋЋЋЋЍrrrǊrŷŶŶŶŸrrKKKK",
+    "KKrKkĨƇƉƁƉƈrŇŉņłņŉňrrrrƂƂƂИКЗГЗЙrrrrrƇƉƁƉƈrrKKKK",
+    "KKKrϙrƇƆŵƆƈϙŇŉņľņŉňϙrrrƂƂƂИКЗЊЗЙǬϙkrkƇƆŵƆƈϙkrKKK",
+    "KKrrƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂKrKK",
+    "KKKrƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂƂrKKK",
+    "KKrrrrrϙrrrrrkϙrrrrrrrϙƂƂƂrrrkϙrrrrrϙrrrrrrkrrKK",
+    "KKrrrrrrrrrrrrrrrrrrrrrƂƂƂrrrrkrrrrϣrrrrrrrrrKKK",
+    "KKrKrrƫrǬkkƫrѭrrrkrrkĨrƂƂƂϙrrӿkrrrrϣrrrrrrrrѭrKK",
+    "KKrKrrrrrrrrrǬrrrrrrrrkƂƂƂrrrrrkǬrrrrrrrrrrѭrrKK",
+    "KKrrrrrrrǬrrrrkrrrӿrrrĨƂƂƂrrrrrrrrrrrrkrϣrrrrrKK",
+    "KKKKkKrrrKrrrǊKrrKKKrKrƂƂƂrrrϣrKrrrrrKkKϣKKrKrKK",
+    "KKrrrKKKKKKKKrKrKKrrrrϙƂƂƂKrKrrKKrKrKKrKrKKKrrKK",
+    "KKKKKKKKKKKKKKKKKKKKKKKƂƂƂKKKKKKKKKKKKKKKKKKKKKK",
+    "KKKKKKKKKKKKKKKKKKKKKKKƂƂƂKKKKKKKKKKKKKKKKKKKKKK"
   ],
   "npcs": [
     {
       "character": "guard",
-      "x": 17,
-      "y": 9,
-      "facing": "left",
+      "x": 11,
+      "y": 8,
+      "facing": "down",
       "kind": "talk",
       "lines": [
         "Champion's Climb lies west.",
@@ -45,108 +59,126 @@
     },
     {
       "character": "villager",
-      "x": 26,
-      "y": 20,
+      "x": 15,
+      "y": 11,
       "facing": "up",
       "kind": "talk",
       "lines": [
         "The League has four Elites and a Champion.",
         "Once you go in, there's no stopping until you win or fall."
       ]
-    },
-    {
-      "character": "worker",
-      "lines": [
-        "Champion's Climb is west of here.",
-        "Only the strongest make it to Crownhaven."
-      ],
-      "facing": "up",
-      "kind": "talk",
-      "x": 12,
-      "y": 20
     }
   ],
   "signs": [
     {
-      "x": 3,
-      "y": 11,
+      "x": 4,
+      "y": 18,
       "lines": [
         "CRESTHOLM",
         "The city of dragons."
       ]
     },
     {
-      "x": 22,
-      "y": 20,
+      "x": 30,
+      "y": 22,
       "lines": [
         "CRESTHOLM GYM",
         "Leader: Sable, the dragon's crest."
+      ]
+    },
+    {
+      "x": 15,
+      "y": 22,
+      "lines": [
+        "CRESTHOLM GREAT FORGE",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
-      "x": 15,
-      "y": 25,
+      "x": 23,
+      "y": 39,
       "to": "dragons_spine",
-      "to_x": 13,
+      "to_x": 16,
       "to_y": 1
     },
     {
-      "x": 16,
-      "y": 25,
+      "x": 24,
+      "y": 39,
       "to": "dragons_spine",
-      "to_x": 14,
+      "to_x": 17,
       "to_y": 1
     },
     {
       "x": 0,
-      "y": 12,
+      "y": 19,
       "to": "victory_road",
-      "to_x": 50,
-      "to_y": 16
+      "to_x": 58,
+      "to_y": 19
     },
     {
       "x": 0,
-      "y": 13,
+      "y": 20,
       "to": "victory_road",
-      "to_x": 50,
+      "to_x": 58,
+      "to_y": 20
+    },
+    {
+      "x": 30,
+      "y": 18,
+      "to": "crestholm_gym",
+      "to_x": 8,
       "to_y": 17
     },
     {
-      "x": 22,
-      "y": 17,
-      "to": "crestholm_gym",
-      "to_x": 7,
-      "to_y": 15
+      "x": 15,
+      "y": 18,
+      "to": "crestholm_forge",
+      "to_x": 8,
+      "to_y": 9
     },
     {
-      "x": 12,
-      "y": 17,
+      "x": 15,
+      "y": 28,
       "to": "crestholm_center",
+      "to_x": 7,
+      "to_y": 8
+    },
+    {
+      "x": 29,
+      "y": 28,
+      "to": "crestholm_shop",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 31,
+      "y": 8,
+      "to": "crestholm_house1",
       "to_x": 6,
       "to_y": 7
     },
     {
-      "x": 11,
-      "y": 11,
-      "to": "crestholm_shop",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 6,
-      "y": 17,
-      "to": "crestholm_house1",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 6,
-      "y": 11,
+      "x": 39,
+      "y": 28,
       "to": "crestholm_house2",
-      "to_x": 5,
-      "to_y": 6
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 19,
+      "y": 8,
+      "to": "crestholm_house3",
+      "to_x": 6,
+      "to_y": 8
+    },
+    {
+      "x": 8,
+      "y": 28,
+      "to": "crestholm_house4",
+      "to_x": 7,
+      "to_y": 8
     }
   ]
 }

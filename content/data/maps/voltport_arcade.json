@@ -1,0 +1,63 @@
+{
+  "name": "Voltport Neon Arcade",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "voltport",
+  "layout": [
+    "乖乘乖乖乖乖乘乖乖乖乔乖乖乒乖乖乖",
+    "乗乗乗乗乗乗乗乗乗乗乗乗乗乗乗乗乗",
+    "乑乑×乑么×三ŝ××乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑乑乑ҟ乑乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑乑乑ҟ乑乑乑乑乑乑乑乑",
+    "乑乑乑×××乑乑ҟ乑乑么么乑乑乑乑",
+    "乑乑乑乑乑乑乑乑ҟ乑乑乑乑乑乑乑乑",
+    "乑乑乑乑乑乑乑乑ҟ乑乑乑乑乑乑乑乑",
+    "乑乑乑×××乑乑乑乑乑××乑乑乑乑",
+    "乑ў乑乑乑乑乑乑乑乑乑乑乑乑乑ў乑",
+    "乑乑乑乑乑乑乑乑Ъ乑乑乑乑乑乑乑乑"
+  ],
+  "npcs": [
+    {
+      "character": "gamer",
+      "x": 4,
+      "y": 6,
+      "facing": "left",
+      "kind": "talk",
+      "lines": [
+        "Welcome to the Neon Arcade! Free play for trainers.",
+        "Just kidding. Nothing here is free."
+      ]
+    },
+    {
+      "character": "kid",
+      "x": 10,
+      "y": 7,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I beat the Galvanox stage without taking a hit!",
+        "Then I tripped over the cable."
+      ]
+    },
+    {
+      "character": "ace",
+      "x": 1,
+      "y": 6,
+      "facing": "right",
+      "kind": "talk",
+      "lines": [
+        "Real battles are better than the games.",
+        "But the games have better music."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 10,
+      "to": "voltport",
+      "to_x": 16,
+      "to_y": 20
+    }
+  ]
+}

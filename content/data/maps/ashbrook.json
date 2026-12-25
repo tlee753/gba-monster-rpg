@@ -4,37 +4,49 @@
   "backdrop": "grass",
   "respawn": "ashbrook_center",
   "layout": [
-    "TTTTTTTTTTTTTT==TTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTT==TTTTTTTTTTTTTT",
-    "TTTTTTTTffT..T==TTfTT.TTT.T.TT",
-    "TTTTT..T.ÀÀÀÀÀ==.f.T.T.TT...TT",
-    "TT......TÁÁÁÁÁ==S...F...ā..TTT",
-    "TT.....ÿāÂÃÂÃÂ==.....f.fffTTTT",
-    "TTTā.fă..ÂÃÄÃÂ==......f~~..TTT",
-    "TTTf...f...=..==....āf~~~~f.TT",
-    "TTT.ą.ą.......==.ÿ...f~~~~..TT",
-    "TTTT....f..ÿ..==...Ą...~~.fTTT",
-    "TT..Ą.....ă...==.........fTTTT",
-    "TTT.f...ÿ.....==........ā...TT",
-    "TTT......óóóóó==ă..ÀÀÀÀÀT...TT",
-    "TTTÀÀÀÀ..óóôóó==...ÀÀÀÀÀ.Fÿ.TT",
-    "TTTÁÁÁÁ..ÂÃÂÃÂ==ā..ÁÁÁÁÁ....TT",
-    "TT.ÂÃÃÂ.fÂÃÄÃÂ==...ÂÃÂÃÂ..TTTT",
-    "TTTÂÂÄÂf...=.T==.āfÂÃÄÃÂ...TTT",
-    "TT.========================.TT",
-    "TT.========================TTT",
-    "TTāT.......ÿ.T==.....S....TTTT",
-    "TT...ÿ....T...==...T.T..f...TT",
-    "TT......T.T.f..T...T.T..TT..TT",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTìììTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTìììTTTTTTTTTTTTTTTTTTTT",
+    "TT..TTT...T..TTT.T.TϗìììT...TT.T.TTTTTT.T.TT",
+    "TT.TÞÝÝÝÝßfTÞÝÝÝÝÝß..ììì丷TÞÝÝÝÝß...T..T...TT",
+    "TTT.îííӤíï..îíӤíííï.Οìììϗ.îííǅíïf.........TT",
+    "TT.fâááááã..âáááááãf.ììì..âááááã...f......TT",
+    "TT..ñóðëðò..ñóðëðóò..ìììT.ñóðëðòĢ.........TT",
+    "TTTfñóðàðòϗfñóðàðóòϗ.ììì.ӥñóðàðòfϗ.....ϗ..TT",
+    "TT.ϗììììììììììììììììììììììììììììììììììììѢ.TT",
+    "TTT.ìììììììììììììììììììììììììììììììììììì.TTT",
+    "TTT...џìììììΜìџϗ.Ģ.ē.ìììϗ.....ϗf..ǩ.ϗ..f..TT",
+    "TT.Tӥ.ììϖìììϖìì.丷....ììì..ĢÄ...Ѣ....f...ӥ.TT",
+    "TT.ǩ..ìììǳǶìììì.....ϗìììџìììììììџ.......TTTT",
+    "TT....ìììǭǰìììì.Ä....ìììììϖìììϖìì.ff...ǩTfTT",
+    "TTT.丷.ììììììììì.Ģ...fììììììǳǶììììfff.fff.TTT",
+    "TT...Ģììčìììčìì....Ģӥììììììǭǰìììì...~~~..TTT",
+    "TTT...џìììììììџǩf...Tìììììììììììì..~~~~~..TT",
+    "TTT..................ìììììčìììčììT.~~~~~f.TT",
+    "TTTTf........ǩ..Ģ..ǩϗìììџìììììììџ.ff~~~..TTT",
+    "TTTTf...ÞÝÝÝÝÝÝÝÝÝßf.ììì............ff.ff.TT",
+    "TTT.f.T.îíííííííííï..ìììϗ.......Ģ....Ѣ.ѢTTTT",
+    "TT...f..îíǅííííííӤï..ììì.ıĪĪĪĪĪĸ....ÞÝÝÝßfTT",
+    "TT.T....âáááááááááã..ììì.ńŃŃŃŃŃŅ....îíǅíïTTT",
+    "TT..f...ñóðððóðóððò.Äììì.ŀĿĿĿĿĿŁ.Ѣ..âáááãTTT",
+    "TT.Ä....ñðóðóëððóðò..ììì.Ňŉņłņŉň.丷..ñóëóò.TT",
+    "TT..ϗē..ñóðóðàðóðóòϗ.ìììfŇŉņľņŉňfϗ..ñðàðòTTT",
+    "TTT.ììììììììììììììììììììììììììììììììììììϗfTT",
+    "TTT.ììììììììììììììììììììììììììììììììììììT.TT",
+    "TTT...fϗ....丷ϗ丷Ο.....ìììϗ.Ģ...ϗf....ϗ...T.TT",
+    "TTTT....f.ff.ӥ..f....ììì...Ģ...........Ѣ.TTT",
+    "TTT..ff.....丷.......ϗììì...........ӥ....T.TT",
+    "TTT..................ììì.......f..T.......TT",
+    "TT..T..TTT.TT.f.TT......TT..T.T....TT..T.TTT",
+    "TTTfTT.T....TT..T.T..T.....T..TTTT.TTTT..TTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "npcs": [
     {
       "character": "rival",
-      "x": 16,
+      "x": 20,
       "y": 3,
-      "facing": "left",
+      "facing": "right",
       "kind": "trainer",
       "name": "Rival Wren",
       "team": [
@@ -54,8 +66,8 @@
     },
     {
       "character": "villager",
-      "x": 23,
-      "y": 19,
+      "x": 16,
+      "y": 10,
       "facing": "up",
       "kind": "give_item",
       "item": "Capture Orb",
@@ -70,9 +82,9 @@
     },
     {
       "character": "camper",
-      "x": 20,
-      "y": 19,
-      "facing": "up",
+      "x": 11,
+      "y": 7,
+      "facing": "down",
       "kind": "give_item",
       "items": [
         [
@@ -96,9 +108,9 @@
     },
     {
       "character": "clerk",
-      "x": 18,
-      "y": 16,
-      "facing": "down",
+      "x": 13,
+      "y": 10,
+      "facing": "up",
       "kind": "complete_dex",
       "lines": [
         "Tester Ren: Another dev perk!",
@@ -107,19 +119,30 @@
     },
     {
       "character": "kid",
+      "kind": "talk",
       "lines": [
-        "Mossy Trail is to the north.",
+        "Mossy Trail is north, past the last solar roof.",
         "The tall grass there is full of monsters!"
       ],
-      "facing": "right",
+      "facing": "up",
+      "x": 18,
+      "y": 28
+    },
+    {
+      "character": "worker",
       "kind": "talk",
-      "x": 13,
-      "y": 7
+      "lines": [
+        "These solar roofs power the whole town.",
+        "On sunny days we sell the extra to Pinecrest."
+      ],
+      "facing": "up",
+      "x": 9,
+      "y": 10
     }
   ],
   "signs": [
     {
-      "x": 16,
+      "x": 20,
       "y": 4,
       "lines": [
         "ASHBROOK",
@@ -127,55 +150,77 @@
       ]
     },
     {
-      "x": 21,
-      "y": 19,
+      "x": 12,
+      "y": 10,
       "lines": [
         "Your home."
+      ]
+    },
+    {
+      "x": 15,
+      "y": 28,
+      "lines": [
+        "ASHBROOK RESEARCH LAB",
+        "Open to all visitors."
       ]
     }
   ],
   "warps": [
     {
-      "x": 14,
+      "x": 21,
       "y": 0,
       "to": "mossy_trail",
-      "to_x": 12,
-      "to_y": 38
+      "to_x": 16,
+      "to_y": 48
+    },
+    {
+      "x": 22,
+      "y": 0,
+      "to": "mossy_trail",
+      "to_x": 17,
+      "to_y": 48
+    },
+    {
+      "x": 13,
+      "y": 25,
+      "to": "ashbrook_lab",
+      "to_x": 8,
+      "to_y": 9
+    },
+    {
+      "x": 28,
+      "y": 25,
+      "to": "ashbrook_center",
+      "to_x": 7,
+      "to_y": 8
     },
     {
       "x": 15,
-      "y": 0,
-      "to": "mossy_trail",
-      "to_x": 13,
-      "to_y": 38
-    },
-    {
-      "x": 11,
-      "y": 15,
-      "to": "ashbrook_center",
+      "y": 7,
+      "to": "ashbrook_home",
       "to_x": 6,
       "to_y": 7
     },
     {
-      "x": 21,
-      "y": 16,
-      "to": "ashbrook_home",
-      "to_x": 5,
-      "to_y": 6
-    },
-    {
-      "x": 5,
-      "y": 16,
+      "x": 29,
+      "y": 7,
       "to": "ashbrook_wren",
-      "to_x": 5,
-      "to_y": 6
+      "to_x": 6,
+      "to_y": 8
     },
     {
-      "x": 11,
-      "y": 6,
+      "x": 7,
+      "y": 7,
       "to": "ashbrook_house",
-      "to_x": 4,
-      "to_y": 5
+      "to_x": 6,
+      "to_y": 7
+    },
+    {
+      "x": 38,
+      "y": 25,
+      "to": "ashbrook_house2",
+      "to_x": 7,
+      "to_y": 7
     }
   ]
 }

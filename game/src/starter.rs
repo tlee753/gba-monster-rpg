@@ -22,6 +22,10 @@ const BADGE_Y: i32 = 9;
 
 /// Asks which starter to take and returns it.
 pub fn choose(ctx: &mut Ctx) -> SpeciesId {
+    ctx.full_ui(choose_starter)
+}
+
+fn choose_starter(ctx: &mut Ctx) -> SpeciesId {
     let names: Vec<String> = START
         .starters
         .iter()

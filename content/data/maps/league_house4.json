@@ -1,0 +1,40 @@
+{
+  "name": "Herald House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "league",
+  "layout": [
+    "ƖƘƖƖƒƖƖƖƔƖƘƖƖ",
+    "ƗƗƗƗƗƗƗƗƗƗƗƗƗ",
+    "ƑǻεҶťƑƑƑƑ丽ƑόƑ",
+    "ƑƑƑƑƑƑєƑҖҖҖƑƑ",
+    "ƑƑƑƑƑƑƑƑҖҖҖƑƑ",
+    "ƑƑ丌ƑƑƑƑƑӜӜƑƑƑ",
+    "ƑƑ书ƑƑƑƑƑƑƑƑĄƑ",
+    "ƑƑƑƑƑƑƑƑƑƑƑúƑ",
+    "ƑÍƑƑƑƑƑƑƑƑƑƑƑ",
+    "ƑƑƑƑƑƑПƑƑƑƑƑƑ"
+  ],
+  "npcs": [
+    {
+      "character": "guard",
+      "x": 10,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "Off duty. Please don't challenge me.",
+        "My monsters are asleep and so am I, nearly."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 6,
+      "y": 9,
+      "to": "league",
+      "to_x": 20,
+      "to_y": 8
+    }
+  ]
+}

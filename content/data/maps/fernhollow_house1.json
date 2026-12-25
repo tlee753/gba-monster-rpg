@@ -1,38 +1,46 @@
 {
-  "name": "Fernhollow House",
-  "border": "Ī",
+  "name": "Greenhouse Home",
+  "border": "Â",
   "backdrop": "indoor",
   "respawn": "fernhollow",
   "layout": [
-    "īīīīĭīĭīīī",
-    "ĬĬĬĬĬĬĬĬĬĬ",
-    "ķķķľľŀŁķĻķ",
-    "ķķĿķķķķķļķ",
-    "ķĽķķķķķķķķ",
-    "ķķķķķķķķķķ",
-    "ķķķķĿķķķķķ",
-    "ķķķķķŅķķķķ"
+    "ǙǘǙǙǛǙǙǙǙǗǙǛǙǙ",
+    "ǚǚǚǚǚǚǚǚǚǚǚǚǚǚ",
+    "ǕǕǕ举ǕύǕǕǕŦҷζǼǕ",
+    "ǕҎҗҗҗǕǕǕǕǕǕǕǕǕ",
+    "ǕǕҗҗҗǕǕǕǕǕǕǕ七Ǖ",
+    "ǕǕӝӝǕǕǕǕǕǕ不ǕǕǕ",
+    "ǕӴǕǕǕǕǕǕǕǕǕǕǕǕ",
+    "ǕǕǕǕǕǕǕǕǕǕǕǕÎǕ",
+    "ǕǕǕǕǕǕǕРǕǕǕǕǕǕ"
   ],
   "npcs": [
     {
-      "character": "elder",
-      "x": 7,
+      "character": "gardener",
+      "x": 6,
       "y": 4,
-      "facing": "down",
+      "facing": "left",
       "kind": "talk",
       "lines": [
-        "Every roof in Fernhollow is grown, not built.",
-        "The moss keeps the rain out better than any slate."
+        "Every wall in Fernhollow is glass so the plants can see out.",
+        "Or so we can see in. Hard to say who's watching who."
       ]
     }
   ],
   "warps": [
     {
-      "x": 5,
-      "y": 7,
+      "x": 7,
+      "y": 8,
       "to": "fernhollow",
-      "to_x": 25,
-      "to_y": 11
+      "to_x": 32,
+      "to_y": 8
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "to": "fernhollow_house1_up",
+      "to_x": 7,
+      "to_y": 6
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "name": "Keeper's House",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "tidewater",
+  "layout": [
+    "两两丣两两两並两両两並两两两",
+    "严严严严严严严严严严严严严严",
+    "丠ȂλҼŬ丠丠丠丠丠乃丠ϒ丠",
+    "丠丠丠丠丠丠丠丠丠ҞҞƸ丠丠",
+    "丠丠丠丠丠丠丠丠丠ҞҞ丈丠丠",
+    "丠丠丒丠丠丠丠丠丠ӢӢ丠丠丠",
+    "丠丠丠丠丠丠丠丠丠丠丠丠Ċ丠",
+    "丠丠丠丠丠丠丠丠丠丠丠丠Ā丠",
+    "丠ѝ丠丠丠丠丠丠丠丠丠丠丠丠",
+    "丠丠丠丠丠丠丠Щ丠丠丠丠丠丠"
+  ],
+  "npcs": [
+    {
+      "character": "elder",
+      "x": 8,
+      "y": 7,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "My grandmother kept a lighthouse here.",
+        "Now a satellite does the job, and nobody waves at it."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 7,
+      "y": 9,
+      "to": "tidewater",
+      "to_x": 7,
+      "to_y": 9
+    }
+  ]
+}

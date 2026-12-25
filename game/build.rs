@@ -90,4 +90,41 @@ fn main() {
         out,
     )
     .unwrap();
+
+    // One copy of the tileset per region-map pin (each town or route, with the maps whose
+    // pin it is), each with a palette chosen by tools/artgen for the tiles that area uses.
+    // Each include also carries ui.png, indexed into that palette.
+    let game_json = root.join("content/data/game.json");
+    println!("cargo:rerun-if-changed={}", game_json.display());
+    let game: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&game_json).unwrap()).unwrap();
+    let pins: Vec<String> = game["region_map"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| p["map"].as_str().unwrap().to_owned())
+        .collect();
+    let mut out = String::new();
+    for p in &pins {
+        writeln!(
+            out,
+            "agb::include_background_gfx!(mod area_{p}, ui => 256 deduplicate \"../assets/tilesets/{p}_ui.png\", tileset => 256 deduplicate \"../assets/tilesets/{p}.png\");"
+        )
+        .unwrap();
+    }
+    writeln!(
+        out,
+        "/// Per region-map pin: the UI tiles, the tileset and their palette.\npub static AREAS: [Area; {}] = [{}];",
+        pins.len(),
+        pins.iter()
+            .map(|p| format!("Area {{ ui: &area_{p}::ui, tileset: &area_{p}::tileset, palettes: area_{p}::PALETTES }}"))
+            .collect::<Vec<_>>()
+            .join(", ")
+    )
+    .unwrap();
+    fs::write(
+        Path::new(&std::env::var("OUT_DIR").unwrap()).join("areas.rs"),
+        out,
+    )
+    .unwrap();
 }

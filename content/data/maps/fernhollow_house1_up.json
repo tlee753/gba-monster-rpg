@@ -1,0 +1,38 @@
+{
+  "name": "Seedling Loft",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "fernhollow",
+  "layout": [
+    "ǙǖǙǙǛǙǙǛǙǙ",
+    "ǚǚǚǚǚǚǚǚǚǚ",
+    "Ǖąύƽ乧Ҭ七ǕǕǕ",
+    "ǕûǕǕǕǕǕǕǕǕ",
+    "ǕǕǕǕҗȈҗǕǕǕ",
+    "ǕǕǕǕҗҗҗǕǕǕ",
+    "ǕѕǕǕǕǕǕǕӪǕ",
+    "ǕǕǕǕǕǕǕǕǕǕ"
+  ],
+  "npcs": [
+    {
+      "character": "kid",
+      "x": 1,
+      "y": 5,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "I'm growing a sunflower taller than the house!",
+        "It's currently shorter than my knee."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 8,
+      "y": 6,
+      "to": "fernhollow_house1",
+      "to_x": 1,
+      "to_y": 5
+    }
+  ]
+}

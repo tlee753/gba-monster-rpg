@@ -1,0 +1,38 @@
+{
+  "name": "Rooftop Studio",
+  "border": "Â",
+  "backdrop": "indoor",
+  "respawn": "voltport",
+  "layout": [
+    "乖乖乖乒乖乖乘乖乖乘乖乖",
+    "乗乗乗乗乗乗乗乗乗乗乗乗",
+    "乑ċϓǄ乑乑乑乭ҳ乑ƹ乑",
+    "乑ā乑乑乑乑乑乑乑乑乑乑",
+    "乑乑乑乑ҟҟҟ乑乑乑乑乑",
+    "乑乑ȍ乑ҟҟҟ乑乑乑乑乑",
+    "乑ў乑乑乑乑乑乑乑乑Ӱ乑",
+    "乑乑乑乑乑乑乑乑乑乑乑乑"
+  ],
+  "npcs": [
+    {
+      "character": "pilot",
+      "x": 8,
+      "y": 3,
+      "facing": "down",
+      "kind": "talk",
+      "lines": [
+        "From up here you can watch the cargo drones land.",
+        "One a minute, all night long."
+      ]
+    }
+  ],
+  "warps": [
+    {
+      "x": 10,
+      "y": 6,
+      "to": "voltport_house1",
+      "to_x": 11,
+      "to_y": 6
+    }
+  ]
+}
