@@ -1229,7 +1229,7 @@ fn ui(root: &Path) {
     tile(&mut c, 9, &|_, _| BOX);
     // 10..=36: the player card's badge bar, eight segments in rainbow order, each three
     // tiles (left end, middle, right end) of a 6 px band with rounded ends. Then the same
-    // three tiles in grey for a badge not yet won. 37 and 38 are spare; 39 is transparent.
+    // three tiles in grey for a badge not yet won. 37 and 38 are the team orbs; 39 is transparent.
     for (k, col) in BADGE_COLOURS.iter().copied().chain([BAR_BG]).enumerate() {
         let lit = col != BAR_BG;
         for part in 0..3 {
@@ -1475,6 +1475,40 @@ fn ui(root: &Path) {
                 _ if lit => WHITE,
                 _ => fill,
             }
+        });
+    }
+    // 37, 38: the opposing trainer's team, a glowing orb per monster still standing (37)
+    // and a dark one per monster fainted (38), on a strip of box colour; 128 and 129 are
+    // the strip's rounded left and right ends.
+    for (i, lit) in [(37, true), (38, false)] {
+        tile(&mut c, i, &|x, y| {
+            let (dx, dy) = (x as f32 - 3.5, y as f32 - 3.5);
+            let d = (dx * dx + dy * dy).sqrt();
+            if d > 3.0 {
+                BOX
+            } else if lit {
+                if d < 1.2 && dx < 0.5 && dy < 0.5 {
+                    WHITE
+                } else if d > 2.2 {
+                    rgb(40, 150, 200)
+                } else {
+                    rgb(110, 220, 255)
+                }
+            } else if d > 2.2 {
+                rgb(84, 90, 108)
+            } else {
+                rgb(44, 48, 60)
+            }
+        });
+    }
+    for (i, left) in [(128, true), (129, false)] {
+        tile(&mut c, i, &|x, y| {
+            // Mirrored for the right end: the strip starts 2 px in, like a box's edge.
+            let x = if left { x } else { 7 - x };
+            let (cx, cy) = (5.0, if y < 4 { 3.0 } else { 4.0 });
+            let (dx, dy) = (x as f32 + 0.5 - cx, y as f32 + 0.5 - cy);
+            let round = x < 5 && (dx * dx + dy * dy).sqrt() > 3.0 && !(3..=4).contains(&y);
+            if x < 2 || round { CLEAR } else { BOX }
         });
     }
     c.save(&root.join("assets/ui.png"));
@@ -4443,7 +4477,7 @@ fn region_map(root: &Path) {
 /// The battle backdrops. Each has a palette of its own with ui.png (`include_background_gfx!`
 /// in game/src/gfx.rs), as does the region map; each area of the overworld has one too (see
 /// `area_tilesets`).
-const BACKDROPS: [&str; 9] = [
+const BACKDROPS: [&str; 18] = [
     "battle_bg",
     "battle_bg_mountain",
     "battle_bg_snow",
@@ -4453,6 +4487,15 @@ const BACKDROPS: [&str; 9] = [
     "battle_bg_canyon",
     "battle_bg_dusk",
     "battle_bg_indoor",
+    "battle_bg_neon_orange",
+    "battle_bg_neon_cyan",
+    "battle_bg_neon_violet",
+    "battle_bg_neon_pink",
+    "battle_bg_neon_red",
+    "battle_bg_neon_gold",
+    "battle_bg_neon_green",
+    "battle_bg_neon_blue",
+    "battle_bg_neon_ice",
 ];
 
 /// Each palette's images (besides ui.png, which is in all of them and keeps its colours).

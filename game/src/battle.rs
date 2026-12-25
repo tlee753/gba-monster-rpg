@@ -20,7 +20,9 @@ use engine::{
 };
 
 use crate::{
-    gfx::{self, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu, Pick, Rect, TextLayer},
+    gfx::{
+        self, Ctx, MESSAGE_BOX, MONSTER_BACK, MONSTER_FRONT, Menu, Pick, Rect, TextLayer, ui_tile,
+    },
     menus,
 };
 
@@ -63,6 +65,8 @@ struct View {
     sides: [Option<MonView>; 2],
     /// Opposing species met this battle, for the dex.
     seen: Vec<engine::data::SpeciesId>,
+    /// A trainer's team size and how many of it have fainted (no orbs in a wild battle).
+    foe_team: Option<(usize, usize)>,
 }
 
 impl View {
@@ -109,6 +113,20 @@ fn draw_hp(ctx: &mut Ctx, side: usize, hp: u16, max_hp: u16) {
 }
 
 fn draw_hud(ctx: &mut Ctx, view: &View) {
+    // Under the foe's box, a trainer's team: an orb per monster, dark once it faints.
+    if let Some((n, fainted)) = view.foe_team {
+        let (x, y) = (FOE_BOX.x, FOE_BOX.y + FOE_BOX.h);
+        ctx.ui.set(x, y, ui_tile::TEAM_LEFT);
+        for k in 0..n as i32 {
+            let orb = if (k as usize) < n - fainted {
+                ui_tile::TEAM_ORB
+            } else {
+                ui_tile::TEAM_ORB_FAINTED
+            };
+            ctx.ui.set(x + 1 + k, y, orb);
+        }
+        ctx.ui.set(x + 1 + n as i32, y, ui_tile::TEAM_RIGHT);
+    }
     for side in [OPPONENT, PLAYER] {
         let r = hud_box(side);
         ctx.ui.clear(r);
@@ -270,6 +288,11 @@ fn play_events(ctx: &mut Ctx, battle: &mut Battle, view: &mut View, opening: boo
             }
             // The monster just disappears: no "fainted" message.
             E::Fainted { who } => {
+                if who.side == OPPONENT
+                    && let Some((n, fainted)) = &mut view.foe_team
+                {
+                    *fainted = (*fainted + 1).min(*n);
+                }
                 if let Some(m) = side_view(view, who) {
                     m.visible = false;
                 }
@@ -562,6 +585,12 @@ fn fight(
         bg,
         sides: [None, None],
         seen: Vec::new(),
+        foe_team: match kind {
+            BattleKind::Trainer => {
+                Some((foes.len(), foes.iter().filter(|m| m.is_fainted()).count()))
+            }
+            BattleKind::Wild => None,
+        },
     };
     let seed = ctx.frame_count.wrapping_mul(2_654_435_761) | 1;
     let mut battle = Battle::new(&GAME, kind, party, foes, seed);

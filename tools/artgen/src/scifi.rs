@@ -1106,6 +1106,26 @@ fn room(name: &str) -> Option<Room> {
         outside,
     };
     let sky = rgb(150, 200, 240);
+    // The neon halls (gyms and the League): dark navy panels trimmed in the accent, lit in
+    // its second colour, over a dark checkered floor tinted with the accent.
+    if let Some(accent_name) = name.strip_prefix("neon_") {
+        let &(_, accent, spark) = crate::backdrops::NEON.iter().find(|n| n.0 == accent_name)?;
+        let tint = |base: C, k: f32| {
+            rgb(
+                (base[0] as f32 + accent[0] as f32 * k) as u8,
+                (base[1] as f32 + accent[1] as f32 * k) as u8,
+                (base[2] as f32 + accent[2] as f32 * k) as u8,
+            )
+        };
+        return Some(r(
+            tint(rgb(36, 40, 62), 0.05),
+            accent,
+            spark,
+            4,
+            Floor::Tiles(tint(rgb(38, 36, 56), 0.20), tint(rgb(30, 28, 46), 0.14)),
+            rgb(10, 10, 24),
+        ));
+    }
     Some(match name {
         "ash" => r(
             rgb(236, 238, 230),

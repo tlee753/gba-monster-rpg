@@ -148,8 +148,18 @@ pub enum Backdrop {
     Desert,
     Canyon,
     Dusk,
-    /// Inside a building: gyms and the League.
+    /// Inside a building: a bright clinic-white room.
     Indoor,
+    /// Dark neon halls lit in one colour: gyms and the League.
+    NeonOrange,
+    NeonCyan,
+    NeonViolet,
+    NeonPink,
+    NeonRed,
+    NeonGold,
+    NeonGreen,
+    NeonBlue,
+    NeonIce,
 }
 
 #[derive(Debug)]

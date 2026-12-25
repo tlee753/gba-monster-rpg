@@ -65,6 +65,42 @@ include_background_gfx!(mod backdrop_indoor,
     ui => 256 deduplicate "../assets/ui.png",
     scenery => 256 deduplicate "../assets/battle_bg_indoor.png",
 );
+include_background_gfx!(mod backdrop_neon_orange,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_orange.png",
+);
+include_background_gfx!(mod backdrop_neon_cyan,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_cyan.png",
+);
+include_background_gfx!(mod backdrop_neon_violet,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_violet.png",
+);
+include_background_gfx!(mod backdrop_neon_pink,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_pink.png",
+);
+include_background_gfx!(mod backdrop_neon_red,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_red.png",
+);
+include_background_gfx!(mod backdrop_neon_gold,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_gold.png",
+);
+include_background_gfx!(mod backdrop_neon_green,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_green.png",
+);
+include_background_gfx!(mod backdrop_neon_blue,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_blue.png",
+);
+include_background_gfx!(mod backdrop_neon_ice,
+    ui => 256 deduplicate "../assets/ui.png",
+    scenery => 256 deduplicate "../assets/battle_bg_neon_ice.png",
+);
 pub use menu_bg::region_map as REGION_MAP;
 
 type TileData = agb::display::tile_data::TileData;
@@ -178,6 +214,51 @@ fn backdrop_art(
             backdrop_indoor::PALETTES,
             &backdrop_indoor::ui,
         ),
+        Backdrop::NeonOrange => (
+            &backdrop_neon_orange::scenery,
+            backdrop_neon_orange::PALETTES,
+            &backdrop_neon_orange::ui,
+        ),
+        Backdrop::NeonCyan => (
+            &backdrop_neon_cyan::scenery,
+            backdrop_neon_cyan::PALETTES,
+            &backdrop_neon_cyan::ui,
+        ),
+        Backdrop::NeonViolet => (
+            &backdrop_neon_violet::scenery,
+            backdrop_neon_violet::PALETTES,
+            &backdrop_neon_violet::ui,
+        ),
+        Backdrop::NeonPink => (
+            &backdrop_neon_pink::scenery,
+            backdrop_neon_pink::PALETTES,
+            &backdrop_neon_pink::ui,
+        ),
+        Backdrop::NeonRed => (
+            &backdrop_neon_red::scenery,
+            backdrop_neon_red::PALETTES,
+            &backdrop_neon_red::ui,
+        ),
+        Backdrop::NeonGold => (
+            &backdrop_neon_gold::scenery,
+            backdrop_neon_gold::PALETTES,
+            &backdrop_neon_gold::ui,
+        ),
+        Backdrop::NeonGreen => (
+            &backdrop_neon_green::scenery,
+            backdrop_neon_green::PALETTES,
+            &backdrop_neon_green::ui,
+        ),
+        Backdrop::NeonBlue => (
+            &backdrop_neon_blue::scenery,
+            backdrop_neon_blue::PALETTES,
+            &backdrop_neon_blue::ui,
+        ),
+        Backdrop::NeonIce => (
+            &backdrop_neon_ice::scenery,
+            backdrop_neon_ice::PALETTES,
+            &backdrop_neon_ice::ui,
+        ),
     }
 }
 
@@ -227,6 +308,12 @@ pub mod ui_tile {
     /// end.
     pub const BADGE_BAR: usize = 10;
     // 50..=58 hold an older thin exp bar, no longer used.
+    /// The opposing trainer's team: an orb per monster standing, then per monster fainted,
+    /// on a strip whose rounded ends are `TEAM_LEFT` and `TEAM_RIGHT`.
+    pub const TEAM_ORB: usize = 37;
+    pub const TEAM_ORB_FAINTED: usize = 38;
+    pub const TEAM_LEFT: usize = 128;
+    pub const TEAM_RIGHT: usize = 129;
     pub const CLEAR: usize = 39;
     /// The rounded highlight behind a selected option: top row, then bottom row.
     pub const PILL_TL: usize = 40;

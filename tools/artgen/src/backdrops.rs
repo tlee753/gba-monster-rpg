@@ -318,59 +318,140 @@ fn dusk(root: &Path) {
     c.save(&root.join("assets/battle_bg_dusk.png"));
 }
 
-fn indoor(root: &Path) {
-    let mut c = Canvas::new(240, 160);
-    // A stone hall: block wall with pillars and banners.
-    let (wall, light, dark) = (rgb(120, 116, 132), rgb(148, 144, 160), rgb(88, 84, 100));
-    for y in 0..HORIZON {
-        for x in 0..W {
-            let row = y / 12;
-            let off = if row % 2 == 0 { 0 } else { 12 };
-            let col = if y % 12 == 11 || (x + off) % 24 == 0 {
-                dark
-            } else if y % 12 == 0 {
-                light
-            } else {
-                wall
-            };
-            c.set(x, y, col);
-        }
+/// The accent colours of the neon halls (gyms and the League), by backdrop name, with a
+/// second colour for small lights.
+pub const NEON: [(&str, C, C); 9] = [
+    ("orange", rgb(255, 150, 56), rgb(255, 220, 120)),
+    ("cyan", rgb(72, 224, 255), rgb(255, 232, 96)),
+    ("violet", rgb(176, 112, 255), rgb(88, 232, 255)),
+    ("pink", rgb(255, 112, 196), rgb(255, 230, 250)),
+    ("red", rgb(255, 84, 56), rgb(255, 184, 64)),
+    ("gold", rgb(255, 208, 80), rgb(255, 248, 210)),
+    ("green", rgb(96, 240, 136), rgb(232, 255, 140)),
+    ("blue", rgb(72, 140, 255), rgb(120, 240, 255)),
+    ("ice", rgb(150, 230, 255), rgb(255, 255, 255)),
+];
+
+/// A hall seen from its floor: wall panels with light strips and windows onto the stars,
+/// a floor of large tiles with glowing seams, and two lit platforms. `pale` makes it the
+/// bright clinic-white room used by every other interior.
+fn hall(c: &mut Canvas, accent: C, spark: C, pale: bool) {
+    let (wall, seam, floor_a, floor_b) = if pale {
+        (
+            rgb(226, 230, 238),
+            rgb(196, 202, 214),
+            rgb(214, 218, 228),
+            rgb(200, 206, 218),
+        )
+    } else {
+        let tint = |base: C, k: f32| {
+            rgb(
+                (base[0] as f32 + accent[0] as f32 * k) as u8,
+                (base[1] as f32 + accent[1] as f32 * k) as u8,
+                (base[2] as f32 + accent[2] as f32 * k) as u8,
+            )
+        };
+        (
+            tint(rgb(22, 24, 40), 0.06),
+            tint(rgb(14, 16, 28), 0.04),
+            tint(rgb(30, 30, 48), 0.10),
+            tint(rgb(22, 22, 38), 0.08),
+        )
+    };
+    let glow = shade(accent, -90);
+    c.rect(0, 0, W, HORIZON, wall);
+    // Panels 40 px wide, with a light strip high up and a thin one low down.
+    for x in (0..W).step_by(40) {
+        c.rect(x, 0, 1, HORIZON, seam);
+        c.rect(x + 1, 0, 1, HORIZON, shade(wall, 12));
     }
-    for k in 0..(W / 80) {
-        let x = k * 80 + 20;
-        c.rect(x, 0, 12, HORIZON, rgb(200, 196, 208));
-        c.rect(x, 0, 2, HORIZON, WHITE);
-        c.rect(x + 10, 0, 2, HORIZON, rgb(160, 156, 172));
-        c.rect(x + 40, 8, 16, 34, rgb(176, 56, 80));
-        c.poly(
-            &[
-                (x as f32 + 40.0, 42.0),
-                (x as f32 + 48.0, 50.0),
-                (x as f32 + 56.0, 42.0),
-            ],
-            rgb(176, 56, 80),
-        );
-        c.rect(x + 44, 16, 8, 8, rgb(232, 188, 48));
+    for (y, h) in [(12, 2), (HORIZON - 14, 1)] {
+        c.rect(0, y - 1, W, 1, glow);
+        c.rect(0, y, W, h, accent);
+        c.rect(0, y + h, W, 1, glow);
     }
-    c.rect(0, HORIZON - 4, W, 4, rgb(64, 60, 76));
-    // A polished floor of large tiles.
-    ground(&mut c, HORIZON, |x, y| {
-        if x == 15 || y == 15 {
-            rgb(160, 164, 184)
-        } else if x + y < 6 {
-            rgb(236, 236, 244)
+    // Windows onto a starry sky every 80 px (or screens, in the pale room).
+    for k in 0..W / 80 {
+        let x = k * 80 + 14;
+        c.rect(x - 2, 20, 56, 32, seam);
+        let inside = if pale { rgb(40, 48, 72) } else { rgb(8, 8, 18) };
+        c.rect(x, 22, 52, 28, inside);
+        if pale {
+            for (j, len) in [(26, 30), (31, 40), (36, 22), (41, 34)] {
+                c.rect(x + 4, j, len, 2, accent);
+            }
         } else {
-            rgb(208, 212, 228)
+            for (sx, sy) in [
+                (5, 4),
+                (17, 11),
+                (29, 3),
+                (41, 15),
+                (11, 20),
+                (36, 23),
+                (47, 7),
+                (23, 17),
+            ] {
+                c.set(x + sx, 22 + sy, WHITE);
+            }
+            c.ellipse(x as f32 + 40.0, 31.0, 5.0, 5.0, shade(accent, -40));
+            c.ellipse(x as f32 + 38.5, 29.5, 2.5, 2.0, shade(accent, 10));
+        }
+        // Small lights between windows.
+        c.rect(x + 60, 30, 2, 2, spark);
+        c.rect(x + 60, 38, 2, 2, accent);
+    }
+    // The skirting, glowing along its top.
+    c.rect(0, HORIZON - 6, W, 6, seam);
+    c.rect(0, HORIZON - 6, W, 1, accent);
+    // Floor tiles 32 px square with glowing seams.
+    ground_every(c, HORIZON, 32, 32, |x, y| {
+        if x == 0 || y == 0 {
+            if pale { rgb(176, 184, 200) } else { glow }
+        } else if x == 16 && y == 16 {
+            accent
+        } else if (x / 16 + y / 16) % 2 == 0 {
+            floor_a
+        } else {
+            floor_b
         }
     });
-    // Arena circles.
+    // Platforms: dark discs with a glowing rim and an inner ring.
     for (cx, cy, rx, ry) in [(176.0, 58.0, 44.0, 10.0), (56.0, 108.0, 52.0, 12.0)] {
-        c.ellipse(cx, cy + 2.0, rx, ry, rgb(160, 164, 184));
-        c.ellipse(cx, cy, rx, ry, WHITE);
-        c.ellipse(cx, cy, rx - 3.0, ry - 2.0, rgb(176, 56, 80));
-        c.ellipse(cx, cy, rx - 6.0, ry - 4.0, rgb(232, 236, 244));
+        let top = if pale {
+            rgb(236, 240, 246)
+        } else {
+            shade(floor_a, 10)
+        };
+        c.ellipse(
+            cx,
+            cy + 3.0,
+            rx,
+            ry,
+            if pale {
+                rgb(160, 168, 186)
+            } else {
+                rgb(10, 10, 18)
+            },
+        );
+        c.ellipse(cx, cy, rx, ry, accent);
+        c.ellipse(cx, cy, rx - 2.0, ry - 1.5, top);
+        c.ellipse(cx, cy, rx - 10.0, ry - 3.5, glow);
+        c.ellipse(cx, cy, rx - 12.0, ry - 4.5, top);
     }
+}
+
+fn indoor(root: &Path) {
+    let mut c = Canvas::new(240, 160);
+    hall(&mut c, rgb(72, 196, 236), rgb(255, 156, 188), true);
     c.save(&root.join("assets/battle_bg_indoor.png"));
+}
+
+fn neon(root: &Path) {
+    for (name, accent, spark) in NEON {
+        let mut c = Canvas::new(240, 160);
+        hall(&mut c, accent, spark, false);
+        c.save(&root.join(format!("assets/battle_bg_neon_{name}.png")));
+    }
 }
 
 pub fn all(root: &Path) {
@@ -381,4 +462,5 @@ pub fn all(root: &Path) {
     canyon(root);
     dusk(root);
     indoor(root);
+    neon(root);
 }

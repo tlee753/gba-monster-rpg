@@ -1072,9 +1072,18 @@ fn gen_maps(
             "canyon" => "Backdrop::Canyon",
             "dusk" => "Backdrop::Dusk",
             "indoor" => "Backdrop::Indoor",
+            "neon_orange" => "Backdrop::NeonOrange",
+            "neon_cyan" => "Backdrop::NeonCyan",
+            "neon_violet" => "Backdrop::NeonViolet",
+            "neon_pink" => "Backdrop::NeonPink",
+            "neon_red" => "Backdrop::NeonRed",
+            "neon_gold" => "Backdrop::NeonGold",
+            "neon_green" => "Backdrop::NeonGreen",
+            "neon_blue" => "Backdrop::NeonBlue",
+            "neon_ice" => "Backdrop::NeonIce",
             other => {
                 return Err(format!(
-                    "{what}: unknown backdrop \"{other}\" (grass, mountain, snow, beach, marsh, desert, canyon, dusk, indoor)"
+                    "{what}: unknown backdrop \"{other}\" (grass, mountain, snow, beach, marsh, desert, canyon, dusk, indoor, neon_<orange|cyan|violet|pink|red|gold|green|blue|ice>)"
                 ));
             }
         };
